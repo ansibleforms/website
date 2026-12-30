@@ -2,7 +2,7 @@
 layout: default
 title: "Problemen oplossen"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Problemen oplossen
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Waarom dit gebeurt**
 
-De bind-gebruiker of zijn wachtwoord is onjuist, de server of poort is niet bereikbaar, of, met TLS, het certificaat van de server kan niet worden geverifieerd tegen de CA-bundel. Sinds 7.3.0 staan deze op de ldap-referentie van de directory, onder **Verbindingen > Referenties**. Een testgebruiker die niet bestaat, telt nog steeds als geslaagde test, omdat de verbinding en de bind werkten.
+De bind-gebruiker of zijn wachtwoord is onjuist, de server of poort is niet bereikbaar, of, met TLS, het certificaat van de server kan niet worden geverifieerd tegen de CA-bundel. Sinds 7.3.0 staan deze op de ldap-referentie van de directory, onder **Toegang > Referenties**. Een testgebruiker die niet bestaat, telt nog steeds als geslaagde test, omdat de verbinding en de bind werkten.
 
 **Hoe je het oplost**
 
-Open de referentie die de directory noemt (de standaarddirectory is `main`) onder **Verbindingen > Referenties**, en corrigeer de bind- DN en het wachtwoord, de servers en de poort (meestal 389, of 636 voor LDAPS). Bij TLS-problemen plak je de CA-bundel die het certificaat van de LDAP-server heeft ondertekend; de certificaatcontrole overslaan is niet bedoeld voor productie. Zie [LDAP](authentication/ldap.html).
+Open de referentie die de directory noemt (de standaarddirectory is `main`) onder **Toegang > Referenties**, en corrigeer de bind- DN en het wachtwoord, de servers en de poort (meestal 389, of 636 voor LDAPS). Bij TLS-problemen plak je de CA-bundel die het certificaat van de LDAP-server heeft ondertekend; de certificaatcontrole overslaan is niet bedoeld voor productie. Zie [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ De volgende regel geeft de reden. `Request failed with status code 401` betekent
 
 **Hoe je het oplost**
 
-Gebruik **Verbinding testen** op de runner (**Verbindingen > Runners**), die `Runner connection is OK` antwoordt als het werkt. Sinds 7.3.0 staan het token of de gebruiker en het wachtwoord, het adres en de **CA-bundel** op de referentie van de runner, onder **Verbindingen > Referenties**: vernieuw daar het token of wachtwoord, en plak bij certificaatfouten de CA in de **CA-bundel** ervan. Controleer de naam en de rechten van de template. Aan een adres zonder API-pad wordt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) toegevoegd, standaard `/api/v2`; AAP 2.5 en later hebben hun eigen pad in het adres nodig, zoals `https://aap.example.com/api/controller/v2`. Zie [AWX-formulieren](forms/awx.html).
+Gebruik **Verbinding testen** op de runner (**Verbindingen > Runners**), die `Runner connection is OK` antwoordt als het werkt. Sinds 7.3.0 staan het token of de gebruiker en het wachtwoord, het adres en de **CA-bundel** op de referentie van de runner, onder **Toegang > Referenties**: vernieuw daar het token of wachtwoord, en plak bij certificaatfouten de CA in de **CA-bundel** ervan. Controleer de naam en de rechten van de template. Aan een adres zonder API-pad wordt [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) toegevoegd, standaard `/api/v2`; AAP 2.5 en later hebben hun eigen pad in het adres nodig, zoals `https://aap.example.com/api/controller/v2`. Zie [AWX-formulieren](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Een runner in een socketmodus praat met de controller over één WebSocket: uitg
 
 **Hoe je het oplost**
 
-* **Een geweigerd token** : geef de runner het token van de referentie van zijn runner (**Verbindingen > Referenties**), of andersom
+* **Een geweigerd token** : geef de runner het token van de referentie van zijn runner (**Toegang > Referenties**), of andersom
 * **Wacht op goedkeuring** : keur hem goed onder **Verbindingen > Runners**, nadat je hebt gecontroleerd dat de vingerafdruk die daar staat dezelfde is als die in zijn log (zie [Een runner goedkeuren](runners/list.html#approving-a-runner))
 * **Beheerd door de config seed in databasemodus** : zet `rte_mode` op de runner in de seed, met zijn referentie (voor inkomend met het adres ervan), en herstart daarna de runner
 * **Inkomend zonder `RTE_URL`** : zet `RTE_URL` op het adres waarop de controller de runner bereikt, of laat `CONTROLLER_URL` weg en declareer de runner in de seed of onder **Verbindingen > Runners**

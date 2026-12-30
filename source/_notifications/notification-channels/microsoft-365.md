@@ -35,7 +35,7 @@ Both ways start with an app registration in the Microsoft Entra admin center, an
 
 1. **App registrations > New registration**, single tenant. Note its **Application (client) ID** and **Directory (tenant) ID**.
 2. **Certificates & secrets**: a new client secret (copy its *Value*, not its ID), or a certificate, see [A certificate instead of a secret](#a-certificate-instead-of-a-secret).
-3. In AnsibleForms, under **Connections > Credentials**, a credential of type **Microsoft Entra ID** with the **Tenant ID** and **Client ID**, and **Sign in with** set to **Secret** (then the secret's value as **Client secret**) or **Certificate**.
+3. In AnsibleForms, under **Access > Credentials**, a credential of type **Microsoft Entra ID** with the **Tenant ID** and **Client ID**, and **Sign in with** set to **Secret** (then the secret's value as **Client secret**) or **Certificate**.
 4. On the mail channel, choose that credential and the **Send through**.
 
 The token is kept until five minutes before it expires; a changed secret or certificate gets a new one. A national cloud sets [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) for the token and [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) for Graph.

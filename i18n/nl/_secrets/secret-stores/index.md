@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Secret stores
@@ -50,7 +50,7 @@ Vanaf 7.3.0 kan alleen een admin een store toevoegen, wijzigen of verwijderen, o
 |---|---|
 | Naam | Hoe referenties naar de store verwijzen. |
 | Type | De geheimenbeheerder. Die kan niet meer worden gewijzigd zodra de kluis is gemaakt. |
-| Referentie | Hoe en waar de store zich aanmeldt: een referentie uit [Verbindingen > Referenties](../credentials.html), in de stap **Referenties**, van het type **HashiCorp Vault** (het token en het adres) of **CyberArk**. Ze bevat de basis-URL, bijv. `https://vault.example.com:8200`, en de TLS-instellingen: certificaatcontrole overslaan, of een CA-bundel in PEM voor een private CA. Ze kan zelf niet uit een secret store lezen. |
+| Referentie | Hoe en waar de store zich aanmeldt: een referentie uit [Toegang > Referenties](../credentials.html), in de stap **Referenties**, van het type **HashiCorp Vault** (het token en het adres) of **CyberArk**. Ze bevat de basis-URL, bijv. `https://vault.example.com:8200`, en de TLS-instellingen: certificaatcontrole overslaan, of een CA-bundel in PEM voor een private CA. Ze kan zelf niet uit een secret store lezen. |
 | Cache (seconden) | Hoe lang een gelezen geheim wordt hergebruikt. `0` leest het bij elk gebruik. Standaard 60. |
 | Extra opties (JSON) | Opties die bij het type horen, als een JSON-object: zie [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) en [CyberArk](cyberark.html#extra-options). |
 | Ingeschakeld | Vanaf 7.9.0, standaard aan: uitgeschakeld wordt de store niets gevraagd, zie [Een store uitschakelen](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Schakel hem uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaa
 
 ### In een referentie
 
-Kies onder **Verbindingen > Referenties**, in de stap **Opslag** van de referentie, **Geheimenkluis** en **Verwijzen naar een sleutel**, kies dan de **Geheimenkluis** en vul de **Referentie** in. Gebruiker en wachtwoord worden dan uit de kluis gelezen, niet getypt.
+Kies onder **Toegang > Referenties**, in de stap **Opslag** van de referentie, **Geheimenkluis** en **Verwijzen naar een sleutel**, kies dan de **Geheimenkluis** en vul de **Referentie** in. Gebruiker en wachtwoord worden dan uit de kluis gelezen, niet getypt.
 
 ### Inline, zonder referentierij
 

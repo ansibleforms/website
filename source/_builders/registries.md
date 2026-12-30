@@ -34,7 +34,7 @@ From 7.9.0 a **registry** is a connection of its own, added under **Connections 
 | Description | What it is for, optional |
 | Address | The registry's host, with its port and path if any: `ghcr.io/myorg`, `registry.example.com:5000` |
 | TLS check | On by default: the registry's certificate is checked. Off for a registry with a self-signed certificate |
-| Credential | Optional: a credential of [Connections > Credentials](credentials.html), of type **Container registry**. None for a public registry |
+| Credential | Optional: a credential of [Access > Credentials](credentials.html), of type **Container registry**. None for a public registry |
 | Enabled | On by default. Turned off, nothing is built to it nor pulled from it, see [Turning a registry off](#turning-a-registry-off) |
 
 A registry is always reached over https. An address typed with `https://` is kept without it, and any other scheme, `http://` included, is refused. With **TLS check** off, a [builder](rte/builder.html) pushes the image and signs it without checking the registry's certificate, and **Test connection** does not check it either. The runners do not get this setting: the container engine that pulls the image checks the certificate as its host is set up to.
@@ -67,7 +67,7 @@ The page under **Connections > Registries** lists every registry with these colu
 | Address | Its host, with its port and path if any |
 | Description | What it is for |
 
-**Columns** adds **Used by**, off by default: how many execution environments name it (see [Used by](#used-by)). No column shows a user or a password: the login is its credential's, under **Connections > Credentials**.
+**Columns** adds **Used by**, off by default: how many execution environments name it (see [Used by](#used-by)). No column shows a user or a password: the login is its credential's, under **Access > Credentials**.
 
 ---
 
@@ -105,7 +105,7 @@ A registry's page shows the steps of its dialog as tabs, plus the execution envi
 | Tab | What it holds |
 |---|---|
 | Details | The **Name**, the one an execution environment's `registry` gives, the **Description**, the **Address** and **TLS check**, then **Enabled** |
-| Credentials | The **Credential** it signs in with, a credential of Connections > Credentials of type **Container registry**, or none for a public registry |
+| Credentials | The **Credential** it signs in with, a credential of Access > Credentials of type **Container registry**, or none for a public registry |
 | Used by | The execution environments pushed to it, with the count on the tab, see [Used by](#used-by) |
 
 Each tab has its own address, such as `/settings/registries/<id>/used-by`, so a link or a bookmark opens it. The search of the title line narrows every tab at once.
@@ -124,7 +124,7 @@ The **Used by** tab lists the execution environments of the Designer whose `regi
 
 The buttons top right act on the registry as it is saved. **Test connection** sends a request to the registry's v2 API, `https://<host>/v2/`, with its credential's user and password or token. A registry that asks for a token is asked one with that login first. Without a credential, a registry that answers its API is enough. The message says **&lt;name&gt; connection ok**, or why it failed: `the registry refused the login`, or `the registry needs a login: choose its credential`. With **TLS check** off, the certificate is not checked.
 
-**Delete** asks first, then deletes the registry and goes back to the list. It is refused while an execution environment names it, naming each one. Its credential stays under **Connections > Credentials**. Next to them, **Save** saves the Details and Credentials tabs.
+**Delete** asks first, then deletes the registry and goes back to the list. It is refused while an execution environment names it, naming each one. Its credential stays under **Access > Credentials**. Next to them, **Save** saves the Details and Credentials tabs.
 
 ---
 

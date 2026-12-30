@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # Afegir un runner
@@ -47,7 +47,7 @@ Des de la 7.3.0 els runners pendents d'aprovació no són a la llista sinó en u
 | Prova la connexió | Comprova que respon i que accepta la seva credencial, vegeu [Prova la connexió](runner-page.html#test-connection) |
 | Activa, Desactiva | L'activa o el desactiva, segons el que no estigui |
 | Canvia les credencials | Obre la pestanya Credencials de la seva pàgina |
-| Suprimeix | L'elimina. La seva credencial es queda, a **Connexions > Credencials** |
+| Suprimeix | L'elimina. La seva credencial es queda, a **Accés > Credencials** |
 
 ---
 
@@ -141,7 +141,7 @@ Un token d'unió mai no dona un token nou a un runner aprovat. Quan ja existeix 
 | Està aprovat | Es rebutja amb `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. El token d'unió no es gasta |
 | Ve del [config seed](../seed/) | Es rebutja: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-Per tant, un runner que s'ha tornat a instal·lar amb un token nou inicia sessió amb el token de la seva credencial, o bé un admin canvia aquest token a **Connexions > Credencials**, o suprimeix el runner perquè s'uneixi com a nou.
+Per tant, un runner que s'ha tornat a instal·lar amb un token nou inicia sessió amb el token de la seva credencial, o bé un admin canvia aquest token a **Accés > Credencials**, o suprimeix el runner perquè s'uneixi com a nou.
 
 ---
 

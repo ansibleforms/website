@@ -3,7 +3,7 @@ layout: default
 title: "Mail"
 parent: "Canali"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Mail
@@ -25,7 +25,7 @@ Un canale mail è un server mail tramite cui AnsibleForms invia: le richieste di
 
 ## Cosa ti serve prima
 
-L'indirizzo e la porta del server mail, se usa TLS, e l'account con cui accede, se ce n'è uno. In AnsibleForms questi vanno in una credenziale: in [Connessioni > Credenziali](../credentials.html), crea una credenziale **smtp** che contiene **Server mail**, **Porta mail**, **Usa TLS** e l'accesso. Un relay che accetta mail senza accesso riceve una credenziale smtp con **Nessun accesso**: solo server, porta e TLS, né utente né password.
+L'indirizzo e la porta del server mail, se usa TLS, e l'account con cui accede, se ce n'è uno. In AnsibleForms questi vanno in una credenziale: in [Accesso > Credenziali](../credentials.html), crea una credenziale **smtp** che contiene **Server mail**, **Porta mail**, **Usa TLS** e l'accesso. Un relay che accetta mail senza accesso riceve una credenziale smtp con **Nessun accesso**: solo server, porta e TLS, né utente né password.
 
 ---
 

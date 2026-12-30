@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Secret Stores"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ Zusätzlich zu den [Feldern, die jeder Store hat](./#adding-a-store), hat ein Ha
 
 | Feld | Bedeutung |
 |---|---|
-| Anmeldeinformation | **HashiCorp Vault**-Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html): die Adresse des Vault, seine TLS-Einstellungen und das Token als Passwort, mit Lesezugriff auf die Pfade, die Ihre Anmeldedaten verwenden. **Anmeldedaten hinzufügen** legt welche dieses Typs an. AnsibleForms erneuert das Token nicht. |
+| Anmeldeinformation | **HashiCorp Vault**-Anmeldedaten aus [Zugriff > Anmeldedaten](../credentials.html): die Adresse des Vault, seine TLS-Einstellungen und das Token als Passwort, mit Lesezugriff auf die Pfade, die Ihre Anmeldedaten verwenden. **Anmeldedaten hinzufügen** legt welche dieses Typs an. AnsibleForms erneuert das Token nicht. |
 | Namespace | Der Namespace von Vault Enterprise, gesendet als `X-Vault-Namespace`. Wird angezeigt, sobald **Vault Enterprise** eingeschaltet ist, im Schritt **Typ**, der sich nicht mehr ändern lässt, sobald der Store angelegt ist. |
 | KV-Version | `2` (Standard) oder `1`. |
 | Standard-Mount | Wird für eine Referenz ohne Schrägstrich verwendet, z. B. wird `myapp` zu `secret/data/myapp`. |

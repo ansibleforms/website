@@ -2,7 +2,7 @@
 layout: default
 title: "Risoluzione dei problemi"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Risoluzione dei problemi
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Perché succede**
 
-L'utente di bind o la sua password sono sbagliati, il server o la porta non sono raggiungibili, o, con TLS, il certificato del server non si può verificare con il bundle della CA. Dalla 7.3.0 questi stanno nella credenziale ldap della directory, in **Connessioni > Credenziali**. Un utente di test che non esiste conta comunque come test riuscito, perché la connessione e il bind hanno funzionato.
+L'utente di bind o la sua password sono sbagliati, il server o la porta non sono raggiungibili, o, con TLS, il certificato del server non si può verificare con il bundle della CA. Dalla 7.3.0 questi stanno nella credenziale ldap della directory, in **Accesso > Credenziali**. Un utente di test che non esiste conta comunque come test riuscito, perché la connessione e il bind hanno funzionato.
 
 **Come risolverlo**
 
-Apri la credenziale indicata dalla directory (la directory predefinita è `main`) in **Connessioni > Credenziali**, e correggi il bind DN e la sua password, i server e la porta (di solito 389, o 636 per LDAPS). Per i problemi TLS, incolla il bundle della CA che ha firmato il certificato del server LDAP; saltare il controllo del certificato non è adatto alla produzione. Vedi [LDAP](authentication/ldap.html).
+Apri la credenziale indicata dalla directory (la directory predefinita è `main`) in **Accesso > Credenziali**, e correggi il bind DN e la sua password, i server e la porta (di solito 389, o 636 per LDAPS). Per i problemi TLS, incolla il bundle della CA che ha firmato il certificato del server LDAP; saltare il controllo del certificato non è adatto alla produzione. Vedi [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ La riga successiva dà il motivo. `Request failed with status code 401` signific
 
 **Come risolverlo**
 
-Usa **Testa connessione** sul runner (**Connessioni > Runner**), che risponde `Runner connection is OK` quando funziona. Dalla 7.3.0 il token o l'utente e la password, l'indirizzo e il **Bundle CA** stanno nella credenziale del runner, in **Connessioni > Credenziali**: rinnova lì il token o la password, e per gli errori di certificato incolla la CA nel suo **Bundle CA**. Controlla il nome e i permessi del template. A un indirizzo senza un percorso API viene aggiunto [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` per impostazione predefinita; AAP 2.5 e successivi richiedono il proprio nell'indirizzo, come `https://aap.example.com/api/controller/v2`. Vedi [Moduli AWX](forms/awx.html).
+Usa **Testa connessione** sul runner (**Connessioni > Runner**), che risponde `Runner connection is OK` quando funziona. Dalla 7.3.0 il token o l'utente e la password, l'indirizzo e il **Bundle CA** stanno nella credenziale del runner, in **Accesso > Credenziali**: rinnova lì il token o la password, e per gli errori di certificato incolla la CA nel suo **Bundle CA**. Controlla il nome e i permessi del template. A un indirizzo senza un percorso API viene aggiunto [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` per impostazione predefinita; AAP 2.5 e successivi richiedono il proprio nell'indirizzo, come `https://aap.example.com/api/controller/v2`. Vedi [Moduli AWX](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Un runner in modalità socket parla con il controller tramite un WebSocket: in u
 
 **Come risolverlo**
 
-* **Un token rifiutato** : dai al runner il token della credenziale del suo runner (**Connessioni > Credenziali**), o viceversa
+* **Un token rifiutato** : dai al runner il token della credenziale del suo runner (**Accesso > Credenziali**), o viceversa
 * **In attesa di approvazione** : approvalo in **Connessioni > Runner**, dopo aver controllato che l'impronta mostrata lì sia quella nel suo log (vedi [Approvare un runner](runners/list.html#approving-a-runner))
 * **Gestito dal config seed in modalità database** : imposta `rte_mode` sul runner nel seed, con la sua credenziale (per l'entrata, il suo indirizzo), poi riavvia il runner
 * **In entrata senza `RTE_URL`** : imposta `RTE_URL` sull'indirizzo su cui il controller raggiunge il runner, oppure ometti `CONTROLLER_URL` e dichiara il runner nel seed o in **Connessioni > Runner**

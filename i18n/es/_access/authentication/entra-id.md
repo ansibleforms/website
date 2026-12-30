@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Inicio de sesión"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Añade el proveedor en **Acceso > SSO**: un asistente pide sus campos en cuatro 
 |---|---|---|
 | Detalles | Nombre, Descripción | Un nombre único para el proveedor y una descripción opcional |
 | Tipo | Proveedor | **Microsoft Entra ID**; se fija al crearlo y no cambia |
-| Credenciales | Credencial | Una credencial **Microsoft Entra ID** de [Conexiones > Credenciales](../credentials.html), ver más abajo |
+| Credenciales | Credencial | Una credencial **Microsoft Entra ID** de [Acceso > Credenciales](../credentials.html), ver más abajo |
 | Grupos | Filtro de grupo | Expresión regular; solo se conservan los grupos cuyo nombre para mostrar coincide. Vacío conserva todos los grupos |
 
 La credencial contiene el registro de la aplicación, así que solo un admin puede añadirla o cambiarla:

@@ -193,7 +193,7 @@ runners:
       is_default: true
 ```
 
-Without a seed, add them under **Connections > Credentials** (an AnsibleForms credential with that address and the token) and **Connections > Runners** (type AnsibleForms, **Mode** **Inbound**). Then start the Node runner, on `127.0.0.1` only:
+Without a seed, add them under **Access > Credentials** (an AnsibleForms credential with that address and the token) and **Connections > Runners** (type AnsibleForms, **Mode** **Inbound**). Then start the Node runner, on `127.0.0.1` only:
 
 ```bash
 cd /srv/apps/ansibleforms/server

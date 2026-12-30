@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite Anmeldedaten"
 parent: "Anmeldedaten"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # Die Seite Anmeldedaten
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 Die Liste der Anmeldedaten und der Dialog, der einen Eintrag hinzufügt
 {: .fs-6 .fw-300 }
 
-Die Seite unter **Verbindungen > Anmeldedaten** listet alle Anmeldedaten mit **Aktiviert**, **Name**, **Typ**, **Beschreibung** und **Verwendet von** auf, der Anzahl der Datensätze, Formulare und Workflows, die sie nennen (siehe [Verwendete Anmeldedaten](../credentials.html#credentials-in-use)).
+Die Seite unter **Zugriff > Anmeldedaten** listet alle Anmeldedaten mit **Aktiviert**, **Name**, **Typ**, **Beschreibung** und **Verwendet von** auf, der Anzahl der Datensätze, Formulare und Workflows, die sie nennen (siehe [Verwendete Anmeldedaten](../credentials.html#credentials-in-use)).
 
 **Anmeldedaten hinzufügen** öffnet einen Dialog in Schritten:
 

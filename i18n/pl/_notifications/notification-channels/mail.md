@@ -3,7 +3,7 @@ layout: default
 title: "Poczta"
 parent: "Kanały"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Poczta
@@ -25,7 +25,7 @@ Kanał pocztowy to serwer poczty, przez który wysyła AnsibleForms: prośby o z
 
 ## Czego potrzebujesz najpierw
 
-Adresu i portu serwera poczty, informacji, czy używa TLS, oraz konta, którym się loguje, jeśli jakieś jest. W AnsibleForms trafia to do poświadczenia: w [Połączenia > Poświadczenia](../credentials.html) utwórz poświadczenie **smtp** z polami **Serwer poczty**, **Port poczty**, **Używaj TLS** i loginem. Przekaźnik, który przyjmuje pocztę bez logowania, dostaje poświadczenie smtp z **Bez logowania**: tylko serwer, port i TLS, bez użytkownika i hasła.
+Adresu i portu serwera poczty, informacji, czy używa TLS, oraz konta, którym się loguje, jeśli jakieś jest. W AnsibleForms trafia to do poświadczenia: w [Dostęp > Poświadczenia](../credentials.html) utwórz poświadczenie **smtp** z polami **Serwer poczty**, **Port poczty**, **Używaj TLS** i loginem. Przekaźnik, który przyjmuje pocztę bez logowania, dostaje poświadczenie smtp z **Bez logowania**: tylko serwer, port i TLS, bez użytkownika i hasła.
 
 ---
 

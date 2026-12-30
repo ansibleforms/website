@@ -2,7 +2,7 @@
 layout: default
 title: "Rozwiązywanie problemów"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Rozwiązywanie problemów
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Dlaczego tak się dzieje**
 
-Użytkownik powiązania (bind) lub jego hasło są błędne, serwer lub port są nieosiągalne albo, przy TLS, certyfikatu serwera nie da się zweryfikować względem pakietu CA. Od wersji 7.3.0 te dane są w poświadczeniu ldap katalogu, w **Połączenia > Poświadczenia**. Testowy użytkownik, który nie istnieje, nadal liczy się jako udany test, ponieważ połączenie i powiązanie zadziałały.
+Użytkownik powiązania (bind) lub jego hasło są błędne, serwer lub port są nieosiągalne albo, przy TLS, certyfikatu serwera nie da się zweryfikować względem pakietu CA. Od wersji 7.3.0 te dane są w poświadczeniu ldap katalogu, w **Dostęp > Poświadczenia**. Testowy użytkownik, który nie istnieje, nadal liczy się jako udany test, ponieważ połączenie i powiązanie zadziałały.
 
 **Jak to naprawić**
 
-Otwórz poświadczenie wskazane przez katalog (katalog domyślny to `main`) w **Połączenia > Poświadczenia** i popraw DN powiązania i jego hasło, serwery oraz port (zwykle 389 lub 636 dla LDAPS). W przypadku problemów z TLS wklej pakiet CA, który podpisał certyfikat serwera LDAP; pomijanie sprawdzania certyfikatu nie jest przeznaczone do produkcji. Zobacz [LDAP](authentication/ldap.html).
+Otwórz poświadczenie wskazane przez katalog (katalog domyślny to `main`) w **Dostęp > Poświadczenia** i popraw DN powiązania i jego hasło, serwery oraz port (zwykle 389 lub 636 dla LDAPS). W przypadku problemów z TLS wklej pakiet CA, który podpisał certyfikat serwera LDAP; pomijanie sprawdzania certyfikatu nie jest przeznaczone do produkcji. Zobacz [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ Następny wiersz podaje przyczynę. `Request failed with status code 401` oznacz
 
 **Jak to naprawić**
 
-Użyj **Testuj połączenie** na runnerze (**Połączenia > Runnery**), który odpowiada `Runner connection is OK`, gdy wszystko działa. Od wersji 7.3.0 token lub użytkownik i hasło, adres i **Pakiet CA** są w poświadczeniu runnera, w **Połączenia > Poświadczenia**: tam odnów token lub hasło, a w przypadku błędów certyfikatu wklej CA do jego **Pakiet CA**. Sprawdź nazwę szablonu i uprawnienia. Do adresu bez ścieżki API dodawany jest [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), domyślnie `/api/v2`; AAP 2.5 i nowsze wymagają swojej ścieżki w adresie, np. `https://aap.example.com/api/controller/v2`. Zobacz [Formularze AWX](forms/awx.html).
+Użyj **Testuj połączenie** na runnerze (**Połączenia > Runnery**), który odpowiada `Runner connection is OK`, gdy wszystko działa. Od wersji 7.3.0 token lub użytkownik i hasło, adres i **Pakiet CA** są w poświadczeniu runnera, w **Dostęp > Poświadczenia**: tam odnów token lub hasło, a w przypadku błędów certyfikatu wklej CA do jego **Pakiet CA**. Sprawdź nazwę szablonu i uprawnienia. Do adresu bez ścieżki API dodawany jest [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), domyślnie `/api/v2`; AAP 2.5 i nowsze wymagają swojej ścieżki w adresie, np. `https://aap.example.com/api/controller/v2`. Zobacz [Formularze AWX](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Runner w trybie gniazda komunikuje się z kontrolerem przez jeden WebSocket: w t
 
 **Jak to naprawić**
 
-* **Odrzucony token** : daj runnerowi token poświadczenia jego runnera (**Połączenia > Poświadczenia**) lub odwrotnie
+* **Odrzucony token** : daj runnerowi token poświadczenia jego runnera (**Dostęp > Poświadczenia**) lub odwrotnie
 * **Czeka na zatwierdzenie** : zatwierdź go w **Połączenia > Runnery** po sprawdzeniu, że widoczny tam odcisk jest tym z jego dziennika (zobacz [Zatwierdzanie runnera](runners/list.html#approving-a-runner))
 * **Zarządzany przez config seed w trybie bazy danych** : ustaw `rte_mode` dla runnera w seedzie, z jego poświadczeniem (dla przychodzącego z jego adresem), a potem uruchom ponownie runner
 * **Przychodzący bez `RTE_URL`** : ustaw `RTE_URL` na adres, pod którym kontroler sięga do runnera, albo pomiń `CONTROLLER_URL` i zadeklaruj runner w seedzie lub w **Połączenia > Runnery**

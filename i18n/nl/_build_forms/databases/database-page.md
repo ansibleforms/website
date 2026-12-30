@@ -3,7 +3,7 @@ layout: default
 title: "De pagina van een database"
 parent: "Databases"
 nav_order: 2
-translated_from: 86093dbda27cb66ea03bd3775e2d71a28baa923f
+translated_from: f8d4029f371bffa9bac6003e6a4268aa6785f189
 ---
 
 # De pagina van een database
@@ -24,7 +24,7 @@ De pagina van een database toont de stappen van zijn dialoogvenster als tabblade
 | Tabblad | Wat het bevat |
 |---|---|
 | Details | De **Naam**, die de `dbConfig` van een veld opgeeft, de **Beschrijving**, en vanaf 7.9.0 **Ingeschakeld**, weggeschreven door **Opslaan** |
-| Referenties | De **Referentie** waarmee hij verbinding maakt, een referentie uit Verbindingen > Referenties van het type **Database**, die het databasetype, de host, de poort, de database, TLS en de aanmelding bevat |
+| Referenties | De **Referentie** waarmee hij verbinding maakt, een referentie uit Toegang > Referenties van het type **Database**, die het databasetype, de host, de poort, de database, TLS en de aanmelding bevat |
 | Gebruikt door | De formulieren die hem bevragen, met het aantal op het tabblad, zie [Gebruikt door](#used-by) |
 
 Elk tabblad heeft een eigen adres, zoals `/settings/databases/<id>/used-by`, zodat een link of een bladwijzer het opent. De zoekfunctie van de titelregel filtert alle tabbladen tegelijk.
@@ -53,4 +53,4 @@ De knoppen rechtsboven werken op de database zoals hij is opgeslagen.
 
 **Verbinding testen** maakt verbinding met zijn referentie, voert de kleinste query van zijn databasetype uit, en zegt het in een bericht, **&lt;name&gt; verbinding ok**, of waarom het mislukte. Het is dezelfde test als **Verbinding testen** van de referentie zelf. Een uitgeschakelde database wordt niet getest: de melding zegt dat ze is uitgeschakeld.
 
-**Verwijderen** vraagt eerst, verwijdert dan de database en gaat terug naar de lijst. Zijn referentie blijft onder **Verbindingen > Referenties**. Ernaast slaat **Opslaan** de tabbladen Details en Referenties op.
+**Verwijderen** vraagt eerst, verwijdert dan de database en gaat terug naar de lijst. Zijn referentie blijft onder **Toegang > Referenties**. Ernaast slaat **Opslaan** de tabbladen Details en Referenties op.

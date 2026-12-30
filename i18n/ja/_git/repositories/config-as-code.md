@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
 ---
 
 # git での設定
@@ -34,8 +34,8 @@ translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
 | **ジョブ** | **スケジュール** ( `use_for_schedules` ) |
 | **システム** | **全般** ( `use_for_general` 、 **ジョブ** と **セキュリティ** のページの設定を含む )、7.13 までは **接続** の下にあった **SSH** ( `use_for_ssh` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` ) |
 | **外観** | **既定値** ( `use_for_defaults` )、 **ロゴ** ( `use_for_logo` )、 **アイコン** ( `use_for_icon` )、 **名前** ( `use_for_name` )、 **リンク** ( `use_for_links` )、 **ラベル** ( `use_for_labels` )、 **お知らせ** ( `use_for_announcements` ) |
-| **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **委任** ( `use_for_delegations` 、7.12.0 以降)、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` ) |
-| **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **通知** ( `use_for_notifications` )、 **Syslog** ( `use_for_syslog` )、 **トレース** ( `use_for_tracing`、7.13.0 から) |
+| **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **委任** ( `use_for_delegations` 、7.12.0 以降)、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` )、 **認証情報** ( `use_for_credentials` ) |
+| **接続** | **リポジトリ** ( `use_for_repositories` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **通知** ( `use_for_notifications` )、 **Syslog** ( `use_for_syslog` )、 **トレース** ( `use_for_tracing`、7.13.0 から) |
 
 **フォーム**、 **インベントリ**、 **Playbook**、 **ワークフロー**、 **実行環境** は複数のリポジトリでチェックできます。フォームは最初の **Playbook** リポジトリのプレイブックを実行しますが、 `playbookRepository` で自分のリポジトリを指定した場合はそちらを使います。ほかの種類はすべて最大 1 つのリポジトリにしか属さず、2 つ目は API でも構成シードでも拒否されます。別のリポジトリが保持している種類は、チェック済みのグレーで無効として表示され、ツールチップにそのリポジトリの名前が示されます: `Already managed by the "platform" repository`。
 

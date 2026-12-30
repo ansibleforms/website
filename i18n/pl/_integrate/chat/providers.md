@@ -3,7 +3,7 @@ layout: default
 title: "Dostawcy"
 parent: "Asystent czatu"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Dostawcy
@@ -43,7 +43,7 @@ Dla serwerów lokalnych i proxy, które nie wymagają klucza, wystarczy sam bazo
 
 Klucz pochodzi z poświadczenia, więc jest przechowywany i rotowany jak każdy inny sekret:
 
-* Utwórz poświadczenie typu **api** w **Ustawienia > Połączenia > Poświadczenia** (zobacz [Poświadczenia](../credentials.html)), z kluczem jako hasłem. Może ono też odczytywać klucz z [magazynu sekretów](../secret-stores/).
+* Utwórz poświadczenie typu **api** w **Ustawienia > Dostęp > Poświadczenia** (zobacz [Poświadczenia](../credentials.html)), z kluczem jako hasłem. Może ono też odczytywać klucz z [magazynu sekretów](../secret-stores/).
 * Wybierz je w polu **Poświadczenie**, na karcie **Poświadczenia** ustawień czatu. Klucz jest odczytywany przy każdej wiadomości, więc zmienione hasło obowiązuje od następnej wiadomości.
 
 Klucz zapisany na stronie ustawień, zanim pojawiły się poświadczenia, nadal działa, dopóki nie wybrano żadnego poświadczenia. [Config seed](../seed/) ustawia sam klucz, jako `api_key`, albo od wersji 7.8.0 wskazuje `credential`.

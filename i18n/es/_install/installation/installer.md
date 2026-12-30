@@ -3,7 +3,7 @@ layout: default
 title: "Instalador"
 parent: "Instalación"
 nav_order: 1
-translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
+translated_from: 240431c52e197401f82b818e5e26b93dda0950b4
 ---
 
 # El instalador
@@ -465,7 +465,7 @@ Cuando el instalador no puede leer un token del contenedor antiguo, eliges cómo
 
 | Opción | Qué sigue |
 |---|---|
-| Escribir el token del runner | La contraseña de la credencial del runner en **Conexiones > Credenciales**. El runner conserva su nombre y sus trabajos |
+| Escribir el token del runner | La contraseña de la credencial del runner en **Acceso > Credenciales**. El runner conserva su nombre y sus trabajos |
 | Unirse como runner nuevo con un token de unión | Un [token de unión](../runners/list.html#join-tokens) añade un runner nuevo con otro nombre. Retira a mano el runner antiguo |
 
 Cuando el runner nuevo no se conecta, el instalador ofrece restaurar los archivos antiguos y volver a arrancar el contenedor antiguo; si AnsibleForms ya había pasado el runner al nuevo modo, vuelve a poner su `rte_mode` en `database` a través de la API (`PUT /api/v2/runner/<id>`), ya que su página muestra el modo pero no puede cambiarlo. Cuando el runner nuevo está conectado, ya no hay vuelta atrás: los archivos antiguos se quedan en `installer-backups`.

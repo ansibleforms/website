@@ -3,7 +3,7 @@ layout: default
 title: "Adicionar um repositório"
 parent: "Repositórios git"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Adicionar um repositório
@@ -72,7 +72,7 @@ Clique em **Adicionar repositório**: um assistente pede os campos em quatro pas
 | Repositório | **Ramo** | sim | O ramo a clonar, a puxar e a enviar, por exemplo `main`; obrigatório a partir da 7.3.0. Só um repositório do config seed o pode omitir, para clonar o ramo predefinido do remoto |
 | Repositório | **Pasta** | não | A partir da 7.10.0, por exemplo `prod`. Tudo é lido a partir desta pasta. Vazia: o repositório inteiro. Consulte [Uma pasta como raiz](#one-folder-as-the-root) |
 | Repositório | **Uri** | sim | O remoto, `https://...` ou SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Credenciais | **Credencial** | não | Uma credencial de [Ligações > Credenciais](../credentials.html) com a palavra-passe ou o token que o git usa, com utilizador opcional; **Adicionar credencial** cria uma |
+| Credenciais | **Credencial** | não | Uma credencial de [Acesso > Credenciais](../credentials.html) com a palavra-passe ou o token que o git usa, com utilizador opcional; **Adicionar credencial** cria uma |
 | Utilização | **Utilização** | não | Os tipos de utilização, o que o repositório contém: uma caixa de verificação cada, sob seis títulos, consulte [Configuração em git](config-as-code.html#the-usage-types) |
 | Agendamento do pull | **Ativar o pull agendado** | não | Fazer pull do repositório segundo um agendamento |
 | Agendamento do pull | **Agendamento do pull** | não | Quando fazer pull, como expressão cron; mostrado, e obrigatório, depois de o pull agendado ser ativado |

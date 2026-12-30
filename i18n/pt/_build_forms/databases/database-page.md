@@ -3,7 +3,7 @@ layout: default
 title: "A página de uma base de dados"
 parent: "Bases de dados"
 nav_order: 2
-translated_from: 86093dbda27cb66ea03bd3775e2d71a28baa923f
+translated_from: f8d4029f371bffa9bac6003e6a4268aa6785f189
 ---
 
 # A página de uma base de dados
@@ -24,7 +24,7 @@ A página de uma base de dados mostra os passos da sua caixa de diálogo como se
 | Separador | O que contém |
 |---|---|
 | Detalhes | O **Nome**, o que o `dbConfig` de um campo indica, a **Descrição**, e a partir da 7.9.0 **Ativado**, escrito por **Guardar** |
-| Credenciais | A **Credencial** com que se liga, uma credencial de Ligações > Credenciais do tipo **Base de dados**, que contém o seu tipo de base de dados, host, porta, base de dados, TLS e acesso |
+| Credenciais | A **Credencial** com que se liga, uma credencial de Acesso > Credenciais do tipo **Base de dados**, que contém o seu tipo de base de dados, host, porta, base de dados, TLS e acesso |
 | Usado por | Os formulários que a consultam, com a contagem no separador, consulte [Usado por](#used-by) |
 
 Cada separador tem o seu próprio endereço, como `/settings/databases/<id>/used-by`, por isso uma ligação ou um marcador abre-o. A pesquisa da linha do título filtra todos os separadores de uma vez.
@@ -53,4 +53,4 @@ Os botões no canto superior direito atuam sobre a base de dados tal como está 
 
 **Testar ligação** liga-se com a sua credencial e corre a consulta mínima do seu tipo de base de dados, e depois indica-o numa mensagem, **Ligação &lt;name&gt; correta**, ou porque falhou. É o mesmo teste que o **Testar ligação** da própria credencial. Uma base de dados desligada não é testada: a mensagem diz que está desativada.
 
-**Eliminar** pergunta primeiro, depois elimina a base de dados e volta à lista. A sua credencial mantém-se em **Ligações > Credenciais**. Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.
+**Eliminar** pergunta primeiro, depois elimina a base de dados e volta à lista. A sua credencial mantém-se em **Acesso > Credenciais**. Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.

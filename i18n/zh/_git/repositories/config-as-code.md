@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
 ---
 
 # git 中的配置
@@ -34,8 +34,8 @@ translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
 | **作业** | **调度**（`use_for_schedules`） |
 | **系统** | **常规**（`use_for_general`，也包括 **作业** 和 **安全** 页面的设置），以及（7.13 及之前位于 **连接** 下）**SSH**（`use_for_ssh`）、**聊天助手**（`use_for_chat_assistant`）和 **MCP**（`use_for_mcp`） |
 | **外观** | **默认值**（`use_for_defaults`）、**徽标**（`use_for_logo`）、**图标**（`use_for_icon`）、**名称**（`use_for_name`）、**链接**（`use_for_links`）、**标签**（`use_for_labels`）、**公告**（`use_for_announcements`） |
-| **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**委托**（`use_for_delegations`，自 7.12.0 起）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`） |
-| **连接** | **仓库**（`use_for_repositories`）、**凭据**（`use_for_credentials`）、**密钥库**（`use_for_secret_stores`）、**镜像仓库**（`use_for_registries`，自 7.9.0 起）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**通知**（`use_for_notifications`）、**Syslog**（`use_for_syslog`）、**追踪**（`use_for_tracing`，自 7.13.0 起） |
+| **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**委托**（`use_for_delegations`，自 7.12.0 起）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`）、**凭据**（`use_for_credentials`） |
+| **连接** | **仓库**（`use_for_repositories`）、**密钥库**（`use_for_secret_stores`）、**镜像仓库**（`use_for_registries`，自 7.9.0 起）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**通知**（`use_for_notifications`）、**Syslog**（`use_for_syslog`）、**追踪**（`use_for_tracing`，自 7.13.0 起） |
 
 **表单**、**清单**、**Playbook**、**工作流**和**执行环境**可以在多个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。其他每种类型最多属于一个仓库，第二个仓库会被 API 和配置种子拒绝。由另一个仓库持有的类型显示为灰色的已勾选状态且不可用，其工具提示会指出该仓库：`Already managed by the "platform" repository`。
 

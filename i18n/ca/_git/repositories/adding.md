@@ -3,7 +3,7 @@ layout: default
 title: "Afegir un repositori"
 parent: "Repositoris Git"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Afegir un repositori
@@ -72,7 +72,7 @@ Fes clic a **Afegeix un repositori**: un assistent demana els camps en quatre pa
 | Repositori | **Branca** | sí | La branca que es clona, de la qual es fa pull i a la qual es fa push, per exemple `main`; obligatòria a partir de la 7.3.0. Només un repositori del config seed la pot ometre, per clonar la branca per defecte del remot |
 | Repositori | **Carpeta** | no | A partir de la 7.10.0, per exemple `prod`. Tot es llegeix des d’aquesta carpeta cap avall. Buida: tot el repositori. Vegeu [Una carpeta com a arrel](#one-folder-as-the-root) |
 | Repositori | **URI** | sí | El remot, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Credencials | **Credencial** | no | Una credencial de [Connexions > Credencials](../credentials.html) amb la contrasenya o el token que fa servir git, l'usuari opcional; **Afegeix una credencial** en crea una |
+| Credencials | **Credencial** | no | Una credencial d'[Accés > Credencials](../credentials.html) amb la contrasenya o el token que fa servir git, l'usuari opcional; **Afegeix una credencial** en crea una |
 | Ús | **Ús** | no | Els tipus d'ús, el que conté el repositori: una casella cadascun, sota sis encapçalaments, vegeu [Configuració a git](config-as-code.html#the-usage-types) |
 | Programació del pull | **Activa el pull programat** | no | Fa pull del repositori segons una programació |
 | Programació del pull | **Programació del pull** | no | Quan es fa el pull, com a expressió cron; es mostra, i és obligatòria, un cop activat el pull programat |

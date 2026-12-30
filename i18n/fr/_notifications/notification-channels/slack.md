@@ -5,7 +5,7 @@ parent: "Canaux"
 nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: 8d2f2ee8ce1f454f4a39fa11bc06d3116e03c9e8
+translated_from: a0deb8ec763ead88c19a1bfc317092d2896fb4e1
 ---
 
 # Slack
@@ -117,7 +117,7 @@ Créez une app Slack par instance AnsibleForms. Slack remet chaque clic à une s
 
 ### L'ajouter dans AnsibleForms
 
-Gardez d'abord chaque jeton dans un identifiant de type **api** sous **Connexions > Identifiants**, le jeton comme mot de passe : un pour le jeton du bot, un pour le jeton d'app. Ajoutez ensuite le canal avec le type **Slack** et la livraison **App Slack**. Il demande l'identifiant **Jeton du bot** et l'identifiant **Jeton d'app**, puis l'**ID du canal**.
+Gardez d'abord chaque jeton dans un identifiant de type **api** sous **Accès > Identifiants**, le jeton comme mot de passe : un pour le jeton du bot, un pour le jeton d'app. Ajoutez ensuite le canal avec le type **Slack** et la livraison **App Slack**. Il demande l'identifiant **Jeton du bot** et l'identifiant **Jeton d'app**, puis l'**ID du canal**.
 
 Une fois enregistré, la page du canal affiche sa **Connexion** : connecté, ou pourquoi pas. **Envoyer un test** vérifie les deux jetons et publie un message de test, si bien qu'un bot qui n'a pas été invité dans le canal se voit aussitôt.
 

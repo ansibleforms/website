@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Inici de sessió"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Afegeix el proveïdor a **Accés > SSO**: un assistent en demana els camps en qu
 |---|---|---|
 | Detalls | Nom, Descripció | Un nom únic per al proveïdor i una descripció opcional |
 | Tipus | Proveïdor | **Open ID**; es fixa quan es crea i no canvia |
-| Credencials | Credencial | Una credencial **Open ID** de [Connexions > Credencials](../credentials.html), vegeu més avall |
+| Credencials | Credencial | Una credencial **Open ID** d'[Accés > Credencials](../credentials.html), vegeu més avall |
 | Grups | Filtre de grups | Expressió regular; només es conserven els valors del claim `groups` que coincideixen. Buit conserva tots els grups |
 
 La credencial conté el client, així que només un admin la pot afegir o canviar:

@@ -3,7 +3,7 @@ layout: default
 title: "Node 运行器"
 parent: "AnsibleForms 运行器"
 nav_order: 7
-translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
+translated_from: 077b9a8152b49c5762738a17c6ede9ab3053d527
 ---
 
 # Node 运行器
@@ -266,7 +266,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-也可以手动添加这两项：在 **连接 > 凭据** 下添加类型为 AnsibleForms 的凭据，在 **连接 > 运行器** 下添加类型为 AnsibleForms、模式为 **入站** 并使用该凭据的运行器。如果想让运行器自己请求加入，请使用 `CONTROLLER_URL` 和 `RTE_URL` 启动它，并在 **连接 > 运行器** 下批准它（参见 [入站](modes.html#inbound)）。
+也可以手动添加这两项：在 **访问 > 凭据** 下添加类型为 AnsibleForms 的凭据，在 **连接 > 运行器** 下添加类型为 AnsibleForms、模式为 **入站** 并使用该凭据的运行器。如果想让运行器自己请求加入，请使用 `CONTROLLER_URL` 和 `RTE_URL` 启动它，并在 **连接 > 运行器** 下批准它（参见 [入站](modes.html#inbound)）。
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

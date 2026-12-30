@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Coffres de secrets
@@ -50,7 +50,7 @@ Depuis la 7.3.0, seul un admin peut ajouter, modifier ou supprimer un coffre, ca
 |---|---|
 | Nom | Comment les identifiants font référence au coffre. |
 | Type | Le gestionnaire de secrets. Il ne peut plus être changé une fois le coffre créé. |
-| Identifiant | Comment et où le coffre se connecte : un identifiant de [Connexions > Identifiants](../credentials.html), à l'étape **Identifiants**, de type **HashiCorp Vault** (son jeton et son adresse) ou **CyberArk**. Il contient l'URL de base, par ex. `https://vault.example.com:8200`, et les paramètres TLS : ignorer la vérification du certificat, ou un bundle CA en PEM pour une CA privée. Il ne peut pas lui-même lire depuis un coffre de secrets. |
+| Identifiant | Comment et où le coffre se connecte : un identifiant d'[Accès > Identifiants](../credentials.html), à l'étape **Identifiants**, de type **HashiCorp Vault** (son jeton et son adresse) ou **CyberArk**. Il contient l'URL de base, par ex. `https://vault.example.com:8200`, et les paramètres TLS : ignorer la vérification du certificat, ou un bundle CA en PEM pour une CA privée. Il ne peut pas lui-même lire depuis un coffre de secrets. |
 | Cache (secondes) | Combien de temps un secret lu est réutilisé. `0` le lit à chaque utilisation. Par défaut 60. |
 | Options supplémentaires (JSON) | Des options propres au type, sous forme d'objet JSON : voir [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) et [CyberArk](cyberark.html#extra-options). |
 | Activé | Depuis la 7.9.0, activé par défaut : désactivé, le coffre n'est plus interrogé, voir [Désactiver un coffre](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou a
 
 ### Dans un identifiant
 
-Sous **Connexions > Identifiants**, à l'étape **Stockage** de l'identifiant, choisissez **Coffre de secrets** et **Pointer vers une clé**, puis choisissez le **Coffre de secrets** et remplissez la **Référence**. L'utilisateur et le mot de passe sont alors lus dans le coffre, pas saisis.
+Sous **Accès > Identifiants**, à l'étape **Stockage** de l'identifiant, choisissez **Coffre de secrets** et **Pointer vers une clé**, puis choisissez le **Coffre de secrets** et remplissez la **Référence**. L'utilisateur et le mot de passe sont alors lus dans le coffre, pas saisis.
 
 ### En ligne, sans ligne d'identifiant
 

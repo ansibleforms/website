@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Magazyny sekretów"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ Oprócz [pól, które ma każdy magazyn](./#adding-a-store), magazyn CyberArk ma
 
 | Pole | Znaczenie |
 |---|---|
-| Poświadczenie | Poświadczenie **CyberArk** z [Połączenia > Poświadczenia](../credentials.html): bazowy URL CCP, np. `https://ccp.example.com` (dopisywane jest `/AIMWebService/api/Accounts`), jego ustawienia TLS, jego AppID (aplikacja zdefiniowana dla AnsibleForms w CyberArk) oraz certyfikat klienta i klucz w PEM, tylko gdy AppID tego wymaga. |
+| Poświadczenie | Poświadczenie **CyberArk** z [Dostęp > Poświadczenia](../credentials.html): bazowy URL CCP, np. `https://ccp.example.com` (dopisywane jest `/AIMWebService/api/Accounts`), jego ustawienia TLS, jego AppID (aplikacja zdefiniowana dla AnsibleForms w CyberArk) oraz certyfikat klienta i klucz w PEM, tylko gdy AppID tego wymaga. |
 
 ---
 

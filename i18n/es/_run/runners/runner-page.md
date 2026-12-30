@@ -3,7 +3,7 @@ layout: default
 title: "Ajustes de un runner"
 parent: "Conectar un runner"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Los ajustes de un runner
@@ -25,7 +25,7 @@ La página de un runner muestra sus campos en pestañas, más lo que se ejecuta 
 |---|---|
 | Detalles | El nombre, la descripción, el **Tipo** y la **Versión**, y luego los interruptores **Predeterminado** y **Activado**. Para un runner de AnsibleForms, también su **Modo**, el `RTE_MODE` con el que se ejecuta (consulta [Modos](../rte/modes.html)), y en un modo de socket su **Conexión** |
 | Configuración | Solo para un runner de AnsibleForms: su **Imagen predeterminada**, su **Imagen** y sus ajustes (consulta [La pestaña Configuración](#the-settings-tab)) |
-| Credenciales | La **Credencial** con la que inicia sesión, una credencial de Conexiones > Credenciales del tipo del runner, que contiene su token o su login y la dirección de su servidor. La de un runner AnsibleForms contiene su `RTE_TOKEN`, y su dirección salvo que sea saliente. **Proyecto** para Semaphore, Rundeck y Jenkins |
+| Credenciales | La **Credencial** con la que inicia sesión, una credencial de Acceso > Credenciales del tipo del runner, que contiene su token o su login y la dirección de su servidor. La de un runner AnsibleForms contiene su `RTE_TOKEN`, y su dirección salvo que sea saliente. **Proyecto** para Semaphore, Rundeck y Jenkins |
 | Formularios | Los formularios que se ejecutan en él, y cómo: **Lo nombra** o **Como runner por defecto**. Una fila abre el formulario |
 | Trabajos | Los últimos 100 trabajos que se ejecutaron en él, con su estado, inicio, final y duración. Una fila abre el trabajo |
 

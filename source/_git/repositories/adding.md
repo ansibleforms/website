@@ -71,7 +71,7 @@ Click **Add repository**: a wizard asks for the fields in four steps (**Reposito
 | Repository | **Branch** | yes | The branch to clone, pull and push, for example `main`; required from 7.3.0. Only a repository of the config seed may leave it out, to clone the remote's default branch |
 | Repository | **Folder** | no | From 7.10.0, such as `prod`. Everything is read from this folder down. Empty: the whole repository. See [One folder as the root](#one-folder-as-the-root) |
 | Repository | **Uri** | yes | The remote, `https://...` or SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Credentials | **Credential** | no | A credential of [Connections > Credentials](../credentials.html) with the password or token git uses, its user optional; **Add credential** creates one |
+| Credentials | **Credential** | no | A credential of [Access > Credentials](../credentials.html) with the password or token git uses, its user optional; **Add credential** creates one |
 | Usage | **Usage** | no | The usage types, what the repository holds: a checkbox each, under six headings, see [Configuration in git](config-as-code.html#the-usage-types) |
 | Pull schedule | **Enable scheduled pull** | no | Pull the repository on a schedule |
 | Pull schedule | **Pull schedule** | no | When to pull, as a cron expression; shown, and required, once the scheduled pull is enabled |

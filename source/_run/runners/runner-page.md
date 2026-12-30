@@ -24,7 +24,7 @@ A runner's page shows its fields in tabs, plus what runs on it:
 |---|---|
 | Details | The name, the description, the **Type** and the **Version**, then the **Default** and **Enabled** switches. For an AnsibleForms runner also its **Mode**, the `RTE_MODE` it runs with (see [Modes](../rte/modes.html)), and in a socket mode its **Connection** |
 | Settings | An AnsibleForms runner's only: its **Default image**, its **Image** and its settings (see [The Settings tab](#the-settings-tab)) |
-| Credentials | The **Credential** it signs in with, a credential of Connections > Credentials of the runner's type, which holds its token or login and its server's address. An AnsibleForms runner's holds its `RTE_TOKEN`, and its address unless it is outbound. **Project** for Semaphore, Rundeck and Jenkins |
+| Credentials | The **Credential** it signs in with, a credential of Access > Credentials of the runner's type, which holds its token or login and its server's address. An AnsibleForms runner's holds its `RTE_TOKEN`, and its address unless it is outbound. **Project** for Semaphore, Rundeck and Jenkins |
 | Forms | The forms that run on it, and how: **Names it** or **As the default runner**. A row opens the form |
 | Jobs | The latest 100 jobs that ran on it, with their status, start, end and duration. A row opens the job |
 

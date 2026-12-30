@@ -116,7 +116,7 @@ Make one Slack app for each AnsibleForms instance. Slack hands each click to onl
 
 ### Adding it in AnsibleForms
 
-First keep each token in a credential of type **api** under **Connections > Credentials**, the token as its password: one for the bot token, one for the app-level token. Then add the channel with the type **Slack** and the delivery **Slack app**. It asks for the **Bot token** credential and the **App-level token** credential, then for the **Channel ID**.
+First keep each token in a credential of type **api** under **Access > Credentials**, the token as its password: one for the bot token, one for the app-level token. Then add the channel with the type **Slack** and the delivery **Slack app**. It asks for the **Bot token** credential and the **App-level token** credential, then for the **Channel ID**.
 
 Once saved, the channel's page shows its **Connection**: connected, or why not. **Send test** checks both tokens and posts a test message, so a bot that was not invited to the channel shows at once.
 

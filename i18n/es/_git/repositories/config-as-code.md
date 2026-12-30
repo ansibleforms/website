@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
 ---
 
 # Configuración en git
@@ -34,8 +34,8 @@ El paso **Uso** de un repositorio, en su asistente y en la pestaña **Uso** de s
 | **Trabajos** | **Programaciones** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`, que incluye también los ajustes de las páginas **Trabajos** y **Seguridad**) y, en **Conexiones** hasta la 7.13, **SSH** (`use_for_ssh`), **Asistente de chat** (`use_for_chat_assistant`) y **MCP** (`use_for_mcp`) |
 | **Apariencia** | **Valores predeterminados** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icono** (`use_for_icon`), **Nombre** (`use_for_name`), **Enlaces** (`use_for_links`), **Etiquetas** (`use_for_labels`), **Anuncios** (`use_for_announcements`) |
-| **Acceso** | **Aviso legal** (`use_for_disclaimer`), **Usuarios** (`use_for_users`), **Grupos** (`use_for_groups`), **Roles** (`use_for_roles`), **Delegaciones** (`use_for_delegations`, desde la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Conexiones** | **Repositorios** (`use_for_repositories`), **Credenciales** (`use_for_credentials`), **Almacenes de secretos** (`use_for_secret_stores`), **Registros** (`use_for_registries`, desde la 7.9.0), **Bases de datos** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificaciones** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Trazas** (`use_for_tracing`, desde la 7.13.0) |
+| **Acceso** | **Aviso legal** (`use_for_disclaimer`), **Usuarios** (`use_for_users`), **Grupos** (`use_for_groups`), **Roles** (`use_for_roles`), **Delegaciones** (`use_for_delegations`, desde la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`), **Credenciales** (`use_for_credentials`) |
+| **Conexiones** | **Repositorios** (`use_for_repositories`), **Almacenes de secretos** (`use_for_secret_stores`), **Registros** (`use_for_registries`, desde la 7.9.0), **Bases de datos** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificaciones** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Trazas** (`use_for_tracing`, desde la 7.13.0) |
 
 **Formularios**, **Inventarios**, **Playbooks**, **Workflows** y **Entornos de ejecución** pueden marcarse en varios repositorios. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada uno de los demás tipos pertenece a un repositorio como máximo, y la API y la semilla de configuración rechazan un segundo. Un tipo que tiene otro repositorio se muestra marcado en gris y desactivado, con un tooltip que nombra ese repositorio: `Already managed by the "platform" repository`.
 

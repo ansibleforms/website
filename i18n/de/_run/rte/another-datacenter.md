@@ -3,7 +3,7 @@ layout: default
 title: "Anderes Rechenzentrum"
 parent: "AnsibleForms-Runner"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Ein Runner in einem anderen Rechenzentrum
@@ -57,7 +57,7 @@ Sammeln Sie Folgendes:
 | Ein Proxy | Der `HTTPS_PROXY`, über den dieses Rechenzentrum Rechenzentrum 1 erreicht, falls vorhanden |
 | Der Name des Runners | Sein Name unter **Verbindungen > Runner**, den Formulare mit `runner:` nennen, etwa `rte-dc2`: Buchstaben, Ziffern und `_ . : @ -` |
 | Ein Beitritts-Token | Optional: Ein [Beitritts-Token](../runners/list.html#join-tokens) (`afj_...`) gibt den Runner sofort frei. Ohne eines gibt ein Admin ihn frei (Schritt 8) |
-| Die SSH-Anmeldung | SSH-Anmeldedaten unter **Verbindungen > Anmeldedaten** mit dem Schlüssel, mit dem sich die Playbooks anmelden (Schritt 3) |
+| Die SSH-Anmeldung | SSH-Anmeldedaten unter **Zugriff > Anmeldedaten** mit dem Schlüssel, mit dem sich die Playbooks anmelden (Schritt 3) |
 | Die Images | Woher dieser Host sie bekommt: `ghcr.io`, eine eigene Registry oder mitgebrachte Dateien (Schritt 4) |
 
 Verwenden Sie einen Controller ab 7.9.0: Ab diesem Release wählt er das Image jedes Jobs (siehe [Ein Image pro Job](job-image.html)). Um ein Beitritts-Token für genau diesen Runner zu erstellen, ruft ein Admin einmal die API auf (siehe [Beitritts-Token](../runners/list.html#join-tokens)):
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-Der Socket schließt sich, und der Runner zeigt sofort **Nicht verbunden**: Kein Controller-Knoten hält mehr seinen Socket (`runner_leases`). Ein Host, der verschwindet, ohne ihn zu schließen, zeigt innerhalb etwa einer Minute **Nicht verbunden**, sobald der Controller-Knoten nichts mehr auf dem Socket hört. Der Runner bleibt: Ein über einen Socket beigetretener Runner wird nie von selbst entfernt. Löschen Sie ihn unter **Verbindungen > Runner** und seine Anmeldedaten `rte-dc2-rte` unter **Verbindungen > Anmeldedaten**. Entfernen Sie zuerst die Zeile `runner:` aus den Formularen, die ihn nannten: Bis dahin warten ihre Jobs auf den Runner, bis zu `RTE_QUEUE_MINUTES`, und schlagen fehl.
+Der Socket schließt sich, und der Runner zeigt sofort **Nicht verbunden**: Kein Controller-Knoten hält mehr seinen Socket (`runner_leases`). Ein Host, der verschwindet, ohne ihn zu schließen, zeigt innerhalb etwa einer Minute **Nicht verbunden**, sobald der Controller-Knoten nichts mehr auf dem Socket hört. Der Runner bleibt: Ein über einen Socket beigetretener Runner wird nie von selbst entfernt. Löschen Sie ihn unter **Verbindungen > Runner** und seine Anmeldedaten `rte-dc2-rte` unter **Zugriff > Anmeldedaten**. Entfernen Sie zuerst die Zeile `runner:` aus den Formularen, die ihn nannten: Bis dahin warten ihre Jobs auf den Runner, bis zu `RTE_QUEUE_MINUTES`, und schlagen fehl.
 
 ---
 

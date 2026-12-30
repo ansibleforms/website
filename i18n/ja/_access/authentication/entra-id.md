@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "サインイン"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ AnsibleForms はグループを Graph から読み込み、トークンのグル
 |---|---|---|
 | 詳細 | 名前、説明 | プロバイダーの一意の名前と、任意の説明 |
 | 種類 | プロバイダー | **Microsoft Entra ID** 。作成時に設定し、変更できません |
-| 認証情報 | 認証情報 | [接続 > 認証情報](../credentials.html) の **Microsoft Entra ID** 認証情報。下記を参照 |
+| 認証情報 | 認証情報 | [アクセス > 認証情報](../credentials.html) の **Microsoft Entra ID** 認証情報。下記を参照 |
 | グループ | グループフィルター | 正規表現。表示名が一致するグループだけが残ります。空の場合はすべてのグループが残ります |
 
 認証情報はアプリの登録を保持するので、追加、変更できるのは管理者だけです。

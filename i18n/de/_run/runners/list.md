@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # Einen Runner hinzufügen
@@ -47,7 +47,7 @@ Ab 7.3.0 stehen die auf Freigabe wartenden Runner nicht in der Liste, sondern in
 | Verbindung testen | Prüft, dass er antwortet und seine Anmeldedaten akzeptiert, siehe [Verbindung testen](runner-page.html#test-connection) |
 | Aktivieren, Deaktivieren | Schaltet ihn ein oder aus, je nachdem, was er nicht ist |
 | Anmeldeinformationen ändern | Öffnet den Tab Anmeldedaten seiner Seite |
-| Löschen | Entfernt ihn. Seine Anmeldedaten bleiben, unter **Verbindungen > Anmeldedaten** |
+| Löschen | Entfernt ihn. Seine Anmeldedaten bleiben, unter **Zugriff > Anmeldedaten** |
 
 ---
 
@@ -141,7 +141,7 @@ Ein Beitritts-Token gibt einem freigegebenen Runner nie ein neues Token. Wenn be
 | Ist freigegeben | Abgewiesen mit `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. Das Beitritts-Token wird nicht verbraucht |
 | Stammt aus dem [Config-Seed](../seed/) | Abgewiesen: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-Ein mit einem neuen Token neu installierter Runner meldet sich daher mit dem Token seiner Anmeldedaten an, oder ein Admin ändert dieses Token unter **Verbindungen > Anmeldedaten** oder löscht den Runner, damit er als neuer beitritt.
+Ein mit einem neuen Token neu installierter Runner meldet sich daher mit dem Token seiner Anmeldedaten an, oder ein Admin ändert dieses Token unter **Zugriff > Anmeldedaten** oder löscht den Runner, damit er als neuer beitritt.
 
 ---
 

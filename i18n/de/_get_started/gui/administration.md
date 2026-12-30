@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 ---
 
 # Administration
@@ -32,8 +32,8 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff und Verbindu
 | Rollenoption | Öffnet |
 |---|---|
 | `showAppearanceSettings` | Die Seiten unter **Erscheinungsbild** |
-| `showAccessSettings` | Die Seiten unter **Zugriff**, außer **LDAP** und **SSO**, ab 7.13.0; ändern lässt sich nur, was nicht mehr Rechte hat als der Benutzer selbst |
-| `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog** und **Tracing**, und **SSH**, **Chat-Assistent** und **MCP** (ab 7.14.0 unter **System**); Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
+| `showAccessSettings` | Die Seiten unter **Zugriff**, außer **LDAP**, **SSO** und **Anmeldedaten**, ab 7.13.0; ändern lässt sich nur, was nicht mehr Rechte hat als der Benutzer selbst |
+| `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog** und **Tracing**, und **Anmeldedaten** (ab 7.15.0 unter **Zugriff**), **SSH**, **Chat-Assistent** und **MCP** (ab 7.14.0 unter **System**); Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
 
 Siehe [Rollen](../repositories/role-options.html) für die Rollenoptionen.
 
@@ -114,8 +114,11 @@ Wer sich anmelden darf und was er danach tun darf.
 | **Vertretungen** | Wer für wen genehmigt, solange er abwesend ist, ab 7.12.0. Siehe [Vertretungen verwalten](../profile/approvals/managing.html). |
 | **LDAP** | Anmeldung mit einem LDAP-Verzeichnis oder Active Directory. Siehe [LDAP](../authentication/ldap.html). |
 | **SSO** | Single Sign-on mit Entra ID oder OpenID-Connect-Anbietern. Siehe [Authentifizierung](../authentication/). |
+| **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Bis 7.14 unter **Verbindungen**. Siehe [Anmeldedaten](../credentials.html). |
 
 ![Zugriff > LDAP, das Hauptverzeichnis](../assets/screenshots/ldap.jpg)
+
+![Zugriff > Anmeldedaten, der Tab Anmeldung von Anmeldedaten](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 |---|---|
 | **Repositories** | Die Git-Repositories, aus denen die Formulare und Playbooks kommen. Siehe [Git-Repositories](../repositories/). |
 | **Registries** | Die Container-Registries, in die die Ausführungsumgebungen gepusht werden, ab 7.9.0. Siehe [Registries](../registries.html). |
-| **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Siehe [Anmeldedaten](../credentials.html). |
 | **Secret Stores** | HashiCorp Vault und CyberArk, aus denen sich Anmeldedaten lesen lassen. Siehe [Secret Stores](../secret-stores/). |
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
 | **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
@@ -135,8 +137,6 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
 | **Syslog** | Syslog-Server, die das Serverprotokoll, das Audit-Protokoll oder beides empfangen. Siehe [Syslog](../production/logs.html#syslog). |
 | **Tracing** | Die Collectors, an die der OpenTelemetry-Trace jedes Jobs gesendet wird, ab 7.13.0. Siehe [Tracing](../production/tracing.html). |
-
-![Verbindungen > Anmeldedaten, der Tab Anmeldung von Anmeldedaten](../assets/screenshots/credentials.jpg)
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Início de sessão"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Adicionar um diretório pede os seus campos em quatro passos, os separadores da 
 
 | Separador | Definição | Significado |
 |---|---|---|
-| Credenciais | Credencial | Obrigatória. Uma credencial `ldap` de [Ligações > Credenciais](../credentials.html), que contém a ligação, ver abaixo |
+| Credenciais | Credencial | Obrigatória. Uma credencial `ldap` de [Acesso > Credenciais](../credentials.html), que contém a ligação, ver abaixo |
 | Utilizadores | Base de pesquisa | DN onde começa a pesquisa de utilizadores, ex. `OU=Users,DC=example,DC=com`. As subárvores também são pesquisadas |
 | Utilizadores | Atributo do nome de utilizador | Atributo comparado com o nome de início de sessão: `sAMAccountName` no AD (a predefinição), `uid` no OpenLDAP |
 | Utilizadores | Atributo de email | Atributo que contém o endereço de email, normalmente `mail` |

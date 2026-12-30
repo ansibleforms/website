@@ -3,7 +3,7 @@ layout: default
 title: "Fournisseurs"
 parent: "Assistant de chat"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Fournisseurs
@@ -43,7 +43,7 @@ Pour les serveurs locaux et les proxys qui n'ont besoin d'aucune clé, une URL d
 
 La clé vient d'un identifiant, elle est donc stockée et renouvelée comme tout autre secret :
 
-* Créez un identifiant de type **api** sous **Paramètres > Connexions > Identifiants** (voir [Identifiants](../credentials.html)), avec la clé comme mot de passe. Il peut aussi lire la clé depuis un [coffre de secrets](../secret-stores/).
+* Créez un identifiant de type **api** sous **Paramètres > Accès > Identifiants** (voir [Identifiants](../credentials.html)), avec la clé comme mot de passe. Il peut aussi lire la clé depuis un [coffre de secrets](../secret-stores/).
 * Choisissez-le dans le champ **Identifiant**, dans l'onglet **Identifiants** des paramètres du chat. La clé est lue à chaque message, un mot de passe modifié s'applique donc au message suivant.
 
 Une clé enregistrée sur la page des paramètres avant l'existence des identifiants continue de fonctionner tant qu'aucun identifiant n'est choisi. Le [seed de configuration](../seed/) définit la clé elle-même, sous `api_key`, ou nomme un `credential` depuis la 7.8.0.

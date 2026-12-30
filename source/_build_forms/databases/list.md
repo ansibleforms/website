@@ -30,7 +30,7 @@ The page under **Connections > Databases** lists every database with these colum
 
 **Columns** adds two more, off by default: **Host**, where its credential connects, with its port when it has one, and **Used by**, how many forms query it, by its name or by its credential's (see [Used by](database-page.html#used-by)).
 
-The database type, the database and the host are read from the credential: change them on the credential, under **Connections > Credentials**. No column shows a user or a password.
+The database type, the database and the host are read from the credential: change them on the credential, under **Access > Credentials**. No column shows a user or a password.
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Bases de datos
@@ -41,7 +41,7 @@ Desde la 7.5.0 una **base de datos** es una conexión propia, que se añade en *
 |---|---|
 | Nombre | El nombre que da el `dbConfig` de un campo para consultarla, como `cmdb` |
 | Descripción | Para qué sirve |
-| Credencial | La credencial de [Conexiones > Credenciales](credentials.html), de tipo **Base de datos**, con la que se conecta |
+| Credencial | La credencial de [Acceso > Credenciales](credentials.html), de tipo **Base de datos**, con la que se conecta |
 
 La credencial guarda todo lo relativo a la conexión, como antes: el tipo de base de datos (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB), el host y el puerto, el nombre de la base de datos, TLS, y el usuario y la contraseña, guardados cifrados o leídos de un [almacén de secretos](secret-stores/). Una base de datos no tiene dirección ni secreto propios, así que una base de datos y un runner eligen su credencial de la misma manera.
 

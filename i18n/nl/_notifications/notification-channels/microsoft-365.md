@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "Kanalen"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Beide manieren beginnen met een app-registratie in het Microsoft Entra-beheercen
 
 1. **App registrations > New registration**, single tenant. Noteer de **Application (client) ID** en de **Directory (tenant) ID**.
 2. **Certificates & secrets**: een nieuw clientgeheim (kopieer de *Value*, niet de ID), of een certificaat, zie [Een certificaat in plaats van een geheim](#a-certificate-instead-of-a-secret).
-3. In AnsibleForms, onder **Verbindingen > Referenties**, een referentie van het type **Microsoft Entra ID** met de **Tenant ID** en de **Client ID**, en **Aanmelden met** op **Geheim** (dan de waarde van het geheim als **Client secret**) of **Certificaat**.
+3. In AnsibleForms, onder **Toegang > Referenties**, een referentie van het type **Microsoft Entra ID** met de **Tenant ID** en de **Client ID**, en **Aanmelden met** op **Geheim** (dan de waarde van het geheim als **Client secret**) of **Certificaat**.
 4. Kies op het mailkanaal die referentie en de optie bij **Verzenden via**.
 
 Het token wordt bewaard tot vijf minuten voordat het verloopt; een gewijzigd geheim of certificaat krijgt een nieuw token. Een nationale cloud stelt [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) in voor het token en [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) voor Graph.

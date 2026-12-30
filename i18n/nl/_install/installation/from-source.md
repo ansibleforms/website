@@ -3,7 +3,7 @@ layout: default
 title: "Vanuit de broncode"
 parent: "Installatie"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # Vanuit de broncode
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-Zonder seed voeg je ze toe onder **Verbindingen > Referenties** (een AnsibleForms-referentie met dat adres en het token) en **Verbindingen > Runners** (type AnsibleForms, **Modus** **Inkomend**). Start daarna de Node-runner, alleen op `127.0.0.1`:
+Zonder seed voeg je ze toe onder **Toegang > Referenties** (een AnsibleForms-referentie met dat adres en het token) en **Verbindingen > Runners** (type AnsibleForms, **Modus** **Inkomend**). Start daarna de Node-runner, alleen op `127.0.0.1`:
 
 ```bash
 cd /srv/apps/ansibleforms/server

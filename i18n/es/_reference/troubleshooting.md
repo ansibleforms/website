@@ -2,7 +2,7 @@
 layout: default
 title: "Resolución de problemas"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Resolución de problemas
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Por qué ocurre**
 
-El usuario de bind o su contraseña son incorrectos, no se puede llegar al servidor o al puerto, o, con TLS, el certificado del servidor no se puede verificar con el paquete CA. Desde la 7.3.0 están en la credencial ldap del directorio, en **Conexiones > Credenciales**. Un usuario de prueba que no existe sigue contando como prueba correcta, porque la conexión y el bind funcionaron.
+El usuario de bind o su contraseña son incorrectos, no se puede llegar al servidor o al puerto, o, con TLS, el certificado del servidor no se puede verificar con el paquete CA. Desde la 7.3.0 están en la credencial ldap del directorio, en **Acceso > Credenciales**. Un usuario de prueba que no existe sigue contando como prueba correcta, porque la conexión y el bind funcionaron.
 
 **Cómo corregirlo**
 
-Abre la credencial que nombra el directorio (el directorio por defecto es `main`) en **Conexiones > Credenciales**, y corrige el DN de bind y su contraseña, los servidores y el puerto (normalmente 389, o 636 para LDAPS). Para problemas de TLS, pega el paquete CA que firmó el certificado del servidor LDAP; omitir la comprobación del certificado no es para producción. Consulta [LDAP](authentication/ldap.html).
+Abre la credencial que nombra el directorio (el directorio por defecto es `main`) en **Acceso > Credenciales**, y corrige el DN de bind y su contraseña, los servidores y el puerto (normalmente 389, o 636 para LDAPS). Para problemas de TLS, pega el paquete CA que firmó el certificado del servidor LDAP; omitir la comprobación del certificado no es para producción. Consulta [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ La línea siguiente da el motivo. `Request failed with status code 401` signific
 
 **Cómo corregirlo**
 
-Usa **Probar conexión** en el runner (**Conexiones > Runners**), que responde `Runner connection is OK` cuando funciona. Desde la 7.3.0 el token o el usuario y la contraseña, la dirección y el **Paquete CA** están en la credencial del runner, en **Conexiones > Credenciales**: renueva allí el token o la contraseña, y para errores de certificado pega la CA en su **Paquete CA**. Revisa el nombre y los permisos de la plantilla. A una dirección sin ruta de API se le añade [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` por defecto; AAP 2.5 y posteriores necesitan la suya en la dirección, como `https://aap.example.com/api/controller/v2`. Consulta [Formularios de AWX](forms/awx.html).
+Usa **Probar conexión** en el runner (**Conexiones > Runners**), que responde `Runner connection is OK` cuando funciona. Desde la 7.3.0 el token o el usuario y la contraseña, la dirección y el **Paquete CA** están en la credencial del runner, en **Acceso > Credenciales**: renueva allí el token o la contraseña, y para errores de certificado pega la CA en su **Paquete CA**. Revisa el nombre y los permisos de la plantilla. A una dirección sin ruta de API se le añade [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` por defecto; AAP 2.5 y posteriores necesitan la suya en la dirección, como `https://aap.example.com/api/controller/v2`. Consulta [Formularios de AWX](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Un runner en un modo de socket habla con el controlador por un único WebSocket:
 
 **Cómo corregirlo**
 
-* **Un token rechazado** : da al runner el token de la credencial de su runner (**Conexiones > Credenciales**), o al revés
+* **Un token rechazado** : da al runner el token de la credencial de su runner (**Acceso > Credenciales**), o al revés
 * **Pendiente de aprobación** : apruébalo en **Conexiones > Runners**, tras comprobar que la huella que se muestra allí es la de su registro (consulta [Aprobar un runner](runners/list.html#approving-a-runner))
 * **Gestionado por la semilla de configuración en modo base de datos** : define `rte_mode` en el runner en la semilla, con su credencial (para entrante, su dirección), y luego reinicia el runner
 * **Entrante sin `RTE_URL`** : define `RTE_URL` con la dirección en la que el controlador llega al runner, o deja fuera `CONTROLLER_URL` y declara el runner en la semilla o en **Conexiones > Runners**

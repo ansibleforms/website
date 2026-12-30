@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Logowanie"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Dodawanie katalogu pyta o pola w czterech krokach, którymi są karty jego stron
 
 | Karta | Ustawienie | Znaczenie |
 |---|---|---|
-| Poświadczenia | Poświadczenie | Wymagane. Poświadczenie `ldap` z [Połączenia > Poświadczenia](../credentials.html), które przechowuje połączenie, zobacz niżej |
+| Poświadczenia | Poświadczenie | Wymagane. Poświadczenie `ldap` z [Dostęp > Poświadczenia](../credentials.html), które przechowuje połączenie, zobacz niżej |
 | Użytkownicy | Baza wyszukiwania | DN, od którego zaczyna się wyszukiwanie użytkownika, np. `OU=Users,DC=example,DC=com`. Przeszukiwane są też poddrzewa |
 | Użytkownicy | Atrybut nazwy użytkownika | Atrybut porównywany z nazwą logowania: `sAMAccountName` w AD (domyślnie), `uid` w OpenLDAP |
 | Użytkownicy | Atrybut poczty | Atrybut z adresem e-mail, zwykle `mail` |

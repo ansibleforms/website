@@ -30,7 +30,7 @@ A bot and the id of the chat it posts in:
 2. Add the bot to the group or channel it should post in. In a channel, make it an admin that may post messages.
 3. Find the chat's id: send a message in the group, then open `https://api.telegram.org/bot<token>/getUpdates` in a browser and read `chat.id` in the answer. A group's or a channel's id is a negative number, such as `-1001234567890`.
 
-In AnsibleForms, keep the token in a credential: under [Connections > Credentials](../credentials.html), make an **api** credential whose password is the bot token.
+In AnsibleForms, keep the token in a credential: under [Access > Credentials](../credentials.html), make an **api** credential whose password is the bot token.
 
 ---
 

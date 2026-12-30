@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Archivi di segreti
@@ -50,7 +50,7 @@ Dalla 7.3.0 solo un admin può aggiungere, modificare o eliminare un archivio, p
 |---|---|
 | Nome | Come le credenziali indicano l'archivio. |
 | Tipo | Il gestore di segreti. Non si può cambiare una volta creato l'archivio. |
-| Credenziale | Come e dove accede l'archivio: una credenziale di [Connessioni > Credenziali](../credentials.html), nel passaggio **Credenziali**, di tipo **HashiCorp Vault** (il suo token e il suo indirizzo) o **CyberArk**. Contiene l'URL di base, es. `https://vault.example.com:8200`, e le impostazioni TLS: salta la verifica del certificato, o un Bundle CA in PEM per una CA privata. Non può leggere a sua volta da un archivio di segreti. |
+| Credenziale | Come e dove accede l'archivio: una credenziale di [Accesso > Credenziali](../credentials.html), nel passaggio **Credenziali**, di tipo **HashiCorp Vault** (il suo token e il suo indirizzo) o **CyberArk**. Contiene l'URL di base, es. `https://vault.example.com:8200`, e le impostazioni TLS: salta la verifica del certificato, o un Bundle CA in PEM per una CA privata. Non può leggere a sua volta da un archivio di segreti. |
 | Cache (secondi) | Per quanto tempo un segreto letto viene riutilizzato. `0` lo legge a ogni utilizzo. Predefinito 60. |
 | Opzioni aggiuntive (JSON) | Opzioni specifiche del tipo, come oggetto JSON: vedi [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) e [CyberArk](cyberark.html#extra-options). |
 | Abilitato | Dalla 7.9.0, attivo per impostazione predefinita: disattivato, all'archivio non si chiede nulla, vedi [Disattivare un archivio](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interrutt
 
 ### In una credenziale
 
-In **Connessioni > Credenziali**, nel passaggio **Archivio** della credenziale, scegli **Archivio di segreti** e **Punta a una chiave**, poi scegli l'**Archivio di segreti** e compila il **Riferimento**. Utente e password vengono allora letti dall'archivio, non digitati.
+In **Accesso > Credenziali**, nel passaggio **Archivio** della credenziale, scegli **Archivio di segreti** e **Punta a una chiave**, poi scegli l'**Archivio di segreti** e compila il **Riferimento**. Utente e password vengono allora letti dall'archivio, non digitati.
 
 ### In linea, senza una riga di credenziale
 

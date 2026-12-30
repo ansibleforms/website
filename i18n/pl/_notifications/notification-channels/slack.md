@@ -5,7 +5,7 @@ parent: "Kanały"
 nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: 8d2f2ee8ce1f454f4a39fa11bc06d3116e03c9e8
+translated_from: a0deb8ec763ead88c19a1bfc317092d2896fb4e1
 ---
 
 # Slack
@@ -117,7 +117,7 @@ Utwórz jedną aplikację Slack dla każdej instancji AnsibleForms. Slack przeka
 
 ### Dodawanie w AnsibleForms
 
-Najpierw zapisz każdy token w poświadczeniu typu **api** w **Połączenia > Poświadczenia**, z tokenem jako hasłem: jedno dla tokenu bota, jedno dla tokenu aplikacji. Potem dodaj kanał z typem **Slack** i dostarczaniem **Aplikacja Slack**. Pyta on o poświadczenie **Token bota** i poświadczenie **Token aplikacji**, a potem o **ID kanału**.
+Najpierw zapisz każdy token w poświadczeniu typu **api** w **Dostęp > Poświadczenia**, z tokenem jako hasłem: jedno dla tokenu bota, jedno dla tokenu aplikacji. Potem dodaj kanał z typem **Slack** i dostarczaniem **Aplikacja Slack**. Pyta on o poświadczenie **Token bota** i poświadczenie **Token aplikacji**, a potem o **ID kanału**.
 
 Po zapisaniu strona kanału pokazuje jego **Połączenie**: nawiązane albo powód, dla którego go nie ma. **Wyślij test** sprawdza oba tokeny i publikuje wiadomość testową, więc bot, którego nie zaproszono na kanał, od razu wychodzi na jaw.
 

@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # Añadir un runner
@@ -47,7 +47,7 @@ Desde la 7.3.0 los runners pendientes de aprobación no aparecen en la lista sin
 | Probar conexión | Comprueba que responde y acepta su credencial, consulta [Probar conexión](runner-page.html#test-connection) |
 | Activar, Desactivar | Lo activa o lo desactiva, según cuál no esté |
 | Cambiar credenciales | Abre la pestaña Credenciales de su página |
-| Eliminar | Lo elimina. Su credencial se conserva, en **Conexiones > Credenciales** |
+| Eliminar | Lo elimina. Su credencial se conserva, en **Acceso > Credenciales** |
 
 ---
 
@@ -141,7 +141,7 @@ Un token de unión nunca da un token nuevo a un runner aprobado. Cuando ya exist
 | Está aprobado | Se rechaza con `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. El token de unión no se consume |
 | Viene de la [semilla de configuración](../seed/) | Se rechaza: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-Por eso un runner instalado de nuevo con un token nuevo inicia sesión con el token de su credencial, o un admin cambia ese token en **Conexiones > Credenciales**, o elimina el runner para que se una como nuevo.
+Por eso un runner instalado de nuevo con un token nuevo inicia sesión con el token de su credencial, o un admin cambia ese token en **Acceso > Credenciales**, o elimina el runner para que se una como nuevo.
 
 ---
 

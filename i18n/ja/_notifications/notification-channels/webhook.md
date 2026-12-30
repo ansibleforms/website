@@ -3,7 +3,7 @@ layout: default
 title: "Webhook"
 parent: "チャネル"
 nav_order: 6
-translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
+translated_from: d38d9082a800f60f83acc8d8d462d7e9c305811c
 ---
 
 # Webhook
@@ -27,7 +27,7 @@ Webhook チャネルは、任意の Web アドレスに JSON リクエストを�
 
 **接続 > 通知** で **通知チャネルを追加** を押し、 `servicedesk` などの名前を付けて種類 **Webhook** を選びます。続くステップは 3 つです。
 
-- **認証情報**：**Bearer トークン**。[接続 > 認証情報](../credentials.html) の **api** 認証情報で、そのパスワードが `Authorization: Bearer <password>` として送られます。エンドポイントにトークンが不要なら空のままにします。
+- **認証情報**：**Bearer トークン**。[アクセス > 認証情報](../credentials.html) の **api** 認証情報で、そのパスワードが `Authorization: Bearer <password>` として送られます。エンドポイントにトークンが不要なら空のままにします。
 - **エンドポイント**：リクエストの送信先の **URL**、 **メソッド**（既定は `POST`、または `PUT`）、既定でオンの **TLS 証明書を検証**。この検証をオフにするのは、自己署名証明書を使うエンドポイントの場合だけにしてください。
 - **ペイロード**：`{ "X-Source": "ansibleforms" }` のような JSON オブジェクトで指定する追加の **ヘッダー** と、本文の JSON テンプレートである **ペイロード**。ペイロードを空にすると、下に示す既定のものが送られます。
 

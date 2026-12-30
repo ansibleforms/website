@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # 添加运行器
@@ -47,7 +47,7 @@ translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
 | 测试连接 | 检查它是否应答并接受其凭据，参见 [测试连接](runner-page.html#test-connection) |
 | 启用、禁用 | 打开或关闭它，视其当前状态而定 |
 | 更改凭据 | 打开其页面的凭据选项卡 |
-| 删除 | 删除它。其凭据仍保留在 **连接 > 凭据** 下 |
+| 删除 | 删除它。其凭据仍保留在 **访问 > 凭据** 下 |
 
 ---
 
@@ -141,7 +141,7 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
 | 已批准 | 以 `409` 拒绝：*runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*。加入令牌不会被消耗 |
 | 来自 [配置种子](../seed/) | 拒绝：*runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-因此，使用新令牌重新安装的运行器应使用其凭据中的令牌登录；或者由管理员在 **连接 > 凭据** 下修改该令牌；或者删除该运行器，让它作为新的运行器加入。
+因此，使用新令牌重新安装的运行器应使用其凭据中的令牌登录；或者由管理员在 **访问 > 凭据** 下修改该令牌；或者删除该运行器，让它作为新的运行器加入。
 
 ---
 

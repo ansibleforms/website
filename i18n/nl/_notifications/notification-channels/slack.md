@@ -5,7 +5,7 @@ parent: "Kanalen"
 nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: 8d2f2ee8ce1f454f4a39fa11bc06d3116e03c9e8
+translated_from: a0deb8ec763ead88c19a1bfc317092d2896fb4e1
 ---
 
 # Slack
@@ -117,7 +117,7 @@ Maak één Slack-app per AnsibleForms-instantie. Slack geeft elke klik aan slech
 
 ### Haar toevoegen in AnsibleForms
 
-Bewaar eerst elk token in een referentie van het type **api** onder **Verbindingen > Referenties**, met het token als wachtwoord: één voor het bot-token, één voor het app-token. Voeg dan het kanaal toe met het type **Slack** en de bezorging **Slack-app**. Het vraagt om de referentie **Bot-token** en de referentie **App-token**, en daarna om de **Kanaal-ID**.
+Bewaar eerst elk token in een referentie van het type **api** onder **Toegang > Referenties**, met het token als wachtwoord: één voor het bot-token, één voor het app-token. Voeg dan het kanaal toe met het type **Slack** en de bezorging **Slack-app**. Het vraagt om de referentie **Bot-token** en de referentie **App-token**, en daarna om de **Kanaal-ID**.
 
 Na het opslaan toont de pagina van het kanaal zijn **Verbinding**: verbonden, of waarom niet. **Test versturen** controleert beide tokens en post een testbericht, zodat een bot die niet in het kanaal is uitgenodigd meteen opvalt.
 

@@ -34,7 +34,7 @@ For administrators: add the users, passwords and tokens AnsibleForms connects wi
 
 ## How it works
 
-A **credential** is a named login, added under **Connections > Credentials**. Forms and the other admin objects refer to it by its name, so the password itself never appears in a form. From 7.11.0 a regular expression that names it in a form must match its whole name. Its user and password are either kept in the AnsibleForms database, encrypted with `ENCRYPTION_SECRET`, or read from a [secret store](secret-stores/) each time the credential is used.
+A **credential** is a named login, added under **Access > Credentials**. Forms and the other admin objects refer to it by its name, so the password itself never appears in a form. From 7.11.0 a regular expression that names it in a form must match its whole name. Its user and password are either kept in the AnsibleForms database, encrypted with `ENCRYPTION_SECRET`, or read from a [secret store](secret-stores/) each time the credential is used.
 
 From 7.5.0 forms query a [database](databases.html) of **Connections > Databases**, which names the credential of type **Database** it connects with; a form that names the credential itself in `dbConfig` still works, as before.
 

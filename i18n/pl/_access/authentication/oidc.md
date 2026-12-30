@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Logowanie"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Dodaj dostawcę w **Dostęp > SSO**: kreator pyta o pola w czterech krokach, z *
 |---|---|---|
 | Szczegóły | Nazwa, Opis | Unikalna nazwa dostawcy i opcjonalny opis |
 | Typ | Dostawca | **Open ID**; ustawiany przy tworzeniu, potem się nie zmienia |
-| Poświadczenia | Poświadczenie | Poświadczenie **Open ID** z [Połączenia > Poświadczenia](../credentials.html), zobacz niżej |
+| Poświadczenia | Poświadczenie | Poświadczenie **Open ID** z [Dostęp > Poświadczenia](../credentials.html), zobacz niżej |
 | Grupy | Filtr grup | Wyrażenie regularne; zachowywane są tylko pasujące wartości claimu `groups`. Puste zachowuje wszystkie grupy |
 
 Poświadczenie przechowuje klienta, więc tylko admin może je dodać lub zmienić:

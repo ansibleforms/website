@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Aanmelding"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Voeg de provider toe onder **Toegang > SSO**: een wizard vraagt de velden in vie
 |---|---|---|
 | Details | Naam, Beschrijving | Een unieke naam voor de provider, en een optionele beschrijving |
 | Type | Provider | **Open ID**; ingesteld bij het aanmaken, blijft zo |
-| Referenties | Referentie | Een referentie van het type **Open ID** uit [Verbindingen > Referenties](../credentials.html), zie hieronder |
+| Referenties | Referentie | Een referentie van het type **Open ID** uit [Toegang > Referenties](../credentials.html), zie hieronder |
 | Groepen | Groepfilter | Reguliere expressie; alleen de waarden van de claim `groups` die overeenkomen blijven over. Leeg houdt elke groep |
 
 De referentie bevat de client, dus alleen een admin kan haar toevoegen of wijzigen:

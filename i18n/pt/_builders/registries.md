@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registos
@@ -35,7 +35,7 @@ A partir da 7.9.0, um **registo** é uma ligação própria, adicionada em **Lig
 | Descrição | Para que serve, opcional |
 | Endereço | O host do registo, com a sua porta e caminho, se os tiver: `ghcr.io/myorg`, `registry.example.com:5000` |
 | Verificação TLS | Ligada por predefinição: o certificado do registo é verificado. Desligada para um registo com um certificado autoassinado |
-| Credencial | Opcional: uma credencial de [Ligações > Credenciais](credentials.html), do tipo **Registo de contentores**. Nenhuma para um registo público |
+| Credencial | Opcional: uma credencial de [Acesso > Credenciais](credentials.html), do tipo **Registo de contentores**. Nenhuma para um registo público |
 | Ativado | Ligado por predefinição. Desligado, nada é construído para ele nem obtido dele, consulte [Desativar um registo](#turning-a-registry-off) |
 
 Um registo é sempre contactado por https. Um endereço escrito com `https://` é guardado sem ele, e qualquer outro esquema, incluindo `http://`, é recusado. Com a **Verificação TLS** desligada, um [builder](rte/builder.html) envia a imagem e assina-a sem verificar o certificado do registo, e o **Testar ligação** também não o verifica. Os runners não recebem esta definição: o motor de contentores que obtém a imagem verifica o certificado conforme o seu host está configurado.
@@ -68,7 +68,7 @@ A página em **Ligações > Registos** lista todos os registos com estas colunas
 | Endereço | O seu host, com a sua porta e caminho, se os tiver |
 | Descrição | Para que serve |
 
-**Colunas** acrescenta **Usado por**, desligada por predefinição: quantos ambientes de execução o nomeiam (consulte [Usado por](#used-by)). Nenhuma coluna mostra um utilizador nem uma palavra-passe: o acesso é o da sua credencial, em **Ligações > Credenciais**.
+**Colunas** acrescenta **Usado por**, desligada por predefinição: quantos ambientes de execução o nomeiam (consulte [Usado por](#used-by)). Nenhuma coluna mostra um utilizador nem uma palavra-passe: o acesso é o da sua credencial, em **Acesso > Credenciais**.
 
 ---
 
@@ -106,7 +106,7 @@ A página de um registo mostra os passos da sua caixa de diálogo como separador
 | Separador | O que contém |
 |---|---|
 | Detalhes | O **Nome**, o que o `registry` de um ambiente de execução indica, a **Descrição**, o **Endereço** e a **Verificação TLS**, depois **Ativado** |
-| Credenciais | A **Credencial** com que inicia sessão, uma credencial de Ligações > Credenciais do tipo **Registo de contentores**, ou nenhuma para um registo público |
+| Credenciais | A **Credencial** com que inicia sessão, uma credencial de Acesso > Credenciais do tipo **Registo de contentores**, ou nenhuma para um registo público |
 | Usado por | Os ambientes de execução enviados para ele, com a contagem no separador, consulte [Usado por](#used-by) |
 
 Cada separador tem o seu próprio endereço, como `/settings/registries/<id>/used-by`, por isso uma ligação ou um marcador abre-o. A pesquisa da linha do título filtra todos os separadores de uma vez.
@@ -125,7 +125,7 @@ O separador **Usado por** lista os ambientes de execução do Designer cujo `reg
 
 Os botões no canto superior direito atuam sobre o registo tal como está guardado. **Testar ligação** envia um pedido à API v2 do registo, `https://<host>/v2/`, com o utilizador e a palavra-passe ou token da sua credencial. A um registo que pede um token, é pedido primeiro um com esse acesso. Sem credencial, basta um registo que responda à sua API. A mensagem diz **Ligação &lt;name&gt; correta**, ou porque falhou: `the registry refused the login`, ou `the registry needs a login: choose its credential`. Com a **Verificação TLS** desligada, o certificado não é verificado.
 
-**Eliminar** pergunta primeiro, depois elimina o registo e volta à lista. É recusado enquanto um ambiente de execução o nomear, nomeando cada um. A sua credencial mantém-se em **Ligações > Credenciais**. Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.
+**Eliminar** pergunta primeiro, depois elimina o registo e volta à lista. É recusado enquanto um ambiente de execução o nomear, nomeando cada um. A sua credencial mantém-se em **Acesso > Credenciais**. Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.
 
 ---
 

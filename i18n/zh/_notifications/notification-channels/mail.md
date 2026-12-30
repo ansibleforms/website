@@ -3,7 +3,7 @@ layout: default
 title: "邮件"
 parent: "通道"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # 邮件
@@ -25,7 +25,7 @@ translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
 
 ## 事先需要什么
 
-邮件服务器的地址和端口、是否使用 TLS，以及它登录所用的账户（如果有）。在 AnsibleForms 中，这些保存在凭据里：在 [连接 > 凭据](../credentials.html) 下，创建一个 **smtp** 凭据，填写 **邮件服务器**、**邮件端口**、**使用 TLS** 和登录信息。无需登录即可接收邮件的中继使用 **无需登录** 的 smtp 凭据：只有服务器、端口和 TLS，没有用户和密码。
+邮件服务器的地址和端口、是否使用 TLS，以及它登录所用的账户（如果有）。在 AnsibleForms 中，这些保存在凭据里：在 [访问 > 凭据](../credentials.html) 下，创建一个 **smtp** 凭据，填写 **邮件服务器**、**邮件端口**、**使用 TLS** 和登录信息。无需登录即可接收邮件的中继使用 **无需登录** 的 smtp 凭据：只有服务器、端口和 TLS，没有用户和密码。
 
 ---
 

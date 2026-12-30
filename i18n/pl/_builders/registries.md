@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Rejestry
@@ -35,7 +35,7 @@ Od wersji 7.9.0 **rejestr** jest osobnym połączeniem, dodawanym w **Połączen
 | Opis | Do czego służy, opcjonalny |
 | Adres | Host rejestru, z portem i ścieżką, jeśli je ma: `ghcr.io/myorg`, `registry.example.com:5000` |
 | Kontrola TLS | Domyślnie włączona: certyfikat rejestru jest sprawdzany. Wyłączona dla rejestru z certyfikatem samopodpisanym |
-| Poświadczenie | Opcjonalne: poświadczenie z [Połączenia > Poświadczenia](credentials.html) typu **Rejestr kontenerów**. Brak dla rejestru publicznego |
+| Poświadczenie | Opcjonalne: poświadczenie z [Dostęp > Poświadczenia](credentials.html) typu **Rejestr kontenerów**. Brak dla rejestru publicznego |
 | Włączone | Domyślnie włączone. Po wyłączeniu nic nie jest do niego budowane ani z niego pobierane, zobacz [Wyłączanie rejestru](#turning-a-registry-off) |
 
 Z rejestrem zawsze łączy się przez https. Adres wpisany z `https://` jest zapisywany bez tego przedrostka, a każdy inny schemat, łącznie z `http://`, jest odrzucany. Gdy **Kontrola TLS** jest wyłączona, [builder](rte/builder.html) wypycha obraz i podpisuje go bez sprawdzania certyfikatu rejestru, a **Testuj połączenie** również go nie sprawdza. Runnery nie dostają tego ustawienia: silnik kontenerów, który pobiera obraz, sprawdza certyfikat tak, jak skonfigurowano jego hosta.
@@ -68,7 +68,7 @@ Strona w **Połączenia > Rejestry** wyświetla każdy rejestr z tymi kolumnami:
 | Adres | Jego host, z portem i ścieżką, jeśli je ma |
 | Opis | Do czego służy |
 
-**Kolumny** dodaje **Używane przez**, domyślnie wyłączoną: ile środowisk wykonawczych go wskazuje (zobacz [Używane przez](#used-by)). Żadna kolumna nie pokazuje użytkownika ani hasła: login należy do jego poświadczenia, w **Połączenia > Poświadczenia**.
+**Kolumny** dodaje **Używane przez**, domyślnie wyłączoną: ile środowisk wykonawczych go wskazuje (zobacz [Używane przez](#used-by)). Żadna kolumna nie pokazuje użytkownika ani hasła: login należy do jego poświadczenia, w **Dostęp > Poświadczenia**.
 
 ---
 
@@ -106,7 +106,7 @@ Strona rejestru pokazuje kroki jego okna jako karty, a do tego środowiska wykon
 | Karta | Co zawiera |
 |---|---|
 | Szczegóły | **Nazwę**, tę, którą podaje `registry` środowiska wykonawczego, **Opis**, **Adres** i **Kontrolę TLS**, a potem **Włączone** |
-| Poświadczenia | **Poświadczenie**, którym się loguje, czyli poświadczenie z Połączenia > Poświadczenia typu **Rejestr kontenerów**, albo brak dla rejestru publicznego |
+| Poświadczenia | **Poświadczenie**, którym się loguje, czyli poświadczenie z Dostęp > Poświadczenia typu **Rejestr kontenerów**, albo brak dla rejestru publicznego |
 | Używane przez | Środowiska wykonawcze do niego wypychane, z liczbą na karcie, zobacz [Używane przez](#used-by) |
 
 Każda karta ma własny adres, np. `/settings/registries/<id>/used-by`, więc link lub zakładka ją otwiera. Wyszukiwanie w wierszu tytułu zawęża wszystkie karty naraz.
@@ -125,7 +125,7 @@ Karta **Używane przez** wymienia środowiska wykonawcze Projektanta, których `
 
 Przyciski w prawym górnym rogu działają na rejestrze w zapisanej postaci. **Testuj połączenie** wysyła żądanie do API v2 rejestru, `https://<host>/v2/`, z użytkownikiem i hasłem lub tokenem jego poświadczenia. Od rejestru, który prosi o token, najpierw pobierany jest token tym loginem. Bez poświadczenia wystarczy, że rejestr odpowiada na swoim API. Komunikat mówi **&lt;name&gt;: połączenie działa poprawnie** albo podaje, dlaczego się nie udało: `the registry refused the login` lub `the registry needs a login: choose its credential`. Gdy **Kontrola TLS** jest wyłączona, certyfikat nie jest sprawdzany.
 
-**Usuń** najpierw pyta, potem usuwa rejestr i wraca do listy. Jest odrzucane, dopóki wskazuje go środowisko wykonawcze, i wymienia każde z nich. Jego poświadczenie zostaje w **Połączenia > Poświadczenia**. Obok nich **Zapisz** zapisuje karty Szczegóły i Poświadczenia.
+**Usuń** najpierw pyta, potem usuwa rejestr i wraca do listy. Jest odrzucane, dopóki wskazuje go środowisko wykonawcze, i wymienia każde z nich. Jego poświadczenie zostaje w **Dostęp > Poświadczenia**. Obok nich **Zapisz** zapisuje karty Szczegóły i Poświadczenia.
 
 ---
 

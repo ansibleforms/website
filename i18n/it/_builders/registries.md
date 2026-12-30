@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registri
@@ -35,7 +35,7 @@ Dalla 7.9.0 un **registro** è una connessione a sé, aggiunta in **Connessioni 
 | Descrizione | A cosa serve, facoltativa |
 | Indirizzo | L'host del registro, con la porta e il percorso se ne ha: `ghcr.io/myorg`, `registry.example.com:5000` |
 | Verifica TLS | Attiva per impostazione predefinita: il certificato del registro viene verificato. Disattivala per un registro con un certificato autofirmato |
-| Credenziale | Facoltativa: una credenziale di [Connessioni > Credenziali](credentials.html), di tipo **Registro di container**. Nessuna per un registro pubblico |
+| Credenziale | Facoltativa: una credenziale di [Accesso > Credenziali](credentials.html), di tipo **Registro di container**. Nessuna per un registro pubblico |
 | Abilitato | Attivo per impostazione predefinita. Disattivato, nulla viene costruito verso di esso né scaricato da esso, vedi [Disattivare un registro](#turning-a-registry-off) |
 
 Un registro si raggiunge sempre in https. Un indirizzo scritto con `https://` viene conservato senza, e ogni altro schema, `http://` compreso, viene rifiutato. Con **Verifica TLS** disattivata, un [builder](rte/builder.html) invia l'immagine e la firma senza verificare il certificato del registro, e nemmeno **Testa connessione** lo verifica. I runner non ricevono questa impostazione: il motore dei container che scarica l'immagine verifica il certificato secondo la configurazione del suo host.
@@ -68,7 +68,7 @@ La pagina in **Connessioni > Registri** elenca ogni registro con queste colonne:
 | Indirizzo | Il suo host, con la porta e il percorso se ne ha |
 | Descrizione | A cosa serve |
 
-**Colonne** aggiunge **Usato da**, disattivata per impostazione predefinita: quanti ambienti di esecuzione lo indicano (vedi [Usato da](#used-by)). Nessuna colonna mostra un utente o una password: l'accesso è quello della sua credenziale, in **Connessioni > Credenziali**.
+**Colonne** aggiunge **Usato da**, disattivata per impostazione predefinita: quanti ambienti di esecuzione lo indicano (vedi [Usato da](#used-by)). Nessuna colonna mostra un utente o una password: l'accesso è quello della sua credenziale, in **Accesso > Credenziali**.
 
 ---
 
@@ -106,7 +106,7 @@ La pagina di un registro mostra i passaggi della sua finestra di dialogo come sc
 | Scheda | Cosa contiene |
 |---|---|
 | Dettagli | Il **Nome**, quello che indica il `registry` di un ambiente di esecuzione, la **Descrizione**, l'**Indirizzo** e la **Verifica TLS**, poi **Abilitato** |
-| Credenziali | La **Credenziale** con cui accede, una credenziale di Connessioni > Credenziali di tipo **Registro di container**, o nessuna per un registro pubblico |
+| Credenziali | La **Credenziale** con cui accede, una credenziale di Accesso > Credenziali di tipo **Registro di container**, o nessuna per un registro pubblico |
 | Usato da | Gli ambienti di esecuzione inviati a esso, con il conteggio sulla scheda, vedi [Usato da](#used-by) |
 
 Ogni scheda ha il suo indirizzo, come `/settings/registries/<id>/used-by`, così un collegamento o un segnalibro la apre. La ricerca della riga del titolo filtra tutte le schede insieme.
@@ -125,7 +125,7 @@ La scheda **Usato da** elenca gli ambienti di esecuzione del Designer il cui `re
 
 I pulsanti in alto a destra agiscono sul registro così come è salvato. **Testa connessione** invia una richiesta all'API v2 del registro, `https://<host>/v2/`, con l'utente e la password o il token della sua credenziale. A un registro che chiede un token, questo viene prima chiesto con quell'accesso. Senza credenziale, basta un registro che risponda alla sua API. Il messaggio dice **Connessione &lt;name&gt; OK**, o perché non è riuscito: `the registry refused the login`, o `the registry needs a login: choose its credential`. Con **Verifica TLS** disattivata, il certificato non viene verificato.
 
-**Elimina** chiede prima, poi elimina il registro e torna alla lista. Viene rifiutato finché un ambiente di esecuzione lo indica, e li nomina uno per uno. La sua credenziale resta in **Connessioni > Credenziali**. Accanto a questi, **Salva** salva le schede Dettagli e Credenziali.
+**Elimina** chiede prima, poi elimina il registro e torna alla lista. Viene rifiutato finché un ambiente di esecuzione lo indica, e li nomina uno per uno. La sua credenziale resta in **Accesso > Credenziali**. Accanto a questi, **Salva** salva le schede Dettagli e Credenziali.
 
 ---
 

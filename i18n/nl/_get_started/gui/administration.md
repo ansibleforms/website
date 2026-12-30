@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 ---
 
 # Beheer
@@ -32,8 +32,8 @@ Het menu Instellingen: het systeem, het uiterlijk, toegang en verbindingen, en d
 | Rolinstelling | Opent |
 |---|---|
 | `showAppearanceSettings` | De pagina's onder **Uiterlijk** |
-| `showAccessSettings` | De pagina's onder **Toegang**, behalve **LDAP** en **SSO**, vanaf 7.13.0; alleen wat niet meer rechten heeft dan de gebruiker zelf kan worden gewijzigd |
-| `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog** en **Tracing**, en **SSH**, **Chat-assistent** en **MCP** (vanaf 7.14.0 onder **Systeem**); repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
+| `showAccessSettings` | De pagina's onder **Toegang**, behalve **LDAP**, **SSO** en **Referenties**, vanaf 7.13.0; alleen wat niet meer rechten heeft dan de gebruiker zelf kan worden gewijzigd |
+| `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog** en **Tracing**, en **Referenties** (vanaf 7.15.0 onder **Toegang**), **SSH**, **Chat-assistent** en **MCP** (vanaf 7.14.0 onder **Systeem**); repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
 
 Zie [Rollen](../repositories/role-options.html) voor de rolinstellingen.
 
@@ -114,8 +114,11 @@ Wie zich mag aanmelden, en wat hij daarna mag doen.
 | **Delegaties** | Wie voor wie goedkeurt tijdens afwezigheid, vanaf 7.12.0. Zie [Delegaties beheren](../profile/approvals/managing.html). |
 | **LDAP** | Aanmelden met een LDAP-directory of Active Directory. Zie [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on met Entra ID of OpenID Connect-providers. Zie [Authenticatie](../authentication/). |
+| **Referenties** | De accounts en geheimen die formulieren, playbooks en verbindingen gebruiken. Tot en met 7.14 onder **Verbindingen**. Zie [Referenties](../credentials.html). |
 
 ![Toegang > LDAP, de hoofddirectory](../assets/screenshots/ldap.jpg)
+
+![Toegang > Referenties, het tabblad Aanmelding van een referentie](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 |---|---|
 | **Repositories** | De git-repositories waar de formulieren en playbooks vandaan komen. Zie [Git-repositories](../repositories/). |
 | **Registries** | De containerregistries waarheen de uitvoeringsomgevingen worden gepusht, vanaf 7.9.0. Zie [Registries](../registries.html). |
-| **Referenties** | De accounts en geheimen die formulieren, playbooks en verbindingen gebruiken. Zie [Referenties](../credentials.html). |
 | **Secret stores** | HashiCorp Vault en CyberArk, waaruit referenties kunnen worden gelezen. Zie [Secret stores](../secret-stores/). |
 | **Databases** | De databases die formulieren bevragen, elk met zijn referentie. Zie [Databases](../databases.html). |
 | **Runners** | Waar jobs draaien: AnsibleForms-runners voor playbooks, en AWX en dergelijke voor templates. Zie [runners](../runners.html). |
@@ -135,8 +137,6 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | **Meldingen** | SMTP-servers, Slack, Microsoft Teams, Telegram en webhooks. Zie [Meldingskanalen](../notification-channels.html). |
 | **Syslog** | Syslogservers die het serverlog, het auditlogboek of beide ontvangen. Zie [Syslog](../production/logs.html#syslog). |
 | **Tracing** | De collectors waar de OpenTelemetry-trace van elke job heen gaat, vanaf 7.13.0. Zie [Tracing](../production/tracing.html). |
-
-![Verbindingen > Referenties, het tabblad Aanmelding van een referentie](../assets/screenshots/credentials.jpg)
 
 ---
 

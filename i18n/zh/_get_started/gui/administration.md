@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 ---
 
 # 管理
@@ -32,8 +32,8 @@ translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 | 角色选项 | 打开的页面 |
 |---|---|
 | `showAppearanceSettings` | **外观** 页面 |
-| `showAccessSettings` | **访问** 页面，**LDAP** 和 **SSO** 除外（从 7.13.0 起）；只能修改权限不超过用户自身的内容 |
-| `showConnectionsSettings` | **连接** 页面，**Syslog** 和 **追踪** 除外，以及 **SSH**、**聊天助手** 和 **MCP**（从 7.14.0 起位于 **系统** 下）；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
+| `showAccessSettings` | **访问** 页面，**LDAP**、**SSO** 和 **凭据** 除外（从 7.13.0 起）；只能修改权限不超过用户自身的内容 |
+| `showConnectionsSettings` | **连接** 页面，**Syslog** 和 **追踪** 除外，以及 **凭据**（从 7.15.0 起位于 **访问** 下）、**SSH**、**聊天助手** 和 **MCP**（从 7.14.0 起位于 **系统** 下）；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
 
 关于角色选项，参见 [角色](../repositories/role-options.html)。
 
@@ -114,8 +114,11 @@ translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 | **委托** | 有人不在时由谁代为审批，从 7.12.0 起。参见 [管理委托](../profile/approvals/managing.html)。 |
 | **LDAP** | 使用 LDAP 目录或 Active Directory 登录。参见 [LDAP](../authentication/ldap.html)。 |
 | **SSO** | 使用 Entra ID 或 OpenID Connect 提供商进行单点登录。参见 [身份验证](../authentication/)。 |
+| **凭据** | 表单、playbook 和连接所使用的账户和密钥。7.14 及之前位于 **连接** 下。参见 [凭据](../credentials.html)。 |
 
 ![访问 > LDAP，主目录](../assets/screenshots/ldap.jpg)
+
+![访问 > 凭据，凭据的登录选项卡](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 |---|---|
 | **仓库** | 表单和 playbook 所来自的 git 仓库。参见 [Git 仓库](../repositories/)。 |
 | **镜像仓库** | 执行环境推送到的容器镜像仓库，自 7.9.0 起。参见[镜像仓库](../registries.html)。 |
-| **凭据** | 表单、playbook 和连接所使用的账户和密钥。参见 [凭据](../credentials.html)。 |
 | **密钥库** | 可以从中读取凭据的 HashiCorp Vault 和 CyberArk。参见 [密钥库](../secret-stores/)。 |
 | **数据库** | 表单查询的数据库，各自带有其凭据。参见[数据库](../databases.html)。 |
 | **运行器** | 作业运行的地方：用于 playbook 的 AnsibleForms 运行器，以及用于模板的 AWX 等。参见 [运行器](../runners.html)。 |
@@ -135,8 +137,6 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 | **通知** | SMTP 服务器、Slack、Microsoft Teams、Telegram 和 Webhook。参见 [通知通道](../notification-channels.html)。 |
 | **Syslog** | 接收服务器日志、审计日志或两者的 syslog 服务器。参见 [Syslog](../production/logs.html#syslog)。 |
 | **追踪** | 接收每个作业 OpenTelemetry 追踪的收集器，自 7.13.0 起。参见 [追踪](../production/tracing.html)。 |
-
-![连接 > 凭据，凭据的登录选项卡](../assets/screenshots/credentials.jpg)
 
 ---
 

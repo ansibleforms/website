@@ -3,7 +3,7 @@ layout: default
 title: "Webhook"
 parent: "Canals"
 nav_order: 6
-translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
+translated_from: d38d9082a800f60f83acc8d8d462d7e9c305811c
 ---
 
 # Webhook
@@ -27,7 +27,7 @@ Un canal webhook envia una petició JSON a qualsevol adreça web: una eina de ti
 
 A **Connexions > Notificacions**, **Afegeix un canal de notificació**, posa-li un nom com ara `servicedesk` i tria el tipus **Webhook**. Segueixen tres passos:
 
-- **Credencials**: el **Token bearer**, una credencial **api** de [Connexions > Credencials](../credentials.html) la contrasenya de la qual s'envia com a `Authorization: Bearer <password>`. Deixa'l buit quan l'endpoint no necessita cap token.
+- **Credencials**: el **Token bearer**, una credencial **api** d'[Accés > Credencials](../credentials.html) la contrasenya de la qual s'envia com a `Authorization: Bearer <password>`. Deixa'l buit quan l'endpoint no necessita cap token.
 - **Endpoint**: la **Url** on va la petició, el **Mètode**, `POST` per defecte o `PUT`, i **Comprova el certificat TLS**, activat per defecte. Desactiva la comprovació només per a un endpoint amb un certificat autosignat.
 - **Contingut**: **Capçaleres** addicionals com un objecte JSON, com ara `{ "X-Source": "ansibleforms" }`, i el **Contingut**, la plantilla JSON del cos. Deixa el contingut buit per enviar el predeterminat que es mostra més avall.
 

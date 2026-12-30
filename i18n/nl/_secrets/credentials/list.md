@@ -3,7 +3,7 @@ layout: default
 title: "De pagina Referenties"
 parent: "Referenties"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # De pagina Referenties
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 De lijst met referenties, en het dialoogvenster waarmee je er een toevoegt
 {: .fs-6 .fw-300 }
 
-De pagina onder **Verbindingen > Referenties** toont elke referentie met haar **Ingeschakeld**, **Naam**, **Type**, **Beschrijving** en **Gebruikt door**, het aantal records, formulieren en workflows dat haar noemt (zie [Referenties in gebruik](../credentials.html#credentials-in-use)).
+De pagina onder **Toegang > Referenties** toont elke referentie met haar **Ingeschakeld**, **Naam**, **Type**, **Beschrijving** en **Gebruikt door**, het aantal records, formulieren en workflows dat haar noemt (zie [Referenties in gebruik](../credentials.html#credentials-in-use)).
 
 **Referentie toevoegen** opent een dialoogvenster in stappen:
 

@@ -3,7 +3,7 @@ layout: default
 title: "Aus dem Quellcode"
 parent: "Installation"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # Aus dem Quellcode
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-Ohne Seed fügen Sie sie unter **Verbindungen > Anmeldedaten** (AnsibleForms-Anmeldedaten mit dieser Adresse und dem Token) und **Verbindungen > Runner** (Typ AnsibleForms, **Modus** **Eingehend**) hinzu. Starten Sie dann den Node-Runner, nur auf `127.0.0.1`:
+Ohne Seed fügen Sie sie unter **Zugriff > Anmeldedaten** (AnsibleForms-Anmeldedaten mit dieser Adresse und dem Token) und **Verbindungen > Runner** (Typ AnsibleForms, **Modus** **Eingehend**) hinzu. Starten Sie dann den Node-Runner, nur auf `127.0.0.1`:
 
 ```bash
 cd /srv/apps/ansibleforms/server

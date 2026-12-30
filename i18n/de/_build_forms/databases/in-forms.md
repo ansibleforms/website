@@ -3,7 +3,7 @@ layout: default
 title: "Datenbanken in Formularen"
 parent: "Datenbanken"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # Datenbanken in Formularen
@@ -33,7 +33,7 @@ Ab 7.5.0 wird der Name in dieser Reihenfolge gesucht:
 | Reihenfolge | Der Name ist | Die Abfrage verbindet sich mit |
 |---|---|---|
 | 1 | Eine Datenbank unter **Verbindungen > Datenbanken** | Den Anmeldedaten, die diese Datenbank nennt |
-| 2 | Sonst Anmeldedaten vom Typ **Datenbank** unter **Verbindungen > Anmeldedaten** | Diesen Anmeldedaten, wie vor 7.5.0 |
+| 2 | Sonst Anmeldedaten vom Typ **Datenbank** unter **Zugriff > Anmeldedaten** | Diesen Anmeldedaten, wie vor 7.5.0 |
 
 Der Datenbanktyp (MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB) kommt aus den Anmeldedaten, daher gibt das Formular ihn nie an. Anmeldedaten ohne Typ werden als MySQL gelesen.
 

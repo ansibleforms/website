@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Almacenes de secretos
@@ -50,7 +50,7 @@ Desde la 7.3.0 solo un admin puede añadir, cambiar o eliminar un almacén, ya q
 |---|---|
 | Nombre | Cómo se refieren las credenciales al almacén. |
 | Tipo | El gestor de secretos. No se puede cambiar una vez creado el almacén. |
-| Credencial | Cómo y dónde inicia sesión el almacén: una credencial de [Conexiones > Credenciales](../credentials.html), en el paso **Credenciales**, de tipo **HashiCorp Vault** (su token y su dirección) o **CyberArk**. Contiene la URL base, p. ej. `https://vault.example.com:8200`, y los ajustes TLS: omitir la verificación del certificado, o un bundle de CA en PEM para una CA privada. No puede leer ella misma de un almacén de secretos. |
+| Credencial | Cómo y dónde inicia sesión el almacén: una credencial de [Acceso > Credenciales](../credentials.html), en el paso **Credenciales**, de tipo **HashiCorp Vault** (su token y su dirección) o **CyberArk**. Contiene la URL base, p. ej. `https://vault.example.com:8200`, y los ajustes TLS: omitir la verificación del certificado, o un bundle de CA en PEM para una CA privada. No puede leer ella misma de un almacén de secretos. |
 | Caché (segundos) | Cuánto tiempo se reutiliza un secreto leído. `0` lo lee en cada uso. 60 por defecto. |
 | Opciones adicionales (JSON) | Opciones específicas del tipo, como un objeto JSON: consulta [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) y [CyberArk](cyberark.html#extra-options). |
 | Habilitado | Desde la 7.9.0, activado por defecto: desactivado, al almacén no se le pide nada, consulta [Desactivar un almacén](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Desactívalo con **Desactivar** en el menú de su fila, al instante, o con el in
 
 ### En una credencial
 
-En **Conexiones > Credenciales**, en el paso **Almacén** de la credencial, elige **Almacén de secretos** y **Apuntar a una clave**, luego elige el **Almacén de secretos** y rellena la **Referencia**. El usuario y la contraseña se leen entonces del almacén, no se escriben.
+En **Acceso > Credenciales**, en el paso **Almacén** de la credencial, elige **Almacén de secretos** y **Apuntar a una clave**, luego elige el **Almacén de secretos** y rellena la **Referencia**. El usuario y la contraseña se leen entonces del almacén, no se escriben.
 
 ### En línea, sin fila de credencial
 

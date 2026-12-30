@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "Canali"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Un bot e l'id della chat in cui pubblica:
 2. Aggiungi il bot al gruppo o al canale in cui deve pubblicare. In un canale, rendilo un admin che può pubblicare messaggi.
 3. Trova l'id della chat: invia un messaggio nel gruppo, poi apri `https://api.telegram.org/bot<token>/getUpdates` in un browser e leggi `chat.id` nella risposta. L'id di un gruppo o di un canale è un numero negativo, come `-1001234567890`.
 
-In AnsibleForms, tieni il token in una credenziale: in [Connessioni > Credenziali](../credentials.html), crea una credenziale **api** la cui password è il token del bot.
+In AnsibleForms, tieni il token in una credenziale: in [Accesso > Credenziali](../credentials.html), crea una credenziale **api** la cui password è il token del bot.
 
 ---
 

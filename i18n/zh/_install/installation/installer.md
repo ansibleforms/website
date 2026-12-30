@@ -3,7 +3,7 @@ layout: default
 title: "安装程序"
 parent: "安装"
 nav_order: 1
-translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
+translated_from: 240431c52e197401f82b818e5e26b93dda0950b4
 ---
 
 # 安装程序
@@ -465,7 +465,7 @@ kubectl -n ansibleforms scale deploy/ansibleforms-server --replicas=1
 
 | 选项 | 后续情况 |
 |---|---|
-| 输入运行器的令牌 | 即 **连接 > 凭据** 下该运行器的凭据的密码。运行器保留其名称和作业 |
+| 输入运行器的令牌 | 即 **访问 > 凭据** 下该运行器的凭据的密码。运行器保留其名称和作业 |
 | 使用加入令牌作为新运行器加入 | [加入令牌](../runners/list.html#join-tokens) 会以另一个名称添加一个新运行器。请手动停用旧运行器 |
 
 如果新运行器没有连接上，安装程序会提议恢复旧文件并重新启动旧容器；如果 AnsibleForms 已经迁移了该运行器，请通过 API（`PUT /api/v2/runner/<id>`）把它的 `rte_mode` 改回 `database`，因为它的页面只显示模式，不能更改。新运行器连接后就无法回退了：旧文件保留在 `installer-backups` 中。

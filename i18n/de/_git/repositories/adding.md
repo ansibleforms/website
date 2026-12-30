@@ -3,7 +3,7 @@ layout: default
 title: "Ein Repository hinzufügen"
 parent: "Git-Repositories"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Ein Repository hinzufügen
@@ -72,7 +72,7 @@ Klicken Sie auf **Repository hinzufügen**: Ein Wizard fragt die Felder in vier 
 | Repository | **Branch** | ja | Der Branch, der geklont, gepullt und gepusht wird, zum Beispiel `main`; ab 7.3.0 erforderlich. Nur ein Repository aus dem Config-Seed darf ihn weglassen, um den Standard-Branch des Remotes zu klonen |
 | Repository | **Ordner** | nein | Ab 7.10.0, etwa `prod`. Alles wird ab diesem Ordner abwärts gelesen. Leer: das ganze Repository. Siehe [Ein Ordner als Stamm](#one-folder-as-the-root) |
 | Repository | **URI** | ja | Das Remote, `https://...` oder SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Anmeldedaten | **Anmeldedaten** | nein | Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html) mit dem Passwort oder Token, das Git verwendet, der Benutzer optional; **Anmeldedaten hinzufügen** erstellt welche |
+| Anmeldedaten | **Anmeldedaten** | nein | Anmeldedaten aus [Zugriff > Anmeldedaten](../credentials.html) mit dem Passwort oder Token, das Git verwendet, der Benutzer optional; **Anmeldedaten hinzufügen** erstellt welche |
 | Verwendung | **Verwendung** | nein | Die Verwendungstypen, was das Repository enthält: je ein Kontrollkästchen, unter sechs Überschriften, siehe [Konfiguration in Git](config-as-code.html#the-usage-types) |
 | Pull-Zeitplan | **Geplanten Pull aktivieren** | nein | Das Repository nach Zeitplan pullen |
 | Pull-Zeitplan | **Pull-Zeitplan** | nein | Wann gepullt wird, als Cron-Ausdruck; erscheint und ist erforderlich, sobald der geplante Pull aktiviert ist |

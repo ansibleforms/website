@@ -3,7 +3,7 @@ layout: default
 title: "表单中的数据库"
 parent: "数据库"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # 表单中的数据库
@@ -33,7 +33,7 @@ translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
 | 顺序 | 该名称是 | 查询使用的连接 |
 |---|---|---|
 | 1 | **连接 > 数据库** 中的数据库 | 该数据库引用的凭据 |
-| 2 | 否则为 **连接 > 凭据** 中类型为 **数据库** 的凭据 | 该凭据，与 7.5.0 之前相同 |
+| 2 | 否则为 **访问 > 凭据** 中类型为 **数据库** 的凭据 | 该凭据，与 7.5.0 之前相同 |
 
 数据库类型（MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB）来自凭据，因此表单从不指定它。没有类型的凭据按 MySQL 读取。
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Identifiants
@@ -35,7 +35,7 @@ Pour les administrateurs : ajoutez les utilisateurs, mots de passe et jetons ave
 
 ## Fonctionnement
 
-Un **identifiant** est un accès nommé, ajouté dans **Connexions > Identifiants**. Les formulaires et les autres objets d'administration y font référence par son nom, si bien que le mot de passe lui-même n'apparaît jamais dans un formulaire. Depuis la 7.11.0, une expression régulière qui le nomme dans un formulaire doit correspondre à son nom entier. Son utilisateur et son mot de passe sont soit conservés dans la base de données d'AnsibleForms, chiffrés avec `ENCRYPTION_SECRET`, soit lus depuis un [coffre de secrets](secret-stores/) à chaque utilisation de l'identifiant.
+Un **identifiant** est un accès nommé, ajouté dans **Accès > Identifiants**. Les formulaires et les autres objets d'administration y font référence par son nom, si bien que le mot de passe lui-même n'apparaît jamais dans un formulaire. Depuis la 7.11.0, une expression régulière qui le nomme dans un formulaire doit correspondre à son nom entier. Son utilisateur et son mot de passe sont soit conservés dans la base de données d'AnsibleForms, chiffrés avec `ENCRYPTION_SECRET`, soit lus depuis un [coffre de secrets](secret-stores/) à chaque utilisation de l'identifiant.
 
 Depuis la 7.5.0, les formulaires interrogent une [base de données](databases.html) de **Connexions > Bases de données**, qui nomme l'identifiant de type **Base de données** avec lequel elle se connecte ; un formulaire qui nomme l'identifiant lui-même dans `dbConfig` fonctionne toujours, comme avant.
 

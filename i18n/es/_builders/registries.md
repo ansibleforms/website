@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registros
@@ -35,7 +35,7 @@ Desde la 7.9.0 un **registro** es una conexión propia, que se añade en **Conex
 | Descripción | Para qué sirve, opcional |
 | Dirección | El host del registro, con su puerto y su ruta si los tiene: `ghcr.io/myorg`, `registry.example.com:5000` |
 | Comprobación TLS | Activada por defecto: se comprueba el certificado del registro. Desactivada para un registro con un certificado autofirmado |
-| Credencial | Opcional: una credencial de [Conexiones > Credenciales](credentials.html), de tipo **Registro de contenedores**. Ninguna para un registro público |
+| Credencial | Opcional: una credencial de [Acceso > Credenciales](credentials.html), de tipo **Registro de contenedores**. Ninguna para un registro público |
 | Habilitado | Activado por defecto. Desactivado, no se construye nada hacia él ni se descarga nada de él, consulta [Desactivar un registro](#turning-a-registry-off) |
 
 A un registro siempre se llega por https. Una dirección escrita con `https://` se guarda sin él, y cualquier otro esquema, incluido `http://`, se rechaza. Con la **Comprobación TLS** desactivada, un [builder](rte/builder.html) sube la imagen y la firma sin comprobar el certificado del registro, y **Probar conexión** tampoco lo comprueba. Los runners no reciben este ajuste: el motor de contenedores que descarga la imagen comprueba el certificado según esté configurado su host.
@@ -68,7 +68,7 @@ La página de **Conexiones > Registros** lista todos los registros con estas col
 | Dirección | Su host, con su puerto y su ruta si los tiene |
 | Descripción | Para qué sirve |
 
-**Columnas** añade **Usado por**, oculta por defecto: cuántos entornos de ejecución lo nombran (consulta [Usado por](#used-by)). Ninguna columna muestra un usuario ni una contraseña: el acceso es el de su credencial, en **Conexiones > Credenciales**.
+**Columnas** añade **Usado por**, oculta por defecto: cuántos entornos de ejecución lo nombran (consulta [Usado por](#used-by)). Ninguna columna muestra un usuario ni una contraseña: el acceso es el de su credencial, en **Acceso > Credenciales**.
 
 ---
 
@@ -106,7 +106,7 @@ La página de un registro muestra los pasos de su diálogo como pestañas, más 
 | Pestaña | Qué contiene |
 |---|---|
 | Detalles | El **Nombre**, el que da el `registry` de un entorno de ejecución, la **Descripción**, la **Dirección** y la **Comprobación TLS**, y luego **Habilitado** |
-| Credenciales | La **Credencial** con la que inicia sesión, una credencial de Conexiones > Credenciales de tipo **Registro de contenedores**, o ninguna para un registro público |
+| Credenciales | La **Credencial** con la que inicia sesión, una credencial de Acceso > Credenciales de tipo **Registro de contenedores**, o ninguna para un registro público |
 | Usado por | Los entornos de ejecución que se suben a él, con el recuento en la pestaña, consulta [Usado por](#used-by) |
 
 Cada pestaña tiene su propia dirección, como `/settings/registries/<id>/used-by`, así que un enlace o un marcador la abre. La búsqueda de la línea del título filtra todas las pestañas a la vez.
@@ -125,7 +125,7 @@ La pestaña **Usado por** lista los entornos de ejecución del Diseñador cuyo `
 
 Los botones de arriba a la derecha actúan sobre el registro tal como está guardado. **Probar conexión** envía una petición a la API v2 del registro, `https://<host>/v2/`, con el usuario y la contraseña o el token de su credencial. A un registro que pide un token se le pide uno antes con ese acceso. Sin credencial, basta con un registro que responda en su API. El mensaje dice **Conexión &lt;name&gt; correcta**, o por qué ha fallado: `the registry refused the login`, o `the registry needs a login: choose its credential`. Con la **Comprobación TLS** desactivada, el certificado no se comprueba.
 
-**Eliminar** pregunta primero, y después elimina el registro y vuelve a la lista. Se rechaza mientras un entorno de ejecución lo nombre, y el rechazo nombra cada uno. Su credencial se queda en **Conexiones > Credenciales**. Junto a ellos, **Guardar** guarda las pestañas Detalles y Credenciales.
+**Eliminar** pregunta primero, y después elimina el registro y vuelve a la lista. Se rechaza mientras un entorno de ejecución lo nombre, y el rechazo nombra cada uno. Su credencial se queda en **Acceso > Credenciales**. Junto a ellos, **Guardar** guarda las pestañas Detalles y Credenciales.
 
 ---
 

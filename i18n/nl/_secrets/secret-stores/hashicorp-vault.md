@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Secret stores"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ Naast de [velden die elke store heeft](./#adding-a-store) heeft een HashiCorp Va
 
 | Veld | Betekenis |
 |---|---|
-| Referentie | Een **HashiCorp Vault**-referentie uit [Verbindingen > Referenties](../credentials.html): het adres van de Vault, de TLS-instellingen, en het token als wachtwoord, met leestoegang tot de paden die je referenties gebruiken. **Referentie toevoegen** maakt er een van dat type. AnsibleForms vernieuwt het token niet. |
+| Referentie | Een **HashiCorp Vault**-referentie uit [Toegang > Referenties](../credentials.html): het adres van de Vault, de TLS-instellingen, en het token als wachtwoord, met leestoegang tot de paden die je referenties gebruiken. **Referentie toevoegen** maakt er een van dat type. AnsibleForms vernieuwt het token niet. |
 | Namespace | De namespace van Vault Enterprise, verstuurd als `X-Vault-Namespace`. Getoond zodra **Vault Enterprise** is ingeschakeld, in de stap **Type**, die niet meer kan worden gewijzigd zodra de kluis is gemaakt. |
 | KV versie | `2` (standaard) of `1`. |
 | Standaard mount | Gebruikt voor een verwijzing zonder slash, bijv. `myapp` wordt `secret/data/myapp`. |

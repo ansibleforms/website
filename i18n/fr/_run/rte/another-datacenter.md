@@ -3,7 +3,7 @@ layout: default
 title: "Un autre datacenter"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Un runner dans un autre datacenter
@@ -57,7 +57,7 @@ Rassemblez ceci :
 | Un proxy | Le `HTTPS_PROXY` qu'utilise ce datacenter pour joindre le datacenter 1, s'il y en a un |
 | Le nom du runner | Son nom dans **Connexions > Runners**, que les formulaires nomment avec `runner:`, comme `rte-dc2` : lettres, chiffres et `_ . : @ -` |
 | Un jeton d'adhésion | Facultatif : un [jeton d'adhésion](../runners/list.html#join-tokens) (`afj_...`) approuve le runner immédiatement. Sans lui, un admin l'approuve (étape 8) |
-| La connexion ssh | Un identifiant SSH dans **Connexions > Identifiants** avec la clé avec laquelle les playbooks se connectent (étape 3) |
+| La connexion ssh | Un identifiant SSH dans **Accès > Identifiants** avec la clé avec laquelle les playbooks se connectent (étape 3) |
 | Les images | D'où cet hôte les obtient : `ghcr.io`, un registre à vous, ou des fichiers apportés (étape 4) |
 
 Utilisez un contrôleur en 7.9.0 ou ultérieure : à partir de cette version, il choisit l'image de chaque job (voir [Une image par job](job-image.html)). Pour créer un jeton d'adhésion pour ce seul runner, un admin appelle l'API une fois (voir [Jetons d'adhésion](../runners/list.html#join-tokens)) :
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-Le socket se ferme, et le runner affiche immédiatement **Non connecté** : plus aucun nœud du contrôleur ne détient son socket (`runner_leases`). Un hôte qui disparaît sans le fermer affiche **Non connecté** en environ une minute, une fois que le nœud du contrôleur n'entend plus rien sur le socket. Le runner reste : un runner qui a rejoint via un socket n'est jamais supprimé de lui-même. Supprimez-le dans **Connexions > Runners**, et son identifiant `rte-dc2-rte` dans **Connexions > Identifiants**. Retirez d'abord la ligne `runner:` des formulaires qui le nommaient : d'ici là, leurs jobs attendent le runner, jusqu'à `RTE_QUEUE_MINUTES`, et échouent.
+Le socket se ferme, et le runner affiche immédiatement **Non connecté** : plus aucun nœud du contrôleur ne détient son socket (`runner_leases`). Un hôte qui disparaît sans le fermer affiche **Non connecté** en environ une minute, une fois que le nœud du contrôleur n'entend plus rien sur le socket. Le runner reste : un runner qui a rejoint via un socket n'est jamais supprimé de lui-même. Supprimez-le dans **Connexions > Runners**, et son identifiant `rte-dc2-rte` dans **Accès > Identifiants**. Retirez d'abord la ligne `runner:` des formulaires qui le nommaient : d'ici là, leurs jobs attendent le runner, jusqu'à `RTE_QUEUE_MINUTES`, et échouent.
 
 ---
 

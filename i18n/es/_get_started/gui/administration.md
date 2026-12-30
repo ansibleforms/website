@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 ---
 
 # Administración
@@ -32,8 +32,8 @@ El menú Configuración: el sistema, su apariencia, el acceso y las conexiones, 
 | Opción de rol | Abre |
 |---|---|
 | `showAppearanceSettings` | Las páginas de **Apariencia** |
-| `showAccessSettings` | Las páginas de **Acceso**, salvo **LDAP** y **SSO**, desde la 7.13.0; solo se puede cambiar lo que no tiene más permisos que el propio usuario |
-| `showConnectionsSettings` | Las páginas de **Conexiones**, salvo **Syslog** y **Trazas**, y **SSH**, **Asistente de chat** y **MCP** (en **Sistema** desde la 7.14.0); los repositorios, los almacenes de secretos y las credenciales protegidas solo los puede cambiar un administrador |
+| `showAccessSettings` | Las páginas de **Acceso**, salvo **LDAP**, **SSO** y **Credenciales**, desde la 7.13.0; solo se puede cambiar lo que no tiene más permisos que el propio usuario |
+| `showConnectionsSettings` | Las páginas de **Conexiones**, salvo **Syslog** y **Trazas**, y **Credenciales** (en **Acceso** desde la 7.15.0), **SSH**, **Asistente de chat** y **MCP** (en **Sistema** desde la 7.14.0); los repositorios, los almacenes de secretos y las credenciales protegidas solo los puede cambiar un administrador |
 
 Consulta [Roles](../repositories/role-options.html) para ver las opciones de rol.
 
@@ -114,8 +114,11 @@ Quién puede iniciar sesión y qué puede hacer una vez dentro.
 | **Delegaciones** | Quién aprueba por quién durante su ausencia, desde la 7.12.0. Consulta [Gestionar delegaciones](../profile/approvals/managing.html). |
 | **LDAP** | Inicio de sesión con un directorio LDAP o Active Directory. Consulta [LDAP](../authentication/ldap.html). |
 | **SSO** | Inicio de sesión único con proveedores de Entra ID u OpenID Connect. Consulta [Autenticación](../authentication/). |
+| **Credenciales** | Las cuentas y los secretos que usan los formularios, los playbooks y las conexiones. En **Conexiones** hasta la 7.14. Consulta [Credenciales](../credentials.html). |
 
 ![Acceso > LDAP, el directorio principal](../assets/screenshots/ldap.jpg)
+
+![Acceso > Credenciales, la pestaña Acceso de una credencial](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 |---|---|
 | **Repositorios** | Los repositorios git de los que vienen los formularios y los playbooks. Consulta [Repositorios git](../repositories/). |
 | **Registros** | Los registros de contenedores a los que se envían los entornos de ejecución, desde la 7.9.0. Consulta [Registros](../registries.html). |
-| **Credenciales** | Las cuentas y los secretos que usan los formularios, los playbooks y las conexiones. Consulta [Credenciales](../credentials.html). |
 | **Almacenes de secretos** | HashiCorp Vault y CyberArk, de donde se pueden leer las credenciales. Consulta [Almacenes de secretos](../secret-stores/). |
 | **Bases de datos** | Las bases de datos que consultan los formularios, cada una con su credencial. Consulta [Bases de datos](../databases.html). |
 | **Runners** | Dónde se ejecutan los trabajos: runners de AnsibleForms para los playbooks, y AWX y similares para las plantillas. Consulta [runners](../runners.html). |
@@ -135,8 +137,6 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 | **Notificaciones** | Servidores SMTP, Slack, Microsoft Teams, Telegram y webhooks. Consulta [Canales de notificación](../notification-channels.html). |
 | **Syslog** | Servidores syslog que reciben el registro del servidor, el registro de auditoría o ambos. Consulta [Syslog](../production/logs.html#syslog). |
 | **Trazas** | Los colectores a los que se envía la traza de OpenTelemetry de cada job, desde la 7.13.0. Consulta [Trazas](../production/tracing.html). |
-
-![Conexiones > Credenciales, la pestaña Acceso de una credencial](../assets/screenshots/credentials.jpg)
 
 ---
 

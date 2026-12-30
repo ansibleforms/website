@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Poświadczenia
@@ -35,7 +35,7 @@ Dla administratorów: dodaj użytkowników, hasła i tokeny, którymi łączy si
 
 ## Jak to działa
 
-**Poświadczenie** to nazwane dane logowania, dodawane w **Połączenia > Poświadczenia**. Formularze i inne obiekty administracyjne odwołują się do niego po nazwie, więc samo hasło nigdy nie pojawia się w formularzu. Od wersji 7.11.0 wyrażenie regularne, które wskazuje je w formularzu, musi pasować do całej jego nazwy. Użytkownik i hasło są albo przechowywane w bazie danych AnsibleForms, zaszyfrowane kluczem `ENCRYPTION_SECRET`, albo odczytywane z [magazynu sekretów](secret-stores/) przy każdym użyciu poświadczenia.
+**Poświadczenie** to nazwane dane logowania, dodawane w **Dostęp > Poświadczenia**. Formularze i inne obiekty administracyjne odwołują się do niego po nazwie, więc samo hasło nigdy nie pojawia się w formularzu. Od wersji 7.11.0 wyrażenie regularne, które wskazuje je w formularzu, musi pasować do całej jego nazwy. Użytkownik i hasło są albo przechowywane w bazie danych AnsibleForms, zaszyfrowane kluczem `ENCRYPTION_SECRET`, albo odczytywane z [magazynu sekretów](secret-stores/) przy każdym użyciu poświadczenia.
 
 Od wersji 7.5.0 formularze odpytują [bazę danych](databases.html) z **Połączenia > Bazy danych**, która wskazuje poświadczenie typu **Baza danych**, którym się łączy; formularz, który wskazuje samo poświadczenie w `dbConfig`, nadal działa jak dotąd.
 

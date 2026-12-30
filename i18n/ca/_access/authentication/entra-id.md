@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Inici de sessió"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Afegeix el proveïdor a **Accés > SSO**: un assistent en demana els camps en qu
 |---|---|---|
 | Detalls | Nom, Descripció | Un nom únic per al proveïdor i una descripció opcional |
 | Tipus | Proveïdor | **Microsoft Entra ID**; es fixa quan es crea i no canvia |
-| Credencials | Credencial | Una credencial **Microsoft Entra ID** de [Connexions > Credencials](../credentials.html), vegeu més avall |
+| Credencials | Credencial | Una credencial **Microsoft Entra ID** d'[Accés > Credencials](../credentials.html), vegeu més avall |
 | Grups | Filtre de grups | Expressió regular; només es conserven els grups el nom de visualització dels quals coincideix. Buit conserva tots els grups |
 
 La credencial conté el registre de l'aplicació, així que només un admin la pot afegir o canviar:

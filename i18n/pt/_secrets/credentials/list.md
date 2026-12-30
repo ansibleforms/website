@@ -3,7 +3,7 @@ layout: default
 title: "A página de credenciais"
 parent: "Credenciais"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # A página de credenciais
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 A lista de credenciais, e a caixa de diálogo que adiciona uma
 {: .fs-6 .fw-300 }
 
-A página em **Ligações > Credenciais** lista todas as credenciais com o seu **Ativado**, **Nome**, **Tipo**, **Descrição** e **Usado por**, o número de registos, formulários e workflows que a nomeiam (consulte [Credenciais em uso](../credentials.html#credentials-in-use)).
+A página em **Acesso > Credenciais** lista todas as credenciais com o seu **Ativado**, **Nome**, **Tipo**, **Descrição** e **Usado por**, o número de registos, formulários e workflows que a nomeiam (consulte [Credenciais em uso](../credentials.html#credentials-in-use)).
 
 **Adicionar credencial** abre uma caixa de diálogo em passos:
 

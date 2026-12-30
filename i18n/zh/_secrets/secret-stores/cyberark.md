@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "密钥库"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ CCP 是 CyberArk Application Access Manager 的 REST 接口。
 
 | 字段 | 含义 |
 |---|---|
-| 凭据 | [连接 > 凭据](../credentials.html) 中的一个 **CyberArk** 凭据：CCP 的基础 URL，例如 `https://ccp.example.com`（会自动加上 `/AIMWebService/api/Accounts`）、其 TLS 设置、其 AppID（在 CyberArk 中为 AnsibleForms 定义的应用），以及 PEM 格式的客户端证书和密钥（仅当 AppID 要求时）。 |
+| 凭据 | [访问 > 凭据](../credentials.html) 中的一个 **CyberArk** 凭据：CCP 的基础 URL，例如 `https://ccp.example.com`（会自动加上 `/AIMWebService/api/Accounts`）、其 TLS 设置、其 AppID（在 CyberArk 中为 AnsibleForms 定义的应用），以及 PEM 格式的客户端证书和密钥（仅当 AppID 要求时）。 |
 
 ---
 

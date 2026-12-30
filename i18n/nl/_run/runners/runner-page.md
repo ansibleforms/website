@@ -3,7 +3,7 @@ layout: default
 title: "Runnerinstellingen"
 parent: "Een runner verbinden"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # De instellingen van een runner
@@ -25,7 +25,7 @@ De pagina van een runner toont zijn velden in tabbladen, plus wat erop draait:
 |---|---|
 | Details | De naam, de beschrijving, het **Type** en de **Versie**, daarna de schakelaars **Standaard** en **Ingeschakeld**. Voor een AnsibleForms-runner ook zijn **Modus**, de `RTE_MODE` waarmee hij draait (zie [Modi](../rte/modes.html)), en in een socketmodus zijn **Verbinding** |
 | Instellingen | Alleen van een AnsibleForms-runner: zijn **Standaardimage**, zijn **Image** en zijn instellingen (zie [Het tabblad Instellingen](#the-settings-tab)) |
-| Referenties | De **Referentie** waarmee hij zich aanmeldt, een referentie uit Verbindingen > Referenties van het type van de runner, die het token of de aanmelding en het adres van de server bevat. Die van een AnsibleForms-runner bevat zijn `RTE_TOKEN`, en zijn adres tenzij hij uitgaand is. **Project** voor Semaphore, Rundeck en Jenkins |
+| Referenties | De **Referentie** waarmee hij zich aanmeldt, een referentie uit Toegang > Referenties van het type van de runner, die het token of de aanmelding en het adres van de server bevat. Die van een AnsibleForms-runner bevat zijn `RTE_TOKEN`, en zijn adres tenzij hij uitgaand is. **Project** voor Semaphore, Rundeck en Jenkins |
 | Formulieren | De formulieren die erop draaien, en hoe: **Noemt hem** of **Als standaardrunner**. Een rij opent het formulier |
 | Jobs | De laatste 100 jobs die erop draaiden, met hun status, start, einde en duur. Een rij opent de job |
 

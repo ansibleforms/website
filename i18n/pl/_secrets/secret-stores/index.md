@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Magazyny sekretów
@@ -50,7 +50,7 @@ Od wersji 7.3.0 tylko admin może dodać, zmienić lub usunąć magazyn, bo jego
 |---|---|
 | Nazwa | Jak poświadczenia odwołują się do magazynu. |
 | Typ | Menedżer sekretów. Nie można go zmienić po utworzeniu magazynu. |
-| Poświadczenie | Jak i gdzie loguje się magazyn: poświadczenie z [Połączenia > Poświadczenia](../credentials.html), w kroku **Poświadczenia**, typu **HashiCorp Vault** (jego token i adres) lub **CyberArk**. Zawiera bazowy URL, np. `https://vault.example.com:8200`, i ustawienia TLS: pominięcie weryfikacji certyfikatu albo pakiet CA w PEM dla prywatnego CA. Samo nie może odczytywać z magazynu sekretów. |
+| Poświadczenie | Jak i gdzie loguje się magazyn: poświadczenie z [Dostęp > Poświadczenia](../credentials.html), w kroku **Poświadczenia**, typu **HashiCorp Vault** (jego token i adres) lub **CyberArk**. Zawiera bazowy URL, np. `https://vault.example.com:8200`, i ustawienia TLS: pominięcie weryfikacji certyfikatu albo pakiet CA w PEM dla prywatnego CA. Samo nie może odczytywać z magazynu sekretów. |
 | Pamięć podręczna (sekundy) | Jak długo odczytany sekret jest ponownie używany. `0` odczytuje go przy każdym użyciu. Domyślnie 60. |
 | Dodatkowe opcje (JSON) | Opcje właściwe dla typu, jako obiekt JSON: zobacz [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) i [CyberArk](cyberark.html#extra-options). |
 | Włączone | Od 7.9.0, domyślnie włączone: po wyłączeniu magazyn o nic nie jest pytany, zobacz [Wyłączanie magazynu](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Wyłącz go przez **Wyłącz** w menu jego wiersza, od razu, albo przełączniki
 
 ### W poświadczeniu
 
-W **Połączenia > Poświadczenia**, w kroku **Magazyn** poświadczenia, wybierz **Magazyn sekretów** i **Wskaż klucz**, potem wybierz **Magazyn sekretów** i wypełnij **Odwołanie**. Użytkownik i hasło są wtedy odczytywane z magazynu, a nie wpisywane.
+W **Dostęp > Poświadczenia**, w kroku **Magazyn** poświadczenia, wybierz **Magazyn sekretów** i **Wskaż klucz**, potem wybierz **Magazyn sekretów** i wypełnij **Odwołanie**. Użytkownik i hasło są wtedy odczytywane z magazynu, a nie wpisywane.
 
 ### Bezpośrednio, bez wiersza poświadczenia
 

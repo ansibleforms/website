@@ -3,7 +3,7 @@ layout: default
 title: "例"
 parent: "構成シード"
 nav_order: 1
-translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
+translated_from: f2c1e6b975405e8b44de2f28a1a07485f1c61c5d
 ---
 
 # 例
@@ -404,8 +404,8 @@ ssh:
 | ジョブ | `use_for_schedules` |
 | システム | `use_for_general` |
 | 外観 | `use_for_defaults` 、 `use_for_logo` 、 `use_for_icon` 、 `use_for_name` 、 `use_for_links` 、 `use_for_labels` 、 `use_for_announcements` |
-| アクセス | `use_for_disclaimer` 、 `use_for_users` 、 `use_for_groups` 、 `use_for_roles` 、 `use_for_delegations` （7.12.0 から）、 `use_for_ldap` 、 `use_for_sso` |
-| 接続 | `use_for_repositories` 、 `use_for_credentials` 、 `use_for_secret_stores` 、 `use_for_registries` （7.9.0 から）、 `use_for_databases` 、 `use_for_runners` 、 `use_for_ssh` 、 `use_for_notifications` 、 `use_for_chat_assistant` 、 `use_for_mcp` 、 `use_for_syslog` 、 `use_for_tracing`（7.13.0 から） |
+| アクセス | `use_for_disclaimer` 、 `use_for_users` 、 `use_for_groups` 、 `use_for_roles` 、 `use_for_delegations` （7.12.0 から）、 `use_for_ldap` 、 `use_for_sso` 、 `use_for_credentials` |
+| 接続 | `use_for_repositories` 、 `use_for_secret_stores` 、 `use_for_registries` （7.9.0 から）、 `use_for_databases` 、 `use_for_runners` 、 `use_for_ssh` 、 `use_for_notifications` 、 `use_for_chat_assistant` 、 `use_for_mcp` 、 `use_for_syslog` 、 `use_for_tracing`（7.13.0 から） |
 
 フォーム、プレイブック、ワークフロー、インベントリ、実行環境は複数のリポジトリが保持できます。それ以外の種類はそれぞれ最大一つのリポジトリが保持します。それらのフラグの同じものを二つのリポジトリに設定したシードは拒否されます。各種類が git に何を保持するかは [Git リポジトリ](../repositories/) で説明しています。
 

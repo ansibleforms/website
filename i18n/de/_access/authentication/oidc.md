@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Anmeldung"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Fügen Sie den Anbieter unter **Zugriff > SSO** hinzu: Ein Assistent fragt seine
 |---|---|---|
 | Details | Name, Beschreibung | Ein eindeutiger Name für den Anbieter und eine optionale Beschreibung |
 | Typ | Anbieter | **Open ID**; beim Anlegen festgelegt, bleibt er so |
-| Anmeldedaten | Anmeldedaten-Eintrag | Ein **Open ID**-Eintrag aus [Verbindungen > Anmeldedaten](../credentials.html), siehe unten |
+| Anmeldedaten | Anmeldedaten-Eintrag | Ein **Open ID**-Eintrag aus [Zugriff > Anmeldedaten](../credentials.html), siehe unten |
 | Gruppen | Gruppenfilter | Regulärer Ausdruck; nur die passenden Werte des Claims `groups` bleiben erhalten. Leer behält jede Gruppe |
 
 Die Anmeldedaten enthalten den Client, daher kann nur ein Admin sie hinzufügen oder ändern:

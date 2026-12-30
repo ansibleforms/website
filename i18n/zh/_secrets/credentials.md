@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # 凭据
@@ -35,7 +35,7 @@ translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 
 ## 工作原理
 
-**凭据** 是一个带名称的登录信息，在 **连接 > 凭据** 下添加。表单和其他管理对象按名称引用它，因此密码本身永远不会出现在表单中。从 7.11.0 起，表单中引用凭据的正则表达式必须匹配其完整名称。其用户和密码要么保存在 AnsibleForms 数据库中并用 `ENCRYPTION_SECRET` 加密，要么在每次使用凭据时从 [密钥库](secret-stores/) 读取。
+**凭据** 是一个带名称的登录信息，在 **访问 > 凭据** 下添加。表单和其他管理对象按名称引用它，因此密码本身永远不会出现在表单中。从 7.11.0 起，表单中引用凭据的正则表达式必须匹配其完整名称。其用户和密码要么保存在 AnsibleForms 数据库中并用 `ENCRYPTION_SECRET` 加密，要么在每次使用凭据时从 [密钥库](secret-stores/) 读取。
 
 从 7.5.0 起，表单查询 **连接 > 数据库** 中的 [数据库](databases.html)，该数据库引用它用于连接的、类型为 **数据库** 的凭据；在 `dbConfig` 中直接指定凭据的表单仍和以前一样有效。
 

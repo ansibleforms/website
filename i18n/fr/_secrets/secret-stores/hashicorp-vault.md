@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Coffres de secrets"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ En plus des [champs communs à tous les coffres](./#adding-a-store), un coffre H
 
 | Champ | Signification |
 |---|---|
-| Identifiant | Un identifiant **HashiCorp Vault** de [Connexions > Identifiants](../credentials.html) : l'adresse du Vault, ses paramètres TLS, et le jeton comme mot de passe, avec un accès en lecture aux chemins qu'utilisent vos identifiants. **Ajouter un identifiant** en crée un de ce type. AnsibleForms ne renouvelle pas le jeton. |
+| Identifiant | Un identifiant **HashiCorp Vault** d'[Accès > Identifiants](../credentials.html) : l'adresse du Vault, ses paramètres TLS, et le jeton comme mot de passe, avec un accès en lecture aux chemins qu'utilisent vos identifiants. **Ajouter un identifiant** en crée un de ce type. AnsibleForms ne renouvelle pas le jeton. |
 | Namespace | Le namespace Vault Enterprise, envoyé comme `X-Vault-Namespace`. Affiché une fois **Vault Enterprise** activé, à l'étape **Type**, ce qui ne peut plus être changé une fois le coffre créé. |
 | Version KV | `2` (par défaut) ou `1`. |
 | Montage par défaut | Utilisé pour une référence sans barre oblique, par ex. `myapp` devient `secret/data/myapp`. |

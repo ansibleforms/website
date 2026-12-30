@@ -3,7 +3,7 @@ layout: default
 title: "Outro centro de dados"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Um runner noutro centro de dados
@@ -57,7 +57,7 @@ Reúna o seguinte:
 | Um proxy | O `HTTPS_PROXY` que este centro de dados usa para chegar ao centro de dados 1, se houver |
 | O nome do runner | O seu nome em **Ligações > Runners**, que os formulários nomeiam com `runner:`, como `rte-dc2`: letras, dígitos e `_ . : @ -` |
 | Um token de adesão | Opcional: um [token de adesão](../runners/list.html#join-tokens) (`afj_...`) aprova o runner de imediato. Sem ele, um administrador aprova-o (passo 8) |
-| O acesso ssh | Uma credencial SSH em **Ligações > Credenciais** com a chave com que os playbooks iniciam sessão (passo 3) |
+| O acesso ssh | Uma credencial SSH em **Acesso > Credenciais** com a chave com que os playbooks iniciam sessão (passo 3) |
 | As imagens | De onde este host as obtém: `ghcr.io`, um registo seu, ou ficheiros trazidos (passo 4) |
 
 Use um controlador na 7.9.0 ou posterior: a partir dessa versão escolhe a imagem de cada tarefa (consulte [Uma imagem por tarefa](job-image.html)). Para criar um token de adesão para este runner, um administrador chama a API uma vez (consulte [Tokens de adesão](../runners/list.html#join-tokens)):
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-O socket fecha, e o runner mostra **Não ligado** de imediato: nenhum nó do controlador tem já o seu socket (`runner_leases`). Um host que desaparece sem o fechar mostra **Não ligado** em cerca de um minuto, quando o nó do controlador deixa de ouvir algo no socket. O runner fica: um runner que aderiu por um socket nunca é removido sozinho. Elimine-o em **Ligações > Runners**, e a sua credencial `rte-dc2-rte` em **Ligações > Credenciais**. Remova primeiro a linha `runner:` dos formulários que o nomeavam: até lá as suas tarefas esperam pelo runner, até `RTE_QUEUE_MINUTES`, e falham.
+O socket fecha, e o runner mostra **Não ligado** de imediato: nenhum nó do controlador tem já o seu socket (`runner_leases`). Um host que desaparece sem o fechar mostra **Não ligado** em cerca de um minuto, quando o nó do controlador deixa de ouvir algo no socket. O runner fica: um runner que aderiu por um socket nunca é removido sozinho. Elimine-o em **Ligações > Runners**, e a sua credencial `rte-dc2-rte` em **Acesso > Credenciais**. Remova primeiro a linha `runner:` dos formulários que o nomeavam: até lá as suas tarefas esperam pelo runner, até `RTE_QUEUE_MINUTES`, e falham.
 
 ---
 

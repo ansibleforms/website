@@ -3,7 +3,7 @@ layout: default
 title: "凭据页面"
 parent: "凭据"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # 凭据页面
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 凭据列表，以及添加凭据的对话框
 {: .fs-6 .fw-300 }
 
-**连接 > 凭据** 下的页面列出所有凭据，包括其 **已启用**、**名称**、**类型**、**描述** 和 **使用者**，即引用它的记录、表单和工作流的数量（参见 [正在使用的凭据](../credentials.html#credentials-in-use)）。
+**访问 > 凭据** 下的页面列出所有凭据，包括其 **已启用**、**名称**、**类型**、**描述** 和 **使用者**，即引用它的记录、表单和工作流的数量（参见 [正在使用的凭据](../credentials.html#credentials-in-use)）。
 
 **添加凭据** 会打开一个分步对话框：
 

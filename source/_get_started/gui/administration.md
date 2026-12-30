@@ -31,8 +31,8 @@ The Settings menu: the system, its appearance, access and connections, and the O
 | Role option | Opens |
 |---|---|
 | `showAppearanceSettings` | The **Appearance** pages |
-| `showAccessSettings` | The **Access** pages, except **LDAP** and **SSO**, from 7.13.0; only what has no more rights than the user's own can be changed |
-| `showConnectionsSettings` | The **Connections** pages, except **Syslog** and **Tracing**, and **SSH**, **Chat assistant** and **MCP** (under **System** from 7.14.0); repositories, secret stores and guarded credentials stay an admin's to change |
+| `showAccessSettings` | The **Access** pages, except **LDAP**, **SSO** and **Credentials**, from 7.13.0; only what has no more rights than the user's own can be changed |
+| `showConnectionsSettings` | The **Connections** pages, except **Syslog** and **Tracing**, and **Credentials** (under **Access** from 7.15.0), **SSH**, **Chat assistant** and **MCP** (under **System** from 7.14.0); repositories, secret stores and guarded credentials stay an admin's to change |
 
 See [Roles](../repositories/role-options.html) for the role options.
 
@@ -113,8 +113,11 @@ Who may sign in, and what they may do once in.
 | **Delegations** | Who approves for whom while they are away, from 7.12.0. See [Managing delegations](../profile/approvals/managing.html). |
 | **LDAP** | Sign-in with an LDAP directory or Active Directory. See [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on with Entra ID or OpenID Connect providers. See [Authentication](../authentication/). |
+| **Credentials** | The accounts and secrets that forms, playbooks and connections use. Under **Connections** up to 7.14. See [Credentials](../credentials.html). |
 
 ![Access > LDAP, the main directory](../assets/screenshots/ldap.jpg)
+
+![Access > Credentials, a credential's Login tab](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -126,7 +129,6 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 |---|---|
 | **Repositories** | The git repositories the forms and playbooks come from. See [Git repositories](../repositories/). |
 | **Registries** | The container registries the execution environments are pushed to, from 7.9.0. See [Registries](../registries.html). |
-| **Credentials** | The accounts and secrets that forms, playbooks and connections use. See [Credentials](../credentials.html). |
 | **Secret stores** | HashiCorp Vault and CyberArk, where credentials can be read from. See [Secret stores](../secret-stores/). |
 | **Databases** | The databases forms query, each with its credential. See [Databases](../databases.html). |
 | **Runners** | Where jobs run: AnsibleForms runners for playbooks, and AWX and the like for templates. See [runners](../runners.html). |
@@ -134,8 +136,6 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 | **Notifications** | SMTP servers, Slack, Microsoft Teams, Telegram and webhooks. See [Notification channels](../notification-channels.html). |
 | **Syslog** | Syslog servers that receive the server log, the audit log, or both. See [Syslog](../production/logs.html#syslog). |
 | **Tracing** | The collectors each job's OpenTelemetry trace is sent to, from 7.13.0. See [Tracing](../production/tracing.html). |
-
-![Connections > Credentials, a credential's Login tab](../assets/screenshots/credentials.jpg)
 
 ---
 

@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # Ajouter un runner
@@ -47,7 +47,7 @@ Depuis la 7.3.0, les runners en attente d'approbation ne figurent pas dans la li
 | Tester la connexion | Vérifie qu'il répond et accepte son identifiant, voir [Tester la connexion](runner-page.html#test-connection) |
 | Activer, Désactiver | L'active ou le désactive, selon son état |
 | Modifier les identifiants | Ouvre l'onglet Identifiants de sa page |
-| Supprimer | Le retire. Son identifiant reste, sous **Connexions > Identifiants** |
+| Supprimer | Le retire. Son identifiant reste, sous **Accès > Identifiants** |
 
 ---
 
@@ -141,7 +141,7 @@ Un jeton d'adhésion ne donne jamais un nouveau jeton à un runner approuvé. Qu
 | Est approuvé | Refusé avec `409` : *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. Le jeton d'adhésion n'est pas consommé |
 | Provient du [seed de configuration](../seed/) | Refusé : *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-Un runner réinstallé avec un nouveau jeton se connecte donc avec le jeton de son identifiant, ou un admin change ce jeton dans **Connexions > Identifiants**, ou supprime le runner pour qu'il rejoigne comme nouveau.
+Un runner réinstallé avec un nouveau jeton se connecte donc avec le jeton de son identifiant, ou un admin change ce jeton dans **Accès > Identifiants**, ou supprime le runner pour qu'il rejoigne comme nouveau.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Proveïdors"
 parent: "Assistent de xat"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Proveïdors
@@ -43,7 +43,7 @@ Per a servidors locals i proxies que no necessiten clau, n'hi ha prou amb un URL
 
 La clau ve d'una credencial, així que es desa i es renova com qualsevol altre secret:
 
-* Crea una credencial de tipus **api** a **Configuració > Connexions > Credencials** (consulta [Credencials](../credentials.html)), amb la clau com a contrasenya. També pot llegir la clau d'un [magatzem de secrets](../secret-stores/).
+* Crea una credencial de tipus **api** a **Configuració > Accés > Credencials** (consulta [Credencials](../credentials.html)), amb la clau com a contrasenya. També pot llegir la clau d'un [magatzem de secrets](../secret-stores/).
 * Tria-la al camp **Credencial**, a la pestanya **Credencials** de la configuració del xat. La clau es llegeix a cada missatge, així que una contrasenya canviada s'aplica al missatge següent.
 
 Una clau desada a la pàgina de configuració abans que existissin les credencials continua funcionant mentre no es triï cap credencial. El [config seed](../seed/) defineix la clau directament, com a `api_key`, o des de la 7.8.0 anomena una `credential`.

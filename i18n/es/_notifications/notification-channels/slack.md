@@ -5,7 +5,7 @@ parent: "Canales"
 nav_order: 3
 redirect_from:
   - /notification-channels/slack-and-teams.html
-translated_from: 8d2f2ee8ce1f454f4a39fa11bc06d3116e03c9e8
+translated_from: a0deb8ec763ead88c19a1bfc317092d2896fb4e1
 ---
 
 # Slack
@@ -117,7 +117,7 @@ Crea una app de Slack para cada instancia de AnsibleForms. Slack entrega cada cl
 
 ### Añadirlo en AnsibleForms
 
-Primero guarda cada token en una credencial de tipo **api** en **Conexiones > Credenciales**, con el token como contraseña: una para el token del bot y otra para el token de nivel de app. Luego añade el canal con el tipo **Slack** y la entrega **App de Slack**. Pide la credencial del **Token del bot** y la del **Token de la app**, y después el **ID del canal**.
+Primero guarda cada token en una credencial de tipo **api** en **Acceso > Credenciales**, con el token como contraseña: una para el token del bot y otra para el token de nivel de app. Luego añade el canal con el tipo **Slack** y la entrega **App de Slack**. Pide la credencial del **Token del bot** y la del **Token de la app**, y después el **ID del canal**.
 
 Una vez guardado, la página del canal muestra su **Conexión**: conectado, o por qué no. **Enviar prueba** comprueba los dos tokens y publica un mensaje de prueba, así que un bot al que no se invitó al canal se nota enseguida.
 

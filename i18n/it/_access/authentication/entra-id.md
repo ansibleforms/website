@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Accesso"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Aggiungi il provider in **Accesso > SSO**: una procedura guidata chiede i suoi c
 |---|---|---|
 | Dettagli | Nome, Descrizione | Un nome unico per il provider, e una descrizione facoltativa |
 | Tipo | Provider | **Microsoft Entra ID**; si imposta quando viene creato, e resta |
-| Credenziali | Credenziale | Una credenziale **Microsoft Entra ID** di [Connessioni > Credenziali](../credentials.html), vedi sotto |
+| Credenziali | Credenziale | Una credenziale **Microsoft Entra ID** di [Accesso > Credenziali](../credentials.html), vedi sotto |
 | Gruppi | Filtro gruppi | Espressione regolare; si tengono solo i gruppi il cui nome visualizzato corrisponde. Vuoto tiene tutti i gruppi |
 
 La credenziale contiene la registrazione dell'app, quindi solo un admin può aggiungerla o modificarla:

@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "Kanały"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Oba sposoby zaczynają się od rejestracji aplikacji w centrum administracyjnym 
 
 1. **App registrations > New registration**, single tenant. Zanotuj jej **Application (client) ID** i **Directory (tenant) ID**.
 2. **Certificates & secrets**: nowy client secret (skopiuj jego *Value*, nie ID) albo certyfikat, zobacz [Certyfikat zamiast sekretu](#a-certificate-instead-of-a-secret).
-3. W AnsibleForms, w **Połączenia > Poświadczenia**, poświadczenie typu **Microsoft Entra ID** z **Tenant ID** i **Client ID** oraz **Logowanie za pomocą** ustawionym na **Sekret** (wtedy wartość sekretu jako **Client secret**) lub **Certyfikat**.
+3. W AnsibleForms, w **Dostęp > Poświadczenia**, poświadczenie typu **Microsoft Entra ID** z **Tenant ID** i **Client ID** oraz **Logowanie za pomocą** ustawionym na **Sekret** (wtedy wartość sekretu jako **Client secret**) lub **Certyfikat**.
 4. W kanale pocztowym wybierz to poświadczenie i **Wysyłaj przez**.
 
 Token jest przechowywany do pięciu minut przed wygaśnięciem; zmieniony sekret lub certyfikat dostaje nowy. Chmura krajowa ustawia [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) dla tokenu i [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) dla Graph.

@@ -3,7 +3,7 @@ layout: default
 title: "Anbieter"
 parent: "Chat-Assistent"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Anbieter
@@ -43,7 +43,7 @@ Für lokale Server und Proxys, die keinen Schlüssel brauchen, genügt eine Basi
 
 Der Schlüssel kommt aus Anmeldedaten, daher wird er wie jedes andere Secret gespeichert und rotiert:
 
-* Legen Sie Anmeldedaten vom Typ **api** unter **Einstellungen > Verbindungen > Anmeldedaten** an (siehe [Anmeldedaten](../credentials.html)), mit dem Schlüssel als Passwort. Sie können den Schlüssel auch aus einem [Secret Store](../secret-stores/) lesen.
+* Legen Sie Anmeldedaten vom Typ **api** unter **Einstellungen > Zugriff > Anmeldedaten** an (siehe [Anmeldedaten](../credentials.html)), mit dem Schlüssel als Passwort. Sie können den Schlüssel auch aus einem [Secret Store](../secret-stores/) lesen.
 * Wählen Sie sie im Feld **Anmeldedaten**, im Tab **Anmeldedaten** der Chat-Einstellungen. Der Schlüssel wird für jede Nachricht gelesen, daher gilt ein geändertes Passwort ab der nächsten Nachricht.
 
 Ein Schlüssel, der auf der Einstellungsseite gespeichert wurde, bevor es Anmeldedaten gab, funktioniert weiter, solange keine Anmeldedaten gewählt sind. Der [Config-Seed](../seed/) setzt den Schlüssel selbst, als `api_key`, oder nennt ab 7.8.0 Anmeldedaten mit `credential`.

@@ -54,7 +54,7 @@ Add the provider under **Access > SSO**: a wizard asks its fields in four steps,
 |---|---|---|
 | Details | Name, Description | A unique name for the provider, and an optional description |
 | Type | Provider | **Microsoft Entra ID**; set when it is made, it stays |
-| Credentials | Credential | A **Microsoft Entra ID** credential of [Connections > Credentials](../credentials.html), see below |
+| Credentials | Credential | A **Microsoft Entra ID** credential of [Access > Credentials](../credentials.html), see below |
 | Groups | Group filter | Regular expression; only the groups whose display name matches are kept. Empty keeps every group |
 
 The credential holds the app registration, so only an admin can add or change it:

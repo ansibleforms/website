@@ -3,7 +3,7 @@ layout: default
 title: "Paramètres d'un runner"
 parent: "Connecter un runner"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Paramètres d'un runner
@@ -25,7 +25,7 @@ La page d'un runner affiche ses champs dans des onglets, plus ce qui s'exécute 
 |---|---|
 | Détails | Le nom, la description, le **Type** et la **Version**, puis les interrupteurs **Par défaut** et **Activé**. Pour un runner AnsibleForms aussi son **Mode**, le `RTE_MODE` avec lequel il tourne (voir [Modes](../rte/modes.html)), et en mode socket sa **Connexion** |
 | Paramètres | Pour un runner AnsibleForms seulement : son **Image par défaut**, son **Image** et ses paramètres (voir [L'onglet Paramètres](#the-settings-tab)) |
-| Identifiants | L'**Identifiant** avec lequel il se connecte, un identifiant de Connexions > Identifiants du type du runner, qui contient son jeton ou son accès et l'adresse de son serveur. Celui d'un runner AnsibleForms contient son `RTE_TOKEN`, et son adresse sauf s'il est sortant. **Projet** pour Semaphore, Rundeck et Jenkins |
+| Identifiants | L'**Identifiant** avec lequel il se connecte, un identifiant d'Accès > Identifiants du type du runner, qui contient son jeton ou son accès et l'adresse de son serveur. Celui d'un runner AnsibleForms contient son `RTE_TOKEN`, et son adresse sauf s'il est sortant. **Projet** pour Semaphore, Rundeck et Jenkins |
 | Formulaires | Les formulaires qui s'exécutent sur lui, et comment : **Le nomme** ou **Comme runner par défaut**. Une ligne ouvre le formulaire |
 | Jobs | Les 100 derniers jobs exécutés sur lui, avec leur statut, leur début, leur fin et leur durée. Une ligne ouvre le job |
 

@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # Dodawanie runnera
@@ -47,7 +47,7 @@ Od wersji 7.3.0 runnery czekające na zatwierdzenie nie są na liście, tylko w 
 | Testuj połączenie | Sprawdza, czy odpowiada i akceptuje swoje poświadczenie, zobacz [Testuj połączenie](runner-page.html#test-connection) |
 | Włącz, Wyłącz | Włącza go lub wyłącza, zależnie od stanu |
 | Zmień poświadczenia | Otwiera kartę Poświadczenia na jego stronie |
-| Usuń | Usuwa go. Jego poświadczenie zostaje, w **Połączenia > Poświadczenia** |
+| Usuń | Usuwa go. Jego poświadczenie zostaje, w **Dostęp > Poświadczenia** |
 
 ---
 
@@ -141,7 +141,7 @@ Token dołączenia nigdy nie daje zatwierdzonemu runnerowi nowego tokenu. Gdy ru
 | Jest zatwierdzony | Odrzucenie z `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. Token dołączenia nie zostaje zużyty |
 | Pochodzi z [config seed](../seed/) | Odrzucenie: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-Runner zainstalowany ponownie z nowym tokenem loguje się więc tokenem ze swojego poświadczenia albo admin zmienia ten token w **Połączenia > Poświadczenia**, albo usuwa runner, żeby dołączył jako nowy.
+Runner zainstalowany ponownie z nowym tokenem loguje się więc tokenem ze swojego poświadczenia albo admin zmienia ten token w **Dostęp > Poświadczenia**, albo usuwa runner, żeby dołączył jako nowy.
 
 ---
 

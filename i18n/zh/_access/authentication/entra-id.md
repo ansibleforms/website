@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "登录"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ AnsibleForms 从 Graph 读取组，不使用令牌中的 groups 声明，因此�
 |---|---|---|
 | 详情 | 名称、描述 | 提供商的唯一名称，以及可选的描述 |
 | 类型 | 提供商 | **Microsoft Entra ID**；创建时设定，之后不可更改 |
-| 凭据 | 凭据 | [连接 > 凭据](../credentials.html) 中的一个 **Microsoft Entra ID** 凭据，见下文 |
+| 凭据 | 凭据 | [访问 > 凭据](../credentials.html) 中的一个 **Microsoft Entra ID** 凭据，见下文 |
 | 组 | 组筛选 | 正则表达式；只保留显示名称与之匹配的组。留空则保留所有组 |
 
 凭据中保存应用注册的信息，因此只有管理员才能添加或修改它：

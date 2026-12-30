@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Coffres de secrets"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ En plus des [champs communs à tous les coffres](./#adding-a-store), un coffre C
 
 | Champ | Signification |
 |---|---|
-| Identifiant | Un identifiant **CyberArk** de [Connexions > Identifiants](../credentials.html) : l'URL de base du CCP, par ex. `https://ccp.example.com` (`/AIMWebService/api/Accounts` est ajouté), ses paramètres TLS, son AppID (l'application définie pour AnsibleForms dans CyberArk), et un certificat client et une clé en PEM, uniquement quand l'AppID en exige un. |
+| Identifiant | Un identifiant **CyberArk** d'[Accès > Identifiants](../credentials.html) : l'URL de base du CCP, par ex. `https://ccp.example.com` (`/AIMWebService/api/Accounts` est ajouté), ses paramètres TLS, son AppID (l'application définie pour AnsibleForms dans CyberArk), et un certificat client et une clé en PEM, uniquement quand l'AppID en exige un. |
 
 ---
 

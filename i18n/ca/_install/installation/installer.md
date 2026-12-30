@@ -3,7 +3,7 @@ layout: default
 title: "Instal·lador"
 parent: "Instal·lació"
 nav_order: 1
-translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
+translated_from: 240431c52e197401f82b818e5e26b93dda0950b4
 ---
 
 # L'instal·lador
@@ -465,7 +465,7 @@ Quan l'instal·lador no pot llegir cap token del contenidor antic, tries com s'a
 
 | Opció | Què passa després |
 |---|---|
-| Escriure el testimoni del runner | La contrasenya de la credencial del runner a **Connexions > Credencials**. El runner conserva el nom i les tasques |
+| Escriure el testimoni del runner | La contrasenya de la credencial del runner a **Accés > Credencials**. El runner conserva el nom i les tasques |
 | Unir-se com a runner nou amb un testimoni d'unió | Un [token d'unió](../runners/list.html#join-tokens) afegeix un runner nou amb un altre nom. Retira el runner antic a mà |
 
 Quan el runner nou no es connecta, l'instal·lador ofereix tornar a posar els fitxers antics i tornar a iniciar el contenidor antic; si AnsibleForms ja havia passat el runner al mode nou, torna a posar-ne el `rte_mode` a `database` a través de l'API (`PUT /api/v2/runner/<id>`), ja que la seva pàgina mostra el mode però no el pot canviar. Un cop el runner nou està connectat, ja no hi ha marxa enrere: els fitxers antics es queden a `installer-backups`.

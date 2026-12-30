@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 ---
 
 # Administração
@@ -32,8 +32,8 @@ O menu Definições: o sistema, a sua aparência, o acesso e as ligações, e as
 | Opção de função | Abre |
 |---|---|
 | `showAppearanceSettings` | As páginas de **Aparência** |
-| `showAccessSettings` | As páginas de **Acesso**, exceto **LDAP** e **SSO**, a partir da 7.13.0; só pode ser alterado o que não tem mais direitos do que o próprio utilizador |
-| `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog** e **Rastreio**, e **SSH**, **Assistente de chat** e **MCP** (em **Sistema** a partir da 7.14.0); os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
+| `showAccessSettings` | As páginas de **Acesso**, exceto **LDAP**, **SSO** e **Credenciais**, a partir da 7.13.0; só pode ser alterado o que não tem mais direitos do que o próprio utilizador |
+| `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog** e **Rastreio**, e **Credenciais** (em **Acesso** a partir da 7.15.0), **SSH**, **Assistente de chat** e **MCP** (em **Sistema** a partir da 7.14.0); os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
 
 Consulte [Funções](../repositories/role-options.html) para as opções de função.
 
@@ -114,8 +114,11 @@ Quem pode iniciar sessão, e o que pode fazer depois de entrar.
 | **Delegações** | Quem aprova por quem durante uma ausência, a partir da 7.12.0. Consulte [Gerir delegações](../profile/approvals/managing.html). |
 | **LDAP** | Início de sessão com um diretório LDAP ou Active Directory. Consulte [LDAP](../authentication/ldap.html). |
 | **SSO** | Início de sessão único com fornecedores Entra ID ou OpenID Connect. Consulte [Autenticação](../authentication/). |
+| **Credenciais** | As contas e os segredos que os formulários, os playbooks e as ligações usam. Em **Ligações** até à 7.14. Consulte [Credenciais](../credentials.html). |
 
 ![Acesso > LDAP, o diretório principal](../assets/screenshots/ldap.jpg)
+
+![Acesso > Credenciais, o separador Acesso de uma credencial](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ Os sistemas a que o AnsibleForms chega, e com o que inicia sessão neles.
 |---|---|
 | **Repositórios** | Os repositórios git de onde vêm os formulários e os playbooks. Consulte [Repositórios git](../repositories/). |
 | **Registos** | Os registos de contentores para onde são enviados os ambientes de execução, a partir da 7.9.0. Consulte [Registos](../registries.html). |
-| **Credenciais** | As contas e os segredos que os formulários, os playbooks e as ligações usam. Consulte [Credenciais](../credentials.html). |
 | **Cofres de segredos** | HashiCorp Vault e CyberArk, de onde as credenciais podem ser lidas. Consulte [Cofres de segredos](../secret-stores/). |
 | **Bases de dados** | As bases de dados que os formulários consultam, cada uma com a sua credencial. Consulte [Bases de dados](../databases.html). |
 | **Runners** | Onde as tarefas são executadas: runners AnsibleForms para playbooks, e AWX e afins para templates. Consulte [runners](../runners.html). |
@@ -135,8 +137,6 @@ Os sistemas a que o AnsibleForms chega, e com o que inicia sessão neles.
 | **Notificações** | Servidores SMTP, Slack, Microsoft Teams, Telegram e webhooks. Consulte [Canais de notificação](../notification-channels.html). |
 | **Syslog** | Servidores syslog que recebem o registo do servidor, o registo de auditoria, ou ambos. Consulte [Syslog](../production/logs.html#syslog). |
 | **Rastreio** | Os coletores para onde é enviado o rastreio OpenTelemetry de cada job, a partir da 7.13.0. Consulte [Rastreio](../production/tracing.html). |
-
-![Ligações > Credenciais, o separador Acesso de uma credencial](../assets/screenshots/credentials.jpg)
 
 ---
 

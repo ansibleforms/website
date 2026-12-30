@@ -3,7 +3,7 @@ layout: default
 title: "Webhook"
 parent: "Kanały"
 nav_order: 6
-translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
+translated_from: d38d9082a800f60f83acc8d8d462d7e9c305811c
 ---
 
 # Webhook
@@ -27,7 +27,7 @@ Kanał webhook wysyła żądanie JSON pod dowolny adres internetowy: do systemu 
 
 W **Połączenia > Powiadomienia** wybierz **Dodaj kanał powiadomień**, nadaj mu nazwę, na przykład `servicedesk`, i wybierz typ **Webhook**. Następują trzy kroki:
 
-- **Poświadczenia**: **Token bearer**, poświadczenie **api** z [Połączenia > Poświadczenia](../credentials.html), którego hasło jest wysyłane jako `Authorization: Bearer <password>`. Zostaw puste, gdy endpoint nie potrzebuje tokenu.
+- **Poświadczenia**: **Token bearer**, poświadczenie **api** z [Dostęp > Poświadczenia](../credentials.html), którego hasło jest wysyłane jako `Authorization: Bearer <password>`. Zostaw puste, gdy endpoint nie potrzebuje tokenu.
 - **Endpoint**: **Url**, na który idzie żądanie, **Metoda**, domyślnie `POST`, lub `PUT`, oraz **Sprawdzaj certyfikat TLS**, domyślnie włączone. Wyłącz sprawdzanie tylko dla endpointu z certyfikatem samopodpisanym.
 - **Treść**: dodatkowe **Nagłówki** jako obiekt JSON, na przykład `{ "X-Source": "ansibleforms" }`, oraz **Treść**, szablon JSON ciała żądania. Zostaw treść pustą, aby wysłać domyślną, pokazaną niżej.
 

@@ -40,7 +40,7 @@ From 7.5.0 a **database** is a connection of its own, added under **Connections 
 |---|---|
 | Name | The name a field's `dbConfig` gives to query it, such as `cmdb` |
 | Description | What it is for |
-| Credential | The credential of [Connections > Credentials](credentials.html), of type **Database**, it connects with |
+| Credential | The credential of [Access > Credentials](credentials.html), of type **Database**, it connects with |
 
 The credential keeps everything about the connection, as before: the database type (MySQL, MSSQL, PostgreSQL, Oracle or MongoDB), the host and port, the database name, TLS, and the user and password, kept encrypted or read from a [secret store](secret-stores/). A database holds no address and no secret of its own, so a database and a runner pick their credential the same way.
 

@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # Een runner toevoegen
@@ -47,7 +47,7 @@ Vanaf 7.3.0 staan de runners die op goedkeuring wachten niet in de lijst maar in
 | Verbinding testen | Controleert of hij antwoordt en zijn referentie accepteert, zie [Verbinding testen](runner-page.html#test-connection) |
 | Inschakelen, Uitschakelen | Schakelt hem in of uit, wat hij nog niet is |
 | Referenties wijzigen | Opent het tabblad Referenties van de pagina |
-| Verwijderen | Verwijdert hem. Zijn referentie blijft, onder **Verbindingen > Referenties** |
+| Verwijderen | Verwijdert hem. Zijn referentie blijft, onder **Toegang > Referenties** |
 
 ---
 
@@ -141,7 +141,7 @@ Een jointoken geeft een goedgekeurde runner nooit een nieuw token. Als er al een
 | Is goedgekeurd | Geweigerd met `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. Het jointoken wordt niet verbruikt |
 | Komt uit de [config seed](../seed/) | Geweigerd: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-Een runner die opnieuw met een nieuw token is geïnstalleerd, meldt zich daarom aan met het token uit zijn referentie, of een admin wijzigt dat token onder **Verbindingen > Referenties**, of verwijdert de runner zodat hij als nieuwe runner aansluit.
+Een runner die opnieuw met een nieuw token is geïnstalleerd, meldt zich daarom aan met het token uit zijn referentie, of een admin wijzigt dat token onder **Toegang > Referenties**, of verwijdert de runner zodat hij als nieuwe runner aansluit.
 
 ---
 

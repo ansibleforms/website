@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Almacenes de secretos"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ Además de los [campos que tiene todo almacén](./#adding-a-store), un almacén 
 
 | Campo | Significado |
 |---|---|
-| Credencial | Una credencial **HashiCorp Vault** de [Conexiones > Credenciales](../credentials.html): la dirección del Vault, sus ajustes TLS, y el token como contraseña, con acceso de lectura a las rutas que usan tus credenciales. **Añadir credencial** crea una de ese tipo. AnsibleForms no renueva el token. |
+| Credencial | Una credencial **HashiCorp Vault** de [Acceso > Credenciales](../credentials.html): la dirección del Vault, sus ajustes TLS, y el token como contraseña, con acceso de lectura a las rutas que usan tus credenciales. **Añadir credencial** crea una de ese tipo. AnsibleForms no renueva el token. |
 | Namespace | El namespace de Vault Enterprise, enviado como `X-Vault-Namespace`. Se muestra al activar **Vault Enterprise**, en el paso **Tipo**, que no se puede cambiar una vez creado el almacén. |
 | Versión KV | `2` (predeterminado) o `1`. |
 | Montaje predeterminado | Se usa para una referencia sin barra, p. ej. `myapp` se convierte en `secret/data/myapp`. |

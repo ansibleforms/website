@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Magatzems de secrets"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ A més dels [camps que té tot magatzem](./#adding-a-store), un magatzem HashiCo
 
 | Camp | Significat |
 |---|---|
-| Credencial | Una credencial **HashiCorp Vault** de [Connexions > Credencials](../credentials.html): l'adreça del Vault, els seus ajustos de TLS, i el token com a contrasenya, amb accés de lectura als camins que fan servir les teves credencials. **Afegeix una credencial** en crea una d'aquest tipus. AnsibleForms no renova el token. |
+| Credencial | Una credencial **HashiCorp Vault** d'[Accés > Credencials](../credentials.html): l'adreça del Vault, els seus ajustos de TLS, i el token com a contrasenya, amb accés de lectura als camins que fan servir les teves credencials. **Afegeix una credencial** en crea una d'aquest tipus. AnsibleForms no renova el token. |
 | Espai de noms | L'espai de noms de Vault Enterprise, enviat com a `X-Vault-Namespace`. Es mostra un cop activat **Vault Enterprise**, al pas **Tipus**, que no es pot canviar un cop creat el magatzem. |
 | Versió de KV | `2` (predeterminat) o `1`. |
 | Punt de muntatge predeterminat | Es fa servir per a una referència sense barra, p. ex. `myapp` passa a ser `secret/data/myapp`. |

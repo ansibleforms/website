@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "サインイン"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ UPN 形式のユーザー名（ `jdoe@example.com` ）でユーザーが見つ�
 
 | タブ | 設定 | 意味 |
 |---|---|---|
-| 認証情報 | 認証情報 | 必須。 [接続 > 認証情報](../credentials.html) の `ldap` 認証情報で、接続先を保持します。下記を参照 |
+| 認証情報 | 認証情報 | 必須。 [アクセス > 認証情報](../credentials.html) の `ldap` 認証情報で、接続先を保持します。下記を参照 |
 | ユーザー | 検索ベース | ユーザー検索を始める DN。例： `OU=Users,DC=example,DC=com` 。サブツリーも検索されます |
 | ユーザー | ユーザー名属性 | ログイン名と照合する属性。AD では `sAMAccountName` （既定）、OpenLDAP では `uid` |
 | ユーザー | メール属性 | メールアドレスを保持する属性。通常は `mail` |

@@ -3,7 +3,7 @@ layout: default
 title: "Der Node-Runner"
 parent: "AnsibleForms-Runner"
 nav_order: 7
-translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
+translated_from: 077b9a8152b49c5762738a17c6ede9ab3053d527
 ---
 
 # Der Node-Runner
@@ -266,7 +266,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Oder fügen Sie dieselben beiden von Hand hinzu: die Anmeldedaten unter **Verbindungen > Anmeldedaten**, Typ AnsibleForms, und den Runner unter **Verbindungen > Runner**, Typ AnsibleForms, Modus **Eingehend**, mit diesen Anmeldedaten. Damit der Runner stattdessen um Beitritt bittet, starten Sie ihn mit `CONTROLLER_URL` und `RTE_URL` und geben ihn unter **Verbindungen > Runner** frei (siehe [Eingehend](modes.html#inbound)).
+Oder fügen Sie dieselben beiden von Hand hinzu: die Anmeldedaten unter **Zugriff > Anmeldedaten**, Typ AnsibleForms, und den Runner unter **Verbindungen > Runner**, Typ AnsibleForms, Modus **Eingehend**, mit diesen Anmeldedaten. Damit der Runner stattdessen um Beitritt bittet, starten Sie ihn mit `CONTROLLER_URL` und `RTE_URL` und geben ihn unter **Verbindungen > Runner** frei (siehe [Eingehend](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

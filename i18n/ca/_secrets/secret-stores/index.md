@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Magatzems de secrets
@@ -50,7 +50,7 @@ Des de la 7.3.0 només un admin pot afegir, canviar o suprimir un magatzem, ja q
 |---|---|
 | Nom | Com es refereixen les credencials al magatzem. |
 | Tipus | El gestor de secrets. No es pot canviar un cop creat el magatzem. |
-| Credencial | Com i on inicia sessió el magatzem: una credencial de [Connexions > Credencials](../credentials.html), al pas **Credencials**, de tipus **HashiCorp Vault** (el seu token i la seva adreça) o **CyberArk**. Conté la URL base, p. ex. `https://vault.example.com:8200`, i els ajustos de TLS: ometre la verificació del certificat, o un paquet de CA en PEM per a una CA privada. No pot llegir ella mateixa d'un magatzem de secrets. |
+| Credencial | Com i on inicia sessió el magatzem: una credencial d'[Accés > Credencials](../credentials.html), al pas **Credencials**, de tipus **HashiCorp Vault** (el seu token i la seva adreça) o **CyberArk**. Conté la URL base, p. ex. `https://vault.example.com:8200`, i els ajustos de TLS: ometre la verificació del certificat, o un paquet de CA en PEM per a una CA privada. No pot llegir ella mateixa d'un magatzem de secrets. |
 | Memòria cau (segons) | Quant de temps es reutilitza un secret que s'ha llegit. `0` el llegeix a cada ús. Per defecte 60. |
 | Opcions addicionals (JSON) | Opcions específiques del tipus, com a objecte JSON: vegeu [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) i [CyberArk](cyberark.html#extra-options). |
 | Activat | Des de la 7.9.0, activat per defecte: desactivat, no se li demana res, vegeu [Desactivar un magatzem](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'in
 
 ### En una credencial
 
-A **Connexions > Credencials**, al pas **Magatzem** de la credencial, tria **Magatzem de secrets** i **Apunta a una clau**, després tria el **Magatzem de secrets** i omple la **Referència**. L'usuari i la contrasenya es llegeixen llavors del magatzem, no s'escriuen.
+A **Accés > Credencials**, al pas **Magatzem** de la credencial, tria **Magatzem de secrets** i **Apunta a una clau**, després tria el **Magatzem de secrets** i omple la **Referència**. L'usuari i la contrasenya es llegeixen llavors del magatzem, no s'escriuen.
 
 ### En línia, sense fila de credencial
 

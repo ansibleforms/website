@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
 ---
 
 # Konfiguracja w git
@@ -34,8 +34,8 @@ Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie*
 | **Zadania** | **Harmonogramy** (`use_for_schedules`) |
 | **System** | **Ogólne** (`use_for_general`, obejmuje też ustawienia stron **Zadania** i **Bezpieczeństwo**) oraz, do wersji 7.13 w **Połączenia**, **SSH** (`use_for_ssh`), **Asystent czatu** (`use_for_chat_assistant`) i **MCP** (`use_for_mcp`) |
 | **Wygląd** | **Wartości domyślne** (`use_for_defaults`), **Logo** (`use_for_logo`), **Ikona** (`use_for_icon`), **Nazwa** (`use_for_name`), **Linki** (`use_for_links`), **Etykiety** (`use_for_labels`), **Ogłoszenia** (`use_for_announcements`) |
-| **Dostęp** | **Zastrzeżenie** (`use_for_disclaimer`), **Użytkownicy** (`use_for_users`), **Grupy** (`use_for_groups`), **Role** (`use_for_roles`), **Delegacje** (`use_for_delegations`, od 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Połączenia** | **Repozytoria** (`use_for_repositories`), **Poświadczenia** (`use_for_credentials`), **Magazyny sekretów** (`use_for_secret_stores`), **Rejestry** (`use_for_registries`, od 7.9.0), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **Powiadomienia** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Śledzenie** (`use_for_tracing`, od 7.13.0) |
+| **Dostęp** | **Zastrzeżenie** (`use_for_disclaimer`), **Użytkownicy** (`use_for_users`), **Grupy** (`use_for_groups`), **Role** (`use_for_roles`), **Delegacje** (`use_for_delegations`, od 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`), **Poświadczenia** (`use_for_credentials`) |
+| **Połączenia** | **Repozytoria** (`use_for_repositories`), **Magazyny sekretów** (`use_for_secret_stores`), **Rejestry** (`use_for_registries`, od 7.9.0), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **Powiadomienia** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Śledzenie** (`use_for_tracing`, od 7.13.0) |
 
 **Formularze**, **Inwentarze**, **Playbooki**, **Workflowy** i **Środowiska wykonawcze** można zaznaczyć w kilku repozytoriach. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każdy inny typ należy najwyżej do jednego repozytorium, a drugie jest odrzucane przez API i przez config seed. Typ, który ma inne repozytorium, jest pokazany jako zaznaczony na szaro i wyłączony, z podpowiedzią wskazującą to repozytorium: `Already managed by the "platform" repository`.
 

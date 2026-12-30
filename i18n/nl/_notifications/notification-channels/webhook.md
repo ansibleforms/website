@@ -3,7 +3,7 @@ layout: default
 title: "Webhook"
 parent: "Kanalen"
 nav_order: 6
-translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
+translated_from: d38d9082a800f60f83acc8d8d462d7e9c305811c
 ---
 
 # Webhook
@@ -27,7 +27,7 @@ Een webhookkanaal stuurt een JSON-verzoek naar elk webadres: een ticketsysteem, 
 
 Onder **Verbindingen > Meldingen**, **Meldingskanaal toevoegen**, geef je het een naam zoals `servicedesk` en kies je het type **Webhook**. Er volgen drie stappen:
 
-- **Referenties**: het **Bearer-token**, een **api**-referentie uit [Verbindingen > Referenties](../credentials.html) waarvan het wachtwoord wordt verstuurd als `Authorization: Bearer <password>`. Laat het leeg als het endpoint geen token nodig heeft.
+- **Referenties**: het **Bearer-token**, een **api**-referentie uit [Toegang > Referenties](../credentials.html) waarvan het wachtwoord wordt verstuurd als `Authorization: Bearer <password>`. Laat het leeg als het endpoint geen token nodig heeft.
 - **Endpoint**: de **Url** waarheen het verzoek gaat, de **Methode**, standaard `POST` of `PUT`, en **Het TLS-certificaat controleren**, standaard aan. Zet de controle alleen uit voor een endpoint met een zelfondertekend certificaat.
 - **Inhoud**: extra **Headers** als JSON-object, zoals `{ "X-Source": "ansibleforms" }`, en de **Inhoud**, de JSON-template van de body. Laat de inhoud leeg om de standaardinhoud hieronder te versturen.
 

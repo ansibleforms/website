@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Cofres de segredos
@@ -50,7 +50,7 @@ A partir da 7.3.0, só um administrador pode adicionar, alterar ou eliminar um c
 |---|---|
 | Nome | Como as credenciais se referem ao cofre. |
 | Tipo | O gestor de segredos. Não pode ser alterado depois de o cofre ser criado. |
-| Credencial | Como e onde o cofre inicia sessão: uma credencial de [Ligações > Credenciais](../credentials.html), no passo **Credenciais**, do tipo **HashiCorp Vault** (o seu token e endereço) ou **CyberArk**. Contém o URL base, ex. `https://vault.example.com:8200`, e as definições de TLS: ignorar a verificação do certificado, ou um CA bundle em PEM para uma CA privada. Ela própria não pode ler de um cofre de segredos. |
+| Credencial | Como e onde o cofre inicia sessão: uma credencial de [Acesso > Credenciais](../credentials.html), no passo **Credenciais**, do tipo **HashiCorp Vault** (o seu token e endereço) ou **CyberArk**. Contém o URL base, ex. `https://vault.example.com:8200`, e as definições de TLS: ignorar a verificação do certificado, ou um CA bundle em PEM para uma CA privada. Ela própria não pode ler de um cofre de segredos. |
 | Cache (segundos) | Durante quanto tempo um segredo lido é reutilizado. `0` lê-o em cada utilização. Predefinição 60. |
 | Opções extra (JSON) | Opções específicas do tipo, como objeto JSON: consulte [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) e [CyberArk](cyberark.html#extra-options). |
 | Ativado | A partir da 7.9.0, ligado por predefinição: desligado, nada é pedido ao cofre, consulte [Desativar um cofre](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Desligue-o com **Desativar** no menu da sua linha, de imediato, ou com o interru
 
 ### Numa credencial
 
-Em **Ligações > Credenciais**, no passo **Armazenamento** da credencial, escolha **Cofre de segredos** e **Apontar para uma chave**, depois escolha o **Cofre de segredos** e preencha a **Referência**. O utilizador e a palavra-passe são então lidos do cofre, não escritos.
+Em **Acesso > Credenciais**, no passo **Armazenamento** da credencial, escolha **Cofre de segredos** e **Apontar para uma chave**, depois escolha o **Cofre de segredos** e preencha a **Referência**. O utilizador e a palavra-passe são então lidos do cofre, não escritos.
 
 ### Diretamente, sem linha de credencial
 

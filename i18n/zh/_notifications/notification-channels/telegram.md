@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "通道"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Telegram 通道让您的机器人在 Telegram 聊天、群组或频道中发帖�
 2. 将机器人添加到它应发帖的群组或频道。在频道中，将它设为可以发布消息的管理员。
 3. 找到聊天的 ID：在群组中发送一条消息，然后在浏览器中打开 `https://api.telegram.org/bot<token>/getUpdates`，读取回复中的 `chat.id`。群组或频道的 ID 是负数，例如 `-1001234567890`。
 
-在 AnsibleForms 中，将令牌保存在凭据中：在 [连接 > 凭据](../credentials.html) 下，创建一个密码为机器人令牌的 **api** 凭据。
+在 AnsibleForms 中，将令牌保存在凭据中：在 [访问 > 凭据](../credentials.html) 下，创建一个密码为机器人令牌的 **api** 凭据。
 
 ---
 

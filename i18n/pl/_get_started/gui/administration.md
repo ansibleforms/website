@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 6ec9ee75ea74b068a3176a6ea90526f731feaf60
 ---
 
 # Administracja
@@ -32,8 +32,8 @@ Menu Ustawienia: system, wygląd, dostęp i połączenia, oraz strony obserwowal
 | Opcja roli | Otwiera |
 |---|---|
 | `showAppearanceSettings` | Strony **Wygląd** |
-| `showAccessSettings` | Strony **Dostęp**, z wyjątkiem **LDAP** i **SSO**, od wersji 7.13.0; można zmieniać tylko to, co nie ma więcej uprawnień niż sam użytkownik |
-| `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog** i **Śledzenie**, oraz **SSH**, **Asystent czatu** i **MCP** (od 7.14.0 w **System**); repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
+| `showAccessSettings` | Strony **Dostęp**, z wyjątkiem **LDAP**, **SSO** i **Poświadczenia**, od wersji 7.13.0; można zmieniać tylko to, co nie ma więcej uprawnień niż sam użytkownik |
+| `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog** i **Śledzenie**, oraz **Poświadczenia** (od 7.15.0 w **Dostęp**), **SSH**, **Asystent czatu** i **MCP** (od 7.14.0 w **System**); repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
 
 Opcje ról opisuje strona [Role](../repositories/role-options.html).
 
@@ -114,8 +114,11 @@ Kto może się zalogować i co może robić po zalogowaniu.
 | **Delegacje** | Kto za kogo zatwierdza podczas nieobecności, od wersji 7.12.0. Zobacz [Zarządzanie delegacjami](../profile/approvals/managing.html). |
 | **LDAP** | Logowanie przez katalog LDAP lub Active Directory. Zobacz [LDAP](../authentication/ldap.html). |
 | **SSO** | Jednokrotne logowanie przez dostawców Entra ID lub OpenID Connect. Zobacz [Uwierzytelnianie](../authentication/). |
+| **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Do wersji 7.14 w **Połączenia**. Zobacz [Poświadczenia](../credentials.html). |
 
 ![Dostęp > LDAP, główny katalog](../assets/screenshots/ldap.jpg)
+
+![Dostęp > Poświadczenia, karta Logowanie poświadczenia](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 |---|---|
 | **Repozytoria** | Repozytoria git, z których pochodzą formularze i playbooki. Zobacz [Repozytoria git](../repositories/). |
 | **Rejestry** | Rejestry kontenerów, do których wypychane są środowiska wykonawcze, od 7.9.0. Zobacz [Rejestry](../registries.html). |
-| **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Zobacz [Poświadczenia](../credentials.html). |
 | **Magazyny sekretów** | HashiCorp Vault i CyberArk, z których można odczytywać poświadczenia. Zobacz [Magazyny sekretów](../secret-stores/). |
 | **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
 | **Runnery** | Miejsca, w których działają zadania: runnery AnsibleForms dla playbooków oraz AWX i podobne dla szablonów. Zobacz [runnery](../runners.html). |
@@ -135,8 +137,6 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
 | **Syslog** | Serwery syslog, które odbierają dziennik serwera, dziennik audytu lub oba. Zobacz [Syslog](../production/logs.html#syslog). |
 | **Śledzenie** | Kolektory, do których trafia ślad OpenTelemetry każdego zadania, od 7.13.0. Zobacz [Śledzenie](../production/tracing.html). |
-
-![Połączenia > Poświadczenia, karta Logowanie poświadczenia](../assets/screenshots/credentials.jpg)
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Proveedores"
 parent: "Asistente de chat"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Proveedores
@@ -43,7 +43,7 @@ Para servidores locales y proxies que no necesitan clave, basta con una URL base
 
 La clave viene de una credencial, así que se guarda y se rota como cualquier otro secreto:
 
-* Crea una credencial de tipo **api** en **Configuración > Conexiones > Credenciales** (consulta [Credenciales](../credentials.html)), con la clave como contraseña. También puede leer la clave de un [almacén de secretos](../secret-stores/).
+* Crea una credencial de tipo **api** en **Configuración > Acceso > Credenciales** (consulta [Credenciales](../credentials.html)), con la clave como contraseña. También puede leer la clave de un [almacén de secretos](../secret-stores/).
 * Elígela en el campo **Credencial**, en la pestaña **Credenciales** de los ajustes del chat. La clave se lee en cada mensaje, así que una contraseña cambiada se aplica al siguiente mensaje.
 
 Una clave guardada en la página de configuración antes de que existieran las credenciales sigue funcionando mientras no se elija ninguna credencial. La [semilla de configuración](../seed/) define la propia clave, como `api_key`, o desde la 7.8.0 nombra una `credential`.

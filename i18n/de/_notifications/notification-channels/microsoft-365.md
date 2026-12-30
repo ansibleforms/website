@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "Kanäle"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Beide Wege beginnen mit einer App-Registrierung im Microsoft Entra Admin Center 
 
 1. **App registrations > New registration**, Single Tenant. Notieren Sie **Application (client) ID** und **Directory (tenant) ID**.
 2. **Certificates & secrets**: ein neues Client-Secret (kopieren Sie seinen *Value*, nicht seine ID) oder ein Zertifikat, siehe [Ein Zertifikat statt eines Secrets](#a-certificate-instead-of-a-secret).
-3. In AnsibleForms unter **Verbindungen > Anmeldedaten** Anmeldedaten vom Typ **Microsoft Entra ID** mit **Tenant-ID** und **Client-ID**, und **Anmelden mit** auf **Geheimnis** (dann den Wert des Secrets als **Client-Secret**) oder **Zertifikat**.
+3. In AnsibleForms unter **Zugriff > Anmeldedaten** Anmeldedaten vom Typ **Microsoft Entra ID** mit **Tenant-ID** und **Client-ID**, und **Anmelden mit** auf **Geheimnis** (dann den Wert des Secrets als **Client-Secret**) oder **Zertifikat**.
 4. Am Mailkanal diese Anmeldedaten und **Senden über** wählen.
 
 Das Token wird bis fünf Minuten vor seinem Ablauf behalten; ein geändertes Secret oder Zertifikat bekommt ein neues. Eine nationale Cloud setzt [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) für das Token und [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) für Graph.

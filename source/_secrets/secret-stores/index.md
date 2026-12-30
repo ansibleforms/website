@@ -49,7 +49,7 @@ From 7.3.0 only an admin can add, change or delete a store, as its token or key 
 |---|---|
 | Name | How credentials refer to the store. |
 | Type | The secret manager. It cannot be changed once the store is made. |
-| Credential | How and where the store logs in: a credential of [Connections > Credentials](../credentials.html), on the **Credentials** step, of type **HashiCorp Vault** (its token and address) or **CyberArk**. It holds the base URL, e.g. `https://vault.example.com:8200`, and the TLS settings: skip certificate verification, or a CA bundle in PEM for a private CA. It cannot read from a secret store itself. |
+| Credential | How and where the store logs in: a credential of [Access > Credentials](../credentials.html), on the **Credentials** step, of type **HashiCorp Vault** (its token and address) or **CyberArk**. It holds the base URL, e.g. `https://vault.example.com:8200`, and the TLS settings: skip certificate verification, or a CA bundle in PEM for a private CA. It cannot read from a secret store itself. |
 | Cache (seconds) | How long a secret that was read is reused. `0` reads it on every use. Default 60. |
 | Extra options (JSON) | Options specific to the type, as a JSON object: see [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) and [CyberArk](cyberark.html#extra-options). |
 | Enabled | From 7.9.0, on by default: turned off, the store is asked nothing, see [Turning a store off](#turning-a-store-off). |
@@ -79,7 +79,7 @@ Turn it off with **Disable** in its row menu, at once, or with the **Enabled** s
 
 ### In a credential
 
-Under **Connections > Credentials**, on the credential's **Store** step, choose **Secret store** and **Point to a key**, then pick the **Secret store** and fill in the **Reference**. The user and password are then read from the store, not typed in.
+Under **Access > Credentials**, on the credential's **Store** step, choose **Secret store** and **Point to a key**, then pick the **Secret store** and fill in the **Reference**. The user and password are then read from the store, not typed in.
 
 ### Inline, without a credential row
 

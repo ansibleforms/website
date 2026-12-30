@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 1f8d30a49902aad50aba8bc7a45aac9e587e451c
 ---
 
 # Configuració a git
@@ -34,8 +34,8 @@ El pas **Ús** d'un repositori, al seu assistent i a la pestanya **Ús** de la s
 | **Tasques** | **Programacions** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`, que inclou també els ajustos de les pàgines **Tasques** i **Seguretat**) i, a **Connexions** fins a la 7.13, **SSH** (`use_for_ssh`), **Assistent de xat** (`use_for_chat_assistant`) i **MCP** (`use_for_mcp`) |
 | **Aparença** | **Valors predeterminats** (`use_for_defaults`), **Logotip** (`use_for_logo`), **Icona** (`use_for_icon`), **Nom** (`use_for_name`), **Enllaços** (`use_for_links`), **Etiquetes** (`use_for_labels`), **Anuncis** (`use_for_announcements`) |
-| **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **Delegacions** (`use_for_delegations`, des de la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connexions** | **Repositoris** (`use_for_repositories`), **Credencials** (`use_for_credentials`), **Magatzems de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, des de la 7.9.0), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificacions** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Traces** (`use_for_tracing`, des de la 7.13.0) |
+| **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **Delegacions** (`use_for_delegations`, des de la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`), **Credencials** (`use_for_credentials`) |
+| **Connexions** | **Repositoris** (`use_for_repositories`), **Magatzems de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, des de la 7.9.0), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificacions** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Traces** (`use_for_tracing`, des de la 7.13.0) |
 
 **Formularis**, **Inventaris**, **Playbooks**, **Workflows** i **Entorns d'execució** es poden marcar en diversos repositoris. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cadascun dels altres tipus pertany a un repositori com a màxim, i l'API i el config seed en rebutgen un segon. Un tipus que té un altre repositori es mostra marcat en gris i desactivat, amb un tooltip que anomena aquest repositori: `Already managed by the "platform" repository`.
 

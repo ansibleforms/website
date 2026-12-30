@@ -3,7 +3,7 @@ layout: default
 title: "Configuració d'un runner"
 parent: "Connectar un runner"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Configuració d'un runner
@@ -25,7 +25,7 @@ La pàgina d'un runner mostra els seus camps en pestanyes, més el que s'hi exec
 |---|---|
 | Detalls | El nom, la descripció, el **Tipus** i la **Versió**, i després els interruptors **És el predeterminat** i **Activat**. Per a un runner d'AnsibleForms també el seu **Mode**, l'`RTE_MODE` amb què s'executa (vegeu [Modes](../rte/modes.html)), i en un mode de socket la seva **Connexió** |
 | Configuració | Només d'un runner d'AnsibleForms: la seva **Imatge per defecte**, la seva **Imatge** i els seus ajustos (vegeu [La pestanya Configuració](#the-settings-tab)) |
-| Credencials | La **Credencial** amb què inicia sessió, una credencial de Connexions > Credencials del tipus del runner, que conté el seu token o accés i l'adreça del seu servidor. La d'un runner d'AnsibleForms conté el seu `RTE_TOKEN`, i la seva adreça tret que sigui sortint. **Projecte** per a Semaphore, Rundeck i Jenkins |
+| Credencials | La **Credencial** amb què inicia sessió, una credencial d'Accés > Credencials del tipus del runner, que conté el seu token o accés i l'adreça del seu servidor. La d'un runner d'AnsibleForms conté el seu `RTE_TOKEN`, i la seva adreça tret que sigui sortint. **Projecte** per a Semaphore, Rundeck i Jenkins |
 | Formularis | Els formularis que s'hi executen, i com: **El nomena** o **Com a runner per defecte**. Una fila obre el formulari |
 | Tasques | Les 100 darreres tasques que s'hi han executat, amb el seu estat, inici, final i durada. Una fila obre la tasca |
 

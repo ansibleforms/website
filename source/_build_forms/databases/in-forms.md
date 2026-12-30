@@ -32,7 +32,7 @@ From 7.5.0 the name is looked up in this order:
 | Order | The name is | The query connects with |
 |---|---|---|
 | 1 | A database of **Connections > Databases** | The credential that database names |
-| 2 | Else a credential of type **Database** of **Connections > Credentials** | That credential, as before 7.5.0 |
+| 2 | Else a credential of type **Database** of **Access > Credentials** | That credential, as before 7.5.0 |
 
 The database type (MySQL, MSSQL, PostgreSQL, Oracle or MongoDB) comes from the credential, so the form never gives it. A credential without one is read as MySQL.
 

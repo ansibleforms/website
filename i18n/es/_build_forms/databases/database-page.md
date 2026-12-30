@@ -3,7 +3,7 @@ layout: default
 title: "La página de una base de datos"
 parent: "Bases de datos"
 nav_order: 2
-translated_from: 86093dbda27cb66ea03bd3775e2d71a28baa923f
+translated_from: f8d4029f371bffa9bac6003e6a4268aa6785f189
 ---
 
 # La página de una base de datos
@@ -24,7 +24,7 @@ La página de una base de datos muestra los pasos de su diálogo como pestañas,
 | Pestaña | Qué contiene |
 |---|---|
 | Detalles | El **Nombre**, el que da el `dbConfig` de un campo, la **Descripción**, y desde la 7.9.0 **Habilitado**, que escribe **Guardar** |
-| Credenciales | La **Credencial** con la que se conecta, una credencial de Conexiones > Credenciales de tipo **Base de datos**, que contiene su tipo de base de datos, host, puerto, base de datos, TLS y acceso |
+| Credenciales | La **Credencial** con la que se conecta, una credencial de Acceso > Credenciales de tipo **Base de datos**, que contiene su tipo de base de datos, host, puerto, base de datos, TLS y acceso |
 | Usado por | Los formularios que la consultan, con el recuento en la pestaña, consulta [Usado por](#used-by) |
 
 Cada pestaña tiene su propia dirección, como `/settings/databases/<id>/used-by`, así que un enlace o un marcador la abre. La búsqueda de la línea del título filtra todas las pestañas a la vez.
@@ -53,4 +53,4 @@ Los botones de arriba a la derecha actúan sobre la base de datos tal como está
 
 **Probar conexión** se conecta con su credencial y ejecuta la consulta mínima de su tipo de base de datos, y lo dice en un mensaje, **Conexión &lt;name&gt; correcta**, o por qué ha fallado. Es la misma prueba que el **Probar conexión** de la propia credencial. Una base de datos desactivada no se prueba: el mensaje dice que está desactivada.
 
-**Eliminar** pregunta primero, y después elimina la base de datos y vuelve a la lista. Su credencial se queda en **Conexiones > Credenciales**. Junto a ellos, **Guardar** guarda las pestañas Detalles y Credenciales.
+**Eliminar** pregunta primero, y después elimina la base de datos y vuelve a la lista. Su credencial se queda en **Acceso > Credenciales**. Junto a ellos, **Guardar** guarda las pestañas Detalles y Credenciales.

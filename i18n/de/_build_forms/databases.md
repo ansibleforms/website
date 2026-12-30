@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Datenbanken
@@ -41,7 +41,7 @@ Ab 7.5.0 ist eine **Datenbank** eine eigene Verbindung, angelegt unter **Verbind
 |---|---|
 | Name | Der Name, den die `dbConfig` eines Feldes angibt, um sie abzufragen, etwa `cmdb` |
 | Beschreibung | Wofür sie ist |
-| Anmeldedaten | Die Anmeldedaten aus [Verbindungen > Anmeldedaten](credentials.html) vom Typ **Datenbank**, mit denen sie sich verbindet |
+| Anmeldedaten | Die Anmeldedaten aus [Zugriff > Anmeldedaten](credentials.html) vom Typ **Datenbank**, mit denen sie sich verbindet |
 
 Die Anmeldedaten behalten wie bisher alles zur Verbindung: den Datenbanktyp (MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB), Host und Port, den Datenbanknamen, TLS sowie Benutzer und Passwort, verschlüsselt gespeichert oder aus einem [Secret Store](secret-stores/) gelesen. Eine Datenbank hat weder eine eigene Adresse noch ein eigenes Geheimnis, daher wählen eine Datenbank und ein Runner ihre Anmeldedaten auf dieselbe Weise.
 

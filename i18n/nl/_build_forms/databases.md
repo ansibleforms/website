@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Databases
@@ -41,7 +41,7 @@ Vanaf 7.5.0 is een **database** een eigen verbinding, toegevoegd onder **Verbind
 |---|---|
 | Naam | De naam die de `dbConfig` van een veld opgeeft om hem te bevragen, zoals `cmdb` |
 | Beschrijving | Waarvoor hij dient |
-| Referentie | De referentie uit [Verbindingen > Referenties](credentials.html), van het type **Database**, waarmee hij verbinding maakt |
+| Referentie | De referentie uit [Toegang > Referenties](credentials.html), van het type **Database**, waarmee hij verbinding maakt |
 
 De referentie bevat alles over de verbinding, zoals voorheen: het databasetype (MySQL, MSSQL, PostgreSQL, Oracle of MongoDB), de host en poort, de databasenaam, TLS, en de gebruiker en het wachtwoord, versleuteld bewaard of gelezen uit een [secret store](secret-stores/). Een database heeft geen eigen adres en geen eigen geheim, dus een database en een runner kiezen hun referentie op dezelfde manier.
 

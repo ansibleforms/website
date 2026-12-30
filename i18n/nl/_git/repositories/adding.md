@@ -3,7 +3,7 @@ layout: default
 title: "Een repository toevoegen"
 parent: "Git-repositories"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Een repository toevoegen
@@ -72,7 +72,7 @@ Klik op **Repository toevoegen**: een wizard vraagt de velden in vier stappen (*
 | Repository | **Branch** | ja | De branch om te klonen, te pullen en te pushen, bijvoorbeeld `main`; verplicht vanaf 7.3.0. Alleen een repository uit de config seed mag hem weglaten, om de standaardbranch van de remote te klonen |
 | Repository | **Map** | nee | Vanaf 7.10.0, bijvoorbeeld `prod`. Alles wordt vanaf deze map gelezen. Leeg: de hele repository. Zie [Eén map als root](#one-folder-as-the-root) |
 | Repository | **Uri** | ja | De remote, `https://...` of SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Referenties | **Referentie** | nee | Een referentie uit [Verbindingen > Referenties](../credentials.html) met het wachtwoord of token dat git gebruikt, de gebruiker optioneel; **Referentie toevoegen** maakt er een aan |
+| Referenties | **Referentie** | nee | Een referentie uit [Toegang > Referenties](../credentials.html) met het wachtwoord of token dat git gebruikt, de gebruiker optioneel; **Referentie toevoegen** maakt er een aan |
 | Gebruik | **Gebruik** | nee | De gebruikstypen, wat de repository bevat: elk een selectievakje, onder zes kopjes, zie [Configuratie in git](config-as-code.html#the-usage-types) |
 | Pull-schema | **Geplande pull inschakelen** | nee | De repository volgens een schema pullen |
 | Pull-schema | **Pull-schema** | nee | Wanneer er wordt gepulld, als cron-expressie; zichtbaar en verplicht zodra de geplande pull is ingeschakeld |

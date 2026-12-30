@@ -2,7 +2,7 @@
 layout: default
 title: "Fehlerbehebung"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Fehlerbehebung
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Warum das passiert**
 
-Der Bind-Benutzer oder sein Passwort ist falsch, der Server oder Port ist nicht erreichbar, oder, mit TLS, das Zertifikat des Servers lässt sich nicht gegen das CA-Bundle prüfen. Seit 7.3.0 liegen diese Angaben in den LDAP-Anmeldedaten des Verzeichnisses, unter **Verbindungen > Anmeldedaten**. Ein Testbenutzer, der nicht existiert, zählt dennoch als erfolgreicher Test, weil Verbindung und Bind funktioniert haben.
+Der Bind-Benutzer oder sein Passwort ist falsch, der Server oder Port ist nicht erreichbar, oder, mit TLS, das Zertifikat des Servers lässt sich nicht gegen das CA-Bundle prüfen. Seit 7.3.0 liegen diese Angaben in den LDAP-Anmeldedaten des Verzeichnisses, unter **Zugriff > Anmeldedaten**. Ein Testbenutzer, der nicht existiert, zählt dennoch als erfolgreicher Test, weil Verbindung und Bind funktioniert haben.
 
 **Wie Sie es beheben**
 
-Öffnen Sie die Anmeldedaten, die das Verzeichnis nennt (das Standardverzeichnis ist `main`), unter **Verbindungen > Anmeldedaten** und korrigieren Sie den Bind-DN und sein Passwort, die Server und den Port (meist 389, oder 636 für LDAPS). Bei TLS-Problemen fügen Sie das CA-Bundle ein, das das Zertifikat des LDAP-Servers signiert hat; das Überspringen der Zertifikatsprüfung ist nichts für die Produktion. Siehe [LDAP](authentication/ldap.html).
+Öffnen Sie die Anmeldedaten, die das Verzeichnis nennt (das Standardverzeichnis ist `main`), unter **Zugriff > Anmeldedaten** und korrigieren Sie den Bind-DN und sein Passwort, die Server und den Port (meist 389, oder 636 für LDAPS). Bei TLS-Problemen fügen Sie das CA-Bundle ein, das das Zertifikat des LDAP-Servers signiert hat; das Überspringen der Zertifikatsprüfung ist nichts für die Produktion. Siehe [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ Die nächste Zeile nennt den Grund. `Request failed with status code 401` bedeut
 
 **Wie Sie es beheben**
 
-Verwenden Sie **Verbindung testen** beim Runner (**Verbindungen > Runner**), das `Runner connection is OK` antwortet, wenn es funktioniert. Seit 7.3.0 liegen das Token oder Benutzer und Passwort, die Adresse und das **CA-Bundle** in den Anmeldedaten des Runners, unter **Verbindungen > Anmeldedaten**: erneuern Sie dort das Token oder Passwort, und fügen Sie bei Zertifikatsfehlern die CA in sein **CA-Bundle** ein. Prüfen Sie den Namen und die Berechtigungen der Vorlage. Einer Adresse ohne API-Pfad wird [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) angehängt, standardmäßig `/api/v2`; AAP ab 2.5 braucht seinen in der Adresse, etwa `https://aap.example.com/api/controller/v2`. Siehe [AWX-Formulare](forms/awx.html).
+Verwenden Sie **Verbindung testen** beim Runner (**Verbindungen > Runner**), das `Runner connection is OK` antwortet, wenn es funktioniert. Seit 7.3.0 liegen das Token oder Benutzer und Passwort, die Adresse und das **CA-Bundle** in den Anmeldedaten des Runners, unter **Zugriff > Anmeldedaten**: erneuern Sie dort das Token oder Passwort, und fügen Sie bei Zertifikatsfehlern die CA in sein **CA-Bundle** ein. Prüfen Sie den Namen und die Berechtigungen der Vorlage. Einer Adresse ohne API-Pfad wird [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) angehängt, standardmäßig `/api/v2`; AAP ab 2.5 braucht seinen in der Adresse, etwa `https://aap.example.com/api/controller/v2`. Siehe [AWX-Formulare](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Ein Runner in einem Socket-Modus spricht über einen WebSocket mit dem Controlle
 
 **Wie Sie es beheben**
 
-* **Ein abgelehntes Token** : geben Sie dem Runner das Token der Anmeldedaten seines Runners (**Verbindungen > Anmeldedaten**), oder umgekehrt
+* **Ein abgelehntes Token** : geben Sie dem Runner das Token der Anmeldedaten seines Runners (**Zugriff > Anmeldedaten**), oder umgekehrt
 * **Wartet auf Freigabe** : geben Sie ihn unter **Verbindungen > Runner** frei, nachdem Sie geprüft haben, dass der dort angezeigte Fingerabdruck der in seinem Protokoll ist (siehe [Einen Runner freigeben](runners/list.html#approving-a-runner))
 * **Vom Config-Seed im Datenbankmodus verwaltet** : setzen Sie `rte_mode` beim Runner im Seed, mit seinen Anmeldedaten (bei eingehend mit seiner Adresse), und starten Sie dann den Runner neu
 * **Eingehend ohne `RTE_URL`** : setzen Sie `RTE_URL` auf die Adresse, unter der der Controller den Runner erreicht, oder lassen Sie `CONTROLLER_URL` weg und deklarieren Sie den Runner im Seed oder unter **Verbindungen > Runner**

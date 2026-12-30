@@ -3,7 +3,7 @@ layout: default
 title: "I database nei moduli"
 parent: "Database"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # I database nei moduli
@@ -33,7 +33,7 @@ Dalla 7.5.0 il nome viene cercato in quest'ordine:
 | Ordine | Il nome è | La query si connette con |
 |---|---|---|
 | 1 | Un database di **Connessioni > Database** | La credenziale indicata da quel database |
-| 2 | Altrimenti una credenziale di tipo **Database** di **Connessioni > Credenziali** | Quella credenziale, come prima della 7.5.0 |
+| 2 | Altrimenti una credenziale di tipo **Database** di **Accesso > Credenziali** | Quella credenziale, come prima della 7.5.0 |
 
 Il tipo di database (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB) viene dalla credenziale, quindi il modulo non lo indica mai. Una credenziale senza tipo viene letta come MySQL.
 

@@ -3,7 +3,7 @@ layout: default
 title: "La page d'une base de données"
 parent: "Bases de données"
 nav_order: 2
-translated_from: 86093dbda27cb66ea03bd3775e2d71a28baa923f
+translated_from: f8d4029f371bffa9bac6003e6a4268aa6785f189
 ---
 
 # La page d'une base de données
@@ -24,7 +24,7 @@ La page d'une base de données affiche les étapes de sa boîte de dialogue sous
 | Onglet | Ce qu'il contient |
 |---|---|
 | Détails | Le **Nom**, celui que donne le `dbConfig` d'un champ, la **Description**, et depuis la 7.9.0 **Activé**, écrit par **Enregistrer** |
-| Identifiants | L'**Identifiant** avec lequel elle se connecte, un identifiant de Connexions > Identifiants de type **Base de données**, qui contient son type de base, son hôte, son port, sa base, TLS et son accès |
+| Identifiants | L'**Identifiant** avec lequel elle se connecte, un identifiant d'Accès > Identifiants de type **Base de données**, qui contient son type de base, son hôte, son port, sa base, TLS et son accès |
 | Utilisé par | Les formulaires qui l'interrogent, avec leur nombre sur l'onglet, voir [Utilisé par](#used-by) |
 
 Chaque onglet a sa propre adresse, comme `/settings/databases/<id>/used-by`, si bien qu'un lien ou un favori l'ouvre. La recherche de la ligne de titre filtre tous les onglets à la fois.
@@ -53,4 +53,4 @@ Les boutons en haut à droite agissent sur la base de données telle qu'elle est
 
 **Tester la connexion** se connecte avec son identifiant et exécute la requête minimale de son type de base de données, puis le dit dans un message, **Connexion &lt;name&gt; OK**, ou la raison de l'échec. C'est le même test que le **Tester la connexion** de l'identifiant lui-même. Une base de données désactivée n'est pas testée : le message dit qu'elle est désactivée.
 
-**Supprimer** demande d'abord, puis supprime la base de données et revient à la liste. Son identifiant reste dans **Connexions > Identifiants**. À côté, **Enregistrer** enregistre les onglets Détails et Identifiants.
+**Supprimer** demande d'abord, puis supprime la base de données et revient à la liste. Son identifiant reste dans **Accès > Identifiants**. À côté, **Enregistrer** enregistre les onglets Détails et Identifiants.

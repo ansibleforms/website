@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "Canals"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Un bot i l'id del xat on publica:
 2. Afegeix el bot al grup o al canal on ha de publicar. En un canal, fes-lo admin amb permís per publicar missatges.
 3. Troba l'id del xat: envia un missatge al grup, obre `https://api.telegram.org/bot<token>/getUpdates` en un navegador i llegeix `chat.id` a la resposta. L'id d'un grup o d'un canal és un nombre negatiu, com ara `-1001234567890`.
 
-A AnsibleForms, guarda el token en una credencial: a [Connexions > Credencials](../credentials.html), crea una credencial **api** la contrasenya de la qual sigui el token del bot.
+A AnsibleForms, guarda el token en una credencial: a [Accés > Credencials](../credentials.html), crea una credencial **api** la contrasenya de la qual sigui el token del bot.
 
 ---
 

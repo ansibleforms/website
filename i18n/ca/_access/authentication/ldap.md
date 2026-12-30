@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Inici de sessió"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Afegir un directori en demana els camps en quatre passos, les pestanyes de la se
 
 | Pestanya | Ajust | Significat |
 |---|---|---|
-| Credencials | Credencial | Obligatori. Una credencial `ldap` de [Connexions > Credencials](../credentials.html), que conté la connexió, vegeu més avall |
+| Credencials | Credencial | Obligatori. Una credencial `ldap` d'[Accés > Credencials](../credentials.html), que conté la connexió, vegeu més avall |
 | Usuaris | Base de cerca | DN on comença la cerca d'usuaris, p. ex. `OU=Users,DC=example,DC=com`. També es cerquen els subarbres |
 | Usuaris | Atribut del nom d'usuari | Atribut que es compara amb el nom d'inici de sessió: `sAMAccountName` a AD (el predeterminat), `uid` a OpenLDAP |
 | Usuaris | Atribut de correu | Atribut que conté l'adreça de correu, normalment `mail` |

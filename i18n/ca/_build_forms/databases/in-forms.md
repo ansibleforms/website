@@ -3,7 +3,7 @@ layout: default
 title: "Bases de dades als formularis"
 parent: "Bases de dades"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # Bases de dades als formularis
@@ -33,7 +33,7 @@ Des de la 7.5.0 el nom es busca en aquest ordre:
 | Ordre | El nom és | La consulta es connecta amb |
 |---|---|---|
 | 1 | Una base de dades de **Connexions > Bases de dades** | La credencial que nomena aquesta base de dades |
-| 2 | Si no, una credencial de tipus **Base de dades** de **Connexions > Credencials** | Aquesta credencial, com abans de la 7.5.0 |
+| 2 | Si no, una credencial de tipus **Base de dades** d'**Accés > Credencials** | Aquesta credencial, com abans de la 7.5.0 |
 
 El tipus de base de dades (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB) ve de la credencial, així que el formulari no el dona mai. Una credencial sense tipus es llegeix com a MySQL.
 

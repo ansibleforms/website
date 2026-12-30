@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Connexion"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Ajoutez le fournisseur dans **Accès > SSO** : un assistant demande ses champs e
 |---|---|---|
 | Détails | Nom, Description | Un nom unique pour le fournisseur, et une description facultative |
 | Type | Fournisseur | **Open ID** ; défini à la création, il ne change plus |
-| Identifiants | Identifiant | Un identifiant **Open ID** de [Connexions > Identifiants](../credentials.html), voir plus bas |
+| Identifiants | Identifiant | Un identifiant **Open ID** d'[Accès > Identifiants](../credentials.html), voir plus bas |
 | Groupes | Filtre de groupe | Expression régulière ; seules les valeurs du claim `groups` qui correspondent sont conservées. Vide, tous les groupes sont conservés |
 
 L'identifiant contient le client, donc seul un admin peut l'ajouter ou le modifier :

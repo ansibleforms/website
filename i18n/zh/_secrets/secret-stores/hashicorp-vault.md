@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "密钥库"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
 
 | 字段 | 含义 |
 |---|---|
-| 凭据 | [连接 > 凭据](../credentials.html) 中的一个 **HashiCorp Vault** 凭据：Vault 的地址、其 TLS 设置，以及作为其密码的令牌，该令牌需要对您的凭据所用的路径有读取权限。**添加凭据** 会创建一个该类型的凭据。AnsibleForms 不会续订令牌。 |
+| 凭据 | [访问 > 凭据](../credentials.html) 中的一个 **HashiCorp Vault** 凭据：Vault 的地址、其 TLS 设置，以及作为其密码的令牌，该令牌需要对您的凭据所用的路径有读取权限。**添加凭据** 会创建一个该类型的凭据。AnsibleForms 不会续订令牌。 |
 | 命名空间 | Vault Enterprise 命名空间，以 `X-Vault-Namespace` 发送。在 **类型** 步骤中打开 **Vault Enterprise** 后才会显示，存储创建后无法更改此项。 |
 | KV 版本 | `2`（默认）或 `1`。 |
 | 默认挂载点 | 用于不带斜杠的引用，例如 `myapp` 会变为 `secret/data/myapp`。 |

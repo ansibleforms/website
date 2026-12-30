@@ -24,7 +24,7 @@ A mail channel is a mail server AnsibleForms sends through: the approval request
 
 ## What you need first
 
-The mail server's address and port, whether it uses TLS, and the account it signs in with, if any. In AnsibleForms these go in a credential: under [Connections > Credentials](../credentials.html), make an **smtp** credential holding the **Mail server**, **Mail port**, **Use TLS** and the login. A relay that takes mail without a login gets an smtp credential with **No login**: only the server, port and TLS, no user or password.
+The mail server's address and port, whether it uses TLS, and the account it signs in with, if any. In AnsibleForms these go in a credential: under [Access > Credentials](../credentials.html), make an **smtp** credential holding the **Mail server**, **Mail port**, **Use TLS** and the login. A relay that takes mail without a login gets an smtp credential with **No login**: only the server, port and TLS, no user or password.
 
 ---
 

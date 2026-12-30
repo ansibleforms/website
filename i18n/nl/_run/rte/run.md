@@ -3,7 +3,7 @@ layout: default
 title: "De Node-runner"
 parent: "AnsibleForms-runner"
 nav_order: 7
-translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
+translated_from: 077b9a8152b49c5762738a17c6ede9ab3053d527
 ---
 
 # De Node-runner
@@ -266,7 +266,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Of voeg dezelfde twee met de hand toe: de referentie onder **Verbindingen > Referenties**, type AnsibleForms, en de runner onder **Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, met die referentie. Om de runner in plaats daarvan te laten vragen om aan te sluiten, start je hem met `CONTROLLER_URL` en `RTE_URL`, en keur je hem goed onder **Verbindingen > Runners** (zie [Inkomend](modes.html#inbound)).
+Of voeg dezelfde twee met de hand toe: de referentie onder **Toegang > Referenties**, type AnsibleForms, en de runner onder **Verbindingen > Runners**, type AnsibleForms, modus **Inkomend**, met die referentie. Om de runner in plaats daarvan te laten vragen om aan te sluiten, start je hem met `CONTROLLER_URL` en `RTE_URL`, en keur je hem goed onder **Verbindingen > Runners** (zie [Inkomend](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

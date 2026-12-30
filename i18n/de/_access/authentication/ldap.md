@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Anmeldung"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Beim Hinzufügen eines Verzeichnisses werden seine Felder in vier Schritten abge
 
 | Tab | Einstellung | Bedeutung |
 |---|---|---|
-| Anmeldedaten | Anmeldedaten-Eintrag | Erforderlich. Ein `ldap`-Eintrag aus [Verbindungen > Anmeldedaten](../credentials.html), der die Verbindung enthält, siehe unten |
+| Anmeldedaten | Anmeldedaten-Eintrag | Erforderlich. Ein `ldap`-Eintrag aus [Zugriff > Anmeldedaten](../credentials.html), der die Verbindung enthält, siehe unten |
 | Benutzer | Search Base | DN, ab dem die Benutzersuche beginnt, z. B. `OU=Users,DC=example,DC=com`. Unterbäume werden mit durchsucht |
 | Benutzer | Benutzername-Attribut | Attribut, das mit dem Anmeldenamen abgeglichen wird: `sAMAccountName` in AD (der Standard), `uid` in OpenLDAP |
 | Benutzer | Mail-Attribut | Attribut mit der E-Mail-Adresse, meist `mail` |

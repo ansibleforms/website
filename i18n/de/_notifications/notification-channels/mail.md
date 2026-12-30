@@ -3,7 +3,7 @@ layout: default
 title: "Mail"
 parent: "Kanäle"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Mail
@@ -25,7 +25,7 @@ Ein Mailkanal ist ein Mailserver, über den AnsibleForms sendet: die Genehmigung
 
 ## Was Sie zuerst brauchen
 
-Adresse und Port des Mailservers, ob er TLS nutzt, und das Konto, mit dem er sich anmeldet, falls nötig. In AnsibleForms gehört das in Anmeldedaten: Unter [Verbindungen > Anmeldedaten](../credentials.html) legen Sie **smtp**-Anmeldedaten mit **Mail-Server**, **Mail-Port**, **TLS verwenden** und der Anmeldung an. Ein Relay, das Mail ohne Anmeldung annimmt, bekommt smtp-Anmeldedaten mit **Keine Anmeldung**: nur Server, Port und TLS, ohne Benutzer oder Passwort.
+Adresse und Port des Mailservers, ob er TLS nutzt, und das Konto, mit dem er sich anmeldet, falls nötig. In AnsibleForms gehört das in Anmeldedaten: Unter [Zugriff > Anmeldedaten](../credentials.html) legen Sie **smtp**-Anmeldedaten mit **Mail-Server**, **Mail-Port**, **TLS verwenden** und der Anmeldung an. Ein Relay, das Mail ohne Anmeldung annimmt, bekommt smtp-Anmeldedaten mit **Keine Anmeldung**: nur Server, Port und TLS, ohne Benutzer oder Passwort.
 
 ---
 

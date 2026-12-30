@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite Datenbanken"
 parent: "Datenbanken"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # Die Seite Datenbanken
@@ -31,7 +31,7 @@ Die Seite unter **Verbindungen > Datenbanken** listet jede Datenbank mit diesen 
 
 **Spalten** fügt zwei weitere hinzu, standardmäßig aus: **Host**, wohin sich ihre Anmeldedaten verbinden, mit dem Port, wenn es einen gibt, und **Verwendet von**, wie viele Formulare sie abfragen, über ihren Namen oder den ihrer Anmeldedaten (siehe [Verwendet von](database-page.html#used-by)).
 
-Datenbanktyp, Datenbank und Host werden aus den Anmeldedaten gelesen: Ändern Sie sie in den Anmeldedaten, unter **Verbindungen > Anmeldedaten**. Keine Spalte zeigt einen Benutzer oder ein Passwort.
+Datenbanktyp, Datenbank und Host werden aus den Anmeldedaten gelesen: Ändern Sie sie in den Anmeldedaten, unter **Zugriff > Anmeldedaten**. Keine Spalte zeigt einen Benutzer oder ein Passwort.
 
 ---
 

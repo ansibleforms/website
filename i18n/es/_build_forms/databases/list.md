@@ -3,7 +3,7 @@ layout: default
 title: "La página de bases de datos"
 parent: "Bases de datos"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # La página de bases de datos
@@ -31,7 +31,7 @@ La página de **Conexiones > Bases de datos** lista todas las bases de datos con
 
 **Columnas** añade dos más, ocultas por defecto: **Host**, dónde se conecta su credencial, con su puerto cuando lo tiene, y **Usado por**, cuántos formularios la consultan, por su nombre o por el de su credencial (consulta [Usado por](database-page.html#used-by)).
 
-El tipo de base de datos, la base de datos y el host se leen de la credencial: cámbialos en la credencial, en **Conexiones > Credenciales**. Ninguna columna muestra un usuario ni una contraseña.
+El tipo de base de datos, la base de datos y el host se leen de la credencial: cámbialos en la credencial, en **Acceso > Credenciales**. Ninguna columna muestra un usuario ni una contraseña.
 
 ---
 
