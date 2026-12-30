@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
+translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 ---
 
 # Upgraden
@@ -90,4 +90,4 @@ Drie dingen gelden voor elke methode:
 * **Verwijder de map `roles`** zodra `config.yaml` terug is, als je onder 7.11.0 gaat, en onder 7.9.0 ook `categories` en `constants`, nooit bij 7.9 of 7.10, die ze gebruiken: de oudere release negeert wat je verwijdert, maar de volgende upgrade zou ze gebruiken in plaats van je `config.yaml`
 * **Houd MySQL op 9.7** als de upgrade het daarheen heeft gebracht: MySQL 8.4 weigert te starten op de bestanden van 9.7, terwijl de oudere releases van AnsibleForms op 9.7 draaien
 
-De stappen van elke methode staan onder **Terugdraaien** op de bijbehorende pagina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Vanuit de broncode](from-source.html#roll-back) en [Kubernetes](kubernetes.html#roll-back). Het [installatieprogramma](../installation/installer.html#load-a-backup-by-hand) biedt direct na een upgrade zijn eigen rollback aan, die de database herstelt.
+De stappen van elke methode staan onder **Terugdraaien** op de bijbehorende pagina: [Docker Compose](docker-compose.html#roll-back), [Docker](docker.html#roll-back), [Vanuit de broncode](from-source.html#roll-back) en [Kubernetes](kubernetes.html#roll-back). Het [installatieprogramma](../installation/installer.html#load-a-backup-by-hand) biedt zijn eigen rollback aan als de nieuwe versie niet reageert, die de database herstelt en, vanaf installatieprogramma 7.14.0, de `config.yaml` van een versie vóór 7.11.0. Een externe database op Kubernetes herstel je zelf.

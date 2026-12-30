@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "アップグレード"
 nav_order: 4
-translated_from: 0702882ef5ac4c6379a664dc710720bd88ccfa25
+translated_from: 4fb1f962b09645a1999473388ee9fa0d045c6813
 ---
 
 # Kubernetes
@@ -36,6 +36,7 @@ Helm チャートで作成したインストールをアップグレードしま
 * **7.2 から移行しますか?** サーバー Pod 内のランナーのモードが変わります。 [7.2 から 7.3 へ](#from-72-to-73) を参照してください。
 * **7.6 以前から移行する場合：** チャートの MySQL が 8.4 から 9.7 に変わります。先に [7.6 から 7.7 へ](#from-76-to-77) を参照してください。
 * **7.8 以前から移行しますか?** ランナーは各ジョブを専用の Pod で実行します。 [7.8 から 7.9 へ](#from-78-to-79) を参照してください。
+* **7.13 以前から移行しますか?** MySQL の root は、自分で閉じるまでどのホストからも接続できる状態のままです。 [7.13 から 7.14 へ](#from-713-to-714) を参照してください。
 * **`config.yaml` を ConfigMap に置いている場合** （ `forms.configMap` ）：これは 7.11.0 から非推奨で、8.0 では読み込まれなくなります。ロール、カテゴリ、定数は、それらに使用するリポジトリに保持してください。
 
 ### データベースを保存する
@@ -130,6 +131,18 @@ containers:
 
 ---
 
+## 7.13 から 7.14 へ
+
+チャート 7.14.0 が MySQL の root を閉じるのは新規インストールだけです。また、ingress-nginx に自分のアノテーションは必要なくなりました。
+
+* **MySQL の root**: 7.13.0 までのチャートで作成したインストールでは、root はアプリのデータベースのパスワードでどのホストからもサインインできます。MySQL がこれらの設定を読み込むのはデータディレクトリが空のときだけなので、アップグレードではここは何も変わらず、アプリは引き続き動作します。バックアップを取ってから、チャートの README にある [Closing root on an existing install](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/README.md#closing-root-on-an-existing-install) の手順で手動で閉じてください
+* **root のパスワード**: `applications.mysql.rootPassword` または `containers.mysql.existingRootSecret` は、その手順の最後にだけ設定してください。これらは MySQL のパスワードを変更せず、このページのコマンドはこれらで指定したパスワードでサインインします
+* **ingress-nginx**: チャートは `proxy-body-size: 10g` を設定するようになり、 `rewrite-target` は設定しなくなりました。 `ingress.extraAnnotations` にある自分の `proxy-body-size` が引き続き優先されるので、それより小さいものは削除してください（ [AnsibleForms を開く](../installation/kubernetes.html#7-open-ansibleforms) を参照）
+
+自分で用意したデータベース（ `mysql.enabled: false` ）を使う場合は、最後の項目だけが当てはまります。
+
+---
+
 ## 1. 新しいチャートのバージョンを探す
 
 チャートリポジトリを更新し、利用できるチャートのバージョンを一覧表示します。
@@ -165,7 +178,7 @@ kubectl -n ansibleforms get pods -w
 kubectl -n ansibleforms get pods -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}'
 ```
 
-チャートのテストは、Web ページと MySQL のポートが応答することを確認します。バージョン、サインイン、ランナーは確認せず、 `BASE_URL` が設定されていると失敗します。
+チャートのテストは、Web ページと MySQL のポートが応答することを確認します。バージョン、サインイン、ランナーは確認しません。チャート 7.13.0 までは、 `BASE_URL` が設定されていると失敗します。
 
 ```bash
 helm test ansibleforms --namespace ansibleforms --logs

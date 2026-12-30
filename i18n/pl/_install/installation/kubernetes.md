@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Instalacja"
 nav_order: 4
-translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
+translated_from: a14e1ee987a74b0dfa7057a8b6ca8c6e31afd8d8
 ---
 
 # Kubernetes
@@ -136,6 +136,8 @@ Secret musi zawierać `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USER
 </div>
 </div>
 
+**Root MySQL.** W nowej instalacji od chartu 7.14.0 root MySQL z chartu loguje się tylko z wnętrza jego poda, własnym hasłem. Chart generuje je raz do Secretu `<release>-keys`, także z `secrets.existingSecret`. Aby wybrać je samodzielnie, ustaw `applications.mysql.rootPassword` albo wskaż własny Secret z kluczem `MYSQL_ROOT_PASSWORD` w `containers.mysql.existingRootSecret`; MySQL przyjmuje je tylko przy pierwszym uruchomieniu. Dopóki `applications.mysql.user` to `root` oraz w instalacji utworzonej przez starszy chart root ma hasło bazy danych i loguje się z dowolnego hosta: zobacz [Z 7.13 do 7.14](../upgrading/kubernetes.html#from-713-to-714).
+
 ### Argo CD i Flux
 
 Oba renderują chart przez `helm template`, gdzie nie może on odczytać tego, co wygenerował. Odmawia wtedy renderowania, dopóki oprócz powyższych poświadczeń nie ustawisz tych wartości:
@@ -145,6 +147,8 @@ Oba renderują chart przez `helm template`, gdzie nie może on odczytać tego, c
 | `applications.mysql.user` | Użytkownik bazy danych: `ansibleforms` przy nowej instalacji, `root` dla wydania zainstalowanego przez chart 6.x |
 | `applications.server.env.ACCESS_TOKEN_SECRET` | Klucz, który podpisuje sesje, długi losowy ciąg |
 | `applications.rte.token` | Token między aplikacją a runnerem, co najmniej 16 znaków, albo `containers.rte.existingTokenSecret`, czyli Secret, który go zawiera |
+
+W nowej instalacji od chartu 7.14.0 ustaw też `applications.mysql.rootPassword` lub `containers.mysql.existingRootSecret`. Chart nie odmawia bez tego, ale nie może tam wygenerować hasła roota: root MySQL dostaje wtedy hasło bazy danych, nadal tylko z wnętrza poda.
 
 ---
 
@@ -241,7 +245,7 @@ Chart zawiera test, który sprawdza, czy odpowiadają strona internetowa i port 
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-Test kończy się wynikiem `OK`, gdy oba odpowiadają. Nie próbuje się zalogować ani uruchomić zadania, sprawdza tylko własny MySQL chartu i kończy się niepowodzeniem, gdy ustawiono `BASE_URL`, mimo że AnsibleForms działa.
+Test kończy się wynikiem `OK`, gdy oba odpowiadają. Nie próbuje się zalogować ani uruchomić zadania i sprawdza tylko własny MySQL chartu. Do chartu 7.13.0 kończy się niepowodzeniem, gdy ustawiono `BASE_URL`, mimo że AnsibleForms działa.
 
 ---
 
@@ -288,16 +292,19 @@ ingress:
     enabled: true
 ```
 
-Z ingress-nginx mogą być potrzebne jeszcze dwie adnotacje. Odrzuca on żądanie powyżej 1 MB, a więc i przesłanie większego pliku, chyba że `proxy-body-size` pozwala na więcej. Chart ustawia też `rewrite-target: /`, co psuje podścieżkę: gdy `ingress.path` i [`BASE_URL`](../customization/server.html#env_BASE_URL) wskazują podścieżkę, np. `/ansibleforms`, usuń tę adnotację przez `null`:
+Dla podścieżki, np. `/ansibleforms`, ustaw na nią zarówno `ingress.path`, jak i [`BASE_URL`](../customization/server.html#env_BASE_URL). Od chartu 7.14.0 ingress-nginx nie potrzebuje dodatkowych adnotacji: chart ustawia `proxy-body-size: 10g`, własny limit aplikacji dla przesyłanego pliku, i nie ustawia `rewrite-target`. Aby przyjmować większe pliki, zwiększ go razem z [`UPLOAD_MAX_GB`](../customization/server.html#env_UPLOAD_MAX_GB):
 
 ```yaml
+applications:
+  server:
+    env:
+      UPLOAD_MAX_GB: 20
 ingress:
-  path: /ansibleforms
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: null
   extraAnnotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/proxy-body-size: 20g
 ```
+
+Do chartu 7.13.0 ingress-nginx odrzuca żądanie powyżej 1 MB, a więc i większy plik, dopóki nie ustawisz tam samodzielnie `proxy-body-size`, a podścieżka wymaga `nginx.ingress.kubernetes.io/rewrite-target: null` w `ingress.annotations`. Inny kontroler ingress ma własne ustawienie rozmiaru żądania.
 
 Z ingress i usługą `ClusterIP` chart ustawia [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, dla jednego kontrolera ingress z przodu. Gdy przed nim stoi jeszcze inne proxy, ustaw własną wartość w `applications.server.env`.
 

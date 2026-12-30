@@ -3,7 +3,7 @@ layout: default
 title: "Kubernetes"
 parent: "Instalación"
 nav_order: 4
-translated_from: 1e7c9f627b643b39ea438296a41fe36320f37c76
+translated_from: a14e1ee987a74b0dfa7057a8b6ca8c6e31afd8d8
 ---
 
 # Kubernetes
@@ -136,6 +136,8 @@ El Secret debe contener `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_US
 </div>
 </div>
 
+**El root de MySQL.** En una instalación nueva desde el chart 7.14.0, el root del MySQL del chart solo inicia sesión desde dentro de su pod, con una contraseña propia. El chart la genera una vez en el Secret `<release>-keys`, también con `secrets.existingSecret`. Para elegirla, define `applications.mysql.rootPassword`, o nombra un Secret tuyo con la clave `MYSQL_ROOT_PASSWORD` en `containers.mysql.existingRootSecret`; MySQL solo la toma en su primer arranque. Mientras `applications.mysql.user` es `root`, y en una instalación hecha por un chart más antiguo, root tiene la contraseña de la base de datos e inicia sesión desde cualquier host: consulta [De la 7.13 a la 7.14](../upgrading/kubernetes.html#from-713-to-714).
+
 ### Argo CD y Flux
 
 Los dos renderizan el chart con `helm template`, donde no puede volver a leer lo que generó. Entonces se niega a renderizar hasta que definas estos valores, además de las credenciales de arriba:
@@ -145,6 +147,8 @@ Los dos renderizan el chart con `helm template`, donde no puede volver a leer lo
 | `applications.mysql.user` | El usuario de la base de datos: `ansibleforms` en una instalación nueva, `root` para una release que instaló el chart 6.x |
 | `applications.server.env.ACCESS_TOKEN_SECRET` | La clave que firma las sesiones, una cadena aleatoria larga |
 | `applications.rte.token` | El token entre la aplicación y el runner, de 16 caracteres o más, o `containers.rte.existingTokenSecret`, un Secret que lo contiene |
+
+En una instalación nueva desde el chart 7.14.0, define también `applications.mysql.rootPassword` o `containers.mysql.existingRootSecret`. El chart no se niega sin ello, pero ahí no puede generar una contraseña de root: el root de MySQL recibe entonces la contraseña de la base de datos, y sigue iniciando sesión solo desde dentro del pod.
 
 ---
 
@@ -241,7 +245,7 @@ El chart incluye una prueba que comprueba que responden la página web y el puer
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-La prueba termina con `OK` cuando ambos responden. No prueba un inicio de sesión ni un trabajo, solo comprueba el MySQL propio del chart, y falla cuando `BASE_URL` está definido, aunque AnsibleForms funcione.
+La prueba termina con `OK` cuando ambos responden. No prueba un inicio de sesión ni un trabajo, y solo comprueba el MySQL propio del chart. Hasta el chart 7.13.0 falla cuando `BASE_URL` está definido, aunque AnsibleForms funcione.
 
 ---
 
@@ -288,16 +292,19 @@ ingress:
     enabled: true
 ```
 
-Con ingress-nginx pueden hacer falta dos anotaciones más. Rechaza una petición de más de 1 MB, y por tanto la subida de un archivo mayor, salvo que `proxy-body-size` permita más. El chart también define `rewrite-target: /`, que rompe una subruta: con `ingress.path` y [`BASE_URL`](../customization/server.html#env_BASE_URL) puestos a una, como `/ansibleforms`, quítala con `null`:
+Para una subruta, como `/ansibleforms`, pon en ella tanto `ingress.path` como [`BASE_URL`](../customization/server.html#env_BASE_URL). Desde el chart 7.14.0 ingress-nginx no necesita ninguna anotación más: el chart define `proxy-body-size: 10g`, el límite de la propia aplicación para un archivo subido, y ningún `rewrite-target`. Para aceptar archivos mayores, súbelo junto con [`UPLOAD_MAX_GB`](../customization/server.html#env_UPLOAD_MAX_GB):
 
 ```yaml
+applications:
+  server:
+    env:
+      UPLOAD_MAX_GB: 20
 ingress:
-  path: /ansibleforms
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: null
   extraAnnotations:
-    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/proxy-body-size: 20g
 ```
+
+Hasta el chart 7.13.0, ingress-nginx rechaza una petición de más de 1 MB, y por tanto una subida mayor, hasta que definas ahí `proxy-body-size` tú mismo, y una subruta necesita `nginx.ingress.kubernetes.io/rewrite-target: null` en `ingress.annotations`. Otro controlador de ingress tiene un ajuste propio para el tamaño de una petición.
 
 Con el ingress y un servicio `ClusterIP`, el chart define [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)`=1`, para el único controlador de ingress que hay delante. Con otro proxy antes de él, define el tuyo en `applications.server.env`.
 
