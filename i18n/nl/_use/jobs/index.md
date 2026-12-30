@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Jobs
@@ -72,7 +72,15 @@ Boven de tabel, op de titelregel:
 
 De lijst laadt de nieuwste jobs, zoveel als de instelling [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) aangeeft (**Instellingen > Systeem > Algemeen**, tabblad **Jobs**, standaard `1000`); de pagina's, het zoeken en de aantallen in het menu gelden voor die jobs.
 
-Een klik op de kop van een kolom sorteert erop. Een multistep-job heeft vlak voor zijn formulier een pijltje dat zijn stappen uitklapt; een klik op de rest van een rij opent de job, of de beoordeling ervan als hij op jouw goedkeuring wacht.
+Een klik op de kop van een kolom sorteert erop. Vanaf 7.14.0 opent die in plaats daarvan een menu onder de kop, dat de lijst in beide richtingen sorteert en op die kolom filtert:
+
+* **tekst**: een zoekvak en een selectievakje voor elke waarde, met **Alles selecteren**;
+* **getallen**: van en tot, een duur in minuten;
+* **datums**: van en tot, elk gekozen in een kalender.
+
+Een blauwe trechter in de kop markeert een gefilterde kolom, en **Filter wissen** in het menu haalt het filter weg. De filters van meerdere kolommen gelden samen. De lijsten van de instellingen en van de recordpagina's hebben dezelfde menu's, net als het [auditlogboek](../observability/audit-log.html).
+
+Een multistep-job heeft vlak voor zijn formulier een pijltje dat zijn stappen uitklapt; een klik op de rest van een rij opent de job, of de beoordeling ervan als hij op jouw goedkeuring wacht.
 
 ---
 

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Zadania
@@ -72,7 +72,15 @@ Nad tabelą, w wierszu tytułu:
 
 Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i liczniki menu obejmują te zadania.
 
-Kliknięcie nagłówka kolumny sortuje według niej. Zadanie wieloetapowe ma tuż przed formularzem strzałkę, która rozwija jego kroki; kliknięcie pozostałej części wiersza otwiera zadanie albo jego przegląd, gdy czeka na twoje zatwierdzenie.
+Kliknięcie nagłówka kolumny sortuje według niej. Od wersji 7.14.0 otwiera zamiast tego menu pod nagłówkiem, które sortuje listę w obu kierunkach i filtruje ją według tej kolumny:
+
+* **tekst**: pole wyszukiwania i pole wyboru dla każdej wartości, z opcją **Zaznacz wszystko**;
+* **liczby**: od i do, czas trwania w minutach;
+* **daty**: od i do, każda wybierana w kalendarzu.
+
+Niebieski lejek w nagłówku oznacza filtrowaną kolumnę, a **Wyczyść filtr** w jej menu usuwa filtr. Filtry kilku kolumn sumują się. Listy ustawień i stron rekordów mają takie same menu, podobnie jak [dziennik audytu](../observability/audit-log.html).
+
+Zadanie wieloetapowe ma tuż przed formularzem strzałkę, która rozwija jego kroki; kliknięcie pozostałej części wiersza otwiera zadanie albo jego przegląd, gdy czeka na twoje zatwierdzenie.
 
 ---
 

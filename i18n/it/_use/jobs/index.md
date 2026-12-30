@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: aa276849e908fe8a9c1eea04d456be62cd2e675c
+translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
 ---
 
 # Job
@@ -72,7 +72,15 @@ Sopra la tabella, sulla riga del titolo:
 
 L'elenco carica i job più recenti, tanti quanti ne indica l'impostazione [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Impostazioni > Sistema > Generale**, scheda **Job**, `1000` per impostazione predefinita); le sue pagine, la ricerca e i conteggi del menu coprono quei job.
 
-Un clic sull'intestazione di una colonna ordina in base a essa. Un job multistep ha una freccia subito prima del suo modulo che ne espande i passi; un clic sul resto di una riga apre il job, o il suo esame quando attende la tua approvazione.
+Un clic sull'intestazione di una colonna ordina in base a essa. Dalla 7.14.0 apre invece un menu sotto l'intestazione, che ordina l'elenco nei due sensi e lo filtra in base a quella colonna:
+
+* **testo**: una casella di ricerca e una casella di spunta per ogni valore, con **Seleziona tutto**;
+* **numeri**: da e a, una durata in minuti;
+* **date**: da e a, ciascuna scelta in un calendario.
+
+Un imbuto blu nell'intestazione segnala una colonna filtrata, e **Rimuovi filtro** nel suo menu toglie il filtro. I filtri di più colonne si sommano. Gli elenchi delle impostazioni e delle pagine dei record hanno gli stessi menu, e così il [registro di audit](../observability/audit-log.html).
+
+Un job multistep ha una freccia subito prima del suo modulo che ne espande i passi; un clic sul resto di una riga apre il job, o il suo esame quando attende la tua approvazione.
 
 ---
 
