@@ -87,13 +87,21 @@ async function open({ theme = 'light', signedIn = true } = {}) {
 }
 
 /**
- * Saves the page as a screenshot.
+ * Saves the page as a screenshot. The browser's error page and the app's 404 are refused : an
+ * address that moved in a release would otherwise be saved as if it were the screenshot.
  *
  * Args:
  *   page (object): the page.
  *   name (string): the file name, without .jpg.
+ *
+ * Raises:
+ *   Error: when the page shown is not one of the app, or is its 404.
  */
 async function save(page, name) {
+  if (!page.url().startsWith(BASE)) throw new Error(`not a page of the app : ${page.url()}`);
+  if (await page.getByText('Playbook finished with exit code 404').count()) {
+    throw new Error(`page not found : ${page.url()}`);
+  }
   await page.mouse.move(0, VIEWPORT.height - 1); // no hover effect left on what was clicked
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(OUT, `${name}.jpg`), type: 'jpeg', quality: QUALITY });
@@ -161,7 +169,7 @@ const SHOTS = {
   async 'form-json'() {
     const { page, context } = await open();
     await visit(page, formPath('New Virtual Machine'));
-    await page.getByRole('button', { name: 'Show Extravars' }).click();
+    await page.getByRole('button', { name: 'Extravars' }).click();
     await page.waitForTimeout(800);
     await save(page, 'form-json');
     await context.close();
@@ -213,9 +221,10 @@ const SHOTS = {
   },
   async 'git-edit'() {
     const { page, context } = await open();
-    await visit(page, '/settings/repositories');
-    await page.getByText('ansibleforms-docker', { exact: true }).first().click();
-    await page.waitForTimeout(1500);
+    // the seeded repository's page, by its address : a click on its row left the browser on an
+    // error page now and then
+    const repo = ((await api('GET', '/repository')).records || []).find((r) => r.name === 'ansibleforms-docker');
+    await visit(page, `/settings/repositories/${repo.id}`);
     await save(page, 'git-edit');
     await context.close();
   },
@@ -249,14 +258,14 @@ const SHOTS = {
   },
   async ldap() {
     const { page, context } = await open();
-    // the seeded directory, main (the first, id 1) : its Details tab holds the search settings
-    await visit(page, '/settings/ldap/1');
+    // the seeded directory, main (the first, id 1) : its Users tab holds the search settings
+    await visit(page, '/settings/ldap/1/users');
     await save(page, 'ldap');
     await context.close();
   },
   async logs() {
     const { page, context } = await open();
-    await visit(page, '/settings/server-log', 3500);
+    await visit(page, '/observability/server-log', 3500);
     await save(page, 'logs');
     await context.close();
   },
