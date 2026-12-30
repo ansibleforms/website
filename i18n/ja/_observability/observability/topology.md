@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "トポロジー"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # トポロジー
@@ -38,4 +38,4 @@ translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
 
 ## ランナーやビルダーの追加
 
-このページから、管理者はランナーを、ロールオプション `manageBuilders` を持つユーザーはビルダーを追加できます。ダイアログは **設定 > 接続** のものと同じです。
+このページから、管理者はランナーを、ロールオプション `manageBuilders` を持つユーザーはビルダーを追加できます。7.14.0 からは、ビルダーの追加には接続の設定へのアクセス（ `showConnectionsSettings` ）も必要です。ダイアログは **設定 > 接続** のものと同じです。

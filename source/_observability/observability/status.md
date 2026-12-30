@@ -35,7 +35,7 @@ Each check is green (healthy), amber (needs attention) or red (a problem), with 
 | Repositories | Red when a repository failed or has no working tree on disk |
 | Config seed | The [config seed](../seed/) file is readable and parses, and its last reload worked |
 | Secret stores | Every secret store answers, amber when the token of a HashiCorp Vault expires within 7 days |
-| Runners | Every runner answers, amber when there is none or no default AnsibleForms runner |
+| Runners | Every runner answers and can run jobs, amber when there is none or no default AnsibleForms runner |
 | Server expressions | Amber when [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) is `legacy` |
 | Secrets | Amber when `ENCRYPTION_SECRET` is the public default or `ACCESS_TOKEN_SECRET` is not set |
 | LDAP | The servers of every enabled LDAP directory are reachable, without signing in to them. Amber when one of several does not answer or a TLS certificate expires within 14 days, red when it expired |

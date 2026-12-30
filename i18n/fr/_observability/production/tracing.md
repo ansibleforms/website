@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Traçage"
-nav_order: 9
-translated_from: c18c941ce6be724fe7e2bc07d9f7f0f259c0ceb0
+nav_order: 12
+translated_from: 23f51c3889f160e768d4a396ac55525fe8eb3eb4
 ---
 
 # Traçage

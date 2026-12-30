@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Tracing
-nav_order: 9
+nav_order: 12
 ---
 
 # Tracing

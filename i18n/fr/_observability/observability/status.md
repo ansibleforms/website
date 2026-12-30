@@ -2,7 +2,7 @@
 layout: default
 title: "Statut"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Statut
@@ -36,7 +36,7 @@ Chaque vérification est verte (sain), orange (attention requise) ou rouge (un p
 | Dépôts | Rouge quand un dépôt a échoué ou n'a pas d'arbre de travail sur le disque |
 | Seed de configuration | Le fichier de [seed de configuration](../seed/) est lisible et s'analyse, et son dernier rechargement a fonctionné |
 | Coffres de secrets | Chaque coffre de secrets répond, orange quand le jeton d'un HashiCorp Vault expire dans les 7 jours |
-| Runners | Chaque runner répond, orange quand il n'y en a aucun ou aucun runner AnsibleForms par défaut |
+| Runners | Chaque runner répond et peut exécuter des jobs, orange quand il n'y en a aucun ou aucun runner AnsibleForms par défaut |
 | Expressions serveur | Orange quand [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) vaut `legacy` |
 | Secrets | Orange quand `ENCRYPTION_SECRET` est la valeur publique par défaut ou que `ACCESS_TOKEN_SECRET` n'est pas défini |
 | LDAP | Les serveurs de chaque annuaire LDAP activé sont joignables, sans s'y connecter. Orange quand l'un de plusieurs ne répond pas ou qu'un certificat TLS expire dans les 14 jours, rouge quand il a expiré |

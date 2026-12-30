@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Beheer
@@ -142,20 +142,23 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 
 ## Observability
 
-Hoe het met de instantie gaat en wat er is gebeurd, vanaf 7.13.0 onder **Observability** in de kopbalk. Zie [De observability-pagina's](../observability/).
+Hoe het met de instantie gaat en wat er is gebeurd, vanaf 7.13.0 onder **Observability** in de kopbalk. De pagina's hieronder zijn die van 7.14.0; zie [De observability-pagina's](../observability/).
 
 | Pagina | Wat ze toont |
 |---|---|
-| [**Samenvatting**](../observability/summary.html) | Wat er nu draait, hoe het vandaag ging en wat aandacht nodig heeft |
+| [**Samenvatting**](../observability/summary.html) | Wat aandacht nodig heeft, de jobs van een periode en het systeem in één oogopslag |
+| [**Jobs**](../observability/jobs.html) | De jobs die nu gepland zijn, lopen en wachten, en die welke in een periode eindigden |
 | [**Topologie**](../observability/topology.html) | De controllernodes, de runners en de builders, en hoe elk verbonden is |
-| [**Resources**](../observability/resources.html) | De CPU, het geheugen en de schijf die de server gebruikt |
 | [**Status**](../observability/status.html) | De gezondheid van de instantie en de systemen waarvan ze afhankelijk is |
+| [**Inzichten**](../observability/insights.html) | **Formulierruns**, **Hostwijzigingen**, **Hostfouten** en **Goedkeuringen**: wat de laatste dagen opleverden |
+| [**Resources**](../observability/resources.html) | **Rekenkracht**, **Geheugen**, **Netwerk** en **Opslag**: wat de server gebruikt |
+| [**Verbindingen**](../observability/connections.html) | **Repositories**, **Runners**, **Builders** en **Meldingen**: of ze werken en het bijhouden |
 | [**Auditlogboek**](../observability/audit-log.html) | Wie wat heeft gewijzigd, en of dat was toegestaan |
 | [**Serverlog**](../production/logs.html) | Het eigen log van de server, voor het oplossen van problemen |
 
 ### Serverlog
 
-De laatste regels van het log van vandaag, de nieuwste onderaan, live gevolgd terwijl ze worden geschreven. De datum vóór het zoekvak opent een andere dag, en het zoekvak filtert de regels (een reguliere expressie). **Resetten** gaat terug naar het log van vandaag zonder zoekopdracht, en **Downloaden** slaat het hele log van de getoonde dag op.
+De regels van het log voor de periode die naast de titel is gekozen, vandaag bij het openen, de nieuwste eerst en live gevolgd terwijl ze worden geschreven. Kaarten en een grafiek tellen de fouten en de waarschuwingen, en een klik op een dag van de grafiek toont alleen die dag. Het zoekvak vindt een tekst in de regels, en **Exporteer CSV** slaat de gevonden regels op. Zie [De pagina Serverlog](../production/logs.html#the-server-log-page).
 
 ![Observability > Serverlog](../assets/screenshots/logs.jpg)
 

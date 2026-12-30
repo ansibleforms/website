@@ -2,7 +2,7 @@
 layout: default
 title: "Estado"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Estado
@@ -36,7 +36,7 @@ Cada verificação está verde (saudável), âmbar (requer atenção) ou vermelh
 | Repositórios | Vermelho quando um repositório falhou ou não tem working tree em disco |
 | Config seed | O ficheiro do [config seed](../seed/) é legível e válido, e o seu último recarregamento funcionou |
 | Cofres de segredos | Todos os cofres de segredos respondem, âmbar quando o token de um HashiCorp Vault expira dentro de 7 dias |
-| Runners | Todos os runners respondem, âmbar quando não há nenhum ou não há um runner AnsibleForms predefinido |
+| Runners | Todos os runners respondem e podem executar tarefas, âmbar quando não há nenhum ou não há um runner AnsibleForms predefinido |
 | Expressões do servidor | Âmbar quando [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) é `legacy` |
 | Segredos | Âmbar quando `ENCRYPTION_SECRET` é a predefinição pública ou `ACCESS_TOKEN_SECRET` não está definida |
 | LDAP | Os servidores de cada diretório LDAP ativado estão acessíveis, sem iniciar sessão neles. Âmbar quando um de vários não responde ou um certificado TLS expira dentro de 14 dias, vermelho quando já expirou |

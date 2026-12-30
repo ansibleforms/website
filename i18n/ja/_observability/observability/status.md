@@ -2,7 +2,7 @@
 layout: default
 title: "ステータス"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # ステータス
@@ -36,7 +36,7 @@ translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 | リポジトリ | リポジトリが失敗しているか、ディスク上に作業ツリーがないと赤 |
 | Config seed | [構成シード](../seed/) ファイルが読み取れて解析でき、最後の再読み込みが成功したか |
 | シークレットストア | すべてのシークレットストアが応答するか。HashiCorp Vault のトークンが 7 日以内に期限切れになると黄 |
-| ランナー | すべてのランナーが応答するか。ランナーがないか既定の AnsibleForms ランナーがないと黄 |
+| ランナー | すべてのランナーが応答し、ジョブを実行できるか。ランナーがないか既定の AnsibleForms ランナーがないと黄 |
 | サーバー式 | [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) が `legacy` だと黄 |
 | シークレット | `ENCRYPTION_SECRET` が公開されている既定値であるか、 `ACCESS_TOKEN_SECRET` が設定されていないと黄 |
 | LDAP | 有効なすべての LDAP ディレクトリのサーバーに、サインインせずに到達できるか。複数のうち一つが応答しないとき、または TLS 証明書が 14 日以内に期限切れになるときは黄、期限切れのときは赤 |

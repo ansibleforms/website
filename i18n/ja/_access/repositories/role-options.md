@@ -3,7 +3,7 @@ layout: default
 title: "ロールオプション"
 parent: "ロール"
 nav_order: 4
-translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
+translated_from: 8bacc8464c010752d84613b4131b1f6b3129273c
 ---
 
 # ロールオプション
@@ -34,7 +34,7 @@ translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 | `showConnectionsSettings` | ほかの設定なしで、接続の設定（認証情報、ランナーなど）と、SSH、チャットアシスタント、MCP を管理（7.3.0 から） | オフ |
 | `allowBackupOps` | データベースのバックアップと復元 | 管理者のみ |
 | **可観測性** | | |
-| `showObservability` | 設定なしで、概要、トポロジー、リソース、ステータスを表示（7.13.0 から） | 管理者のみ |
+| `showObservability` | 設定なしで、二つのログを除くすべての [可観測性のページ](../observability/) を表示（7.13.0 から） | 管理者のみ |
 | `showLogs` | サーバーログの表示 | 管理者のみ |
 | `showAuditLog` | ほかの設定なしで、監査ログを表示（7.3.0 から） | 管理者のみ |
 | **デザイナー** | | |

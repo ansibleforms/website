@@ -2,7 +2,7 @@
 layout: default
 title: "Status"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Status
@@ -36,7 +36,7 @@ Elke controle is groen (gezond), oranjegeel (vraagt aandacht) of rood (een probl
 | Repositories | Rood als een repository is mislukt of geen werkboom op schijf heeft |
 | Configuratie-seed | Het bestand van de [config seed](../seed/) is leesbaar en te parsen, en de laatste herlaadbeurt werkte |
 | Secret stores | Elke secret store antwoordt, oranjegeel als het token van een HashiCorp Vault binnen 7 dagen verloopt |
-| Runners | Elke runner antwoordt, oranjegeel als er geen is of geen standaard-AnsibleForms-runner |
+| Runners | Elke runner antwoordt en kan jobs draaien, oranjegeel als er geen is of geen standaard-AnsibleForms-runner |
 | Serverexpressies | Oranjegeel als [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) `legacy` is |
 | Geheimen | Oranjegeel als `ENCRYPTION_SECRET` de openbare standaardwaarde is of `ACCESS_TOKEN_SECRET` niet is ingesteld |
 | LDAP | De servers van elke ingeschakelde LDAP-directory zijn bereikbaar, zonder zich erbij aan te melden. Oranjegeel als een van meerdere niet antwoordt of een TLS-certificaat binnen 14 dagen verloopt, rood als het verlopen is |

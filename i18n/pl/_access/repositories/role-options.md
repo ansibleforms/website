@@ -3,7 +3,7 @@ layout: default
 title: "Opcje ról"
 parent: "Role"
 nav_order: 4
-translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
+translated_from: 8bacc8464c010752d84613b4131b1f6b3129273c
 ---
 
 # Opcje ról
@@ -34,7 +34,7 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 | `showConnectionsSettings` | Zarządzać ustawieniami połączeń (poświadczenia, runnery i inne) oraz SSH, asystentem czatu i MCP, bez pozostałych ustawień (od 7.3.0) | Wyłączona |
 | `allowBackupOps` | Tworzyć kopię zapasową bazy danych i ją przywracać | Tylko admini |
 | **Obserwowalność** | | |
-| `showObservability` | Widzieć Podsumowanie, Topologia, Zasoby i Stan, bez ustawień (od 7.13.0) | Tylko admini |
+| `showObservability` | Widzieć każdą [stronę obserwowalności](../observability/) oprócz dwóch dzienników, bez ustawień (od 7.13.0) | Tylko admini |
 | `showLogs` | Widzieć dziennik serwera | Tylko admini |
 | `showAuditLog` | Widzieć dziennik audytu, bez pozostałych ustawień (od 7.3.0) | Tylko admini |
 | **Projektant** | | |

@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "監視"
-nav_order: 8
-translated_from: d0a3c178677abf528658a3e4dc041b4aeed3ceb1
+nav_order: 11
+translated_from: eb4051fff9881653c2faae1c2c889e57a29a4add
 ---
 
 # 監視

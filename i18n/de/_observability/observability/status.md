@@ -2,7 +2,7 @@
 layout: default
 title: "Status"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Status
@@ -36,7 +36,7 @@ Jede Prüfung ist grün (in Ordnung), gelb (braucht Aufmerksamkeit) oder rot (ei
 | Repositories | Rot, wenn ein Repository fehlgeschlagen ist oder kein Arbeitsverzeichnis auf der Festplatte hat |
 | Konfigurations-Seed | Die Datei des [Config-Seeds](../seed/) ist lesbar und lässt sich parsen, und ihr letztes Neuladen hat funktioniert |
 | Secret Stores | Jeder Secret Store antwortet, gelb, wenn das Token eines HashiCorp Vault innerhalb von 7 Tagen abläuft |
-| Runner | Jeder Runner antwortet, gelb, wenn es keinen gibt oder keinen Standard-AnsibleForms-Runner |
+| Runner | Jeder Runner antwortet und kann Jobs ausführen, gelb, wenn es keinen gibt oder keinen Standard-AnsibleForms-Runner |
 | Server-Ausdrücke | Gelb, wenn [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) `legacy` ist |
 | Geheimnisse | Gelb, wenn `ENCRYPTION_SECRET` der öffentlich bekannte Standard ist oder `ACCESS_TOKEN_SECRET` nicht gesetzt ist |
 | LDAP | Die Server jedes aktivierten LDAP-Verzeichnisses sind erreichbar, ohne sich an ihnen anzumelden. Gelb, wenn einer von mehreren nicht antwortet oder ein TLS-Zertifikat innerhalb von 14 Tagen abläuft, rot, wenn es abgelaufen ist |

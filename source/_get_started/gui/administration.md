@@ -141,20 +141,23 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 
 ## Observability
 
-How the instance is doing and what happened on it, under **Observability** in the header from 7.13.0. See [The Observability pages](../observability/).
+How the instance is doing and what happened on it, under **Observability** in the header from 7.13.0. The pages below are those of 7.14.0; see [The Observability pages](../observability/).
 
 | Page | What it shows |
 |---|---|
-| [**Summary**](../observability/summary.html) | What runs now, how today went and what needs attention |
+| [**Summary**](../observability/summary.html) | What needs attention, the jobs of a period and the system at a glance |
+| [**Jobs**](../observability/jobs.html) | The jobs scheduled, running and waiting now, and those that ended in a period |
 | [**Topology**](../observability/topology.html) | The controller nodes, the runners and the builders, and how each one is connected |
-| [**Resources**](../observability/resources.html) | The CPU, memory and disk the server uses |
 | [**Status**](../observability/status.html) | The health of the instance and of the systems it depends on |
+| [**Insights**](../observability/insights.html) | **Form runs**, **Host changes**, **Host failures** and **Approvals**: what the last days came to |
+| [**Resources**](../observability/resources.html) | **Compute**, **Memory**, **Network** and **Storage**: what the server uses |
+| [**Connections**](../observability/connections.html) | **Repositories**, **Runners**, **Builders** and **Notifications**: whether they work and keep up |
 | [**Audit log**](../observability/audit-log.html) | Who changed what, and whether it was allowed |
 | [**Server log**](../production/logs.html) | The server's own log, for troubleshooting |
 
 ### Server log
 
-The last lines of today's log, the newest at the bottom, followed as they are written. The date before the search box opens another day, and the search box filters the lines (a regular expression). **Reset** goes back to today's log without a search, and **Download** saves the whole log of the day shown.
+The lines of the log for the period picked beside the title, today when it opens, the newest first and followed as they are written. Cards and a chart count the errors and the warnings, and a click on a day of the chart shows only that day. The search box finds a text in the lines, and **Export CSV** saves those it finds. See [The Server log page](../production/logs.html#the-server-log-page).
 
 ![Observability > Server log](../assets/screenshots/logs.jpg)
 

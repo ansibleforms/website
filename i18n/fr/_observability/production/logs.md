@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Journal du serveur"
-nav_order: 7
-translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
+nav_order: 10
+translated_from: 5a21053e013038afa1d7b7b60663d9c86a2ee0c2
 ---
 
 # Journal du serveur
@@ -23,9 +23,30 @@ AnsibleForms écrit deux journaux à rotation quotidienne dans [`LOG_PATH`](../c
 * `ansibleforms.<date>.log` : tout ce qui est au niveau [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) et au-dessus
 * `ansibleforms.errors.<date>.log` : les erreurs uniquement
 
-La console, lue avec `docker logs` ou `kubectl logs`, a son propre niveau, [`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL). Les deux valent `notice` par défaut, ce qui convient à la production ; n'utilisez `info` ou `debug` que pendant un dépannage, et laissez [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) désactivée. Les niveaux peuvent être modifiés sur les pages de paramètres sans redémarrage.
+La console, lue avec `docker logs` ou `kubectl logs`, suit aussi `LOG_LEVEL` depuis la 7.14.0 ; jusqu'à la 7.13, elle avait son propre niveau, `LOG_CONSOLE_LEVEL`. La valeur par défaut, `notice`, convient à la production ; n'utilisez `info` ou `debug` que pendant un dépannage, et laissez [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) désactivée. Le niveau peut être modifié sur les pages de paramètres sans redémarrage.
 
-La page **Journal du serveur** (sous **Observabilité > Journaux**) montre le journal aux utilisateurs ayant l'option de rôle `showLogs`. Depuis la 7.7.0, vous y choisissez un jour et **Télécharger** enregistre son journal entier ; la page elle-même affiche les [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) dernières lignes, 1000 par défaut.
+Depuis la 7.14.0, ce qui fonctionne encore mais sera supprimé dans une version ultérieure, comme un ancien paramètre ou une ancienne variable, est journalisé avec un niveau propre, `deprecated`, au lieu de `warning`. Tout `LOG_LEVEL` qui garde les avertissements le garde. Une variable qu'AnsibleForms ne lit plus, comme `LOG_CONSOLE_LEVEL`, y est nommée au démarrage tant qu'elle est encore définie.
+
+---
+
+## La page Journal du serveur
+
+La page, sous **Observabilité > Journaux**, montre le journal aux utilisateurs ayant l'option de rôle `showLogs`. Depuis la 7.14.0, c'est un tableau de toutes les lignes de la [période](../observability/#the-period) choisie à côté du titre, aujourd'hui à l'ouverture, les plus récentes en premier. Ses cartes comparent la période avec la précédente :
+
+| Carte | Ce qu'elle compte |
+|---|---|
+| **Entrées** | Toutes les lignes de la période |
+| **Erreurs** | Les lignes de niveau `error` et celles plus graves |
+| **Avertissements** | Les lignes de niveau `warning` |
+| **Obsolète** | Les lignes de niveau `deprecated` |
+
+Le graphique montre la même chose par jour, et un clic sur un jour n'affiche que ce jour. Le tableau est relu toutes les 2 secondes tant qu'il contient aujourd'hui. Les nouvelles lignes attendent pendant que vous en lisez de plus anciennes, et **Nouvelles lignes** vous y amène.
+
+La recherche trouve un texte dans l'heure, le niveau ou le message, en majuscules ou en minuscules. Une partie de l'identifiant d'une requête donne toutes les lignes de cette requête. Un clic sur l'en-tête de **Heure** filtre sur un premier et un dernier jour, qui remplacent alors la période, et sur celui de **Niveau**, sur les niveaux.
+
+**Colonnes** masque des colonnes, et **Exporter en CSV** enregistre toutes les lignes que gardent la recherche et les filtres, pas seulement la page affichée. Les heures sont dans le fuseau horaire de vos [préférences](../profile/preferences.html), mais les jours et les heures de la période et du graphique sont ceux du journal, [`LOG_TZ`](../customization/logging.html#env_LOG_TZ).
+
+Jusqu'à la 7.13, la page affichait un jour à la fois sous forme de texte, ses `LOG_VIEW_LINES` dernières lignes, avec une recherche par expression régulière et un bouton **Télécharger** pour le jour entier. Un script obtient toujours le fichier d'un jour depuis `/api/v2/log/download?date=2026-12-24`, celui d'aujourd'hui sans date.
 
 ---
 
@@ -40,7 +61,7 @@ Pour un collecteur de journaux comme Loki, ELK ou Splunk, mettez [`LOG_FORMAT`](
 | Champ | Contenu |
 |-------|---------|
 | `time` | L'heure, en ISO 8601 UTC |
-| `level` | Le niveau de journalisation |
+| `level` | Le niveau de journalisation, `deprecated` compris (depuis la 7.14.0) |
 | `message` | Le message |
 | `requestId` | La requête à laquelle appartient la ligne, quand elle a été écrite pendant le traitement d'une requête |
 | `traceId` | La [trace](tracing.html) du job auquel appartient la ligne, sur les lignes du lancement d'un job tracé (depuis la 7.13.0) |
@@ -61,7 +82,7 @@ Les serveurs syslog se gèrent dans **Paramètres > Connexions > Syslog**, afin 
 | Protocole | `udp4` (par défaut), `udp6`, `tcp4`, `tcp6`, `tls4`, `tls6`, `unix` ou `unix-connect` |
 | Hôte et port | Le serveur de destination, port `514` par défaut ; un protocole `unix` prend à la place un chemin de socket |
 | Reçoit | Le journal du serveur, les entrées d'audit, ou les deux (par défaut pour un nouveau serveur) |
-| Niveau | Le niveau le plus bas du journal du serveur qu'il reçoit, `info` par défaut ; les entrées d'audit sont toujours envoyées |
+| Niveau | Le niveau le plus bas du journal du serveur qu'il reçoit, `info` par défaut ; les entrées d'audit sont toujours envoyées. Une ligne `deprecated` est envoyée comme un avertissement |
 | Format | `BSD` (RFC 3164, par défaut) ou `RFC 5424` |
 | Nom de l'application | Le nom que portent les lignes, `AnsibleForms` par défaut |
 | Hôte source | Le nom d'hôte que portent les lignes, `localhost` par défaut |

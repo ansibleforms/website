@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Topologie"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # Topologie
@@ -38,4 +38,4 @@ Ein Runner oder ein Builder, der auf Freigabe wartet, wird dort freigegeben oder
 
 ## Einen Runner oder Builder hinzufügen
 
-Ein Admin kann von dieser Seite aus einen Runner hinzufügen, ein Benutzer mit der Rollenoption `manageBuilders` einen Builder. Die Dialoge sind die von **Einstellungen > Verbindungen**.
+Ein Admin kann von dieser Seite aus einen Runner hinzufügen, ein Benutzer mit der Rollenoption `manageBuilders` einen Builder. Ab 7.14.0 braucht Letzterer auch Zugriff auf die Verbindungs-Einstellungen (`showConnectionsSettings`). Die Dialoge sind die von **Einstellungen > Verbindungen**.
