@@ -3,7 +3,7 @@ layout: default
 title: "Actions sur les jobs"
 parent: "Jobs"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Actions sur les jobs
@@ -37,11 +37,22 @@ La barre au-dessus des champs propose quelques outils, chacun affiché uniquemen
 
 | Bouton | Ce qu'il fait | Option de rôle |
 |---|---|---|
-| **Afficher les variables supplémentaires** | Affiche un aperçu des extravars que recevra le job, au fur et à mesure que vous remplissez les champs | `showExtravars` |
+| **Historique** | Montre la durée habituelle du formulaire, son taux de réussite et ses dernières exécutions, à partir de la 7.14.0 (voir [Historique du formulaire](#form-history)) | aucune |
+| **Variables supplémentaires** | Affiche un aperçu des extravars que recevra le job, au fur et à mesure que vous remplissez les champs | `showExtravars` |
 | **Verbeux** | Exécute le job en mode verbeux | `allowVerboseMode` |
 | **check mode** | Exécute le job à blanc, à partir de la 7.13.0 (voir [Mode check](#check-mode)) | `allowCheckMode` |
 | **Charger depuis le stockage** | Remplit les champs à partir d'un [job enregistré](stored-jobs.html) | `allowStoredJobs` |
-| **Recharger ce formulaire** | Recharge le formulaire, avec ses valeurs par défaut | aucune |
+| **Recharger** | Recharge le formulaire, avec ses valeurs par défaut | aucune |
+
+### Historique du formulaire
+
+À partir de la 7.14.0, le bouton **Historique**, à côté de **Favori**, ouvre une carte qui dit comment se sont passées les exécutions du formulaire :
+
+* **Durée habituelle** : la durée médiane de ses 50 dernières exécutions réussies, affichée dès la première. Le temps passé en pause ou à attendre une approbation ne compte pas, et un workflow qui a ses propres approbations est laissé de côté.
+* **Taux de réussite** : combien de ses exécutions ont réussi, sur les jours pendant lesquels les jobs sont conservés ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Dernières exécutions** : les cinq dernières que vous pouvez voir, chacune menant à son job, et **Voir toutes les exécutions dans Jobs** pour les autres. Un rôle sans `showJobs` ne les voit pas.
+
+Les deux chiffres comptent les exécutions de tous les utilisateurs, sans nommer personne, et laissent de côté celles en [mode check](#check-mode).
 
 ### Mode check
 

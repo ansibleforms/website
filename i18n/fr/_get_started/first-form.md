@@ -2,7 +2,7 @@
 layout: default
 title: "Votre premier formulaire"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # Votre premier formulaire
@@ -166,7 +166,7 @@ Le formulaire utilise quatre types de champs :
 
 ## 3. Le lancer
 
-Ouvrez le formulaire depuis la page **Formulaires** : cliquez sur **Formulaires** dans le menu du haut et choisissez **Hello world** dans la catégorie **Default**. Saisissez votre nom et modifiez les autres champs si vous le souhaitez. Cliquez sur **Afficher les variables supplémentaires** pour voir ce que le playbook va recevoir, puis cliquez sur **Soumettre** :
+Ouvrez le formulaire depuis la page **Formulaires** : cliquez sur **Formulaires** dans le menu du haut et choisissez **Hello world** dans la catégorie **Default**. Saisissez votre nom et modifiez les autres champs si vous le souhaitez. Cliquez sur **Variables supplémentaires** pour voir ce que le playbook va recevoir, puis cliquez sur **Soumettre** :
 
 ![Un formulaire](assets/screenshots/form.jpg)
 

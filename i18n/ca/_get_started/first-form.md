@@ -2,7 +2,7 @@
 layout: default
 title: "El teu primer formulari"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # El teu primer formulari
@@ -166,7 +166,7 @@ El formulari fa servir quatre tipus de camp:
 
 ## 3. Llança'l
 
-Obre el formulari des de la pàgina **Formularis**: fes clic a **Formularis** al menú superior i tria **Hello world** a la categoria **Default**. Emplena el teu nom i canvia els altres camps si vols. Fes clic a **Mostra les extravars** per veure què rebrà el playbook, i després fes clic a **Envia**:
+Obre el formulari des de la pàgina **Formularis**: fes clic a **Formularis** al menú superior i tria **Hello world** a la categoria **Default**. Emplena el teu nom i canvia els altres camps si vols. Fes clic a **Extravars** per veure què rebrà el playbook, i després fes clic a **Envia**:
 
 ![Un formulari](assets/screenshots/form.jpg)
 

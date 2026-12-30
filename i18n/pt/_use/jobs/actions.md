@@ -3,7 +3,7 @@ layout: default
 title: "Ações sobre tarefas"
 parent: "Tarefas"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Ações sobre tarefas
@@ -37,11 +37,22 @@ A barra por cima dos campos oferece algumas ferramentas, cada uma mostrada só q
 
 | Botão | O que faz | Opção de função |
 |---|---|---|
-| **Mostrar extravars** | Pré-visualiza as extravars que a tarefa vai receber, à medida que preenche os campos | `showExtravars` |
+| **Histórico** | Mostra quanto costuma demorar o formulário, com que frequência tem sucesso e as suas últimas execuções, a partir da 7.14.0 (ver [Histórico do formulário](#form-history)) | nenhuma |
+| **Extravars** | Pré-visualiza as extravars que a tarefa vai receber, à medida que preenche os campos | `showExtravars` |
 | **verbose** | Executa a tarefa em modo verbose | `allowVerboseMode` |
 | **check mode** | Executa a tarefa como uma simulação, a partir da 7.13.0 (ver [Modo check](#check-mode)) | `allowCheckMode` |
 | **Carregar dos guardados** | Preenche os campos a partir de uma [tarefa guardada](stored-jobs.html) | `allowStoredJobs` |
-| **Recarregar este formulário** | Carrega de novo o formulário, com os seus valores predefinidos | nenhuma |
+| **Recarregar** | Carrega de novo o formulário, com os seus valores predefinidos | nenhuma |
+
+### Histórico do formulário
+
+A partir da 7.14.0, o botão **Histórico**, ao lado de **Favorito**, abre um cartão que diz como correram as execuções do formulário:
+
+* **Costuma demorar**: a duração mediana das suas últimas 50 execuções com sucesso, mostrada desde a primeira. O tempo em que uma execução esteve em pausa ou à espera de uma aprovação não conta, e um workflow com aprovações próprias fica de fora.
+* **Taxa de sucesso**: quantas das suas execuções tiveram sucesso, nos dias em que as tarefas são conservadas ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Últimas execuções**: as últimas cinco que pode ver, cada uma leva à sua tarefa, e **Ver todas as execuções em Tarefas** para as restantes. Uma função sem `showJobs` não as vê.
+
+Os dois valores contam as execuções de todos, sem nomear ninguém, e deixam de fora as do [modo check](#check-mode).
 
 ### Modo check
 

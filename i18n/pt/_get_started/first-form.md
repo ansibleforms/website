@@ -2,7 +2,7 @@
 layout: default
 title: "O seu primeiro formulário"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # O seu primeiro formulário
@@ -166,7 +166,7 @@ O formulário usa quatro tipos de campo:
 
 ## 3. Lançá-lo
 
-Abra o formulário a partir da página **Formulários**: clique em **Formulários** no menu superior e escolha **Hello world** na categoria **Default**. Preencha o seu nome e altere os outros campos, se quiser. Clique em **Mostrar extravars** para ver o que o playbook vai receber e depois clique em **Submeter**:
+Abra o formulário a partir da página **Formulários**: clique em **Formulários** no menu superior e escolha **Hello world** na categoria **Default**. Preencha o seu nome e altere os outros campos, se quiser. Clique em **Extravars** para ver o que o playbook vai receber e depois clique em **Submeter**:
 
 ![Um formulário](assets/screenshots/form.jpg)
 

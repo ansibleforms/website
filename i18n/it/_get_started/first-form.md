@@ -2,7 +2,7 @@
 layout: default
 title: "Il tuo primo modulo"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # Il tuo primo modulo
@@ -166,7 +166,7 @@ Il modulo usa quattro tipi di campo:
 
 ## 3. Avviarlo
 
-Apri il modulo dalla pagina **Moduli**: fai clic su **Moduli** nel menu in alto e scegli **Hello world** nella categoria **Default**. Inserisci il tuo nome e cambia gli altri campi se vuoi. Fai clic su **Mostra variabili extra** per vedere cosa riceverà il playbook, poi fai clic su **Invia**:
+Apri il modulo dalla pagina **Moduli**: fai clic su **Moduli** nel menu in alto e scegli **Hello world** nella categoria **Default**. Inserisci il tuo nome e cambia gli altri campi se vuoi. Fai clic su **Variabili extra** per vedere cosa riceverà il playbook, poi fai clic su **Invia**:
 
 ![Un modulo](assets/screenshots/form.jpg)
 

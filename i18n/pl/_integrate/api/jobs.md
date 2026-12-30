@@ -3,7 +3,7 @@ layout: default
 title: "Zadania"
 parent: "API REST"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Zadania
@@ -57,6 +57,8 @@ Aby uruchomić zadanie w trybie szczegółowym (verbose), dodaj `"__verbose__": 
 Od wersji 7.13.0 `"__check__": true` w extravars uruchamia zadanie w [trybie check](../jobs/actions.html#check-mode), czyli próbnie, a zadanie zawiera wtedy `check_mode: 1`. Wymaga to opcji roli `allowCheckMode`, w przeciwnym razie uruchomienie odpowiada `403`. Formularz Rundeck lub Jenkins odpowiada `400`, a przy szablonie AWX lub Semaphore bez trybu check zadanie kończy się błędem, zamiast działać naprawdę. W formularzu z polem `__check__` decyduje to pole.
 
 `GET /api/v2/job/check-mode?form=<name>` mówi z góry, czy formularz ma tryb check: `{ "available": true }` albo przyczyna, dla której go nie ma, na przykład `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+Od wersji 7.14.0 `GET /api/v2/job/form-history?form=<name>` mówi, jak przebiegały uruchomienia formularza: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` to zwykły czas w sekundach albo `null`, dopóki żadne uruchomienie go nie wskazuje. `runs` i `succeeded` liczą ostatnie `days` dni albo wszystkie uruchomienia, gdy `days` to `0`. `last` zawiera ostatnie pięć uruchomień, które możesz zobaczyć.
 
 ---
 

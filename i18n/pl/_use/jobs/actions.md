@@ -3,7 +3,7 @@ layout: default
 title: "Akcje na zadaniach"
 parent: "Zadania"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Akcje na zadaniach
@@ -37,11 +37,22 @@ Pasek nad polami oferuje kilka narzędzi, każde widoczne tylko wtedy, gdy pozwa
 
 | Przycisk | Co robi | Opcja roli |
 |---|---|---|
-| **Pokaż extravars** | Podgląd extravars, które otrzyma zadanie, w trakcie wypełniania pól | `showExtravars` |
+| **Historia** | Pokazuje, ile zwykle trwa formularz, jak często kończy się sukcesem i jego ostatnie uruchomienia, od wersji 7.14.0 (zobacz [Historia formularza](#form-history)) | brak |
+| **Extravars** | Podgląd extravars, które otrzyma zadanie, w trakcie wypełniania pól | `showExtravars` |
 | **verbose** | Uruchamia zadanie w trybie verbose | `allowVerboseMode` |
 | **check mode** | Uruchamia zadanie próbnie, od wersji 7.13.0 (zobacz [Tryb check](#check-mode)) | `allowCheckMode` |
 | **Wczytaj z zapisanych** | Wypełnia pola z [zapisanego zadania](stored-jobs.html) | `allowStoredJobs` |
-| **Przeładuj ten formularz** | Ponownie ładuje formularz z wartościami domyślnymi | brak |
+| **Przeładuj** | Ponownie ładuje formularz z wartościami domyślnymi | brak |
+
+### Historia formularza
+
+Od wersji 7.14.0 przycisk **Historia**, obok **Ulubiony**, otwiera kartę, która mówi, jak przebiegały uruchomienia formularza:
+
+* **Zwykle trwa**: mediana czasu jego ostatnich 50 udanych uruchomień, pokazywana od pierwszego. Czas, w którym uruchomienie było wstrzymane lub czekało na zatwierdzenie, się nie liczy, a workflow z własnymi zatwierdzeniami jest pomijany.
+* **Skuteczność**: ile jego uruchomień się udało, w ciągu dni, przez które zadania są przechowywane ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Ostatnie uruchomienia**: ostatnie pięć, które możesz zobaczyć, każde prowadzi do swojego zadania, a **Zobacz wszystkie uruchomienia w Zadaniach** pokazuje pozostałe. Rola bez `showJobs` ich nie widzi.
+
+Obie wartości liczą uruchomienia wszystkich użytkowników, bez podawania nazw, i pomijają te w [trybie check](#check-mode).
 
 ### Tryb check
 

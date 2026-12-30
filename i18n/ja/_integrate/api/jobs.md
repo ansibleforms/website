@@ -3,7 +3,7 @@ layout: default
 title: "ジョブ"
 parent: "REST API"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # ジョブ
@@ -57,6 +57,8 @@ curl -X POST https://af.example.com/api/v2/job \
 7.13.0 以降、extravars の `"__check__": true` はジョブを [チェックモード](../jobs/actions.html#check-mode) (ドライラン) で実行し、ジョブは `check_mode: 1` を持ちます。これにはロールのオプション `allowCheckMode` が必要で、ない場合は起動が `403` を返します。Rundeck と Jenkins のフォームは `400` を返し、チェックモードのない AWX や Semaphore のテンプレートでは、ジョブは実際に実行されずに失敗します。 `__check__` フィールドのあるフォームでは、そのフィールドが決めます。
 
 `GET /api/v2/job/check-mode?form=<name>` は、フォームにチェックモードがあるかどうかを事前に返します。ある場合は `{ "available": true }`、ない場合は `{ "available": false, "reason": "runner", "name": "Jenkins" }` のように理由を返します。
+
+7.14.0 以降、 `GET /api/v2/job/form-history?form=<name>` は、フォームのこれまでの実行の結果を返します: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }` 。 `usual` は通常の所要時間 (秒) で、まだ分からない間は `null` です。 `runs` と `succeeded` は直近 `days` 日間の実行を数え、 `days` が `0` の場合はすべての実行を数えます。 `last` には、表示できる直近の 5 件の実行が入ります。
 
 ---
 

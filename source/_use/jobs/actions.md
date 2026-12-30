@@ -36,11 +36,22 @@ The bar above the fields offers a few tools, each shown only when your role allo
 
 | Button | What it does | Role option |
 |---|---|---|
-| **Show extravars** | Previews the extravars the job will receive, as you fill in the fields | `showExtravars` |
+| **History** | Shows how long the form usually takes, how often it succeeds and its last runs, from 7.14.0 (see [Form history](#form-history)) | none |
+| **Extravars** | Previews the extravars the job will receive, as you fill in the fields | `showExtravars` |
 | **verbose** | Runs the job in verbose mode | `allowVerboseMode` |
 | **check mode** | Runs the job as a dry run, from 7.13.0 (see [Check mode](#check-mode)) | `allowCheckMode` |
 | **Load from store** | Fills the fields from a [stored job](stored-jobs.html) | `allowStoredJobs` |
-| **Reload this form** | Loads the form again, with its default values | none |
+| **Reload** | Loads the form again, with its default values | none |
+
+### Form history
+
+From 7.14.0 the **History** button, beside **Favourite**, opens a card that says how the runs of the form went:
+
+* **Usually takes**: the median time of its last 50 successful runs, shown from the first one. The time a run was paused or waited for an approval does not count, and a workflow with approvals of its own is left out.
+* **Success rate**: how many of its runs succeeded, over the days jobs are kept ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Last runs**: the last five you may see, each leading to its job, and **See all runs in Jobs** for the rest. A role without `showJobs` does not see them.
+
+The two figures count everyone's runs, without naming anyone, and leave out the runs in [check mode](#check-mode).
 
 ### Check mode
 

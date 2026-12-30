@@ -3,7 +3,7 @@ layout: default
 title: "Jobacties"
 parent: "Jobs"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Jobacties
@@ -37,11 +37,22 @@ De balk boven de velden biedt een paar hulpmiddelen, elk alleen zichtbaar als je
 
 | Knop | Wat het doet | Rolinstelling |
 |---|---|---|
-| **Toon extravars** | Toont vooraf de extravars die de job krijgt, terwijl je de velden invult | `showExtravars` |
+| **Geschiedenis** | Toont hoe lang het formulier meestal duurt, hoe vaak het slaagt en de laatste uitvoeringen, vanaf 7.14.0 (zie [Geschiedenis van het formulier](#form-history)) | geen |
+| **Extravars** | Toont vooraf de extravars die de job krijgt, terwijl je de velden invult | `showExtravars` |
 | **verbose** | Voert de job uit in verbose-modus | `allowVerboseMode` |
 | **check mode** | Voert de job uit als proefrun, vanaf 7.13.0 (zie [Check-modus](#check-mode)) | `allowCheckMode` |
 | **Laden uit opslag** | Vult de velden vanuit een [opgeslagen job](stored-jobs.html) | `allowStoredJobs` |
-| **Formulier herladen** | Laadt het formulier opnieuw, met de standaardwaarden | geen |
+| **Herladen** | Laadt het formulier opnieuw, met de standaardwaarden | geen |
+
+### Geschiedenis van het formulier
+
+Vanaf 7.14.0 opent de knop **Geschiedenis**, naast **Favoriet**, een kaart die zegt hoe de uitvoeringen van het formulier zijn verlopen:
+
+* **Duurt meestal**: de mediane duur van de laatste 50 geslaagde uitvoeringen, getoond vanaf de eerste. De tijd dat een uitvoering gepauzeerd was of op een goedkeuring wachtte telt niet mee, en een workflow met eigen goedkeuringen wordt weggelaten.
+* **Slagingspercentage**: hoeveel van de uitvoeringen zijn geslaagd, over de dagen dat jobs worden bewaard ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Laatste uitvoeringen**: de laatste vijf die u mag zien, elk met een link naar de job, en **Alle uitvoeringen bekijken in Jobs** voor de rest. Een rol zonder `showJobs` ziet ze niet.
+
+De twee cijfers tellen de uitvoeringen van iedereen, zonder iemand te noemen, en laten die in [check-modus](#check-mode) weg.
 
 ### Check-modus
 

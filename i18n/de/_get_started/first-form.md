@@ -2,7 +2,7 @@
 layout: default
 title: "Ihr erstes Formular"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # Ihr erstes Formular
@@ -166,7 +166,7 @@ Das Formular verwendet vier Feldtypen:
 
 ## 3. Das Formular starten
 
-Öffnen Sie das Formular über die Seite **Formulare**: Klicken Sie im oberen Menü auf **Formulare** und wählen Sie **Hello world** in der Kategorie **Default**. Geben Sie Ihren Namen ein und ändern Sie die anderen Felder nach Belieben. Klicken Sie auf **Extra-Variablen anzeigen**, um zu sehen, was das Playbook erhält, und dann auf **Senden**:
+Öffnen Sie das Formular über die Seite **Formulare**: Klicken Sie im oberen Menü auf **Formulare** und wählen Sie **Hello world** in der Kategorie **Default**. Geben Sie Ihren Namen ein und ändern Sie die anderen Felder nach Belieben. Klicken Sie auf **Extra-Variablen**, um zu sehen, was das Playbook erhält, und dann auf **Senden**:
 
 ![Ein Formular](assets/screenshots/form.jpg)
 

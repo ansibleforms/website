@@ -2,7 +2,7 @@
 layout: default
 title: "您的第一个表单"
 nav_order: 4
-translated_from: a7ec332c31bef368281943c5b370e1927b2bc525
+translated_from: b32011c86c871ccf927692d27aeaa2554edf014c
 ---
 
 # 您的第一个表单
@@ -166,7 +166,7 @@ fields:
 
 ## 3. 启动表单
 
-从 **表单** 页面打开表单：点击顶部菜单中的 **表单**，在 **默认** 类别中选择 **Hello world**。填写您的名字，按需修改其他字段。点击 **显示 Extravars** 查看 playbook 将会收到的内容，然后点击 **提交**：
+从 **表单** 页面打开表单：点击顶部菜单中的 **表单**，在 **默认** 类别中选择 **Hello world**。填写您的名字，按需修改其他字段。点击 **Extravars** 查看 playbook 将会收到的内容，然后点击 **提交**：
 
 ![一个表单](assets/screenshots/form.jpg)
 

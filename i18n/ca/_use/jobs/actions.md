@@ -3,7 +3,7 @@ layout: default
 title: "Accions sobre les tasques"
 parent: "Tasques"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Accions sobre les tasques
@@ -37,11 +37,22 @@ La barra que hi ha a sobre dels camps ofereix unes quantes eines, cadascuna visi
 
 | Botó | Què fa | Opció de rol |
 |---|---|---|
-| **Mostra les extravars** | Previsualitza les extravars que rebrà la tasca, a mesura que omples els camps | `showExtravars` |
+| **Historial** | Mostra quant sol trigar el formulari, amb quina freqüència acaba amb èxit i les seves últimes execucions, des de la 7.14.0 (vegeu [Historial del formulari](#form-history)) | cap |
+| **Extravars** | Previsualitza les extravars que rebrà la tasca, a mesura que omples els camps | `showExtravars` |
 | **verbose** | Executa la tasca en mode detallat | `allowVerboseMode` |
 | **check mode** | Executa la tasca com una simulació, a partir de la 7.13.0 (vegeu [Mode check](#check-mode)) | `allowCheckMode` |
 | **Carrega des de les desades** | Omple els camps a partir d'una [tasca desada](stored-jobs.html) | `allowStoredJobs` |
-| **Torna a carregar aquest formulari** | Torna a carregar el formulari, amb els seus valors per defecte | cap |
+| **Torna a carregar** | Torna a carregar el formulari, amb els seus valors per defecte | cap |
+
+### Historial del formulari
+
+Des de la 7.14.0 el botó **Historial**, al costat de **Preferit**, obre una targeta que diu com han anat les execucions del formulari:
+
+* **Sol trigar**: la durada mediana de les seves últimes 50 execucions amb èxit, que es mostra des de la primera. El temps que una execució va estar en pausa o esperant una aprovació no compta, i un workflow amb aprovacions pròpies en queda fora.
+* **Taxa d'èxit**: quantes de les seves execucions van acabar amb èxit, en els dies que es conserven les tasques ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Últimes execucions**: les últimes cinc que podeu veure, cadascuna porta a la seva tasca, i **Mostra totes les execucions a Tasques** per a la resta. Un rol sense `showJobs` no les veu.
+
+Les dues xifres compten les execucions de tothom, sense anomenar ningú, i deixen fora les del [mode check](#check-mode).
 
 ### Mode check
 

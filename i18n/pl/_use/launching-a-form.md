@@ -2,7 +2,7 @@
 layout: default
 title: "Uruchamianie formularza"
 nav_order: 1
-translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
+translated_from: 0e95028adc716756c6a7ec511ea412b657e9313e
 ---
 
 # Uruchamianie formularza
@@ -45,7 +45,8 @@ Otwórz formularz i wypełnij jego pola. Pole może zależeć od innego: lista m
 - **Strony**: [kreator](forms/wizard.html) pyta o pola krok po kroku.
 - **Szukaj** nad polami podświetla pola, których nazwa zawiera wpisany tekst; **Enter** przechodzi do następnego.
 - **Wczytaj z zapisanych** nad polami, gdy pozwala na to twoja rola, wypełnia formularz [zapisanymi](jobs/stored-jobs.html) wcześniej wartościami.
-- **Pokaż extravars**, gdy pozwala na to twoja rola, pokazuje podgląd tego, co otrzyma zadanie.
+- **Historia** pokazuje, ile zwykle trwa formularz, jak często kończy się sukcesem i jego ostatnie uruchomienia, od wersji 7.14.0 (zobacz [Historia formularza](jobs/actions.html#form-history)).
+- **Extravars**, gdy pozwala na to twoja rola, pokazuje podgląd tego, co otrzyma zadanie.
 - **Link z wartościami**: `/form/<name>?field=value` otwiera formularz z tym polem wypełnionym, zamiast jego wartości domyślnej. Kilka łączy się znakiem `&`, a pole, które przyjmuje kilka wartości, się powtarza: `?env=dev&env=test`.
 - **Panel ostrzeżeń**: pomarańczowy trójkąt nad polami pokazuje, że formularz ma problem, na przykład zapytanie, które się nie powiodło, lub odwołanie do nieznanego pola; kliknij go, aby przeczytać ostrzeżenia.
 - **Przyciski debugowania**, z [opcją roli](repositories/role-options.html) `showDebugButtons`: lupa nad polami pokazuje ukryte pola, ta obok pola jego wyrażenie, a oko jego surową wartość.

@@ -2,7 +2,7 @@
 layout: default
 title: "Ein Formular starten"
 nav_order: 1
-translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
+translated_from: 0e95028adc716756c6a7ec511ea412b657e9313e
 ---
 
 # Ein Formular starten
@@ -45,7 +45,8 @@ Wenn Sie ein erwartetes Formular nicht sehen, liegt es meist an den Rollen: sieh
 - **Seiten**: Ein [Wizard](forms/wizard.html) fragt seine Felder Schritt für Schritt ab.
 - **Suchen** über den Feldern hebt die Felder hervor, deren Name den eingegebenen Text enthält; **Enter** springt zum nächsten.
 - **Aus Speicher laden** über den Feldern, wenn Ihre Rolle es hat, füllt das Formular mit Werten, die Sie zuvor [gespeichert](jobs/stored-jobs.html) haben.
-- **Extra-Variablen anzeigen**, wenn Ihre Rolle es hat, zeigt vorab, was der Job erhalten wird.
+- **Verlauf** zeigt, wie lange das Formular meist dauert, wie oft es gelingt und seine letzten Ausführungen, ab 7.14.0 (siehe [Verlauf des Formulars](jobs/actions.html#form-history)).
+- **Extra-Variablen**, wenn Ihre Rolle es hat, zeigt vorab, was der Job erhalten wird.
 - **Ein Link mit Werten**: `/form/<name>?field=value` öffnet das Formular mit diesem Feld ausgefüllt, anstelle seines Standardwerts. Verbinden Sie mehrere mit `&`, und wiederholen Sie ein Feld, das mehrere Werte annimmt: `?env=dev&env=test`.
 - **Der Warnungsbereich**: Ein oranges Dreieck über den Feldern zeigt, dass das Formular ein Problem hat, etwa eine fehlschlagende Abfrage oder einen Verweis auf ein unbekanntes Feld; klicken Sie darauf, um die Warnungen zu lesen.
 - **Die Debug-Buttons**, mit der [Rollenoption](repositories/role-options.html) `showDebugButtons`: Die Lupe über den Feldern zeigt die ausgeblendeten Felder, die neben einem Feld seinen Ausdruck und das Auge seinen Rohwert.

@@ -3,7 +3,7 @@ layout: default
 title: "Job-Aktionen"
 parent: "Jobs"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Job-Aktionen
@@ -37,11 +37,22 @@ Die Leiste über den Feldern bietet einige Werkzeuge, jedes nur sichtbar, wenn I
 
 | Schaltfläche | Was sie macht | Rollenoption |
 |---|---|---|
-| **Extra-Variablen anzeigen** | Zeigt eine Vorschau der Extravars, die der Job erhalten wird, während Sie die Felder ausfüllen | `showExtravars` |
+| **Verlauf** | Zeigt, wie lange das Formular meist dauert, wie oft es gelingt und seine letzten Ausführungen, ab 7.14.0 (siehe [Verlauf des Formulars](#form-history)) | keine |
+| **Extra-Variablen** | Zeigt eine Vorschau der Extravars, die der Job erhalten wird, während Sie die Felder ausfüllen | `showExtravars` |
 | **verbose** | Führt den Job im Verbose-Modus aus | `allowVerboseMode` |
 | **check mode** | Führt den Job als Probelauf aus, ab 7.13.0 (siehe [Check-Modus](#check-mode)) | `allowCheckMode` |
 | **Aus Speicher laden** | Füllt die Felder aus einem [gespeicherten Job](stored-jobs.html) | `allowStoredJobs` |
-| **Dieses Formular neu laden** | Lädt das Formular erneut, mit seinen Standardwerten | keine |
+| **Neu laden** | Lädt das Formular erneut, mit seinen Standardwerten | keine |
+
+### Verlauf des Formulars
+
+Ab 7.14.0 öffnet die Schaltfläche **Verlauf** neben **Favorit** eine Karte, die zeigt, wie die Ausführungen des Formulars verlaufen sind:
+
+* **Dauert meist**: der Median der Dauer seiner letzten 50 erfolgreichen Ausführungen, ab der ersten angezeigt. Die Zeit, in der eine Ausführung pausiert war oder auf eine Genehmigung wartete, zählt nicht, und ein Workflow mit eigenen Genehmigungen wird ausgelassen.
+* **Erfolgsquote**: wie viele seiner Ausführungen erfolgreich waren, über die Tage, die Jobs aufbewahrt werden ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Letzte Ausführungen**: die letzten fünf, die Sie sehen dürfen, jede führt zu ihrem Job, und **Alle Ausführungen in Jobs anzeigen** für die übrigen. Eine Rolle ohne `showJobs` sieht sie nicht.
+
+Die beiden Werte zählen die Ausführungen aller Benutzer, ohne jemanden zu nennen, und lassen die Ausführungen im [Check-Modus](#check-mode) aus.
 
 ### Check-Modus
 

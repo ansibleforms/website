@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST-API"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Jobs
@@ -57,6 +57,8 @@ Um den Job im ausführlichen Modus laufen zu lassen, fügen Sie den Extravars `"
 Ab 7.13.0 lässt `"__check__": true` in den Extravars den Job im [Check-Modus](../jobs/actions.html#check-mode) laufen, einem Probelauf, und der Job enthält dann `check_mode: 1`. Das braucht die Rollenoption `allowCheckMode`, sonst antwortet der Start `403`. Ein Rundeck- oder Jenkins-Formular antwortet `400`, und bei einer AWX- oder Semaphore-Vorlage ohne Check-Modus schlägt der Job fehl, statt wirklich zu laufen. Bei einem Formular mit einem Feld `__check__` entscheidet dieses Feld.
 
 `GET /api/v2/job/check-mode?form=<name>` sagt vorab, ob ein Formular einen Check-Modus hat: `{ "available": true }` oder der Grund, warum nicht, etwa `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+Ab 7.14.0 sagt `GET /api/v2/job/form-history?form=<name>`, wie die Ausführungen eines Formulars verlaufen sind: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` ist die übliche Dauer in Sekunden, oder `null`, solange keine Ausführung sie zeigt. `runs` und `succeeded` zählen die letzten `days` Tage, oder alle Ausführungen, wenn `days` `0` ist. `last` enthält die letzten fünf Ausführungen, die Sie sehen dürfen.
 
 ---
 

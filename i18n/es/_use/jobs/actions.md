@@ -3,7 +3,7 @@ layout: default
 title: "Acciones de trabajo"
 parent: "Trabajos"
 nav_order: 4
-translated_from: 7c758335167985360e4cad7f3a9e3609145c7dd1
+translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
 ---
 
 # Acciones de trabajo
@@ -37,11 +37,22 @@ La barra que hay sobre los campos ofrece algunas herramientas, cada una visible 
 
 | Botón | Qué hace | Opción de rol |
 |---|---|---|
-| **Mostrar variables extra** | Muestra de antemano las extravars que recibirá el trabajo, a medida que rellenas los campos | `showExtravars` |
+| **Historial** | Muestra cuánto suele tardar el formulario, con qué frecuencia termina con éxito y sus últimas ejecuciones, desde la 7.14.0 (consulta [Historial del formulario](#form-history)) | ninguna |
+| **Variables extra** | Muestra de antemano las extravars que recibirá el trabajo, a medida que rellenas los campos | `showExtravars` |
 | **verbose** | Ejecuta el trabajo en modo detallado | `allowVerboseMode` |
 | **check mode** | Ejecuta el trabajo como una simulación, desde 7.13.0 (consulta [Modo check](#check-mode)) | `allowCheckMode` |
 | **Cargar desde almacén** | Rellena los campos a partir de un [trabajo almacenado](stored-jobs.html) | `allowStoredJobs` |
-| **Recargar este formulario** | Vuelve a cargar el formulario, con sus valores por defecto | ninguna |
+| **Recargar** | Vuelve a cargar el formulario, con sus valores por defecto | ninguna |
+
+### Historial del formulario
+
+Desde la 7.14.0 el botón **Historial**, junto a **Favorito**, abre una tarjeta que dice cómo han ido las ejecuciones del formulario:
+
+* **Suele tardar**: la duración mediana de sus últimas 50 ejecuciones con éxito, que se muestra desde la primera. El tiempo que una ejecución estuvo en pausa o esperando una aprobación no cuenta, y un workflow con aprobaciones propias queda fuera.
+* **Tasa de éxito**: cuántas de sus ejecuciones terminaron con éxito, en los días que se conservan los trabajos ([`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS)).
+* **Últimas ejecuciones**: las últimas cinco que puedes ver, cada una lleva a su trabajo, y **Ver todas las ejecuciones en Trabajos** para las demás. Un rol sin `showJobs` no las ve.
+
+Los dos datos cuentan las ejecuciones de todos, sin nombrar a nadie, y dejan fuera las del [modo check](#check-mode).
 
 ### Modo check
 

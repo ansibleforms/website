@@ -3,7 +3,7 @@ layout: default
 title: "Job"
 parent: "API REST"
 nav_order: 2
-translated_from: 4d1ecf7bedad1821f93b8662341871def9ed29cb
+translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
 ---
 
 # Job
@@ -57,6 +57,8 @@ Per eseguire il job in modalità verbose, aggiungi `"__verbose__": true` alle ex
 Dalla 7.13.0 `"__check__": true` nelle extravars esegue il job in [modalità check](../jobs/actions.html#check-mode), una simulazione, e il job contiene allora `check_mode: 1`. Richiede l'opzione di ruolo `allowCheckMode`, altrimenti l'avvio risponde `403`. Un modulo Rundeck o Jenkins risponde `400`, e con un template di AWX o Semaphore senza modalità check il job fallisce invece di essere eseguito davvero. Su un modulo con un campo `__check__`, decide quel campo.
 
 `GET /api/v2/job/check-mode?form=<name>` dice in anticipo se un modulo ha una modalità check: `{ "available": true }`, oppure il motivo per cui non ce l'ha, come `{ "available": false, "reason": "runner", "name": "Jenkins" }`.
+
+Dalla 7.14.0 `GET /api/v2/job/form-history?form=<name>` dice come sono andate le esecuzioni di un modulo: `{ "usual": 360, "days": 90, "runs": 57, "succeeded": 56, "last": [ ... ] }`. `usual` è la durata abituale in secondi, o `null` finché nessuna esecuzione la indica. `runs` e `succeeded` contano gli ultimi `days` giorni, o tutte le esecuzioni quando `days` è `0`. `last` contiene le ultime cinque esecuzioni che puoi vedere.
 
 ---
 

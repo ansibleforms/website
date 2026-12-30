@@ -2,7 +2,7 @@
 layout: default
 title: "Lanzar un formulario"
 nav_order: 1
-translated_from: 33a23df722a3e7c13cd842af3f9c8c5574ee24ab
+translated_from: 0e95028adc716756c6a7ec511ea412b657e9313e
 ---
 
 # Lanzar un formulario
@@ -45,7 +45,8 @@ Abre el formulario y rellena sus campos. Un campo puede depender de otro: una li
 - **Páginas**: un [asistente](forms/wizard.html) pide sus campos paso a paso.
 - **Buscar**, encima de los campos, resalta los campos cuyo nombre contiene el texto que escribes; **Intro** pasa al siguiente.
 - **Cargar desde almacén**, encima de los campos cuando tu rol lo tiene, rellena el formulario con valores que [guardaste](jobs/stored-jobs.html) antes.
-- **Mostrar variables extra**, cuando tu rol lo tiene, muestra de antemano lo que recibirá el trabajo.
+- **Historial** muestra cuánto suele tardar el formulario, con qué frecuencia termina con éxito y sus últimas ejecuciones, desde la 7.14.0 (consulta [Historial del formulario](jobs/actions.html#form-history)).
+- **Variables extra**, cuando tu rol lo tiene, muestra de antemano lo que recibirá el trabajo.
 - **Un enlace con valores**: `/form/<name>?field=value` abre el formulario con ese campo relleno, en lugar de su valor predeterminado. Une varios con `&`, y repite un campo que admite varios valores: `?env=dev&env=test`.
 - **El panel de avisos**: un triángulo naranja encima de los campos indica que el formulario tiene un problema, como una consulta que falla o una referencia a un campo desconocido; haz clic en él para leerlos.
 - **Los botones de depuración**, con la [opción de rol](repositories/role-options.html) `showDebugButtons`: la lupa encima de los campos muestra los campos ocultos, la que está junto a un campo su expresión, y el ojo su valor en bruto.
