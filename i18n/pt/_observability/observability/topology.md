@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Topologia"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # Topologia
@@ -38,4 +38,4 @@ Um runner ou um builder que aguarda aprovação é aprovado ou rejeitado ali, po
 
 ## Adicionar um runner ou um builder
 
-Um admin pode adicionar um runner a partir desta página, e um utilizador com a opção de função `manageBuilders` um builder. As janelas são as de **Definições > Ligações**.
+Um admin pode adicionar um runner a partir desta página, e um utilizador com a opção de função `manageBuilders` um builder. A partir da 7.14.0 este último precisa também de acesso às definições de ligações (`showConnectionsSettings`). As janelas são as de **Definições > Ligações**.

@@ -2,7 +2,7 @@
 layout: default
 title: "状态"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # 状态
@@ -36,7 +36,7 @@ translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
 | 仓库 | 某个仓库失败或磁盘上没有工作树时显示红色 |
 | 配置种子 | [配置种子](../seed/) 文件可读且可解析，并且上次重新加载成功 |
 | 密钥库 | 每个密钥库都有应答，HashiCorp Vault 的令牌将在 7 天内过期时显示琥珀色 |
-| 运行器 | 每个运行器都有应答，没有运行器或没有默认 AnsibleForms 运行器时显示琥珀色 |
+| 运行器 | 每个运行器都有应答并可以运行作业，没有运行器或没有默认 AnsibleForms 运行器时显示琥珀色 |
 | 服务器表达式 | 当 [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) 为 `legacy` 时显示琥珀色 |
 | 密钥 | 当 `ENCRYPTION_SECRET` 为公开的默认值或未设置 `ACCESS_TOKEN_SECRET` 时显示琥珀色 |
 | LDAP | 每个已启用的 LDAP 目录的服务器都可以访问，但不会登录这些服务器。多台服务器中有一台没有应答，或 TLS 证书将在 14 天内过期时显示琥珀色，证书已过期时显示红色 |

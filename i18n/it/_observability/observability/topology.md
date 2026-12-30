@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Topologia"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # Topologia
@@ -38,4 +38,4 @@ Un runner o un builder in attesa di approvazione viene approvato o rifiutato lì
 
 ## Aggiungere un runner o un builder
 
-Un admin può aggiungere un runner da questa pagina, e un utente con l'opzione di ruolo `manageBuilders` un builder. Le finestre sono quelle di **Impostazioni > Connessioni**.
+Un admin può aggiungere un runner da questa pagina, e un utente con l'opzione di ruolo `manageBuilders` un builder. Dalla 7.14.0 a quest'ultimo serve anche l'accesso alle impostazioni delle connessioni (`showConnectionsSettings`). Le finestre sono quelle di **Impostazioni > Connessioni**.

@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Registro del servidor"
-nav_order: 7
-translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
+nav_order: 10
+translated_from: 5a21053e013038afa1d7b7b60663d9c86a2ee0c2
 ---
 
 # Registro del servidor
@@ -23,9 +23,30 @@ AnsibleForms escribe dos logs con rotación diaria en [`LOG_PATH`](../customizat
 * `ansibleforms.<date>.log` : todo lo que tenga nivel [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) o superior
 * `ansibleforms.errors.<date>.log` : solo los errores
 
-La consola, que se lee con `docker logs` o `kubectl logs`, tiene su propio nivel, [`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL). Ambos valen `notice` por defecto, lo adecuado para producción; usa `info` o `debug` solo mientras investigas un problema, y deja [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) desactivado. Los niveles se pueden cambiar en las páginas de configuración sin reiniciar.
+La consola, que se lee con `docker logs` o `kubectl logs`, también sigue `LOG_LEVEL` desde la 7.14.0; hasta la 7.13 tenía un nivel propio, `LOG_CONSOLE_LEVEL`. El valor predeterminado, `notice`, es el adecuado para producción; usa `info` o `debug` solo mientras investigas un problema, y deja [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) desactivado. El nivel se puede cambiar en las páginas de configuración sin reiniciar.
 
-La página **Registro del servidor** (en **Observabilidad > Registros**) muestra el log a los usuarios con la opción de rol `showLogs`. Desde la 7.7.0 eliges allí un día y usas **Descargar** para bajar su log completo; la propia página muestra las últimas [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) líneas, 1000 por defecto.
+Desde la 7.14.0, lo que todavía funciona pero se elimina en una versión posterior, como un ajuste o una variable antiguos, se registra con un nivel propio, `deprecated`, en lugar de `warning`. Todo `LOG_LEVEL` que conserva las advertencias lo conserva. Una variable que AnsibleForms ya no lee, como `LOG_CONSOLE_LEVEL`, se nombra ahí al arrancar mientras siga definida.
+
+---
+
+## La página del registro del servidor
+
+La página, en **Observabilidad > Registros**, muestra el log a los usuarios con la opción de rol `showLogs`. Desde la 7.14.0 es una tabla con todas las líneas del [período](../observability/#the-period) elegido junto al título, hoy al abrirse, con las más recientes primero. Sus tarjetas comparan el período con el anterior:
+
+| Tarjeta | Qué cuenta |
+|---|---|
+| **Entradas** | Todas las líneas del período |
+| **Errores** | Las líneas de nivel `error` y las más graves |
+| **Advertencias** | Las líneas de nivel `warning` |
+| **Obsoleto** | Las líneas de nivel `deprecated` |
+
+El gráfico muestra lo mismo por día, y un clic en un día muestra solo ese día. La tabla se vuelve a leer cada 2 segundos mientras incluya el día de hoy. Las líneas nuevas esperan mientras lees otras más antiguas, y **Líneas nuevas** te lleva a ellas.
+
+La búsqueda encuentra un texto en la hora, el nivel o el mensaje, en mayúsculas o minúsculas. Una parte del id de una petición da todas las líneas de esa petición. Un clic en la cabecera de **Hora** filtra por un primer y un último día, que entonces sustituyen al período, y en la de **Nivel** por los niveles.
+
+**Columnas** oculta columnas, y **Exportar CSV** guarda todas las líneas que dejan la búsqueda y los filtros, no solo la página mostrada. Las horas están en la zona horaria de tus [preferencias](../profile/preferences.html), pero los días y las horas del período y del gráfico son los del log, [`LOG_TZ`](../customization/logging.html#env_LOG_TZ).
+
+Hasta la 7.13 la página mostraba un día cada vez como texto, sus últimas `LOG_VIEW_LINES` líneas, con una búsqueda por expresión regular y un botón **Descargar** para el día entero. Un script sigue obteniendo el archivo de un día de `/api/v2/log/download?date=2026-12-24`, el de hoy sin fecha.
 
 ---
 
@@ -40,7 +61,7 @@ Para un recolector de logs como Loki, ELK o Splunk, pon [`LOG_FORMAT`](../custom
 | Campo | Contenido |
 |-------|---------|
 | `time` | La hora, en ISO 8601 UTC |
-| `level` | El nivel de log |
+| `level` | El nivel de log, `deprecated` incluido (desde la 7.14.0) |
 | `message` | El mensaje |
 | `requestId` | La petición a la que pertenece la línea, cuando se escribió mientras se atendía una |
 | `traceId` | La [traza](tracing.html) del trabajo al que pertenece la línea, en las líneas del lanzamiento de un trabajo trazado (desde la 7.13.0) |
@@ -61,7 +82,7 @@ Los servidores syslog se gestionan en **Configuración > Conexiones > Syslog**, 
 | Protocolo | `udp4` (predeterminado), `udp6`, `tcp4`, `tcp6`, `tls4`, `tls6`, `unix` o `unix-connect` |
 | Host y puerto | El servidor al que enviar, puerto `514` por defecto; un protocolo `unix` usa en su lugar la ruta de un socket |
 | Recibe | El registro del servidor, las entradas de auditoría o ambos (lo predeterminado para un servidor nuevo) |
-| Nivel | El nivel más bajo del registro del servidor que recibe, `info` por defecto; las entradas de auditoría se envían siempre |
+| Nivel | El nivel más bajo del registro del servidor que recibe, `info` por defecto; las entradas de auditoría se envían siempre. Una línea `deprecated` se envía como advertencia |
 | Formato | `BSD` (RFC 3164, el predeterminado) o `RFC 5424` |
 | Nombre de la aplicación | El nombre que llevan las líneas, `AnsibleForms` por defecto |
 | Host de origen | El nombre de host que llevan las líneas, `localhost` por defecto |

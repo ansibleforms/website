@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Administration
@@ -142,20 +142,23 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 
 ## Observability
 
-Wie es der Instanz geht und was auf ihr passiert ist, ab 7.13.0 unter **Observability** in der Kopfzeile. Siehe [Die Seiten unter Observability](../observability/).
+Wie es der Instanz geht und was auf ihr passiert ist, ab 7.13.0 unter **Observability** in der Kopfzeile. Die Seiten unten sind die von 7.14.0; siehe [Die Seiten unter Observability](../observability/).
 
 | Seite | Was sie zeigt |
 |---|---|
-| [**Zusammenfassung**](../observability/summary.html) | Was gerade läuft, wie der heutige Tag verlief und was Aufmerksamkeit braucht |
+| [**Zusammenfassung**](../observability/summary.html) | Was Aufmerksamkeit braucht, die Jobs eines Zeitraums und das System auf einen Blick |
+| [**Jobs**](../observability/jobs.html) | Die Jobs, die jetzt geplant sind, laufen und warten, und die in einem Zeitraum beendeten |
 | [**Topologie**](../observability/topology.html) | Die Controller-Knoten, die Runner und die Builder, und wie jeder verbunden ist |
-| [**Ressourcen**](../observability/resources.html) | CPU, Arbeitsspeicher und Festplatte, die der Server nutzt |
 | [**Status**](../observability/status.html) | Der Zustand der Instanz und der Systeme, von denen sie abhängt |
+| [**Einblicke**](../observability/insights.html) | **Formularläufe**, **Host-Änderungen**, **Host-Fehler** und **Genehmigungen**: was die letzten Tage ergeben haben |
+| [**Ressourcen**](../observability/resources.html) | **Rechenleistung**, **Arbeitsspeicher**, **Netzwerk** und **Speicher**: was der Server nutzt |
+| [**Verbindungen**](../observability/connections.html) | **Repositories**, **Runner**, **Builder** und **Benachrichtigungen**: ob sie funktionieren und nachkommen |
 | [**Audit-Protokoll**](../observability/audit-log.html) | Wer was geändert hat und ob es erlaubt war |
 | [**Serverprotokoll**](../production/logs.html) | Das eigene Protokoll des Servers, zur Fehlersuche |
 
 ### Serverprotokoll
 
-Die letzten Zeilen des heutigen Protokolls, die neueste unten, laufend ergänzt, während sie geschrieben werden. Das Datum vor dem Suchfeld öffnet einen anderen Tag, und das Suchfeld filtert die Zeilen (ein regulärer Ausdruck). **Zurücksetzen** kehrt zum heutigen Protokoll ohne Suche zurück, und **Herunterladen** speichert das ganze Protokoll des angezeigten Tages.
+Die Zeilen des Protokolls für den neben dem Titel gewählten Zeitraum, beim Öffnen heute, die neueste zuerst und laufend ergänzt, während sie geschrieben werden. Karten und ein Diagramm zählen die Fehler und die Warnungen, und ein Klick auf einen Tag des Diagramms zeigt nur diesen Tag. Das Suchfeld findet einen Text in den Zeilen, und **CSV exportieren** speichert die gefundenen. Siehe [Die Seite Serverprotokoll](../production/logs.html#the-server-log-page).
 
 ![Observability > Serverprotokoll](../assets/screenshots/logs.jpg)
 

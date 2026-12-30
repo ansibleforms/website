@@ -3,7 +3,7 @@ layout: default
 title: "Opções de função"
 parent: "Funções"
 nav_order: 4
-translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
+translated_from: 8bacc8464c010752d84613b4131b1f6b3129273c
 ---
 
 # Opções de função
@@ -34,7 +34,7 @@ As `options` de uma função ligam ou desligam funcionalidades para os seus memb
 | `showConnectionsSettings` | Gerir as definições de ligações (credenciais, runners e mais), e as de SSH, do assistente de chat e do MCP, sem as outras definições (a partir da 7.3.0) | Desligado |
 | `allowBackupOps` | Fazer cópias de segurança e restaurar a base de dados | Só admins |
 | **Observabilidade** | | |
-| `showObservability` | Ver Resumo, Topologia, Recursos e Estado, sem as definições (a partir da 7.13.0) | Só admins |
+| `showObservability` | Ver todas as [páginas de observabilidade](../observability/) menos os dois registos, sem as definições (a partir da 7.13.0) | Só admins |
 | `showLogs` | Ver o registo do servidor | Só admins |
 | `showAuditLog` | Ver o registo de auditoria, sem as outras definições (a partir da 7.3.0) | Só admins |
 | **Designer** | | |

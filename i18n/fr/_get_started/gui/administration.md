@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Administration
@@ -142,20 +142,23 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 
 ## Observabilité
 
-Comment va l'instance et ce qui s'y est passé, sous **Observabilité** dans l'en-tête depuis la 7.13.0. Voir [Les pages d'observabilité](../observability/).
+Comment va l'instance et ce qui s'y est passé, sous **Observabilité** dans l'en-tête depuis la 7.13.0. Les pages ci-dessous sont celles de la 7.14.0 ; voir [Les pages d'observabilité](../observability/).
 
 | Page | Ce qu'elle montre |
 |---|---|
-| [**Résumé**](../observability/summary.html) | Ce qui tourne en ce moment, comment s'est passée la journée et ce qui demande votre attention |
+| [**Résumé**](../observability/summary.html) | Ce qui demande votre attention, les jobs d'une période et le système en un coup d'œil |
+| [**Jobs**](../observability/jobs.html) | Les jobs planifiés, en cours et en attente en ce moment, et ceux qui se sont terminés dans une période |
 | [**Topologie**](../observability/topology.html) | Les nœuds contrôleurs, les runners et les builders, et comment chacun est connecté |
-| [**Ressources**](../observability/resources.html) | Le processeur, la mémoire et le disque que le serveur utilise |
 | [**Statut**](../observability/status.html) | L'état de santé de l'instance et des systèmes dont elle dépend |
+| [**Analyses**](../observability/insights.html) | **Exécutions de formulaires**, **Changements des hôtes**, **Échecs des hôtes** et **Approbations** : le bilan des derniers jours |
+| [**Ressources**](../observability/resources.html) | **Calcul**, **Mémoire**, **Réseau** et **Stockage** : ce que le serveur utilise |
+| [**Connexions**](../observability/connections.html) | **Dépôts**, **Runners**, **Builders** et **Notifications** : s'ils fonctionnent et suivent le rythme |
 | [**Journal d'audit**](../observability/audit-log.html) | Qui a modifié quoi, et si c'était autorisé |
 | [**Journal du serveur**](../production/logs.html) | Le journal propre du serveur, pour le dépannage |
 
 ### Journal du serveur
 
-Les dernières lignes du journal du jour, les plus récentes en bas, suivies au fil de leur écriture. La date devant la zone de recherche ouvre un autre jour, et la zone de recherche filtre les lignes (une expression régulière). **Réinitialiser** revient au journal du jour sans recherche, et **Télécharger** enregistre le journal entier du jour affiché.
+Les lignes du journal pour la période choisie à côté du titre, aujourd'hui à l'ouverture, les plus récentes en premier et suivies au fil de leur écriture. Des cartes et un graphique comptent les erreurs et les avertissements, et un clic sur un jour du graphique n'affiche que ce jour. La zone de recherche trouve un texte dans les lignes, et **Exporter en CSV** enregistre celles qu'elle trouve. Voir [La page Journal du serveur](../production/logs.html#the-server-log-page).
 
 ![Observabilité > Journal du serveur](../assets/screenshots/logs.jpg)
 

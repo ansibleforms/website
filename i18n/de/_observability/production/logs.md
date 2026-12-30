@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Serverprotokoll"
-nav_order: 7
-translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
+nav_order: 10
+translated_from: 5a21053e013038afa1d7b7b60663d9c86a2ee0c2
 ---
 
 # Serverprotokoll
@@ -23,9 +23,30 @@ AnsibleForms schreibt zwei täglich rotierte Protokolle nach [`LOG_PATH`](../cus
 * `ansibleforms.<date>.log` : alles ab [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) aufwärts
 * `ansibleforms.errors.<date>.log` : nur Fehler
 
-Die Konsole, gelesen mit `docker logs` oder `kubectl logs`, hat eine eigene Stufe, [`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL). Beide sind standardmäßig `notice`, was für die Produktion richtig ist; verwenden Sie `info` oder `debug` nur bei der Fehlersuche, und lassen Sie [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) ausgeschaltet. Die Stufen lassen sich auf den Einstellungsseiten ohne Neustart ändern.
+Die Konsole, gelesen mit `docker logs` oder `kubectl logs`, folgt ab 7.14.0 ebenfalls `LOG_LEVEL`; bis 7.13 hatte sie eine eigene Stufe, `LOG_CONSOLE_LEVEL`. Der Standard, `notice`, ist für die Produktion richtig; verwenden Sie `info` oder `debug` nur bei der Fehlersuche, und lassen Sie [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) ausgeschaltet. Die Stufe lässt sich auf den Einstellungsseiten ohne Neustart ändern.
 
-Die Seite **Serverprotokoll** (unter **Observability > Protokolle**) zeigt das Protokoll Benutzern mit der Rollenoption `showLogs`. Ab 7.7.0 wählen Sie dort einen Tag und laden mit **Herunterladen** sein ganzes Protokoll; die Seite selbst zeigt die letzten [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) Zeilen, standardmäßig 1000.
+Ab 7.14.0 wird, was noch funktioniert, aber in einer späteren Version entfernt wird, etwa eine alte Einstellung oder Variable, mit einer eigenen Stufe protokolliert, `deprecated`, statt mit `warning`. Jedes `LOG_LEVEL`, das Warnungen behält, behält auch sie. Eine Variable, die AnsibleForms nicht mehr liest, etwa `LOG_CONSOLE_LEVEL`, wird dort beim Start genannt, solange sie noch gesetzt ist.
+
+---
+
+## Die Seite Serverprotokoll
+
+Die Seite, unter **Observability > Protokolle**, zeigt das Protokoll Benutzern mit der Rollenoption `showLogs`. Ab 7.14.0 ist sie eine Tabelle mit jeder Zeile des neben dem Titel gewählten [Zeitraums](../observability/#the-period), beim Öffnen heute, die neueste zuerst. Ihre Karten vergleichen den Zeitraum mit dem davor:
+
+| Karte | Was sie zählt |
+|---|---|
+| **Einträge** | Jede Zeile des Zeitraums |
+| **Fehler** | Die Zeilen der Stufe `error` und der schwerwiegenderen |
+| **Warnungen** | Die Zeilen der Stufe `warning` |
+| **Veraltet** | Die Zeilen der Stufe `deprecated` |
+
+Das Diagramm zeigt dasselbe nach Tagen, und ein Klick auf einen Tag zeigt nur diesen Tag. Die Tabelle wird alle 2 Sekunden neu gelesen, solange heute darin enthalten ist. Neue Zeilen warten, während Sie ältere lesen, und **Neue Zeilen** bringt Sie zu ihnen.
+
+Die Suche findet einen Text in der Zeit, der Stufe oder der Meldung, ohne Rücksicht auf Groß- und Kleinschreibung. Ein Teil der ID einer Anfrage ergibt alle Zeilen dieser Anfrage. Ein Klick auf die Kopfzeile von **Zeit** filtert nach einem ersten und einem letzten Tag, die dann den Zeitraum ersetzen, und der auf die von **Stufe** nach den Stufen.
+
+**Spalten** blendet Spalten aus, und **CSV exportieren** speichert jede Zeile, die die Suche und die Filter übrig lassen, nicht nur die angezeigte Seite. Die Uhrzeiten sind in der Zeitzone Ihrer [Einstellungen](../profile/preferences.html), aber die Tage und Stunden des Zeitraums und des Diagramms sind die des Protokolls, [`LOG_TZ`](../customization/logging.html#env_LOG_TZ).
+
+Bis 7.13 zeigte die Seite jeweils einen Tag als Text, seine letzten `LOG_VIEW_LINES` Zeilen, mit einer Suche per regulärem Ausdruck und einem **Herunterladen** des ganzen Tages. Ein Skript bekommt die Datei eines Tages weiterhin von `/api/v2/log/download?date=2026-12-24`, ohne Datum die von heute.
 
 ---
 
@@ -40,7 +61,7 @@ Für einen Log-Collector wie Loki, ELK oder Splunk setzen Sie [`LOG_FORMAT`](../
 | Feld | Inhalt |
 |-------|---------|
 | `time` | Die Uhrzeit, in ISO 8601 UTC |
-| `level` | Die Protokollstufe |
+| `level` | Die Protokollstufe, einschließlich `deprecated` (ab 7.14.0) |
 | `message` | Die Meldung |
 | `requestId` | Die Anfrage, zu der die Zeile gehört, wenn sie während deren Bearbeitung geschrieben wurde |
 | `traceId` | Der [Trace](tracing.html) des Jobs, zu dem die Zeile gehört, in den Zeilen des Starts eines verfolgten Jobs (ab 7.13.0) |
@@ -61,7 +82,7 @@ Syslog-Server werden unter **Einstellungen > Verbindungen > Syslog** verwaltet, 
 | Protokoll | `udp4` (Standard), `udp6`, `tcp4`, `tcp6`, `tls4`, `tls6`, `unix` oder `unix-connect` |
 | Host und Port | Der Zielserver, standardmäßig Port `514`; ein `unix`-Protokoll nimmt stattdessen einen Socket-Pfad |
 | Empfängt | Das Serverprotokoll, die Audit-Einträge oder beides (der Standard für einen neuen Server) |
-| Stufe | Die niedrigste Stufe des Serverprotokolls, die er erhält, standardmäßig `info`; Audit-Einträge werden immer gesendet |
+| Stufe | Die niedrigste Stufe des Serverprotokolls, die er erhält, standardmäßig `info`; Audit-Einträge werden immer gesendet. Eine Zeile `deprecated` wird als Warnung gesendet |
 | Format | `BSD` (RFC 3164, der Standard) oder `RFC 5424` |
 | App-Name | Der Name, den die Zeilen tragen, standardmäßig `AnsibleForms` |
 | Quell-Host | Der Hostname, den die Zeilen tragen, standardmäßig `localhost` |

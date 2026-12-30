@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Server log
-nav_order: 7
+nav_order: 10
 ---
 
 # Server log
@@ -22,9 +22,30 @@ AnsibleForms writes two daily-rotated logs to [`LOG_PATH`](../customization/logg
 * `ansibleforms.<date>.log` : everything at [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) and above
 * `ansibleforms.errors.<date>.log` : errors only
 
-The console, read with `docker logs` or `kubectl logs`, has its own level, [`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL). Both default to `notice`, which is right for production; use `info` or `debug` only while troubleshooting, and leave [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) off. The levels can be changed on the settings pages without a restart.
+The console, read with `docker logs` or `kubectl logs`, follows `LOG_LEVEL` too from 7.14.0; up to 7.13 it had a level of its own, `LOG_CONSOLE_LEVEL`. The default, `notice`, is right for production; use `info` or `debug` only while troubleshooting, and leave [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) off. The level can be changed on the settings pages without a restart.
 
-The **Server log** page (under **Observability > Logs**) shows the log to users with the `showLogs` role option. From 7.7.0 you pick a day there and **Download** its whole log; the page itself shows the last [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) lines, 1000 by default.
+From 7.14.0 what still works but is removed in a later version, such as an old setting or variable, is logged with a level of its own, `deprecated`, instead of `warning`. Every `LOG_LEVEL` that keeps warnings keeps it. A variable that AnsibleForms no longer reads, such as `LOG_CONSOLE_LEVEL`, is named there at start while it is still set.
+
+---
+
+## The Server log page
+
+The page, under **Observability > Logs**, shows the log to users with the `showLogs` role option. From 7.14.0 it is a table of every line of the [period](../observability/#the-period) picked beside the title, today when it opens, the newest first. Its cards compare the period with the one before:
+
+| Card | What it counts |
+|---|---|
+| **Entries** | Every line of the period |
+| **Errors** | The lines of level `error` and the more severe ones |
+| **Warnings** | The lines of level `warning` |
+| **Deprecated** | The lines of level `deprecated` |
+
+The chart shows the same by day, and a click on a day shows only that day. The table is read again every 2 seconds while today is in it. New lines wait while you read older ones, and **New lines** brings you to them.
+
+The search finds a text in the time, the level or the message, in any case. A part of a request's id gives all the lines of that request. A click on the header of **Time** filters on a first and a last day, which then replace the period, and the one of **Level** on the levels.
+
+**Columns** hides columns, and **Export CSV** saves every line the search and the filters keep, not only the page shown. The times are in the time zone of your [preferences](../profile/preferences.html), but the days and hours of the period and the chart are those of the log, [`LOG_TZ`](../customization/logging.html#env_LOG_TZ).
+
+Up to 7.13 the page showed one day at a time as text, its last `LOG_VIEW_LINES` lines, with a search by regular expression and a **Download** of the whole day. A script still gets the file of a day from `/api/v2/log/download?date=2026-12-24`, today's without a date.
 
 ---
 
@@ -39,7 +60,7 @@ For a log collector such as Loki, ELK or Splunk, set [`LOG_FORMAT`](../customiza
 | Field | Content |
 |-------|---------|
 | `time` | The time, in ISO 8601 UTC |
-| `level` | The log level |
+| `level` | The log level, `deprecated` included (from 7.14.0) |
 | `message` | The message |
 | `requestId` | The request the line belongs to, when it was written while serving one |
 | `traceId` | The [trace](tracing.html) of the job the line belongs to, on the lines of a traced job's launch (from 7.13.0) |
@@ -60,7 +81,7 @@ Syslog servers are managed under **Settings > Connections > Syslog**, so a syslo
 | Protocol | `udp4` (default), `udp6`, `tcp4`, `tcp6`, `tls4`, `tls6`, `unix` or `unix-connect` |
 | Host and port | The server to send to, port `514` by default; a `unix` protocol takes a socket path instead |
 | Receives | The server log, the audit entries, or both (the default for a new server) |
-| Level | The lowest level of the server log it gets, `info` by default; audit entries are always sent |
+| Level | The lowest level of the server log it gets, `info` by default; audit entries are always sent. A `deprecated` line is sent as a warning |
 | Format | `BSD` (RFC 3164, the default) or `RFC 5424` |
 | App name | The name the lines carry, `AnsibleForms` by default |
 | Source host | The host name the lines carry, `localhost` by default |

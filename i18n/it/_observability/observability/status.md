@@ -2,7 +2,7 @@
 layout: default
 title: "Stato"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Stato
@@ -36,7 +36,7 @@ Ogni controllo è verde (sano), ambra (richiede attenzione) o rosso (un problema
 | Repository | Rosso quando un repository non è riuscito o non ha un working tree su disco |
 | Seed di configurazione | Il file del [config seed](../seed/) è leggibile e si analizza, e il suo ultimo ricaricamento ha funzionato |
 | Archivi di segreti | Ogni archivio di segreti risponde, ambra quando il token di un HashiCorp Vault scade entro 7 giorni |
-| Runner | Ogni runner risponde, ambra quando non ce n'è nessuno o non c'è un runner AnsibleForms predefinito |
+| Runner | Ogni runner risponde e può eseguire job, ambra quando non ce n'è nessuno o non c'è un runner AnsibleForms predefinito |
 | Espressioni server | Ambra quando [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) è `legacy` |
 | Segreti | Ambra quando `ENCRYPTION_SECRET` è il valore predefinito pubblico o `ACCESS_TOKEN_SECRET` non è impostato |
 | LDAP | I server di ogni directory LDAP abilitata sono raggiungibili, senza accedervi. Ambra quando uno di più server non risponde o un certificato TLS scade entro 14 giorni, rosso quando è scaduto |

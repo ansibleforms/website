@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Topology
-nav_order: 3
+nav_order: 4
 ---
 
 # Topology
@@ -37,4 +37,4 @@ A runner or a builder that waits for approval is approved or rejected there, by 
 
 ## Adding a runner or a builder
 
-An admin can add a runner from this page, and a user with the `manageBuilders` role option a builder. The dialogs are those of **Settings > Connections**.
+An admin can add a runner from this page, and a user with the `manageBuilders` role option a builder. From 7.14.0 the latter also needs access to the connections settings (`showConnectionsSettings`). The dialogs are those of **Settings > Connections**.

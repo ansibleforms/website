@@ -2,7 +2,7 @@
 layout: default
 title: "Estat"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Estat
@@ -36,7 +36,7 @@ Cada comprovació és verda (correcta), ambre (requereix atenció) o vermella (u
 | Repositoris | Vermell quan un repositori ha fallat o no té arbre de treball al disc |
 | Config seed | El fitxer del [config seed](../seed/) es pot llegir i analitzar, i la seva darrera recàrrega ha funcionat |
 | Magatzems de secrets | Tots els magatzems de secrets responen, ambre quan el token d'un HashiCorp Vault caduca en 7 dies o menys |
-| Runners | Tots els runners responen, ambre quan no n'hi ha cap o no hi ha cap runner d'AnsibleForms predeterminat |
+| Runners | Tots els runners responen i poden executar tasques, ambre quan no n'hi ha cap o no hi ha cap runner d'AnsibleForms predeterminat |
 | Expressions del servidor | Ambre quan [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) és `legacy` |
 | Secrets | Ambre quan `ENCRYPTION_SECRET` és el valor predeterminat públic o `ACCESS_TOKEN_SECRET` no està definit |
 | LDAP | Es pot arribar als servidors de tots els directoris LDAP activats, sense iniciar-hi sessió. Ambre quan un de diversos no respon o quan un certificat TLS caduca en 14 dies o menys, vermell quan ja ha caducat |

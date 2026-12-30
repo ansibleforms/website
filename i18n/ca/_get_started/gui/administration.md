@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Administració
@@ -142,20 +142,23 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 
 ## Observabilitat
 
-Com va la instància i què hi ha passat, a **Observabilitat** a la capçalera des de la 7.13.0. Consulta [Les pàgines d'observabilitat](../observability/).
+Com va la instància i què hi ha passat, a **Observabilitat** a la capçalera des de la 7.13.0. Les pàgines de sota són les de la 7.14.0; consulta [Les pàgines d'observabilitat](../observability/).
 
 | Pàgina | Què mostra |
 |---|---|
-| [**Resum**](../observability/summary.html) | Què s'executa ara, com ha anat el dia i què requereix atenció |
+| [**Resum**](../observability/summary.html) | Què requereix atenció, les tasques d'un període i el sistema d'un cop d'ull |
+| [**Tasques**](../observability/jobs.html) | Les tasques programades, en execució i en espera ara, i les que han acabat en un període |
 | [**Topologia**](../observability/topology.html) | Els nodes controladors, els runners i els builders, i com està connectat cadascun |
-| [**Recursos**](../observability/resources.html) | La CPU, la memòria i el disc que fa servir el servidor |
 | [**Estat**](../observability/status.html) | La salut de la instància i dels sistemes dels quals depèn |
+| [**Anàlisi**](../observability/insights.html) | **Execucions de formularis**, **Canvis als hosts**, **Errors als hosts** i **Aprovacions**: com han anat els últims dies |
+| [**Recursos**](../observability/resources.html) | **Còmput**, **Memòria**, **Xarxa** i **Emmagatzematge**: què fa servir el servidor |
+| [**Connexions**](../observability/connections.html) | **Repositoris**, **Runners**, **Builders** i **Notificacions**: si funcionen i si donen l'abast |
 | [**Registre d'auditoria**](../observability/audit-log.html) | Qui ha canviat què, i si estava permès |
 | [**Registre del servidor**](../production/logs.html) | El registre propi del servidor, per resoldre problemes |
 
 ### Registre del servidor
 
-Les últimes línies del registre d'avui, la més nova a baix, que es van seguint a mesura que s'escriuen. La data de davant del quadre de cerca obre un altre dia, i el quadre de cerca filtra les línies (una expressió regular). **Restableix** torna al registre d'avui sense cap cerca, i **Baixa** desa el registre sencer del dia que es mostra.
+Les línies del registre del període triat al costat del títol, avui quan s'obre, les més noves primer i seguides a mesura que s'escriuen. Unes targetes i un gràfic compten els errors i les advertències, i un clic en un dia del gràfic mostra només aquell dia. El quadre de cerca troba un text a les línies, i **Exporta a CSV** desa les que troba. Consulta [La pàgina Registre del servidor](../production/logs.html#the-server-log-page).
 
 ![Observabilitat > Registre del servidor](../assets/screenshots/logs.jpg)
 

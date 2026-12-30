@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # 管理
@@ -142,20 +142,23 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 
 ## 可观测性
 
-实例的运行状况以及实例上发生过什么，从 7.13.0 起位于页眉的 **可观测性** 下。参见 [可观测性页面](../observability/)。
+实例的运行状况以及实例上发生过什么，从 7.13.0 起位于页眉的 **可观测性** 下。以下页面为 7.14.0 的页面；参见 [可观测性页面](../observability/)。
 
 | 页面 | 显示内容 |
 |---|---|
-| [**摘要**](../observability/summary.html) | 当前正在运行什么、今天的情况如何以及哪些需要关注 |
+| [**摘要**](../observability/summary.html) | 需要关注的事项、某个时段的作业以及系统状态一览 |
+| [**作业**](../observability/jobs.html) | 当前已计划、正在运行和等待中的作业，以及在某个时段内结束的作业 |
 | [**拓扑**](../observability/topology.html) | 控制器节点、运行器和构建器，以及各自的连接方式 |
-| [**资源**](../observability/resources.html) | 服务器使用的 CPU、内存和磁盘 |
 | [**状态**](../observability/status.html) | 实例及其所依赖系统的健康状况 |
+| [**洞察**](../observability/insights.html) | **表单运行**、**主机变更**、**主机失败** 和 **审批**：最近几天的总体情况 |
+| [**资源**](../observability/resources.html) | **计算**、**内存**、**网络** 和 **存储**：服务器使用的资源 |
+| [**连接**](../observability/connections.html) | **仓库**、**运行器**、**构建器** 和 **通知**：它们是否正常工作并跟得上需求 |
 | [**审计日志**](../observability/audit-log.html) | 谁修改了什么，以及是否被允许 |
 | [**服务器日志**](../production/logs.html) | 服务器自身的日志，用于故障排查 |
 
 ### 服务器日志
 
-今天日志的最后几行，最新的在底部，写入时会持续跟踪显示。搜索框前的日期可打开另一天的日志，搜索框用于筛选日志行（正则表达式）。**重置** 会回到今天的日志并清除搜索，**下载** 会保存所显示日期的完整日志。
+标题旁所选时段的日志行，打开时为今天，最新的在最前，写入时会持续跟踪显示。卡片和图表统计错误和警告，点击图表中的某一天只显示那一天。搜索框在日志行中查找文本，**导出 CSV** 保存找到的行。参见 [服务器日志页面](../production/logs.html#the-server-log-page)。
 
 ![可观测性 > 服务器日志](../assets/screenshots/logs.jpg)
 

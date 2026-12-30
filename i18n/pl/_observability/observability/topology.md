@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Topologia"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # Topologia
@@ -38,4 +38,4 @@ Runner lub builder oczekujący na zatwierdzenie jest tam zatwierdzany lub odrzuc
 
 ## Dodawanie runnera lub buildera
 
-Admin może dodać z tej strony runner, a użytkownik z opcją roli `manageBuilders` builder. Okna są te same co w **Ustawienia > Połączenia**.
+Admin może dodać z tej strony runner, a użytkownik z opcją roli `manageBuilders` builder. Od wersji 7.14.0 ten drugi potrzebuje też dostępu do ustawień połączeń (`showConnectionsSettings`). Okna są te same co w **Ustawienia > Połączenia**.

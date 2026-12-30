@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Serverlog"
-nav_order: 7
-translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
+nav_order: 10
+translated_from: 5a21053e013038afa1d7b7b60663d9c86a2ee0c2
 ---
 
 # Serverlog
@@ -23,9 +23,30 @@ AnsibleForms schrijft twee dagelijks geroteerde logs naar [`LOG_PATH`](../custom
 * `ansibleforms.<date>.log` : alles op [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) en hoger
 * `ansibleforms.errors.<date>.log` : alleen fouten
 
-De console, gelezen met `docker logs` of `kubectl logs`, heeft een eigen niveau, [`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL). Beide staan standaard op `notice`, wat juist is voor productie; gebruik `info` of `debug` alleen tijdens het oplossen van problemen, en laat [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) uit. De niveaus kunnen op de instellingenpagina's zonder herstart worden gewijzigd.
+De console, gelezen met `docker logs` of `kubectl logs`, volgt vanaf 7.14.0 ook `LOG_LEVEL`; tot en met 7.13 had ze een eigen niveau, `LOG_CONSOLE_LEVEL`. De standaard, `notice`, is juist voor productie; gebruik `info` of `debug` alleen tijdens het oplossen van problemen, en laat [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) uit. Het niveau kan op de instellingenpagina's zonder herstart worden gewijzigd.
 
-De pagina **Serverlog** (onder **Observability > Logboeken**) toont het log aan gebruikers met de rolinstelling `showLogs`. Vanaf 7.7.0 kies je er een dag en haal je met **Downloaden** het hele log ervan op; de pagina zelf toont de laatste [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) regels, standaard 1000.
+Vanaf 7.14.0 wordt wat nog werkt maar in een latere versie wordt verwijderd, zoals een oude instelling of variabele, gelogd met een eigen niveau, `deprecated`, in plaats van `warning`. Elk `LOG_LEVEL` dat waarschuwingen bewaart, bewaart het. Een variabele die AnsibleForms niet meer leest, zoals `LOG_CONSOLE_LEVEL`, wordt er bij de start genoemd zolang ze nog is ingesteld.
+
+---
+
+## De pagina Serverlog
+
+De pagina, onder **Observability > Logboeken**, toont het log aan gebruikers met de rolinstelling `showLogs`. Vanaf 7.14.0 is het een tabel van elke regel van de [periode](../observability/#the-period) die naast de titel is gekozen, vandaag bij het openen, de nieuwste eerst. De kaarten vergelijken de periode met de vorige:
+
+| Kaart | Wat ze telt |
+|---|---|
+| **Vermeldingen** | Elke regel van de periode |
+| **Fouten** | De regels van niveau `error` en de ernstigere |
+| **Waarschuwingen** | De regels van niveau `warning` |
+| **Verouderd** | De regels van niveau `deprecated` |
+
+De grafiek toont hetzelfde per dag, en een klik op een dag toont alleen die dag. De tabel wordt elke 2 seconden opnieuw gelezen zolang vandaag erin zit. Nieuwe regels wachten terwijl je oudere leest, en **Nieuwe regels** brengt je erheen.
+
+Het zoeken vindt een tekst in de tijd, het niveau of het bericht, in hoofdletters of kleine letters. Een deel van de id van een verzoek geeft alle regels van dat verzoek. Een klik op de kop van **Tijd** filtert op een eerste en een laatste dag, die dan de periode vervangen, en die van **Niveau** op de niveaus.
+
+**Kolommen** verbergt kolommen, en **Exporteer CSV** slaat elke regel op die het zoeken en de filters overlaten, niet alleen de getoonde pagina. De tijden staan in de tijdzone van je [voorkeuren](../profile/preferences.html), maar de dagen en uren van de periode en de grafiek zijn die van het log, [`LOG_TZ`](../customization/logging.html#env_LOG_TZ).
+
+Tot en met 7.13 toonde de pagina één dag tegelijk als tekst, de laatste `LOG_VIEW_LINES` regels ervan, met zoeken op een reguliere expressie en **Downloaden** voor de hele dag. Een script krijgt nog steeds het bestand van een dag van `/api/v2/log/download?date=2026-12-24`, dat van vandaag zonder datum.
 
 ---
 
@@ -40,7 +61,7 @@ Stel voor een logcollector zoals Loki, ELK of Splunk [`LOG_FORMAT`](../customiza
 | Veld | Inhoud |
 |-------|---------|
 | `time` | Het tijdstip, in ISO 8601 UTC |
-| `level` | Het logniveau |
+| `level` | Het logniveau, ook `deprecated` (vanaf 7.14.0) |
 | `message` | Het bericht |
 | `requestId` | Het verzoek waartoe de regel behoort, als hij werd geschreven tijdens het afhandelen ervan |
 | `traceId` | De [trace](tracing.html) van de job waartoe de regel behoort, op de regels van de start van een getraceerde job (vanaf 7.13.0) |
@@ -61,7 +82,7 @@ Syslogservers worden beheerd onder **Instellingen > Verbindingen > Syslog**, zod
 | Protocol | `udp4` (standaard), `udp6`, `tcp4`, `tcp6`, `tls4`, `tls6`, `unix` of `unix-connect` |
 | Host en poort | De server waarnaar wordt verstuurd, standaard poort `514`; een `unix`-protocol neemt in plaats daarvan een socketpad |
 | Ontvangt | Het serverlog, de auditregels, of beide (de standaard voor een nieuwe server) |
-| Niveau | Het laagste niveau van het serverlog dat hij krijgt, standaard `info`; auditregels worden altijd verstuurd |
+| Niveau | Het laagste niveau van het serverlog dat hij krijgt, standaard `info`; auditregels worden altijd verstuurd. Een regel `deprecated` wordt als waarschuwing verstuurd |
 | Formaat | `BSD` (RFC 3164, de standaard) of `RFC 5424` |
 | App-naam | De naam die de regels dragen, standaard `AnsibleForms` |
 | Bronhost | De hostnaam die de regels dragen, standaard `localhost` |

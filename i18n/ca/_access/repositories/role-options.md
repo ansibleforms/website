@@ -3,7 +3,7 @@ layout: default
 title: "Opcions de rol"
 parent: "Rols"
 nav_order: 4
-translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
+translated_from: 8bacc8464c010752d84613b4131b1f6b3129273c
 ---
 
 # Opcions de rol
@@ -34,7 +34,7 @@ Les `options` d'un rol activen o desactiven funcions per als seus membres. La p�
 | `showConnectionsSettings` | Gestionar la configuració de connexions (credencials, runners i més), i SSH, l'assistent de xat i MCP, sense la resta de la configuració (des de la 7.3.0) | Desactivat |
 | `allowBackupOps` | Fer còpies de seguretat de la base de dades i restaurar-la | Només admins |
 | **Observabilitat** | | |
-| `showObservability` | Veure Resum, Topologia, Recursos i Estat, sense la configuració (des de la 7.13.0) | Només admins |
+| `showObservability` | Veure totes les [pàgines d'observabilitat](../observability/) menys els dos registres, sense la configuració (des de la 7.13.0) | Només admins |
 | `showLogs` | Veure el registre del servidor | Només admins |
 | `showAuditLog` | Veure el registre d'auditoria, sense la resta de la configuració (des de la 7.3.0) | Només admins |
 | **Dissenyador** | | |

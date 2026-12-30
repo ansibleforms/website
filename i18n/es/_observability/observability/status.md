@@ -2,7 +2,7 @@
 layout: default
 title: "Estado"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Estado
@@ -36,7 +36,7 @@ Cada comprobación está en verde (correcta), ámbar (requiere atención) o rojo
 | Repositorios | Rojo cuando un repositorio falló o no tiene copia de trabajo en disco |
 | Seed de configuración | El archivo de la [semilla de configuración](../seed/) se puede leer y analizar, y su última recarga funcionó |
 | Almacenes de secretos | Todos los almacenes de secretos responden, en ámbar cuando el token de un HashiCorp Vault caduca en 7 días o menos |
-| Runners | Todos los runners responden, en ámbar cuando no hay ninguno o no hay un runner de AnsibleForms predeterminado |
+| Runners | Todos los runners responden y pueden ejecutar trabajos, en ámbar cuando no hay ninguno o no hay un runner de AnsibleForms predeterminado |
 | Expresiones del servidor | Ámbar cuando [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) vale `legacy` |
 | Secretos | Ámbar cuando `ENCRYPTION_SECRET` es el valor público predeterminado o `ACCESS_TOKEN_SECRET` no está definido |
 | LDAP | Se puede llegar a los servidores de cada directorio LDAP activado, sin iniciar sesión en ellos. En ámbar cuando uno de varios no responde o un certificado TLS caduca en 14 días o menos, en rojo cuando ya ha caducado |

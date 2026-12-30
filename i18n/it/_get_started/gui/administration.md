@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Amministrazione
@@ -142,20 +142,23 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 
 ## Osservabilità
 
-Come sta l'istanza e cosa vi è successo, in **Osservabilità** nell'intestazione dalla 7.13.0. Vedi [Le pagine di osservabilità](../observability/).
+Come sta l'istanza e cosa vi è successo, in **Osservabilità** nell'intestazione dalla 7.13.0. Le pagine qui sotto sono quelle della 7.14.0; vedi [Le pagine di osservabilità](../observability/).
 
 | Pagina | Cosa mostra |
 |---|---|
-| [**Riepilogo**](../observability/summary.html) | Cosa è in esecuzione ora, com'è andata la giornata e cosa richiede attenzione |
+| [**Riepilogo**](../observability/summary.html) | Cosa richiede attenzione, i job di un periodo e il sistema a colpo d'occhio |
+| [**Job**](../observability/jobs.html) | I job pianificati, in esecuzione e in attesa ora, e quelli terminati in un periodo |
 | [**Topologia**](../observability/topology.html) | I nodi controller, i runner e i builder, e come è connesso ciascuno |
-| [**Risorse**](../observability/resources.html) | CPU, memoria e disco usati dal server |
 | [**Stato**](../observability/status.html) | Lo stato di salute dell'istanza e dei sistemi da cui dipende |
+| [**Analisi**](../observability/insights.html) | **Esecuzioni dei moduli**, **Modifiche agli host**, **Errori degli host** e **Approvazioni**: il bilancio degli ultimi giorni |
+| [**Risorse**](../observability/resources.html) | **Calcolo**, **Memoria**, **Rete** e **Archiviazione**: cosa usa il server |
+| [**Connessioni**](../observability/connections.html) | **Repository**, **Runner**, **Builder** e **Notifiche**: se funzionano e tengono il passo |
 | [**Registro di audit**](../observability/audit-log.html) | Chi ha cambiato cosa, e se era consentito |
 | [**Log del server**](../production/logs.html) | Il log del server stesso, per la risoluzione dei problemi |
 
 ### Log del server
 
-Le ultime righe del log di oggi, le più recenti in fondo, seguite man mano che vengono scritte. La data prima della casella di ricerca apre un altro giorno, e la casella di ricerca filtra le righe (un'espressione regolare). **Reimposta** torna al log di oggi senza ricerca, e **Scarica** salva l'intero log del giorno mostrato.
+Le righe del log per il periodo scelto accanto al titolo, oggi all'apertura, le più recenti in cima e seguite man mano che vengono scritte. Schede e un grafico contano gli errori e gli avvisi, e un clic su un giorno del grafico mostra solo quel giorno. La casella di ricerca trova un testo nelle righe, e **Esporta CSV** salva quelle trovate. Vedi [La pagina Log del server](../production/logs.html#the-server-log-page).
 
 ![Osservabilità > Log del server](../assets/screenshots/logs.jpg)
 

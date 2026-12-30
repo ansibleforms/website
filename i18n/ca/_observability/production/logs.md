@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Registre del servidor"
-nav_order: 7
-translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
+nav_order: 10
+translated_from: 5a21053e013038afa1d7b7b60663d9c86a2ee0c2
 ---
 
 # Registre del servidor
@@ -23,9 +23,30 @@ AnsibleForms escriu dos registres amb rotació diària a [`LOG_PATH`](../customi
 * `ansibleforms.<date>.log` : tot el que és de nivell [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) o superior
 * `ansibleforms.errors.<date>.log` : només els errors
 
-La consola, que es llegeix amb `docker logs` o `kubectl logs`, té el seu propi nivell, [`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL). Tots dos són `notice` per defecte, que és l'adequat per a producció; fes servir `info` o `debug` només mentre investigues un problema, i deixa [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) desactivat. Els nivells es poden canviar a les pàgines de configuració sense reiniciar.
+La consola, que es llegeix amb `docker logs` o `kubectl logs`, també segueix `LOG_LEVEL` des de la 7.14.0; fins a la 7.13 tenia un nivell propi, `LOG_CONSOLE_LEVEL`. El valor per defecte, `notice`, és l'adequat per a producció; fes servir `info` o `debug` només mentre investigues un problema, i deixa [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) desactivat. El nivell es pot canviar a les pàgines de configuració sense reiniciar.
 
-La pàgina **Registre del servidor** (a **Observabilitat > Registres**) mostra el registre als usuaris amb l'opció de rol `showLogs`. Des de la 7.7.0 hi tries un dia i en baixes el registre sencer amb **Baixa**; la pàgina mateixa mostra les últimes [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) línies, 1000 per defecte.
+Des de la 7.14.0 el que encara funciona però s'elimina en una versió posterior, com ara un ajust o una variable antics, es registra amb un nivell propi, `deprecated`, en lloc de `warning`. Tot `LOG_LEVEL` que conserva les advertències el conserva. Una variable que AnsibleForms ja no llegeix, com ara `LOG_CONSOLE_LEVEL`, s'hi anomena en arrencar mentre encara està definida.
+
+---
+
+## La pàgina Registre del servidor
+
+La pàgina, a **Observabilitat > Registres**, mostra el registre als usuaris amb l'opció de rol `showLogs`. Des de la 7.14.0 és una taula de totes les línies del [període](../observability/#the-period) triat al costat del títol, avui quan s'obre, les més noves primer. Les seves targetes comparen el període amb l'anterior:
+
+| Targeta | Què compta |
+|---|---|
+| **Entrades** | Totes les línies del període |
+| **Errors** | Les línies de nivell `error` i les més greus |
+| **Advertències** | Les línies de nivell `warning` |
+| **Obsolet** | Les línies de nivell `deprecated` |
+
+El gràfic mostra el mateix per dies, i un clic en un dia mostra només aquell dia. La taula es torna a llegir cada 2 segons mentre inclou el dia d'avui. Les línies noves esperen mentre en llegeixes de més antigues, i **Línies noves** t'hi porta.
+
+La cerca troba un text a l'hora, al nivell o al missatge, en majúscules o minúscules. Una part de l'id d'una petició dona totes les línies d'aquella petició. Un clic a la capçalera d'**Hora** filtra per un primer i un últim dia, que llavors substitueixen el període, i a la de **Nivell**, pels nivells.
+
+**Columnes** amaga columnes, i **Exporta a CSV** desa totes les línies que deixen la cerca i els filtres, no només la pàgina que es mostra. Les hores són a la zona horària de les teves [preferències](../profile/preferences.html), però els dies i les hores del període i del gràfic són els del registre, [`LOG_TZ`](../customization/logging.html#env_LOG_TZ).
+
+Fins a la 7.13 la pàgina mostrava un dia cada vegada com a text, les seves últimes `LOG_VIEW_LINES` línies, amb una cerca per expressió regular i **Baixa** per a tot el dia. Un script encara obté el fitxer d'un dia de `/api/v2/log/download?date=2026-12-24`, el d'avui sense data.
 
 ---
 
@@ -40,7 +61,7 @@ Per a un col·lector de registres com ara Loki, ELK o Splunk, posa [`LOG_FORMAT`
 | Camp | Contingut |
 |-------|---------|
 | `time` | L'hora, en ISO 8601 UTC |
-| `level` | El nivell de registre |
+| `level` | El nivell de registre, inclòs `deprecated` (des de la 7.14.0) |
 | `message` | El missatge |
 | `requestId` | La petició a la qual pertany la línia, quan s'ha escrit mentre se'n servia una |
 | `traceId` | La [traça](tracing.html) de la tasca a la qual pertany la línia, a les línies del llançament d'una tasca traçada (des de la 7.13.0) |
@@ -61,7 +82,7 @@ Els servidors syslog es gestionen a **Configuració > Connexions > Syslog**, de 
 | Protocol | `udp4` (predeterminat), `udp6`, `tcp4`, `tcp6`, `tls4`, `tls6`, `unix` o `unix-connect` |
 | Amfitrió i port | El servidor al qual s'envia, port `514` per defecte; un protocol `unix` pren en canvi un camí de socket |
 | Rep | El registre del servidor, les entrades d'auditoria, o tots dos (el predeterminat per a un servidor nou) |
-| Nivell | El nivell més baix del registre del servidor que rep, `info` per defecte; les entrades d'auditoria s'envien sempre |
+| Nivell | El nivell més baix del registre del servidor que rep, `info` per defecte; les entrades d'auditoria s'envien sempre. Una línia `deprecated` s'envia com a advertència |
 | Format | `BSD` (RFC 3164, el predeterminat) o `RFC 5424` |
 | Nom de l'aplicació | El nom que porten les línies, `AnsibleForms` per defecte |
 | Amfitrió d'origen | El nom d'amfitrió que porten les línies, `localhost` per defecte |

@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "拓扑"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # 拓扑
@@ -38,4 +38,4 @@ translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
 
 ## 添加运行器或构建器
 
-管理员可以从此页面添加运行器，拥有 `manageBuilders` 角色选项的用户可以添加构建器。所用对话框与 **设置 > 连接** 中的相同。
+管理员可以从此页面添加运行器，拥有 `manageBuilders` 角色选项的用户可以添加构建器。从 7.14.0 起，后者还需要访问连接设置的权限（`showConnectionsSettings`）。所用对话框与 **设置 > 连接** 中的相同。

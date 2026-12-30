@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Topologie"
-nav_order: 3
-translated_from: 6dc8d95c42fea10545635ac9250cded6394cb78f
+nav_order: 4
+translated_from: c6ec644e937714e068b3512b53e69d795f0d2cf7
 ---
 
 # Topologie
@@ -38,4 +38,4 @@ Een runner of een builder die op goedkeuring wacht, wordt daar goedgekeurd of af
 
 ## Een runner of builder toevoegen
 
-Een admin kan vanaf deze pagina een runner toevoegen, en een gebruiker met de rolinstelling `manageBuilders` een builder. De dialogen zijn die van **Instellingen > Verbindingen**.
+Een admin kan vanaf deze pagina een runner toevoegen, en een gebruiker met de rolinstelling `manageBuilders` een builder. Vanaf 7.14.0 heeft die laatste ook toegang tot de verbindingsinstellingen (`showConnectionsSettings`) nodig. De dialogen zijn die van **Instellingen > Verbindingen**.

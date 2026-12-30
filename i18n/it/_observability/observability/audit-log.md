@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Registro di audit"
-nav_order: 6
-translated_from: b00f507feacd3aa363df714ea9be54676df1aa29
+nav_order: 9
+translated_from: bdb04ff06dd60805a4f67120f2e20acd570a69e1
 ---
 
 # Registro di audit
@@ -24,9 +24,30 @@ La pagina **Registro di audit** (in **Osservabilità > Log**) registra chi ha ca
 * gli accessi, con il nome utente che è stato provato
 * gli eventi dell'applicazione stessa, come i backup notturni, i backup rimossi, i job eliminati e le applicazioni del config seed
 
-Ogni voce ha la sua ora, l'attore (un utente, o l'applicazione stessa per le sue attività), l'indirizzo IP del client, l'azione, il suo obiettivo e il suo esito: `success`, `failure` o `denied`. La pagina filtra per attore, azione, esito e, dalla 7.7.0, per anno, mese o giorno, e **Scarica** salva le voci in un file CSV. Possono aprirla gli utenti con l'opzione di ruolo `showSettings` o `showAuditLog`.
+Ogni voce ha la sua ora, l'attore (un utente, o l'applicazione stessa per le sue attività), l'indirizzo IP del client, l'azione, il suo obiettivo e il suo esito: `success`, `failure` o `denied`. La freccia di una riga mostra il suo obiettivo e i suoi dettagli così come sono salvati. Le voci non si possono modificare o eliminare dalla pagina. Possono aprirla gli utenti con l'opzione di ruolo `showSettings` o `showAuditLog`.
 
 L'indirizzo IP è quello che vede AnsibleForms, cioè quello del proxy quando gira dietro un proxy. Imposta [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY) con il numero o gli indirizzi dei tuoi proxy, e AnsibleForms registra invece l'indirizzo del client che il proxy riporta in `X-Forwarded-For`; vedi [Reverse proxy](../production/reverse-proxy.html).
+
+---
+
+## Leggerlo
+
+Dalla 7.14.0 la pagina mostra le voci del [periodo](./#the-period) scelto accanto al titolo, oggi all'apertura. Le sue schede confrontano il periodo con quello precedente:
+
+| Scheda | Cosa mostra |
+|---|---|
+| **Voci** | Le voci del periodo |
+| **Utenti** | Da quanti utenti diversi provengono |
+| **Fallito** | Le azioni fallite |
+| **Negato** | Le azioni rifiutate |
+
+Il grafico mostra le voci per esito, e un clic su un giorno mostra solo quel giorno. I giorni e gli orari sono nel fuso orario delle tue [preferenze](../profile/preferences.html).
+
+La ricerca trova le voci che hanno ciascuna delle sue parole in una delle colonne. Un clic sull'intestazione di una colonna ordina per essa, o filtra: **Ora** su un primo e un ultimo giorno, che allora sostituiscono il periodo, e **Utente**, **Azione** ed **Esito** su un valore.
+
+**Colonne** nasconde le colonne, ed **Esporta CSV** salva ogni voce che la ricerca e i filtri mantengono, non solo la pagina mostrata. Fino alla 7.13 i filtri erano sopra la tabella, con un anno, un mese e un giorno al posto del periodo, e il pulsante si chiamava **Scarica**.
+
+Uno script ottiene lo stesso file da `/api/v2/audit/download`, e i conteggi delle schede e del grafico, dalla 7.14.0, da `/api/v2/audit/summary`.
 
 ---
 

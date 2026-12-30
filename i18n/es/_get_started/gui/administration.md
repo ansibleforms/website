@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Administración
@@ -142,20 +142,23 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 
 ## Observabilidad
 
-Cómo va la instancia y qué ha ocurrido en ella, en **Observabilidad** en la cabecera desde la 7.13.0. Consulta [Las páginas de observabilidad](../observability/).
+Cómo va la instancia y qué ha ocurrido en ella, en **Observabilidad** en la cabecera desde la 7.13.0. Las páginas de abajo son las de la 7.14.0; consulta [Las páginas de observabilidad](../observability/).
 
 | Página | Qué muestra |
 |---|---|
-| [**Resumen**](../observability/summary.html) | Qué se ejecuta ahora, cómo ha ido el día y qué requiere atención |
+| [**Resumen**](../observability/summary.html) | Qué requiere atención, los trabajos de un período y el sistema de un vistazo |
+| [**Trabajos**](../observability/jobs.html) | Los trabajos programados, en ejecución y en espera ahora, y los que terminaron en un período |
 | [**Topología**](../observability/topology.html) | Los nodos controladores, los runners y los builders, y cómo está conectado cada uno |
-| [**Recursos**](../observability/resources.html) | La CPU, la memoria y el disco que usa el servidor |
 | [**Estado**](../observability/status.html) | La salud de la instancia y de los sistemas de los que depende |
+| [**Análisis**](../observability/insights.html) | **Ejecuciones de formularios**, **Cambios en hosts**, **Fallos en hosts** y **Aprobaciones**: el balance de los últimos días |
+| [**Recursos**](../observability/resources.html) | **Cómputo**, **Memoria**, **Red** y **Almacenamiento**: lo que usa el servidor |
+| [**Conexiones**](../observability/connections.html) | **Repositorios**, **Runners**, **Builders** y **Notificaciones**: si funcionan y dan abasto |
 | [**Registro de auditoría**](../observability/audit-log.html) | Quién cambió qué, y si estaba permitido |
 | [**Registro del servidor**](../production/logs.html) | El propio registro del servidor, para resolver problemas |
 
 ### Registro del servidor
 
-Las últimas líneas del log de hoy, la más reciente abajo, seguidas a medida que se escriben. La fecha delante del cuadro de búsqueda abre otro día, y el cuadro de búsqueda filtra las líneas (una expresión regular). **Restablecer** vuelve al log de hoy sin búsqueda, y **Descargar** guarda el log completo del día mostrado.
+Las líneas del log del período elegido junto al título, hoy al abrirse, con la más reciente primero y seguidas a medida que se escriben. Unas tarjetas y un gráfico cuentan los errores y las advertencias, y un clic en un día del gráfico muestra solo ese día. El cuadro de búsqueda encuentra un texto en las líneas, y **Exportar CSV** guarda las que encuentra. Consulta [La página del registro del servidor](../production/logs.html#the-server-log-page).
 
 ![Observabilidad > Registro del servidor](../assets/screenshots/logs.jpg)
 

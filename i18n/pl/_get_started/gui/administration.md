@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
+translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 ---
 
 # Administracja
@@ -142,20 +142,23 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 
 ## Obserwowalność
 
-Jak działa instancja i co się na niej wydarzyło, od wersji 7.13.0 w **Obserwowalność** w nagłówku. Zobacz [Strony obserwowalności](../observability/).
+Jak działa instancja i co się na niej wydarzyło, od wersji 7.13.0 w **Obserwowalność** w nagłówku. Poniższe strony to strony wersji 7.14.0; zobacz [Strony obserwowalności](../observability/).
 
 | Strona | Co pokazuje |
 |---|---|
-| [**Podsumowanie**](../observability/summary.html) | Co teraz działa, jak minął dzień i co wymaga uwagi |
+| [**Podsumowanie**](../observability/summary.html) | Co wymaga uwagi, zadania z danego okresu i ogólny stan systemu |
+| [**Zadania**](../observability/jobs.html) | Zadania zaplanowane, działające i oczekujące teraz oraz te, które zakończyły się w danym okresie |
 | [**Topologia**](../observability/topology.html) | Węzły kontrolera, runnery i buildery oraz sposób połączenia każdego z nich |
-| [**Zasoby**](../observability/resources.html) | Procesor, pamięć i dysk, których używa serwer |
 | [**Stan**](../observability/status.html) | Kondycja instancji i systemów, od których zależy |
+| [**Analizy**](../observability/insights.html) | **Uruchomienia formularzy**, **Zmiany na hostach**, **Błędy na hostach** i **Zatwierdzenia**: co przyniosły ostatnie dni |
+| [**Zasoby**](../observability/resources.html) | **Moc obliczeniowa**, **Pamięć**, **Sieć** i **Pamięć masowa**: czego używa serwer |
+| [**Połączenia**](../observability/connections.html) | **Repozytoria**, **Runnery**, **Buildery** i **Powiadomienia**: czy działają i nadążają |
 | [**Dziennik audytu**](../observability/audit-log.html) | Kto co zmienił i czy było to dozwolone |
 | [**Dziennik serwera**](../production/logs.html) | Własny dziennik serwera, do rozwiązywania problemów |
 
 ### Dziennik serwera
 
-Ostatnie wiersze dzisiejszego dziennika, najnowsze na dole, śledzone w miarę zapisywania. Data przed polem wyszukiwania otwiera inny dzień, a pole wyszukiwania filtruje wiersze (wyrażenie regularne). **Resetuj** wraca do dzisiejszego dziennika bez wyszukiwania, a **Pobierz** zapisuje cały dziennik pokazywanego dnia.
+Wiersze dziennika z okresu wybranego obok tytułu, przy otwarciu z dzisiaj, od najnowszych i śledzone w miarę zapisywania. Karty i wykres liczą błędy i ostrzeżenia, a kliknięcie dnia na wykresie pokazuje tylko ten dzień. Pole wyszukiwania znajduje tekst w wierszach, a **Eksportuj CSV** zapisuje te znalezione. Zobacz [Strona Dziennik serwera](../production/logs.html#the-server-log-page).
 
 ![Obserwowalność > Dziennik serwera](../assets/screenshots/logs.jpg)
 

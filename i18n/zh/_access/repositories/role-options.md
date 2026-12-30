@@ -3,7 +3,7 @@ layout: default
 title: "角色选项"
 parent: "角色"
 nav_order: 4
-translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
+translated_from: 8bacc8464c010752d84613b4131b1f6b3129273c
 ---
 
 # 角色选项
@@ -34,7 +34,7 @@ translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 | `showConnectionsSettings` | 管理连接设置（凭据、运行器等）以及 SSH、聊天助手和 MCP，但不能修改其他设置（从 7.3.0 起） | 关 |
 | `allowBackupOps` | 备份和恢复数据库 | 仅管理员 |
 | **可观测性** | | |
-| `showObservability` | 查看摘要、拓扑、资源和状态，但不能查看设置（从 7.13.0 起） | 仅管理员 |
+| `showObservability` | 查看除两个日志之外的所有[可观测性页面](../observability/)，但不能查看设置（从 7.13.0 起） | 仅管理员 |
 | `showLogs` | 查看服务器日志 | 仅管理员 |
 | `showAuditLog` | 查看审计日志，但不能查看其他设置（从 7.3.0 起） | 仅管理员 |
 | **设计器** | | |

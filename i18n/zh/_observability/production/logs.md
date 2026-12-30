@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "服务器日志"
-nav_order: 7
-translated_from: 70e56ce21316bdf449303ff8dc00f93c498dac19
+nav_order: 10
+translated_from: 5a21053e013038afa1d7b7b60663d9c86a2ee0c2
 ---
 
 # 服务器日志
@@ -23,9 +23,30 @@ AnsibleForms 向 [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) （`%P
 * `ansibleforms.<date>.log`：[`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) 及以上级别的所有内容
 * `ansibleforms.errors.<date>.log`：仅错误
 
-控制台（用 `docker logs` 或 `kubectl logs` 读取）有自己的级别：[`LOG_CONSOLE_LEVEL`](../customization/logging.html#env_LOG_CONSOLE_LEVEL)。两者默认均为 `notice`，适合生产环境；只在排查问题时使用 `info` 或 `debug`，并保持 [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) 关闭。级别可以在设置页面上修改，无需重启。
+控制台（用 `docker logs` 或 `kubectl logs` 读取）从 7.14.0 起也遵循 `LOG_LEVEL`；7.13 及之前它有自己的级别 `LOG_CONSOLE_LEVEL`。默认值 `notice` 适合生产环境；只在排查问题时使用 `info` 或 `debug`，并保持 [`ENABLE_DB_QUERY_LOGGING`](../customization/features.html#env_ENABLE_DB_QUERY_LOGGING) 关闭。级别可以在设置页面上修改，无需重启。
 
-**服务器日志** 页面（在 **可观测性 > 日志** 下）向拥有 `showLogs` 角色选项的用户显示日志。从 7.7.0 起，可以在那里选择某一天并 **下载** 当天的完整日志；页面本身显示最后 [`LOG_VIEW_LINES`](../customization/logging.html#env_LOG_VIEW_LINES) 行，默认 1000 行。
+从 7.14.0 起，仍然有效但将在以后的版本中移除的内容，例如旧的设置或变量，会以自己的级别 `deprecated` 记录，而不是 `warning`。每个会保留警告的 `LOG_LEVEL` 也会保留它。AnsibleForms 不再读取的变量，例如 `LOG_CONSOLE_LEVEL`，只要仍然设置，就会在启动时写入日志。
+
+---
+
+## 服务器日志页面
+
+该页面位于 **可观测性 > 日志** 下，向拥有 `showLogs` 角色选项的用户显示日志。从 7.14.0 起，它是一个表格，包含标题旁所选[时段](../observability/#the-period)的每一行，打开时为今天，最新的在最前。其卡片将该时段与上一时段进行比较：
+
+| 卡片 | 统计内容 |
+|---|---|
+| **条目** | 该时段的每一行 |
+| **错误** | 级别为 `error` 及更严重的行 |
+| **警告** | 级别为 `warning` 的行 |
+| **已弃用** | 级别为 `deprecated` 的行 |
+
+图表按天显示相同的内容，点击某一天只显示那一天。时段包含今天时，表格每 2 秒重新读取一次。您阅读较早的行时，新行会等待，点击 **新行** 可转到它们。
+
+搜索在时间、级别或消息中查找文本，不区分大小写。输入请求 ID 的一部分会显示该请求的所有行。点击 **时间** 的标题可按起始日和结束日筛选，并取代所选时段；点击 **级别** 的标题可按级别筛选。
+
+**列** 用于隐藏列，**导出 CSV** 保存搜索和筛选保留的每一行，而不仅是显示的那一页。时间采用您[偏好设置](../profile/preferences.html)中的时区，但时段和图表的日期和小时采用日志的时区 [`LOG_TZ`](../customization/logging.html#env_LOG_TZ)。
+
+7.13 及之前，页面以文本形式一次显示一天的日志，即其最后 `LOG_VIEW_LINES` 行，带有正则表达式搜索和整天日志的 **下载**。脚本仍可从 `/api/v2/log/download?date=2026-12-24` 获取某一天的文件，不带日期时为今天的文件。
 
 ---
 
@@ -40,7 +61,7 @@ AnsibleForms 向 [`LOG_PATH`](../customization/logging.html#env_LOG_PATH) （`%P
 | 字段 | 内容 |
 |-------|---------|
 | `time` | 时间，ISO 8601 UTC 格式 |
-| `level` | 日志级别 |
+| `level` | 日志级别，包括 `deprecated`（从 7.14.0 起） |
 | `message` | 消息 |
 | `requestId` | 该行所属的请求（在处理请求期间写入时） |
 | `traceId` | 该行所属作业的[追踪](tracing.html)，出现在被追踪作业的启动日志行上（从 7.13.0 起） |
@@ -61,7 +82,7 @@ Syslog 服务器在 **设置 > 连接 > Syslog** 下管理，这样 syslog 服�
 | 协议 | `udp4`（默认）、`udp6`、`tcp4`、`tcp6`、`tls4`、`tls6`、`unix` 或 `unix-connect` |
 | 主机和端口 | 发送目标服务器，默认端口为 `514`；`unix` 协议则使用套接字路径 |
 | 接收内容 | 服务器日志、审计条目，或两者都接收（新服务器的默认值） |
-| 级别 | 接收的服务器日志的最低级别，默认为 `info`；审计条目总是会发送 |
+| 级别 | 接收的服务器日志的最低级别，默认为 `info`；审计条目总是会发送。`deprecated` 行会作为警告发送 |
 | 格式 | `BSD`（RFC 3164，默认）或 `RFC 5424` |
 | 应用名称 | 日志行所带的名称，默认为 `AnsibleForms` |
 | 来源主机 | 日志行所带的主机名，默认为 `localhost` |

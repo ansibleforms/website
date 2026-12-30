@@ -3,7 +3,7 @@ layout: default
 title: "Rolinstellingen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
+translated_from: 8bacc8464c010752d84613b4131b1f6b3129273c
 ---
 
 # Rolinstellingen
@@ -34,7 +34,7 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 | `showConnectionsSettings` | De verbindingsinstellingen te beheren (referenties, runners en meer), en SSH, de chatassistent en MCP, zonder de andere instellingen (vanaf 7.3.0) | Uit |
 | `allowBackupOps` | Back-ups van de database te maken en terug te zetten | Alleen admins |
 | **Observability** | | |
-| `showObservability` | Samenvatting, Topologie, Resources en Status te zien, zonder de instellingen (vanaf 7.13.0) | Alleen admins |
+| `showObservability` | Elke [observability-pagina](../observability/) behalve de twee logboeken te zien, zonder de instellingen (vanaf 7.13.0) | Alleen admins |
 | `showLogs` | Het serverlog te zien | Alleen admins |
 | `showAuditLog` | Het auditlogboek te zien, zonder de andere instellingen (vanaf 7.3.0) | Alleen admins |
 | **Designer** | | |

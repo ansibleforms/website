@@ -2,7 +2,7 @@
 layout: default
 title: "Stan"
 nav_order: 5
-translated_from: 2ef6d0e1d4b6f76dd73b9aac9204a5650fa0a6c8
+translated_from: 5ef83be5b4dd529b56f7c7bb0a9b529a97eda2a8
 ---
 
 # Stan
@@ -36,7 +36,7 @@ Każdy test jest zielony (w porządku), bursztynowy (wymaga uwagi) lub czerwony 
 | Repozytoria | Czerwony, gdy repozytorium się nie powiodło lub nie ma kopii roboczej na dysku |
 | Config seed | Plik [config seed](../seed/) jest czytelny i się parsuje, a jego ostatnie przeładowanie się udało |
 | Magazyny sekretów | Każdy magazyn sekretów odpowiada, bursztynowy, gdy token HashiCorp Vault wygasa w ciągu 7 dni |
-| Runnery | Każdy runner odpowiada, bursztynowy, gdy nie ma żadnego lub nie ma domyślnego runnera AnsibleForms |
+| Runnery | Każdy runner odpowiada i może wykonywać zadania, bursztynowy, gdy nie ma żadnego lub nie ma domyślnego runnera AnsibleForms |
 | Wyrażenia serwera | Bursztynowy, gdy [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) ma wartość `legacy` |
 | Sekrety | Bursztynowy, gdy `ENCRYPTION_SECRET` to publiczna wartość domyślna lub `ACCESS_TOKEN_SECRET` nie jest ustawione |
 | LDAP | Serwery każdego włączonego katalogu LDAP są osiągalne, bez logowania się do nich. Bursztynowy, gdy jeden z kilku nie odpowiada lub certyfikat TLS wygasa w ciągu 14 dni, czerwony, gdy certyfikat wygasł |
