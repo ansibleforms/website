@@ -3,7 +3,7 @@ layout: default
 title: "Śledzenie zadania"
 parent: "Zadania"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Śledzenie zadania
@@ -81,7 +81,7 @@ Od wersji 7.3.0 długi wynik, na stronie zadania i pod formularzem po **Wyślij*
 | **2 nieudane** | Liczy nieudane zadania, pomijając błędy, które Ansible miał zignorować; każde kliknięcie przechodzi do następnego, rozwiniętego i podświetlonego. Bez nieudanych zadań **1 błąd** liczy zamiast tego wiersze błędów |
 | Numery wierszy | Każdy numer wiersza jest linkiem do swojego wiersza, np. `#L45` w adresie: otwarcie tego adresu przewija do wiersza i go podświetla |
 | Przyciski w górę i w dół | Wyświetlane w prawym dolnym rogu po przewinięciu strony, aby wrócić na górę lub przejść na koniec |
-| **Uruchomione** i **Przerwij** | Gdy zadanie działa, pasek z jego stanem jest przytrzymywany na dole okna. **Przerwij** w nim od razu zatrzymuje zadanie, natomiast **Przerwij zadanie** u góry najpierw pyta |
+| **Uruchomione** i **Przerwij** | Gdy zadanie działa, a od wersji 7.14.0 także gdy workflow czeka w węźle zatwierdzenia, pasek z jego stanem jest przytrzymywany na dole okna. **Przerwij** w nim od razu zatrzymuje zadanie, natomiast **Przerwij zadanie** u góry najpierw pyta |
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Seguire un job"
 parent: "Job"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Seguire un job
@@ -81,7 +81,7 @@ Dalla 7.3.0 un output lungo, nella pagina del job e sotto un modulo dopo **Invia
 | **2 falliti** | Conta i task falliti, escludendo gli errori che ad Ansible è stato detto di ignorare; ogni clic va al successivo, riaperto ed evidenziato. Senza task falliti, **1 errore** conta invece le righe di errore |
 | Numeri di riga | Ogni numero di riga è un link alla sua riga, come `#L45` nell'indirizzo: aprire quell'indirizzo scorre fino alla riga e la evidenzia |
 | Pulsanti su e giù | Compaiono in basso a destra quando la pagina è stata fatta scorrere, per tornare in cima o andare alla fine |
-| **In esecuzione** e **Interrompi** | Mentre il job gira, una barra con il suo stato resta fissa in fondo alla finestra. **Interrompi** lì ferma subito il job, mentre **Interrompi job** in alto chiede prima conferma |
+| **In esecuzione** e **Interrompi** | Mentre il job gira, e dalla 7.14.0 mentre un workflow attende a un nodo di approvazione, una barra con il suo stato resta fissa in fondo alla finestra. **Interrompi** lì ferma subito il job, mentre **Interrompi job** in alto chiede prima conferma |
 
 ---
 

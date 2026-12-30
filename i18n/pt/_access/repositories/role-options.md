@@ -3,7 +3,7 @@ layout: default
 title: "Opções de função"
 parent: "Funções"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Opções de função
@@ -53,7 +53,7 @@ As `options` de uma função ligam ou desligam funcionalidades para os seus memb
 | **Tarefas** | | |
 | `showJobs` | Ver a página de tarefas | Ligado |
 | `showAllJobLogs` | Ver as tarefas de todos os utilizadores, não só as suas | Só admins |
-| `manageAllJobs` | Abortar, eliminar e relançar as tarefas de todos os utilizadores; eliminar e relançar também precisam das duas opções abaixo (a partir da 7.3.0) | Só admins |
+| `manageAllJobs` | Abortar, eliminar e relançar as tarefas de todos os utilizadores; eliminar e relançar também precisam das duas opções abaixo (a partir da 7.3.0). A partir da 7.14.0 as tarefas de um formulário com `abortable: false` só são interrompidas por um administrador | Só admins |
 | `showExtravars` | Ver as extravars de um formulário e de uma tarefa | Ligado |
 | `showDebugButtons` | Ver os botões de depuração num formulário | Ligado |
 | `showArtifacts` | Ver os artefactos de uma tarefa: o que uma tarefa do AWX devolve, ou o que um playbook recolheu com `set_stats` | Ligado |

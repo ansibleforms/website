@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Zadania
@@ -98,10 +98,10 @@ Zadania widoczne dla użytkownika zależą od jego ról:
 |---|---|
 | Administrator (rola `admin`) | Każde zadanie |
 | Opcja roli `showAllJobLogs` | Każde zadanie |
-| Opcja roli `manageAllJobs` (od 7.3.0) | Każde zadanie i może je przerwać, usunąć i uruchomić ponownie |
+| Opcja roli `manageAllJobs` (od 7.3.0) | Każde zadanie i może je przerwać, usunąć i uruchomić ponownie; od 7.14.0 nie może przerwać zadania formularza z `abortable: false` |
 | Każdy inny użytkownik | Własne zadania oraz zadania czekające na zatwierdzenie, którego mogą udzielić: przez swoją rolę, a od wersji 7.12.0 także przez grupę, jako użytkownik lub jako [delegat](../profile/approvals/delegating.html) |
 
-Do wersji 7.2 każdy użytkownik mógł otworzyć dowolne zadanie czekające na zatwierdzenie, łącznie z jego extravars i wynikiem; od wersji 7.3.0 mogą to tylko jego właściciel i zatwierdzający. Widzenie zadania nie daje prawa do każdej akcji na nim: przerwanie, usunięcie i ponowne uruchomienie zadania innego użytkownika wymaga administratora lub `manageAllJobs`, a `showAllJobLogs` tylko pokazuje zadania. Usuwanie wymaga też `allowJobDeletion`, a ponowne uruchamianie `allowJobRelaunch`.
+Do wersji 7.2 każdy użytkownik mógł otworzyć dowolne zadanie czekające na zatwierdzenie, łącznie z jego extravars i wynikiem; od wersji 7.3.0 mogą to tylko jego właściciel i zatwierdzający. Widzenie zadania nie daje prawa do każdej akcji na nim: przerwanie, usunięcie i ponowne uruchomienie zadania innego użytkownika wymaga administratora lub `manageAllJobs`, a `showAllJobLogs` tylko pokazuje zadania. Od wersji 7.14.0 zadania formularza z `abortable: false` przerywa tylko administrator. Usuwanie wymaga też `allowJobDeletion`, a ponowne uruchamianie `allowJobRelaunch`.
 
 ---
 

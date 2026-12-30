@@ -3,7 +3,7 @@ layout: default
 title: "Authentification"
 parent: "Dépôts git"
 nav_order: 2
-translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
+translated_from: a1ad1cbd59ce3e2f12d5366c3db495e9e07c5da2
 ---
 
 # Authentification
@@ -39,7 +39,7 @@ Pour un dépôt distant SSH, AnsibleForms s'authentifie avec sa propre paire de 
 
 La paire de clés se trouve dans `.ssh/id_rsa` sous [`HOME_PATH`](../customization/paths.html#env_HOME_PATH) : gardez donc ce dossier sur un stockage persistant, sinon la clé change quand le conteneur est recréé.
 
-Pour utiliser une autre clé, collez-la dans **Clé privée** sur le même onglet et cliquez sur **Enregistrer**. Elle remplace la clé actuelle, qui ne peut pas être relue, et sa clé publique en est dérivée : ajoutez celle-ci sur les serveurs git.
+Pour utiliser une autre clé, collez-la dans **Clé privée** sur le même onglet et cliquez sur **Enregistrer**. Elle remplace la clé actuelle, qui ne peut pas être relue, et sa clé publique en est dérivée : ajoutez celle-ci sur les serveurs git. Depuis la 7.14.0, une clé inutilisable, non valide, tronquée ou protégée par une phrase secrète, est refusée et la clé en usage reste ; un [seed de configuration](../seed/) qui en apporte une empêche le démarrage. Jusqu'à la 7.13, elle remplaçait la clé qui fonctionnait.
 
 Lors du clonage avec une URI `user@host:path`, AnsibleForms exécute d'abord `ssh-keyscan` sur l'hôte et ajoute sa clé aux hôtes connus. Pour les autres dépôts distants, ajoutez l'hôte dans l'onglet **Hôtes connus** de la même page **SSH** avant le premier clonage.
 

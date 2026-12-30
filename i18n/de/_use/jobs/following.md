@@ -3,7 +3,7 @@ layout: default
 title: "Einen Job verfolgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Einen Job verfolgen
@@ -81,7 +81,7 @@ Ab 7.3.0 bietet eine lange Ausgabe, auf der Seite des Jobs und unter einem Formu
 | **2 fehlgeschlagen** | Zählt die fehlgeschlagenen Tasks, ohne die Fehler, die Ansible ignorieren sollte; jeder Klick springt zum nächsten, aufgeklappt und hervorgehoben. Ohne fehlgeschlagene Tasks zählt **1 Fehler** stattdessen die Fehlerzeilen |
 | Zeilennummern | Jede Zeilennummer verlinkt auf ihre Zeile, etwa `#L45` in der Adresse: Das Öffnen dieser Adresse scrollt zur Zeile und hebt sie hervor |
 | Schaltflächen nach oben und unten | Erscheinen unten rechts, sobald die Seite gescrollt ist, um zum Anfang oder ans Ende zu gelangen |
-| **Läuft** und **Abbrechen** | Während der Job läuft, bleibt eine Leiste mit seinem Status am unteren Fensterrand. **Abbrechen** dort stoppt den Job sofort, während **Job abbrechen** oben erst nachfragt |
+| **Läuft** und **Abbrechen** | Während der Job läuft, und ab 7.14.0 während ein Workflow an einem Genehmigungsknoten wartet, bleibt eine Leiste mit seinem Status am unteren Fensterrand. **Abbrechen** dort stoppt den Job sofort, während **Job abbrechen** oben erst nachfragt |
 
 ---
 

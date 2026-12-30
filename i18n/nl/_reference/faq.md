@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Veelgestelde vragen
@@ -828,7 +828,7 @@ Zie https://carvel.dev/ytt/ voor meer informatie over ytt.
 
 {: .important }  
 > Deze functie is niet uitgebreid getest, en sinds ze als verbetering is toegevoegd, is er geen feedback over binnengekomen.
-> Als de basisconfiguratie, of het bestand van een repository met categorieën, constanten of rollen, een ytt-template is, toont de Designer de formulieren, categorieën en constanten alleen-lezen. Een formulierbestand met ytt-syntaxis wordt niet herkend: het opslaan in de Designer vervangt de template door het resultaat ervan, dus wijzig het waar het wordt bewaard.
+> Als de basisconfiguratie, of het bestand van een repository met categorieën, constanten of rollen, een ytt-template is, toont de Designer de formulieren, categorieën en constanten alleen-lezen. Vanaf 7.14.0 is een formulierbestand dat een ytt-template is ook alleen-lezen in de Designer, en wordt een opslag die het wijzigt geweigerd, terwijl de andere formulierbestanden bewerkbaar blijven. Tot en met 7.13 wordt het niet herkend: het opslaan in de Designer vervangt de template door het resultaat ervan, dus wijzig het waar het wordt bewaard.
 
 Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt. Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:
 

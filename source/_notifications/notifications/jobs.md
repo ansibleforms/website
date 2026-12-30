@@ -53,14 +53,17 @@ Two lists say when: `onStatus` for how a job ends, `onEvent` for what happens to
 - `success`, `failed` or `aborted`, the job's outcome;
 - `warning`, a job that ended but [needs attention](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (from 7.12.0), a job that ended in success, warning or failed and changed something on a host; the message names the hosts it changed;
+- `abandoned` (from 7.14.0), a job AnsibleForms lost, as its runner or the node that followed it went away;
 - `any`, every one of these endings.
 
-A rejected job is not an ending here but the event `reject` below, or `timeout` when its approval timed out. An `abandoned` job sends nothing.
+A rejected job is not an ending here but the event `reject` below, or `timeout` when its approval timed out. Up to 7.13 an `abandoned` job sends nothing.
+
+From 7.14.0 `any`, or no `onStatus`, covers an [abandoned job](../jobs/cleanup.html#abandoned-jobs), and `failed` does not. Its message is sent once, 10 minutes or more after the job was abandoned, and only when it still is: a job that is followed again and ends in that time sends its real end instead.
 
 `onEvent` fires when something happens to a job along the way:
 
 - `launch` and `relaunch`, when it starts or starts again;
-- `approve` and `reject`, when its approval is decided, and `timeout`, when the approval's timeout decided it;
+- `approve` and `reject`, when its approval is decided, and `timeout`, when the approval's timeout decided it or, from 7.14.0, the time limit of the instance (`APPROVAL_MAX_HOURS`);
 - `delete`, when the job is deleted;
 - `any`, every one of them.
 

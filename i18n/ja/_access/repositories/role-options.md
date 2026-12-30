@@ -3,7 +3,7 @@ layout: default
 title: "ロールオプション"
 parent: "ロール"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # ロールオプション
@@ -53,7 +53,7 @@ translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 | **ジョブ** | | |
 | `showJobs` | ジョブページの表示 | オン |
 | `showAllJobLogs` | 自分のジョブだけでなく、すべてのユーザーのジョブを表示 | 管理者のみ |
-| `manageAllJobs` | すべてのユーザーのジョブの中止、削除、再実行。削除と再実行には下の 2 つのオプションも必要です（7.3.0 から） | 管理者のみ |
+| `manageAllJobs` | すべてのユーザーのジョブの中止、削除、再実行。削除と再実行には下の 2 つのオプションも必要です（7.3.0 から）。7.14.0 からは、 `abortable: false` のフォームのジョブを中止できるのは管理者だけです | 管理者のみ |
 | `showExtravars` | フォームとジョブの extravars を表示 | オン |
 | `showDebugButtons` | フォームのデバッグボタンを表示 | オン |
 | `showArtifacts` | ジョブのアーティファクト（AWX ジョブが返すもの、またはプレイブックが `set_stats` で集めたもの）を表示 | オン |

@@ -3,7 +3,7 @@ layout: default
 title: "別のデータセンター"
 parent: "AnsibleForms ランナー"
 nav_order: 6
-translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
+translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
 ---
 
 # 別のデータセンターのランナー
@@ -332,7 +332,7 @@ docker run -d --name af-runner-dc2 --hostname af-runner-dc2 --restart unless-sto
 コンテナーの状態、ログ、準備状態から、ランナーがコントローラーに到達したかどうかがわかります。
 
 ```bash
-docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens
+docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens and can use the engine
 docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
@@ -348,7 +348,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 参加トークンがない場合は、トークンのフィンガープリントとともに、待機中であることを示す行がもう一つ表示されます。そのフィンガープリントを控えておいてください。 `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)` 。
 
-ソケットが開くまで、 `/ready` は `not connected to the controller` とともに `503` を返します。ヘルスチェックが示すのは、プロセスが待ち受けていることだけです。
+ソケットが開くまで、 `/ready` は `not connected to the controller` とともに `503` を返します。7.14.0 からは、 `DOCKER_GID` が間違っている場合など、ランナーがエンジンを使えない間も `503` を返します。その場合、コンテナーは unhealthy になり、ログに理由が示されます。ヘルスチェックは、コントローラーへのソケットが開いているかどうかを示しません。7.13 までは、プロセスが待ち受けていることだけを示します。
 
 ---
 
@@ -367,11 +367,11 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 1. **接続 > ランナー** に、種類 AnsibleForms のランナー `rte-dc2` が表示されます。 **列 > 接続** をオンにすると、リストに **接続済み** が表示されます
 2. それを開きます。 **詳細** タブには **モード** アウトバウンドと、 **接続** のバッジ **接続済み** が表示されます。ポインターを重ねると、ソケットを持つコントローラーノード、ランナーのリリース、実行中のジョブの数が表示されます
 3. **設定** タブの **既定のイメージ** は **自身のイメージ (RTE_IMAGE)** のままにするか、このランナーのジョブ用に別のイメージを指定します
-4. **接続テスト** をクリックすると、 **ランナーの接続は正常です** と、ランナーのリリースおよびコントローラーノードが表示されます。何も呼び出さず、どのコントローラーノードがランナーのソケットを持っているか（ `runner_leases` ）を読み、ランナーが接続時に使った契約を確認します
+4. **接続テスト** をクリックすると、 **ランナーの接続は正常です** と、ランナーのリリースおよびコントローラーノードが表示されます。何も呼び出さず、どのコントローラーノードがランナーのソケットを持っているか（ `runner_leases` ）を読み、ランナーが接続時に使った契約を確認します。7.14.0 からは、ランナーがエンジンを使えない場合、理由とともに失敗します
 5. *データセンター 2* のような説明を付けます
 6. `runner:` のないすべてのプレイブックフォームをデータセンター 2 で実行したい場合を除き、 **既定** はデータセンター 1 のランナーのままにします
 
-**ステータス** ページには、新しいランナーがほかのランナーと並んでバージョンとともに表示されます。
+**ステータス** ページには、新しいランナーがほかのランナーと並んでバージョンとともに表示されます。7.14.0 からは、接続されていてもエンジンを使えないランナーには **cannot run jobs** と表示されます。
 
 ---
 
@@ -444,7 +444,7 @@ executionEnvironment: rte-vmware     # optional: an execution environment of the
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | コントローラーとランナーが異なる [契約](images.html#the-contract) のリリースで動作しています。ランナーをコントローラーのリリースに更新します（「更新」を参照） |
 | **未接続** 、または **接続テスト** で *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* と表示される | コントローラー | どのコントローラーノードもそのソケットを持っていません。ランナーが停止しているか、コントローラーに到達できません。その `docker logs` を確認します |
 | ジョブが待機した後、 *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* で失敗する | ジョブの出力 | ジョブが待機している間、ランナーが接続していませんでした |
-| `[ERROR]: the job's container could not start: ... permission denied` | ジョブの出力 | ランナーがエンジンのソケットを開けません。ソケットのグループを与えます（ `DOCKER_GID` 、手順 6） |
+| `[ERROR]: the job's container could not start: ... permission denied` 、または 7.14.0 からは *... is connected but cannot use its engine, so no job can run: ...* | ジョブの出力、または **接続テスト** | ランナーがエンジンのソケットを開けません。ソケットのグループを与えます（ `DOCKER_GID` 、手順 6） |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | ジョブの出力 | エンジンがレジストリに到達できません。ホストにイメージを読み込むか（手順 4）、エンジンのプロキシを設定するか、レジストリにログインします |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | ジョブの出力 | そのイメージのパターンを `RTE_IMAGES_ALLOWED` に追加するか、許可されたイメージを指定します |
 | `[ERROR]: Failed to get ansible credentials` | ジョブの出力 | フォームの `ansibleCredentials` が、存在しない認証情報か、ユーザーが使えない認証情報を指定しています |

@@ -3,7 +3,7 @@ layout: default
 title: "Czyszczenie"
 parent: "Konserwacja"
 nav_order: 2
-translated_from: 2e7d40bfaa19d962f581c8a95e972f1e148d8d7c
+translated_from: fe829832120835fcc845a0225bf68610920d2180
 ---
 
 # Czyszczenie
@@ -27,6 +27,8 @@ Działające zadanie jest śledzone przez proces AnsibleForms, który je uruchom
 
 Od wersji 7.3.0 zadanie szablonu na AWX, AAP lub Ascender porzucone przez restart lub zatrzymany węzeł jest podejmowane ponownie, jeśli wystartowało w ciągu ostatnich 24 godzin: jeden proces AnsibleForms je przejmuje, znowu śledzi je na runnerze, a zadanie kończy się tym, co naprawdę się tam wydarzyło. Zadania na pozostałych runnerach, playbooki, workflowy i zadania wieloetapowe pozostają porzucone.
 
+Od wersji 7.14.0 porzucone zadanie wysyła [powiadomienie](../notifications/jobs.html#when-it-is-sent) formularza dla `abandoned` lub `any`, raz, co najmniej 10 minut po porzuceniu i tylko wtedy, gdy nadal jest porzucone. Zadania porzucone przed aktualizacją do 7.14.0, zadania milczące od 30 dni i porzucone zadania z przywróconej kopii zapasowej nie wysyłają żadnego.
+
 Porzucony playbook mógł zostać wykonany częściowo. Sprawdź zarządzane hosty, zanim uruchomisz go ponownie; zobacz [Zadanie ma stan abandoned](../troubleshooting.html#a-job-shows-the-status-abandoned).
 
 ---
@@ -34,5 +36,7 @@ Porzucony playbook mógł zostać wykonany częściowo. Sprawdź zarządzane hos
 ## Przechowywanie zadań
 
 Zakończone zadania są przechowywane przez tyle dni, ile administrator ustawi w [`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS). Nocny proces systemowy **Usuń stare zadania** (o 2:30) usuwa zakończone zadania, wraz z ich wynikiem i krokami, które zakończyły się dawniej niż podana liczba dni. Usuwa tylko zadania o stanie `success`, `failed`, `warning`, `aborted`, `rejected` lub `abandoned`, więc działające zadania i zadania czekające na zatwierdzenie są zachowywane bez względu na wiek. Wartość domyślna to `90` od wersji 7.6.0 (wcześniej `0`), a `0` zachowuje każde zadanie.
+
+Od wersji 7.14.0 ostatnie udane zadanie budowania każdego [środowiska wykonawczego](../rte/designer.html) też jest zachowywane, bez względu na wiek: przechowuje obraz, w którym działają zadania środowiska. Ręczne usunięcie tego zadania jest odrzucane, dopóki środowisko istnieje: najpierw zbuduj je ponownie. Jego wcześniejsze i nieudane buildy są usuwane jak każde inne zadanie. Do wersji 7.13 formularze środowiska kończyły się błędem, gdy tego zadania już nie było; zbuduj takie środowisko jeszcze raz.
 
 To są godziny domyślne: od wersji 7.8.0 administrator zmienia je na stronie procesu, w **Zadania > System**, i widzi tam każde jego uruchomienie (zobacz [Procesy systemowe](system-tasks.html)). Od wersji 7.9.0 można tam też wyłączyć **Usuń stare zadania**.

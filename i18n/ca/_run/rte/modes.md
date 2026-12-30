@@ -3,7 +3,7 @@ layout: default
 title: "Modes"
 parent: "Runner d'AnsibleForms"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Com parla un runner amb el controlador
@@ -44,7 +44,7 @@ El runner obre la connexió, així que funciona des d'una xarxa que no accepta c
 * **La xarxa** : només des de la zona del runner cap al controlador, al port del controlador, a través d'un proxy quan ho indica `HTTPS_PROXY`. Un proxy invers davant del controlador ha de deixar passar el WebSocket en aquest camí (vegeu [WebSockets dels runners](../production/reverse-proxy.html#runner-websockets))
 * **El certificat** : es comprova el certificat del controlador. Indica una CA privada amb `NODE_EXTRA_CA_CERTS`, o, només dins d'una xarxa de confiança, desactiva la comprovació amb [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **El runner** : no necessita cap adreça, així que la seva credencial AnsibleForms només conté el token
-* **Preparat** : `/ready` respon `503` fins que el socket cap al controlador està obert
+* **Preparat** : `/ready` respon `503` fins que el socket cap al controlador està obert, i al [runner d'AnsibleForms](runner/) des de la 7.14.0 també mentre no pot fer servir el seu motor
 
 Amb diversos nodes del controlador darrere d'un balancejador de càrrega, el node al qual arriba el runner en té el socket. Qualsevol node pot llançar una tasca: el node que té el socket l'envia al runner, en menys de dos segons quan la tasca s'ha llançat en un altre node.
 

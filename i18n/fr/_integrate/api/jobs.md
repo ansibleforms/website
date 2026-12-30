@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "API REST"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Jobs
@@ -173,7 +173,7 @@ Ces endpoints agissent sur un job existant :
 
 | Appel | Action |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Interrompre un job en cours ou en pause |
+| `POST /api/v2/job/{id}/abort` | Interrompre un job en cours ou en pause, ou un job de workflow qui attend à un nœud d'approbation. Depuis la 7.14.0, un job d'un formulaire avec `abortable: false` répond `403`, sauf si vous êtes admin |
 | `POST /api/v2/job/{id}/pause` | Mettre en pause un job de playbook ou de workflow en cours après son étape actuelle (voir [Mettre en pause et reprendre](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Reprendre un job en pause, ou annuler une pause pas encore atteinte |
 | `POST /api/v2/job/{id}/relaunch` | Relancer un job, tel qu'il s'est exécuté ou avec des changements (voir [Relancer](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Une pause répond dès qu'elle est demandée : le job termine sa tâche Ansible 
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Les deux demandent les mêmes droits qu'un arrêt : le propriétaire du job, un admin, ou un rôle avec `manageAllJobs`, pas `showAllJobLogs` seul.
+Les deux sont réservés au propriétaire du job, à un admin, ou à un rôle avec `manageAllJobs`, pas `showAllJobLogs` seul. Le `abortable: false` d'un formulaire ne refuse que l'interruption de ses jobs, pas leur mise en pause ni leur reprise.
 
 Ils refusent avec ces réponses :
 

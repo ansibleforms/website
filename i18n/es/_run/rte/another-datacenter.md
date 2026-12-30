@@ -3,7 +3,7 @@ layout: default
 title: "Otro centro de datos"
 parent: "Runner de AnsibleForms"
 nav_order: 6
-translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
+translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
 ---
 
 # Un runner en otro centro de datos
@@ -332,7 +332,7 @@ docker run -d --name af-runner-dc2 --hostname af-runner-dc2 --restart unless-sto
 El estado del contenedor, su log y su disponibilidad indican si el runner ha llegado al controlador:
 
 ```bash
-docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens
+docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens and can use the engine
 docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
@@ -348,7 +348,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 Sin token de unión, una línea más indica que está esperando, con la huella de su token. Anota esa huella: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
-`/ready` responde `503` con `not connected to the controller` hasta que el socket está abierto. El healthcheck solo indica que el proceso escucha.
+`/ready` responde `503` con `not connected to the controller` hasta que el socket está abierto. Desde la 7.14.0 también responde `503` mientras el runner no puede usar su motor, por ejemplo con un `DOCKER_GID` equivocado: el contenedor aparece entonces como unhealthy, y el log da el motivo. El healthcheck no dice si el socket con el controlador está abierto; hasta la 7.13 solo indica que el proceso escucha.
 
 ---
 
@@ -367,11 +367,11 @@ La entrada del runner en **Conexiones > Runners** muestra si está conectado y e
 1. **Conexiones > Runners** lista el runner `rte-dc2`, de tipo AnsibleForms. Activa **Columnas > Conexión** para ver **Conectado** en la lista
 2. Ábrelo. Su pestaña **Detalles** muestra **Modo** Saliente y la insignia **Conexión** en **Conectado**; al pasar el ratón nombra el nodo del controlador que tiene el socket, la versión del runner y cuántos de sus trabajos se están ejecutando
 3. En su pestaña **Configuración**, **Imagen predeterminada** se queda en **Su propia imagen (RTE_IMAGE)**, o nombra otra imagen para los trabajos de este runner
-4. Pulsa **Probar conexión**: dice **La conexión con el runner es correcta**, con la versión del runner y el nodo del controlador. No llama a nada: lee qué nodo del controlador tiene el socket del runner (`runner_leases`) y comprueba el contrato que habló el runner al conectarse
+4. Pulsa **Probar conexión**: dice **La conexión con el runner es correcta**, con la versión del runner y el nodo del controlador. No llama a nada: lee qué nodo del controlador tiene el socket del runner (`runner_leases`) y comprueba el contrato que habló el runner al conectarse. Desde la 7.14.0 falla, con el motivo, cuando el runner no puede usar su motor
 5. Dale una descripción, como *Centro de datos 2*
 6. Deja **Predeterminado** en el runner del centro de datos 1, salvo que todos los formularios de playbook sin `runner:` deban ejecutarse en el centro de datos 2
 
-La página **Estado** lista el nuevo runner con su versión, junto a los demás.
+La página **Estado** lista el nuevo runner con su versión, junto a los demás. Desde la 7.14.0 dice **cannot run jobs** para un runner que está conectado pero no puede usar su motor.
 
 ---
 
@@ -444,7 +444,7 @@ El runner escribe en `docker logs` a partir de `notice`, incluida una llamada fa
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | El controlador y el runner ejecutan versiones de otro [contrato](images.html#the-contract): actualiza el runner a la versión del controlador (consulta Actualizarlo) |
 | **No conectado**, o **Probar conexión** dice *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | El controlador | Ningún nodo del controlador tiene su socket: el runner está detenido, o no llega al controlador. Lee sus `docker logs` |
 | Un trabajo espera y después falla con *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | La salida del trabajo | El runner no estaba conectado mientras el trabajo esperaba |
-| `[ERROR]: the job's container could not start: ... permission denied` | La salida del trabajo | El runner no puede abrir el socket del motor: dale el grupo del socket (`DOCKER_GID`, paso 6) |
+| `[ERROR]: the job's container could not start: ... permission denied`, o desde la 7.14.0 *... is connected but cannot use its engine, so no job can run: ...* | La salida del trabajo, o **Probar conexión** | El runner no puede abrir el socket del motor: dale el grupo del socket (`DOCKER_GID`, paso 6) |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | La salida del trabajo | El motor no llega al registro: carga la imagen en el host (paso 4), define el proxy del motor o inicia sesión en el registro |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | La salida del trabajo | Añade un patrón para esa imagen a `RTE_IMAGES_ALLOWED`, o nombra una imagen que permita |
 | `[ERROR]: Failed to get ansible credentials` | La salida del trabajo | El `ansibleCredentials` del formulario nombra una credencial que no existe, o que el usuario no puede usar |

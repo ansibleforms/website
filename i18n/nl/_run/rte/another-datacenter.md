@@ -3,7 +3,7 @@ layout: default
 title: "Een ander datacenter"
 parent: "AnsibleForms-runner"
 nav_order: 6
-translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
+translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
 ---
 
 # Een runner in een ander datacenter
@@ -332,7 +332,7 @@ docker run -d --name af-runner-dc2 --hostname af-runner-dc2 --restart unless-sto
 De status van de container, zijn log en zijn gereedheid laten zien of de runner de controller heeft bereikt:
 
 ```bash
-docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens
+docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens and can use the engine
 docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
@@ -348,7 +348,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 Zonder jointoken zegt nog een regel dat hij wacht, met de vingerafdruk van zijn token. Noteer die vingerafdruk: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
-`/ready` antwoordt `503` met `not connected to the controller` totdat de socket open is. De healthcheck zegt alleen dat het proces luistert.
+`/ready` antwoordt `503` met `not connected to the controller` totdat de socket open is. Vanaf 7.14.0 antwoordt het ook `503` zolang de runner zijn engine niet kan gebruiken, bijvoorbeeld met een verkeerde `DOCKER_GID`: de container is dan unhealthy, en het log geeft de reden. De healthcheck zegt niet of de socket naar de controller open is; tot en met 7.13 zegt hij alleen dat het proces luistert.
 
 ---
 
@@ -367,11 +367,11 @@ Het item van de runner onder **Verbindingen > Runners** laat zien of hij verbond
 1. **Verbindingen > Runners** toont de runner `rte-dc2`, type AnsibleForms. Zet **Kolommen > Verbinding** aan om **Verbonden** in de lijst te zien
 2. Open hem. Het tabblad **Details** toont **Modus** Uitgaand en de badge **Verbinding** **Verbonden**; bij aanwijzen noemt die de controller-node die de socket vasthoudt, de release van de runner en hoeveel van zijn jobs draaien
 3. Op zijn tabblad **Instellingen** blijft **Standaardimage** op **Zijn eigen image (RTE_IMAGE)**, of noemt een ander image voor de jobs van deze runner
-4. Klik op **Verbinding testen**: dat zegt **Runner verbinding is OK**, met de release van de runner en de controller-node. Het roept niets aan: het leest welke controller-node de socket van de runner vasthoudt (`runner_leases`) en controleert het contract dat de runner sprak toen hij verbinding maakte
+4. Klik op **Verbinding testen**: dat zegt **Runner verbinding is OK**, met de release van de runner en de controller-node. Het roept niets aan: het leest welke controller-node de socket van de runner vasthoudt (`runner_leases`) en controleert het contract dat de runner sprak toen hij verbinding maakte. Vanaf 7.14.0 mislukt de test, met de reden, als de runner zijn engine niet kan gebruiken
 5. Geef hem een beschrijving, zoals *Datacenter 2*
 6. Laat **Standaard** aan bij de runner van datacenter 1, tenzij elk playbookformulier zonder `runner:` in datacenter 2 moet draaien
 
-De pagina **Status** toont de nieuwe runner met zijn versie, naast de andere.
+De pagina **Status** toont de nieuwe runner met zijn versie, naast de andere. Vanaf 7.14.0 zegt ze **cannot run jobs** bij een runner die verbonden is maar zijn engine niet kan gebruiken.
 
 ---
 
@@ -444,7 +444,7 @@ De runner schrijft naar `docker logs` vanaf `notice`, ook een mislukte verbindin
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | De controller en de runner draaien releases van een ander [contract](images.html#the-contract): werk de runner bij naar de release van de controller (zie Bijwerken) |
 | **Niet verbonden**, of **Verbinding testen** zegt *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | De controller | Geen enkele controller-node houdt zijn socket vast: de runner is gestopt, of kan de controller niet bereiken. Lees zijn `docker logs` |
 | Een job wacht, en mislukt dan met *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | De uitvoer van de job | De runner was niet verbonden terwijl de job wachtte |
-| `[ERROR]: the job's container could not start: ... permission denied` | De uitvoer van de job | De runner kan de socket van de engine niet openen: geef hem de groep van de socket (`DOCKER_GID`, stap 6) |
+| `[ERROR]: the job's container could not start: ... permission denied`, of vanaf 7.14.0 *... is connected but cannot use its engine, so no job can run: ...* | De uitvoer van de job, of **Verbinding testen** | De runner kan de socket van de engine niet openen: geef hem de groep van de socket (`DOCKER_GID`, stap 6) |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | De uitvoer van de job | De engine bereikt de registry niet: laad het image op de host (stap 4), stel de proxy van de engine in, of meld je aan bij de registry |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | De uitvoer van de job | Voeg een patroon voor dat image toe aan `RTE_IMAGES_ALLOWED`, of noem een image dat hij toestaat |
 | `[ERROR]: Failed to get ansible credentials` | De uitvoer van de job | De `ansibleCredentials` van het formulier noemt een referentie die niet bestaat, of die de gebruiker niet mag gebruiken |

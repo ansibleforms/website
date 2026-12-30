@@ -3,7 +3,7 @@ layout: default
 title: "Seguir una tasca"
 parent: "Tasques"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Seguir una tasca
@@ -81,7 +81,7 @@ A partir de la 7.3.0, una sortida llarga, a la pàgina de la tasca i sota un for
 | **2 fallides** | Compta les tasques fallides, sense comptar les fallades que s'ha indicat a Ansible que ignori; cada clic va a la següent, desplegada i ressaltada. Sense tasques fallides, **1 error** compta en canvi les línies d'error |
 | Números de línia | Cada número de línia enllaça amb la seva línia, com ara `#L45` a l'adreça: obrir aquesta adreça desplaça fins a la línia i la ressalta |
 | Botons amunt i avall | Es mostren a la part inferior dreta quan s'ha desplaçat la pàgina, per tornar al principi o anar al final |
-| **En execució** i **Avorta** | Mentre la tasca s'executa, una barra amb el seu estat es manté a la part inferior de la finestra. **Avorta** des d'allà atura la tasca a l'instant, mentre que **Avorta la tasca** a dalt ho pregunta primer |
+| **En execució** i **Avorta** | Mentre la tasca s'executa, i des de la 7.14.0 mentre un workflow espera en un node d'aprovació, una barra amb el seu estat es manté a la part inferior de la finestra. **Avorta** des d'allà atura la tasca a l'instant, mentre que **Avorta la tasca** a dalt ho pregunta primer |
 
 ---
 

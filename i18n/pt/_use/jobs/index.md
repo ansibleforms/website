@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Tarefas
@@ -98,10 +98,10 @@ As tarefas que um utilizador vê dependem das suas funções:
 |---|---|
 | Administrador (função `admin`) | Todas as tarefas |
 | Opção de função `showAllJobLogs` | Todas as tarefas |
-| Opção de função `manageAllJobs` (a partir da 7.3.0) | Todas as tarefas, e pode interrompê-las, eliminá-las e relançá-las |
+| Opção de função `manageAllJobs` (a partir da 7.3.0) | Todas as tarefas, e pode interrompê-las, eliminá-las e relançá-las; a partir da 7.14.0 não pode interromper uma de um formulário com `abortable: false` |
 | Qualquer outro utilizador | As suas próprias tarefas, e as que aguardam uma aprovação que podem dar: pela sua função e, a partir da 7.12.0, por grupo, por utilizador ou como [delegado](../profile/approvals/delegating.html) |
 
-Até à 7.2, qualquer utilizador podia abrir qualquer tarefa à espera de aprovação, incluindo as suas extravars e a sua saída; a partir da 7.3.0 só o seu dono e os seus aprovadores o podem fazer. Ver uma tarefa não concede todas as ações sobre ela: interromper, eliminar e relançar a tarefa de outro utilizador exige ser administrador ou ter `manageAllJobs`, e `showAllJobLogs` só mostra as tarefas. Eliminar também precisa de `allowJobDeletion` e relançar de `allowJobRelaunch`.
+Até à 7.2, qualquer utilizador podia abrir qualquer tarefa à espera de aprovação, incluindo as suas extravars e a sua saída; a partir da 7.3.0 só o seu dono e os seus aprovadores o podem fazer. Ver uma tarefa não concede todas as ações sobre ela: interromper, eliminar e relançar a tarefa de outro utilizador exige ser administrador ou ter `manageAllJobs`, e `showAllJobLogs` só mostra as tarefas. A partir da 7.14.0 só um administrador interrompe as tarefas de um formulário com `abortable: false`. Eliminar também precisa de `allowJobDeletion` e relançar de `allowJobRelaunch`.
 
 ---
 

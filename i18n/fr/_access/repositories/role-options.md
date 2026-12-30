@@ -3,7 +3,7 @@ layout: default
 title: "Options de rôle"
 parent: "Rôles"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Options de rôle
@@ -53,7 +53,7 @@ Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses 
 | **Jobs** | | |
 | `showJobs` | Voir la page des jobs | Activé |
 | `showAllJobLogs` | Voir les jobs de tous les utilisateurs, pas seulement les siens | Admins uniquement |
-| `manageAllJobs` | Interrompre, supprimer et relancer les jobs de tous les utilisateurs ; supprimer et relancer nécessitent aussi les deux options ci-dessous (depuis la 7.3.0) | Admins uniquement |
+| `manageAllJobs` | Interrompre, supprimer et relancer les jobs de tous les utilisateurs ; supprimer et relancer nécessitent aussi les deux options ci-dessous (depuis la 7.3.0). Depuis la 7.14.0, seul un admin interrompt les jobs d'un formulaire avec `abortable: false` | Admins uniquement |
 | `showExtravars` | Voir les extravars d'un formulaire et d'un job | Activé |
 | `showDebugButtons` | Voir les boutons de débogage d'un formulaire | Activé |
 | `showArtifacts` | Voir les artefacts d'un job : ce que renvoie un job AWX, ou ce qu'un playbook a collecté avec `set_stats` | Activé |

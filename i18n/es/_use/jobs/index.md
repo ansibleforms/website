@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Trabajos
@@ -98,10 +98,10 @@ Los trabajos que ve un usuario dependen de sus roles:
 |---|---|
 | Administrador (rol `admin`) | Todos los trabajos |
 | Opción de rol `showAllJobLogs` | Todos los trabajos |
-| Opción de rol `manageAllJobs` (desde la 7.3.0) | Todos los trabajos, y puede abortarlos, eliminarlos y relanzarlos |
+| Opción de rol `manageAllJobs` (desde la 7.3.0) | Todos los trabajos, y puede abortarlos, eliminarlos y relanzarlos; desde la 7.14.0 no puede abortar uno de un formulario con `abortable: false` |
 | Cualquier otro usuario | Sus propios trabajos, y los que esperan una aprobación que pueden dar: por su rol y, desde la 7.12.0, por grupo, por usuario o como [delegado](../profile/approvals/delegating.html) |
 
-Hasta la 7.2, cualquier usuario podía abrir cualquier trabajo pendiente de aprobación, incluidas sus extravars y su salida; desde la 7.3.0 solo pueden su propietario y sus aprobadores. Ver un trabajo no da todas las acciones sobre él: abortar, eliminar y relanzar el trabajo de otro usuario requiere ser administrador o tener `manageAllJobs`, y `showAllJobLogs` solo muestra los trabajos. Eliminar también requiere `allowJobDeletion`, y relanzar `allowJobRelaunch`.
+Hasta la 7.2, cualquier usuario podía abrir cualquier trabajo pendiente de aprobación, incluidas sus extravars y su salida; desde la 7.3.0 solo pueden su propietario y sus aprobadores. Ver un trabajo no da todas las acciones sobre él: abortar, eliminar y relanzar el trabajo de otro usuario requiere ser administrador o tener `manageAllJobs`, y `showAllJobLogs` solo muestra los trabajos. Desde la 7.14.0 solo un admin aborta los trabajos de un formulario con `abortable: false`. Eliminar también requiere `allowJobDeletion`, y relanzar `allowJobRelaunch`.
 
 ---
 

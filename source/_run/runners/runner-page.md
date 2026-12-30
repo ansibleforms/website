@@ -30,7 +30,7 @@ A runner's page shows its fields in tabs, plus what runs on it:
 
 Each tab has its own address, such as `/settings/runners/<id>/rte` for Settings, so a link or a bookmark opens it. A runner without that tab opens on Details.
 
-**Name** is the name the runner signs in with, its `RTE_NAME`. After a rename here, set `RTE_NAME` to the new name where the runner runs and restart it, or a runner with a `CONTROLLER_URL` asks to join as a new one under the old name. Change the `runner:` of the forms that name it too.
+**Name** is the name the runner signs in with, its `RTE_NAME`. After a rename here, set `RTE_NAME` to the new name where the runner runs and restart it, or a runner with a `CONTROLLER_URL` asks to join as a new one under the old name. Change the `runner:` of the forms that name it too. From 7.14.0 the jobs it ran follow the new name; up to 7.13 they keep the old one.
 
 **Type** and **Mode** are read only: a runner keeps its type, and its mode is the one it joined with. **Version** is an AnsibleForms runner's release, a dash until it connects; for another product, the version its last connection test read.
 
@@ -78,4 +78,6 @@ The buttons top right act on the runner as it is saved. Next to **Save** are **T
 | Outbound or Inbound | Who holds its socket, as every controller node records it, and what the runner said when it connected. It calls nothing | No controller node holds a socket to it: *the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller*, or for an inbound one, *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner*. Or the runner speaks another contract than 3 |
 | Database (deprecated) | The runner's `/rte/v1/health`, called with its token | The runner does not answer at its address, refuses the token, or speaks another contract than 2 |
 
-The **Connection** badge of the Details tab shows the same socket state without a test.
+From 7.14.0 the test also fails for a runner that is connected but cannot use its engine (Docker, Podman or Kubernetes), for example with a wrong `ENGINE_SOCKET_GID`, and gives the reason: *the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied*. The **Status** page then says **cannot run jobs** for it. The runner itself must be of 7.14.0 or later: an older one does not tell, and its test says OK.
+
+The **Connection** badge of the Details tab shows the socket state without a test: a runner that cannot use its engine is **Connected** there.

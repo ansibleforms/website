@@ -827,7 +827,7 @@ For more information about ytt, see https://carvel.dev/ytt/.
 
 {: .important }  
 > This feature has not been extensively tested, and no feedback has been received since it was added as an enhancement.  
-> When the base configuration, or a repository's file of categories, constants or roles, is a ytt template, the Designer shows the forms, categories and constants read only. A form file with ytt syntax is not recognized: saving it in the Designer replaces the template with its result, so change it where it is kept.
+> When the base configuration, or a repository's file of categories, constants or roles, is a ytt template, the Designer shows the forms, categories and constants read only. From 7.14.0 a forms file that is a ytt template is read only in the Designer too, and a save that changes it is refused, while the other forms files stay editable. Up to 7.13 it is not recognized: saving it in the Designer replaces the template with its result, so change it where it is kept.
 
 A `lib` directory must exist in the root directory; it is automatically included in the ytt call. Data can be provided globally by setting prefixed environment variables:  
 

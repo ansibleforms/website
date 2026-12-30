@@ -3,7 +3,7 @@ layout: default
 title: "Un altre centre de dades"
 parent: "Runner d'AnsibleForms"
 nav_order: 6
-translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
+translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
 ---
 
 # Un runner en un altre centre de dades
@@ -332,7 +332,7 @@ docker run -d --name af-runner-dc2 --hostname af-runner-dc2 --restart unless-sto
 L'estat del contenidor, el seu registre i la seva disponibilitat indiquen si el runner ha arribat al controlador:
 
 ```bash
-docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens
+docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens and can use the engine
 docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
@@ -348,7 +348,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 Sense token d'unió, una línia més indica que espera, amb l'empremta del seu token. Anota't aquesta empremta: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
-`/ready` respon `503` amb `not connected to the controller` fins que el socket està obert. El healthcheck només indica que el procés escolta.
+`/ready` respon `503` amb `not connected to the controller` fins que el socket està obert. Des de la 7.14.0 també respon `503` mentre el runner no pot fer servir el seu motor, per exemple amb un `DOCKER_GID` equivocat: el contenidor és llavors unhealthy, i el registre en dona el motiu. El healthcheck no indica si el socket cap al controlador està obert; fins a la 7.13 només indica que el procés escolta.
 
 ---
 
@@ -367,11 +367,11 @@ L'entrada del runner a **Connexions > Runners** mostra si està connectat i en q
 1. **Connexions > Runners** llista el runner `rte-dc2`, de tipus AnsibleForms. Activa **Columnes > Connexió** per veure **Connectat** a la llista
 2. Obre'l. La seva pestanya **Detalls** mostra el **Mode** Sortint i la insígnia de **Connexió** **Connectat**; en passar-hi el punter indica el node del controlador que té el socket, la versió del runner i quantes de les seves tasques s'executen
 3. A la seva pestanya **Configuració**, **Imatge per defecte** es queda a **La seva pròpia imatge (RTE_IMAGE)**, o indica una altra imatge per a les tasques d'aquest runner
-4. Fes clic a **Prova la connexió**: diu **La connexió amb el runner és correcta**, amb la versió del runner i el node del controlador. No crida res: llegeix quin node del controlador té el socket del runner (`runner_leases`) i comprova el contracte que el runner ha parlat en connectar-se
+4. Fes clic a **Prova la connexió**: diu **La connexió amb el runner és correcta**, amb la versió del runner i el node del controlador. No crida res: llegeix quin node del controlador té el socket del runner (`runner_leases`) i comprova el contracte que el runner ha parlat en connectar-se. Des de la 7.14.0 falla, amb el motiu, quan el runner no pot fer servir el seu motor
 5. Dona-li una descripció, com ara *Centre de dades 2*
 6. Deixa **És el predeterminat** al runner del centre de dades 1, tret que tots els formularis de playbook sense `runner:` s'hagin d'executar al centre de dades 2
 
-La pàgina **Estat** llista el runner nou amb la seva versió, al costat dels altres.
+La pàgina **Estat** llista el runner nou amb la seva versió, al costat dels altres. Des de la 7.14.0 diu **cannot run jobs** per a un runner que està connectat però no pot fer servir el seu motor.
 
 ---
 
@@ -444,7 +444,7 @@ El runner escriu a `docker logs` a partir de `notice`, una trucada fallida inclo
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | El controlador i el runner executen versions d'un altre [contracte](images.html#the-contract): actualitza el runner a la versió del controlador (vegeu Actualitzar-lo) |
 | **No connectat**, o **Prova la connexió** diu *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | El controlador | Cap node del controlador no té el seu socket: el runner està aturat, o no arriba al controlador. Llegeix els seus `docker logs` |
 | Una tasca espera i després falla amb *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | La sortida de la tasca | El runner no estava connectat mentre la tasca esperava |
-| `[ERROR]: the job's container could not start: ... permission denied` | La sortida de la tasca | El runner no pot obrir el socket del motor: dona-li el grup del socket (`DOCKER_GID`, pas 6) |
+| `[ERROR]: the job's container could not start: ... permission denied`, o des de la 7.14.0 *... is connected but cannot use its engine, so no job can run: ...* | La sortida de la tasca, o **Prova la connexió** | El runner no pot obrir el socket del motor: dona-li el grup del socket (`DOCKER_GID`, pas 6) |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | La sortida de la tasca | El motor no arriba al registre: carrega la imatge a l'host (pas 4), defineix el proxy del motor o inicia sessió al registre |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | La sortida de la tasca | Afegeix un patró per a aquella imatge a `RTE_IMAGES_ALLOWED`, o nomena una imatge que permeti |
 | `[ERROR]: Failed to get ansible credentials` | La sortida de la tasca | L'`ansibleCredentials` del formulari nomena una credencial que no existeix, o que l'usuari no pot fer servir |

@@ -3,7 +3,7 @@ layout: default
 title: "Opzioni dei ruoli"
 parent: "Ruoli"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Opzioni dei ruoli
@@ -53,7 +53,7 @@ Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri.
 | **Job** | | |
 | `showJobs` | Vedere la pagina dei job | Attivo |
 | `showAllJobLogs` | Vedere i job di tutti gli utenti, non solo i propri | Solo admin |
-| `manageAllJobs` | Interrompere, eliminare e rilanciare i job di tutti gli utenti; eliminare e rilanciare richiedono anche le due opzioni qui sotto (dalla 7.3.0) | Solo admin |
+| `manageAllJobs` | Interrompere, eliminare e rilanciare i job di tutti gli utenti; eliminare e rilanciare richiedono anche le due opzioni qui sotto (dalla 7.3.0). Dalla 7.14.0 i job di un modulo con `abortable: false` li interrompe solo un admin | Solo admin |
 | `showExtravars` | Vedere le extravars di un modulo e di un job | Attivo |
 | `showDebugButtons` | Vedere i pulsanti di debug in un modulo | Attivo |
 | `showArtifacts` | Vedere gli artefatti di un job: ciò che restituisce un job AWX, o ciò che un playbook ha raccolto con `set_stats` | Attivo |

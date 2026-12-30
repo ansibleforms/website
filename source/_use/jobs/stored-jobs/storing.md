@@ -30,4 +30,6 @@ From 7.5.0 a stored job can be shared. It stays yours: the others can load it, a
 
 Only admins have them by default. The others only see a stored job of a form they may open, without its password values, and a form with `allowStoredJobSharing: false` turns sharing off for its stored jobs.
 
+From 7.14.0 a stored job keeps no password at any depth: the ones typed in the rows of a list, in a YAML subform or in the dialog of a subform, which were stored up to 7.13, are left out too. Older stored jobs are cleaned at the first start after the upgrade. One whose form cannot be loaded is shown without any values, named in the log and tried again every day and at every start. [Backups](../../production/backups.html) made before, the one taken before the upgrade included, still hold the old values.
+
 Stored jobs are kept in the AnsibleForms database (table `stored_jobs`), with the form name, your user as `<type>/<username>` (for example `local/admin`) and the values as JSON. A name must be unique per user and form; storing a second one with the same name fails with "A saved form with this name already exists."

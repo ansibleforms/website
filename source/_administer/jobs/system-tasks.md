@@ -34,7 +34,7 @@ The server runs these tasks on its own, each on a cron in the server's time zone
 | **Sync schedules** | Every 5 minutes | Reads the schedules and the repository pulls from the database again, in case a change notice was missed |
 | **Remove expired tokens** | Every day at 03:00 | Removes the expired sign-in tokens, token revocations and API tokens |
 | **Remove old audit entries** | Every day at 03:30 | Removes the audit entries older than `AUDIT_RETENTION_DAYS` |
-| **Remove old jobs** | Every day at 02:30 | Removes the finished jobs older than `JOB_RETENTION_DAYS`, with their output |
+| **Remove old jobs** | Every day at 02:30 | Removes the finished jobs older than `JOB_RETENTION_DAYS`, with their output; from 7.14.0 not the last good build of an [execution environment](cleanup.html#job-retention) |
 | **Back up the database** | Every day at midnight | Backs up the database and removes the oldest nightly backups beyond `NIGHTLY_BACKUP_RETENTION` |
 | **Remove unused stored jobs** | Every day at 04:00 | Removes the stored jobs past their expiry date or unused for `STORED_JOB_UNUSED_DAYS`, and forgets the nodes gone for a day |
 | **Reapply the config seed** | Every minute | Applies the [config seed](../seed/reloading.html) again when its file has changed |

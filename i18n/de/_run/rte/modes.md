@@ -3,7 +3,7 @@ layout: default
 title: "Modi"
 parent: "AnsibleForms-Runner"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Wie ein Runner mit dem Controller spricht
@@ -44,7 +44,7 @@ Der Runner öffnet die Verbindung, daher funktioniert er aus einem Netz, das üb
 * **Das Netz** : nur von der Zone des Runners zum Controller, auf dem Port des Controllers, über einen Proxy, wenn `HTTPS_PROXY` das sagt. Ein Reverse Proxy vor dem Controller muss den WebSocket auf diesem Pfad durchlassen (siehe [Runner-WebSockets](../production/reverse-proxy.html#runner-websockets))
 * **Das Zertifikat** : Das Zertifikat des Controllers wird geprüft. Nennen Sie eine private CA mit `NODE_EXTRA_CA_CERTS` oder schalten Sie die Prüfung, nur innerhalb eines vertrauenswürdigen Netzes, mit [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) ab
 * **Der Runner** : Er braucht keine Adresse, daher enthalten seine AnsibleForms-Anmeldedaten nur das Token
-* **Bereit** : `/ready` antwortet mit `503`, bis der Socket zum Controller offen ist
+* **Bereit** : `/ready` antwortet mit `503`, bis der Socket zum Controller offen ist, und beim [AnsibleForms-Runner](runner/) ab 7.14.0 auch, solange er seine Engine nicht verwenden kann
 
 Mit mehreren Controller-Knoten hinter einem Load Balancer hält der Knoten, den der Runner erreicht, seinen Socket. Jeder Knoten kann einen Job starten: Der Knoten, der den Socket hält, sendet ihn an den Runner, innerhalb von zwei Sekunden, wenn der Job auf einem anderen Knoten gestartet wurde.
 

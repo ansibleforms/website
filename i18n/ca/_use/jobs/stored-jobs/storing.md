@@ -3,7 +3,7 @@ layout: default
 title: "Desar i carregar"
 parent: "Tasques desades"
 nav_order: 1
-translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
+translated_from: d36d758e375f574b555b98f93461278715017aad
 ---
 
 # Desar i carregar
@@ -30,5 +30,7 @@ Des de la 7.5.0 una tasca desada es pot compartir. Continua sent teva: els altre
 | `allowStoredJobsViewAll` | Veure les compartides d'altres usuaris a **Carrega des de les desades**, cadascuna amb el nom del seu propietari |
 
 Per defecte només les tenen els admins. Els altres només veuen una tasca desada d'un formulari que poden obrir, sense els seus valors de contrasenya, i un formulari amb `allowStoredJobSharing: false` desactiva la compartició de les seves tasques desades.
+
+Des de la 7.14.0 una tasca desada no conserva cap contrasenya a cap nivell: les que s'escriuen a les files d'una llista, en un subformulari YAML o al diàleg d'un subformulari, que fins a la 7.13 es desaven, també es deixen fora. Les tasques desades més antigues es netegen en la primera arrencada després de l'actualització. Una el formulari de la qual no es pot carregar es mostra sense cap valor, s'anomena al registre i es torna a provar cada dia i a cada arrencada. Les [còpies de seguretat](../../production/backups.html) fetes abans, inclosa la que es fa abans de l'actualització, encara contenen els valors antics.
 
 Les tasques desades es guarden a la base de dades d'AnsibleForms (taula `stored_jobs`), amb el nom del formulari, el teu usuari com a `<type>/<username>` (per exemple `local/admin`) i els valors en JSON. Un nom ha de ser únic per usuari i formulari; desar-ne un segon amb el mateix nom falla amb "A saved form with this name already exists."

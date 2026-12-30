@@ -2,7 +2,7 @@
 layout: default
 title: "Preguntas frecuentes"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Preguntas frecuentes
@@ -828,7 +828,7 @@ Para más información sobre ytt, consulta https://carvel.dev/ytt/.
 
 {: .important }  
 > Esta función no se ha probado a fondo, y no se ha recibido ningún comentario desde que se añadió como mejora.
-> Cuando la configuración base, o el archivo de categorías, constantes o roles de un repositorio, es una plantilla ytt, el Diseñador muestra los formularios, las categorías y las constantes en solo lectura. Un archivo de formulario con sintaxis de ytt no se reconoce: guardarlo en el Diseñador sustituye la plantilla por su resultado, así que cámbialo donde se guarda.
+> Cuando la configuración base, o el archivo de categorías, constantes o roles de un repositorio, es una plantilla ytt, el Diseñador muestra los formularios, las categorías y las constantes en solo lectura. Desde la 7.14.0, un archivo de formularios que es una plantilla ytt también es de solo lectura en el Diseñador, y se rechaza un guardado que lo cambie, mientras que los demás archivos de formularios se pueden seguir editando. Hasta la 7.13 no se reconoce: guardarlo en el Diseñador sustituye la plantilla por su resultado, así que cámbialo donde se guarda.
 
 Debe existir un directorio `lib` en el directorio raíz; se incluye automáticamente en la llamada a ytt. Se pueden proporcionar datos de forma global definiendo variables de entorno con prefijo:
 

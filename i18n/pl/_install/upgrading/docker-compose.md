@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Aktualizacja"
 nav_order: 2
-translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
+translated_from: 10e2c253e5dce90efd9a02e9093f626bcff17364
 ---
 
 # Docker Compose
@@ -107,7 +107,7 @@ Od wersji 7.7.0 `docker-compose.yml` projektu uruchamia MySQL 9.7, wydanie LTS n
 Od 7.9.0 usługa `rte` to [runner AnsibleForms](../rte/runner/), zamiast runnera Node: uruchamia każde zadanie we własnym kontenerze, z `RTE_IMAGE`, przez gniazdo silnika. Weź `docker-compose.yml` z gałęzi `main` repozytorium, zachowując swój plik `.env`:
 
 * Dodaj `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` i `RTE_USER` do swojego `.env`, tak jak ma je `.env` repozytorium
-* Ustaw `ENGINE_SOCKET_GID` na grupę gniazda silnika na swoim hoście, a nie na `0` z repozytorium. Z niewłaściwą grupą runner wygląda na sprawny, ale każde zadanie kończy się błędem `permission denied` na `/run/engine.sock`:
+* Ustaw `ENGINE_SOCKET_GID` na grupę gniazda silnika na swoim hoście, a nie na `0` z repozytorium. Z niewłaściwą grupą każde zadanie kończy się błędem `permission denied` na `/run/engine.sock`. Runner w wersji 7.14.0 lub nowszej jest wtedy pokazywany jako niesprawny, a jego dziennik podaje grupę, którą trzeba ustawić; starszy wygląda na sprawny:
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

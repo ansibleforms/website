@@ -3,7 +3,7 @@ layout: default
 title: "在设计器中"
 parent: "执行环境"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # 设计器中的执行环境
@@ -31,7 +31,7 @@ translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 
 每个执行环境都基于应用所属版本的 `ansibleforms-rte-base` 构建，因此标签为 `app` 且镜像是为旧版本构建的执行环境，会列在编辑器上方的提示中，并带有 **重新构建**。**构建** 需要一个在线的构建器；定义自上次成功构建后有变化时，它会变为橙色。
 
-表单通过指定 `executionEnvironment: rte-netapp`，让其作业在有成功构建的执行环境中运行，前提是运行器让每个作业在各自的容器中运行（参见[其执行环境](../forms/ansible.html#its-execution-environment)）。
+表单通过指定 `executionEnvironment: rte-netapp`，让其作业在有成功构建的执行环境中运行，前提是运行器让每个作业在各自的容器中运行（参见[其执行环境](../forms/ansible.html#its-execution-environment)）。它通过最近一次成功构建的作业找到镜像，从 7.14.0 起，只要该环境存在，该作业就会[保留](../jobs/cleanup.html#job-retention)。
 
 ---
 

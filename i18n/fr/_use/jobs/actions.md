@@ -3,7 +3,7 @@ layout: default
 title: "Actions sur les jobs"
 parent: "Jobs"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Actions sur les jobs
@@ -116,7 +116,7 @@ Un formulaire peut aussi démarrer un job sans que personne ne clique sur **Soum
 
 ## Arrêter un job
 
-**Interrompre** dans le menu de la ligne (⋮) de la liste, ou **Interrompre le job** sur la page du job, arrête un job au statut `running` ou `paused`. Après votre confirmation, AnsibleForms marque le job pour l'interruption :
+**Interrompre** dans le menu de la ligne (⋮) de la liste, ou **Interrompre le job** sur la page du job, arrête un job au statut `running` ou `paused` et, depuis la 7.14.0, un workflow qui attend à l'un de ses nœuds d'approbation. Après votre confirmation, AnsibleForms marque le job pour l'interruption :
 
 * **Un playbook** : le [runner AnsibleForms](../rte/runner/) arrête le conteneur du job, le runner Node le processus du playbook avec ses forks, et le job se termine en `aborted` (`Playbook was aborted by the operator`). Un job qui attend encore un runner est interrompu avant de démarrer.
 * **Un job de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins) : AnsibleForms demande au runner d'annuler ou d'arrêter le job, et le job se termine en `aborted`. Quand le runner refuse, la sortie affiche `Abort request denied`, suivi de `reverting abort request`, et le job continue de s'exécuter. Un build Jenkins encore en file d'attente en est retiré.
@@ -124,6 +124,8 @@ Un formulaire peut aussi démarrer un job sans que personne ne clique sur **Soum
 * **`multistep`** : l'étape en cours est interrompue aussi, les étapes qui n'ont pas encore commencé sont ignorées (`skipping: [Abort is requested]`), et le job principal se termine en `aborted`.
 
 Vous pouvez arrêter vos propres jobs ; un admin, ou depuis la 7.3.0 un utilisateur dont le rôle définit `manageAllJobs`, peut arrêter n'importe quel job. `showAllJobLogs` permet à un utilisateur de voir les jobs des autres utilisateurs, pas de les arrêter.
+
+Un formulaire avec `abortable: false` empêche l'interruption de ses jobs. Depuis la 7.14.0, cela vaut partout et pour tout le monde sauf un admin : personne d'autre n'a de bouton **Interrompre**, et l'API la refuse avec `403`, même pour un rôle avec `manageAllJobs`. Jusqu'à la 7.13, cela ne faisait que masquer le bouton sur la page du formulaire lui-même. C'est le formulaire tel qu'il est maintenant qui décide, aussi pour un job en cours, et les jobs d'un formulaire supprimé ou renommé s'interrompent comme d'habitude. La [limite de temps d'un job en pause](pausing.html#the-pause-time-limit) s'applique toujours.
 
 ---
 

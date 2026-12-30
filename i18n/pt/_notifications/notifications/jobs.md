@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Notificações de jobs
@@ -54,14 +54,17 @@ Duas listas dizem quando: `onStatus` para como uma tarefa termina, `onEvent` par
 - `success`, `failed` ou `aborted`, o resultado da tarefa;
 - `warning`, uma tarefa que terminou mas [requer atenção](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (a partir da 7.12.0), uma tarefa que terminou com sucesso, aviso ou falha e alterou algo num host; a mensagem indica os hosts que alterou;
+- `abandoned` (a partir da 7.14.0), uma tarefa que o AnsibleForms perdeu, porque o seu runner ou o nó que a seguia desapareceu;
 - `any`, qualquer um destes fins.
 
-Uma tarefa rejeitada não é aqui um fim, mas o evento `reject` abaixo, ou `timeout` quando a sua aprovação expirou. Uma tarefa `abandoned` não envia nada.
+Uma tarefa rejeitada não é aqui um fim, mas o evento `reject` abaixo, ou `timeout` quando a sua aprovação expirou. Até à 7.13 uma tarefa `abandoned` não envia nada.
+
+A partir da 7.14.0 `any`, ou nenhum `onStatus`, abrange uma [tarefa abandonada](../jobs/cleanup.html#abandoned-jobs), e `failed` não. A sua mensagem é enviada uma vez, 10 minutos ou mais depois de a tarefa ter sido abandonada, e só quando ainda o está: uma tarefa que volta a ser seguida e termina nesse tempo envia antes o seu fim real.
 
 `onEvent` dispara quando acontece algo a uma tarefa pelo caminho:
 
 - `launch` e `relaunch`, quando começa ou recomeça;
-- `approve` e `reject`, quando a sua aprovação é decidida, e `timeout`, quando o tempo limite da aprovação a decidiu;
+- `approve` e `reject`, quando a sua aprovação é decidida, e `timeout`, quando o tempo limite da aprovação a decidiu ou, a partir da 7.14.0, o limite de tempo da instância (`APPROVAL_MAX_HOURS`);
 - `delete`, quando a tarefa é eliminada;
 - `any`, qualquer um deles.
 

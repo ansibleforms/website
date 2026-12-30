@@ -3,7 +3,7 @@ layout: default
 title: "Ajustes de un runner"
 parent: "Conectar un runner"
 nav_order: 3
-translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
+translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 ---
 
 # Los ajustes de un runner
@@ -31,7 +31,7 @@ La página de un runner muestra sus campos en pestañas, más lo que se ejecuta 
 
 Cada pestaña tiene su propia dirección, como `/settings/runners/<id>/rte` para Configuración, así que un enlace o un marcador la abre. Un runner sin esa pestaña se abre en Detalles.
 
-**Nombre** es el nombre con el que el runner inicia sesión, su `RTE_NAME`. Tras cambiarlo aquí, pon `RTE_NAME` al nuevo nombre donde se ejecuta el runner y reinícialo, o un runner con `CONTROLLER_URL` pedirá unirse como uno nuevo con el nombre anterior. Cambia también el `runner:` de los formularios que lo nombran.
+**Nombre** es el nombre con el que el runner inicia sesión, su `RTE_NAME`. Tras cambiarlo aquí, pon `RTE_NAME` al nuevo nombre donde se ejecuta el runner y reinícialo, o un runner con `CONTROLLER_URL` pedirá unirse como uno nuevo con el nombre anterior. Cambia también el `runner:` de los formularios que lo nombran. Desde la 7.14.0 los trabajos que ejecutó siguen al nuevo nombre; hasta la 7.13 conservan el antiguo.
 
 **Tipo** y **Modo** son de solo lectura: un runner conserva su tipo, y su modo es aquel con el que se unió. **Versión** es la versión de un runner de AnsibleForms, un guion hasta que se conecta; para otro producto, la versión que leyó su última prueba de conexión.
 
@@ -79,4 +79,6 @@ Los botones de arriba a la derecha actúan sobre el runner tal como está guarda
 | Saliente o Entrante | Quién tiene su socket, según lo registra cada nodo del controlador, y lo que dijo el runner al conectarse. No llama a nada | Ningún nodo del controlador tiene un socket con él: *the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller*, o para uno entrante, *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner*. O el runner habla un contrato distinto de 3 |
 | Base de datos (obsoleto) | El `/rte/v1/health` del runner, llamado con su token | El runner no responde en su dirección, rechaza el token, o habla un contrato distinto de 2 |
 
-La insignia **Conexión** de la pestaña Detalles muestra el mismo estado del socket sin necesidad de una prueba.
+Desde la 7.14.0 la prueba también falla para un runner que está conectado pero no puede usar su motor (Docker, Podman o Kubernetes), por ejemplo con un `ENGINE_SOCKET_GID` equivocado, y da el motivo: *the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied*. La página **Estado** dice entonces **cannot run jobs** para él. El propio runner debe ser de la 7.14.0 o posterior: uno más antiguo no lo dice, y su prueba sale bien.
+
+La insignia **Conexión** de la pestaña Detalles muestra el estado del socket sin necesidad de una prueba: un runner que no puede usar su motor aparece allí como **Conectado**.

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Tasques
@@ -98,10 +98,10 @@ Les tasques que veu un usuari depenen dels seus rols:
 |---|---|
 | Administrador (rol `admin`) | Totes les tasques |
 | Opció de rol `showAllJobLogs` | Totes les tasques |
-| Opció de rol `manageAllJobs` (a partir de la 7.3.0) | Totes les tasques, i les pot avortar, suprimir i rellançar |
+| Opció de rol `manageAllJobs` (a partir de la 7.3.0) | Totes les tasques, i les pot avortar, suprimir i rellançar; des de la 7.14.0 no pot avortar la d'un formulari amb `abortable: false` |
 | Qualsevol altre usuari | Les seves pròpies tasques, i les tasques que esperen una aprovació que poden donar: pel seu rol i, des de la 7.12.0, per grup, per usuari o com a [delegat](../profile/approvals/delegating.html) |
 
-Fins a la 7.2, qualsevol usuari podia obrir qualsevol tasca pendent d'aprovació, incloses les seves extravars i la seva sortida; a partir de la 7.3.0 només ho poden fer el seu propietari i els seus aprovadors. Veure una tasca no dona dret a totes les accions sobre ella: avortar, suprimir i rellançar la tasca d'un altre usuari requereix ser administrador o tenir `manageAllJobs`, i `showAllJobLogs` només mostra les tasques. Per suprimir també cal `allowJobDeletion`, i per rellançar, `allowJobRelaunch`.
+Fins a la 7.2, qualsevol usuari podia obrir qualsevol tasca pendent d'aprovació, incloses les seves extravars i la seva sortida; a partir de la 7.3.0 només ho poden fer el seu propietari i els seus aprovadors. Veure una tasca no dona dret a totes les accions sobre ella: avortar, suprimir i rellançar la tasca d'un altre usuari requereix ser administrador o tenir `manageAllJobs`, i `showAllJobLogs` només mostra les tasques. Des de la 7.14.0 només un admin avorta les tasques d'un formulari amb `abortable: false`. Per suprimir també cal `allowJobDeletion`, i per rellançar, `allowJobRelaunch`.
 
 ---
 

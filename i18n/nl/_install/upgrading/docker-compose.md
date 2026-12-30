@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Upgraden"
 nav_order: 2
-translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
+translated_from: 10e2c253e5dce90efd9a02e9093f626bcff17364
 ---
 
 # Docker Compose
@@ -107,7 +107,7 @@ Het [installatieprogramma](../installation/installer.html#upgrade) doet deze sta
 Vanaf 7.9.0 is de service `rte` de [AnsibleForms-runner](../rte/runner/), in plaats van de Node-runner: hij start elke job in een eigen container, vanuit `RTE_IMAGE`, via de socket van de engine. Neem `docker-compose.yml` over van de branch `main` van de repository en houd je `.env`:
 
 * Voeg `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` en `RTE_USER` toe aan je `.env`, zoals de `.env` van de repository ze heeft
-* Zet `ENGINE_SOCKET_GID` op de groep van de socket van de engine op je host, niet op de `0` van de repository. Met de verkeerde groep ziet de runner er gezond uit, maar mislukt elke job met `permission denied` op `/run/engine.sock`:
+* Zet `ENGINE_SOCKET_GID` op de groep van de socket van de engine op je host, niet op de `0` van de repository. Met de verkeerde groep mislukt elke job met `permission denied` op `/run/engine.sock`. Een runner van 7.14.0 of later wordt dan als unhealthy getoond, en zijn log noemt de in te stellen groep; een oudere ziet er gezond uit:
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

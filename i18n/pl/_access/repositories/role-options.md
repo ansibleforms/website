@@ -3,7 +3,7 @@ layout: default
 title: "Opcje ról"
 parent: "Role"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Opcje ról
@@ -53,7 +53,7 @@ Dla adminów: każda opcja [roli](roles.html), na co pozwala i kto ją ma, gdy �
 | **Zadania** | | |
 | `showJobs` | Widzieć stronę zadań | Włączona |
 | `showAllJobLogs` | Widzieć zadania każdego użytkownika, nie tylko własne | Tylko admini |
-| `manageAllJobs` | Przerywać, usuwać i ponownie uruchamiać zadania każdego użytkownika; usuwanie i ponowne uruchamianie wymagają też dwóch opcji poniżej (od 7.3.0) | Tylko admini |
+| `manageAllJobs` | Przerywać, usuwać i ponownie uruchamiać zadania każdego użytkownika; usuwanie i ponowne uruchamianie wymagają też dwóch opcji poniżej (od 7.3.0). Od 7.14.0 zadania formularza z `abortable: false` przerywa tylko admin | Tylko admini |
 | `showExtravars` | Widzieć extravars formularza i zadania | Włączona |
 | `showDebugButtons` | Widzieć przyciski debugowania w formularzu | Włączona |
 | `showArtifacts` | Widzieć artefakty zadania: to, co zwraca zadanie AWX, lub to, co playbook zebrał przez `set_stats` | Włączona |

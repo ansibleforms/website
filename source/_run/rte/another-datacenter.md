@@ -331,7 +331,7 @@ docker run -d --name af-runner-dc2 --hostname af-runner-dc2 --restart unless-sto
 The container's state, its log and its readiness tell whether the runner reached the controller:
 
 ```bash
-docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens
+docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens and can use the engine
 docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
@@ -347,7 +347,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 Without a join token, one more line says it waits, with the fingerprint of its token. Note that fingerprint: `warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`.
 
-`/ready` answers `503` with `not connected to the controller` until the socket is open. The healthcheck only tells that the process listens.
+`/ready` answers `503` with `not connected to the controller` until the socket is open. From 7.14.0 it also answers `503` while the runner cannot use its engine, for example with a wrong `DOCKER_GID`: the container is then unhealthy, and the log gives the reason. The healthcheck does not tell whether the socket to the controller is open; up to 7.13 it only tells that the process listens.
 
 ---
 
@@ -366,11 +366,11 @@ The runner's entry under **Connections > Runners** shows whether it is connected
 1. **Connections > Runners** lists the runner `rte-dc2`, type AnsibleForms. Turn on **Columns > Connection** to see **Connected** in the list
 2. Open it. Its **Details** tab shows **Mode** Outbound and the **Connection** badge **Connected**; on hover it names the controller node that holds the socket, the runner's release and how many of its jobs run
 3. On its **Settings** tab, **Default image** stays **Its own image (RTE_IMAGE)**, or names another image for the jobs of this runner
-4. Click **Test connection**: it says **Runner connection is OK**, with the runner's release and the controller node. It calls nothing: it reads which controller node holds the runner's socket (`runner_leases`) and checks the contract the runner spoke when it connected
+4. Click **Test connection**: it says **Runner connection is OK**, with the runner's release and the controller node. It calls nothing: it reads which controller node holds the runner's socket (`runner_leases`) and checks the contract the runner spoke when it connected. From 7.14.0 it fails, with the reason, when the runner cannot use its engine
 5. Give it a description, such as *Datacenter 2*
 6. Leave **Default** on the runner of datacenter 1, unless every playbook form without a `runner:` should run in datacenter 2
 
-The **Status** page lists the new runner with its version, next to the others.
+The **Status** page lists the new runner with its version, next to the others. From 7.14.0 it says **cannot run jobs** for a runner that is connected but cannot use its engine.
 
 ---
 
@@ -443,7 +443,7 @@ The runner writes to `docker logs` from `notice` up, a failed dial included, wit
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | The controller and the runner run releases of another [contract](images.html#the-contract): update the runner to the controller's release (see Update it) |
 | **Not connected**, or **Test connection** says *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | The controller | No controller node holds its socket: the runner is stopped, or cannot reach the controller. Read its `docker logs` |
 | A job waits, then fails with *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | The job's output | The runner was not connected while the job waited |
-| `[ERROR]: the job's container could not start: ... permission denied` | The job's output | The runner cannot open the engine's socket: give it the socket's group (`DOCKER_GID`, step 6) |
+| `[ERROR]: the job's container could not start: ... permission denied`, or from 7.14.0 *... is connected but cannot use its engine, so no job can run: ...* | The job's output, or **Test connection** | The runner cannot open the engine's socket: give it the socket's group (`DOCKER_GID`, step 6) |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | The job's output | The engine cannot reach the registry: load the image on the host (step 4), set the engine's proxy, or log in to the registry |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | The job's output | Add a pattern for that image to `RTE_IMAGES_ALLOWED`, or name an image it allows |
 | `[ERROR]: Failed to get ansible credentials` | The job's output | The form's `ansibleCredentials` names a credential that does not exist, or that the user may not use |

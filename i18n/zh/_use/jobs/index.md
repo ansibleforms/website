@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # 作业
@@ -98,10 +98,10 @@ translated_from: 459a7349db2950329b17b05ede42bcb641341775
 |---|---|
 | 管理员（ `admin` 角色） | 所有作业 |
 | 角色选项 `showAllJobLogs` | 所有作业 |
-| 角色选项 `manageAllJobs` （从 7.3.0 起） | 所有作业，并且可以中止、删除和重新运行它们 |
+| 角色选项 `manageAllJobs` （从 7.3.0 起） | 所有作业，并且可以中止、删除和重新运行它们；从 7.14.0 起，不能中止带有 `abortable: false` 的表单的作业 |
 | 其他任何用户 | 自己的作业，以及等待他们审批的作业：按其角色，以及从 7.12.0 起按组、按用户或作为[代理人](../profile/approvals/delegating.html) |
 
-在 7.2 及之前，每个用户都可以打开任何等待审批的作业，包括其 extravars 和输出；从 7.3.0 起，只有其所有者和审批人才能打开。能看到作业并不意味着可以对它执行所有操作：中止、删除和重新运行其他用户的作业需要管理员或 `manageAllJobs` ，而 `showAllJobLogs` 只用于显示作业。删除还需要 `allowJobDeletion` ，重新运行还需要 `allowJobRelaunch` 。
+在 7.2 及之前，每个用户都可以打开任何等待审批的作业，包括其 extravars 和输出；从 7.3.0 起，只有其所有者和审批人才能打开。能看到作业并不意味着可以对它执行所有操作：中止、删除和重新运行其他用户的作业需要管理员或 `manageAllJobs` ，而 `showAllJobLogs` 只用于显示作业。从 7.14.0 起，只有管理员可以中止带有 `abortable: false` 的表单的作业。删除还需要 `allowJobDeletion` ，重新运行还需要 `allowJobRelaunch` 。
 
 ---
 

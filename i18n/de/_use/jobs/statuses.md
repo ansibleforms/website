@@ -3,7 +3,7 @@ layout: default
 title: "Jobstatus"
 parent: "Jobs"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Jobstatus
@@ -25,7 +25,7 @@ AnsibleForms setzt folgende Status auf einem Job. Die Liste zeigt jeden Status a
 | Status | Bedeutung | Was Sie tun können |
 |---|---|---|
 | `running` | Der Job läuft, oder ein genehmigter oder pausierter Job wurde fortgesetzt | Seine Ausgabe verfolgen, ihn abbrechen, ein Playbook oder einen Workflow pausieren |
-| `approve` | Der Job wartet an einem [Genehmigungspunkt](../forms/approval.html), bevor er läuft, vor einem Schritt eines Multistep oder an einem Genehmigungsknoten eines Workflows | Genehmigen Sie ihn oder lehnen Sie ihn ab, wenn Sie zu seinen Genehmigern gehören |
+| `approve` | Der Job wartet an einem [Genehmigungspunkt](../forms/approval.html), bevor er läuft, vor einem Schritt eines Multistep oder an einem Genehmigungsknoten eines Workflows | Genehmigen Sie ihn oder lehnen Sie ihn ab, wenn Sie zu seinen Genehmigern gehören; ab 7.14.0 brechen Sie einen Workflow an einem Genehmigungsknoten ab, wenn Sie den Job abbrechen dürfen |
 | `paused` | Der Job hält zwischen zwei Schritten: Jemand hat ihn [pausiert](pausing.html), oder sein Runner startete unter einem Playbook neu | Ihn fortsetzen, ihn abbrechen. Bleibt er länger als [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) pausiert (standardmäßig 24 Stunden), wird er abgebrochen |
 | `success` | Das Playbook, die Vorlage oder jeder Schritt wurde ohne Fehler beendet | Ausgabe ansehen, neu starten, löschen |
 | `failed` | Der Job endete mit einem Fehler, oder der Start selbst schlug fehl | Ausgabe ansehen, um den Grund zu sehen, neu starten, löschen |

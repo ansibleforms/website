@@ -3,7 +3,7 @@ layout: default
 title: "作业状态"
 parent: "作业"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # 作业状态
@@ -25,7 +25,7 @@ AnsibleForms 会为作业设置以下状态。列表中每种状态都显示为�
 | 状态 | 含义 | 您可以做什么 |
 |---|---|---|
 | `running` | 作业正在运行，或者已批准或已暂停的作业已恢复执行 | 跟踪其输出，中止它，暂停 Playbook 或工作流 |
-| `approve` | 作业在运行之前、多步骤作业的某个步骤之前，或工作流的审批节点处，停在[审批点](../forms/approval.html)等待 | 如果您是其审批人之一，请批准或拒绝它 |
+| `approve` | 作业在运行之前、多步骤作业的某个步骤之前，或工作流的审批节点处，停在[审批点](../forms/approval.html)等待 | 如果您是其审批人之一，请批准或拒绝它；从 7.14.0 起，如果您可以中止该作业，也可以中止在审批节点处等待的工作流 |
 | `paused` | 作业停在两个步骤之间：有人[暂停](pausing.html)了它，或者其运行器在运行 Playbook 时重启了 | 恢复它、中止它。暂停超过 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS)（默认 24 小时）后，它会被中止 |
 | `success` | playbook、模板或每个步骤都已无错误地完成 | 查看输出、重新运行、删除 |
 | `failed` | 作业以错误结束，或者运行本身失败 | 查看输出了解原因、重新运行、删除 |

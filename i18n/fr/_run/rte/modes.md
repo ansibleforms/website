@@ -3,7 +3,7 @@ layout: default
 title: "Modes"
 parent: "Runner AnsibleForms"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Comment un runner parle au contrôleur
@@ -44,7 +44,7 @@ Le runner ouvre la connexion, cela fonctionne donc depuis un réseau qui n'accep
 * **Le réseau** : uniquement de la zone du runner vers le contrôleur, sur le port du contrôleur, via un proxy quand `HTTPS_PROXY` l'indique. Un reverse proxy devant le contrôleur doit laisser passer le WebSocket sur ce chemin (voir [WebSockets des runners](../production/reverse-proxy.html#runner-websockets))
 * **Le certificat** : le certificat du contrôleur est vérifié. Indiquez une CA privée avec `NODE_EXTRA_CA_CERTS`, ou, uniquement à l'intérieur d'un réseau de confiance, désactivez la vérification avec [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **Le runner** : il n'a besoin d'aucune adresse, son identifiant AnsibleForms ne contient donc que le jeton
-* **Prêt** : `/ready` répond `503` tant que le socket vers le contrôleur n'est pas ouvert
+* **Prêt** : `/ready` répond `503` tant que le socket vers le contrôleur n'est pas ouvert, et sur le [runner AnsibleForms](runner/) depuis la 7.14.0 aussi tant qu'il ne peut pas utiliser son moteur
 
 Avec plusieurs nœuds du contrôleur derrière un répartiteur de charge, le nœud que joint le runner détient son socket. N'importe quel nœud peut lancer un job : le nœud qui détient le socket l'envoie au runner, en moins de deux secondes quand le job a été lancé sur un autre nœud.
 

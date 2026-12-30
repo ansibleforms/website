@@ -4,7 +4,7 @@ title: "Kopie zapasowe"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: cceb34e2e749b0568946a890def2541bbde831de
+translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
 ---
 
 # Kopie zapasowe
@@ -112,13 +112,13 @@ Import przyjmuje najwyżej 10 GiB, a po rozpakowaniu 20 GiB. Archiwum, które ni
 
 Przywracaj ze [strony **Kopie zapasowe**](../gui/administration.html#restore), z zaznaczonym **Utwórz nową kopię zapasową przed przywróceniem**. Przywracanie:
 
-* odtwarza `ansibleforms.sql`, który zastępuje całą bazę danych; od wersji 7.3.0 kopia zapasowa starszego wydania jest potem ponownie aktualizowana, jak przy starcie nowego wydania, a łatka, która się nie powiedzie, jest zgłaszana
+* odtwarza `ansibleforms.sql`, który zastępuje całą bazę danych; od wersji 7.3.0 kopia zapasowa starszego wydania jest potem ponownie aktualizowana, jak przy starcie nowego wydania, a łatka, która się nie powiedzie, jest zgłaszana. Od wersji 7.14.0 tabele, których kopia nie zawiera, dodane przez nowsze wydanie, są przed tą aktualizacją usuwane, bo inaczej token połączenia AWX i dane logowania serwera poczty mogłyby zostać utracone
 * kopiuje z powrotem `config.yaml`, gdy kopia go zawiera, i zastępuje każdy zawarty folder jego kopią: pliki, których nie ma w kopii, są usuwane zamiast zachowywane, dowiązania i tryb folderu zostają, a nieudana kopia przywraca folder. Folder, którego kopia nie zawiera, jak w kopii sprzed wersji 7.11.0 zawierającej tylko formularze, zostaje bez zmian
 * **nie** przywraca `managed.env`, bo opisuje on hosta, z którego pochodzi kopia zapasowa. Przycisk **Przywróć środowisko** przywraca go na żądanie, zachowuje bieżący plik jako `.env.bak` i wymaga restartu.
 
 Aby wrócić do starszego wydania, przywróć kopię zapasową, gdy działa **tamto** wydanie, lub ręcznie, nigdy w nowszym, które od razu ponownie aktualizuje bazę danych: zobacz [Powrót do starszego wydania](../upgrading/index.html#going-back-to-an-older-release).
 
-Kopia zapasowa bez użytecznego zrzutu jest odrzucana; po przerwanym przywracaniu usuń przyczynę i przywróć ponownie.
+Kopia zapasowa bez użytecznego zrzutu jest odrzucana; od wersji 7.14.0 także ta, której zrzut jest urwany, zanim cokolwiek zostanie zmienione. Przywracanie, które zawiedzie w połowie, zostawia bazę danych przywróconą częściowo: usuń przyczynę i uruchom przywracanie ponownie, zanim AnsibleForms uruchomi się od nowa.
 
 Zadania, które działały w chwili tworzenia kopii zapasowej, wracają jako `abandoned`, bo nic już ich nie śledzi.
 

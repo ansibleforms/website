@@ -26,6 +26,8 @@ A running job is tracked by the AnsibleForms process that started it. When that 
 
 From 7.3.0 a template job on AWX, AAP or Ascender that a restart or a stopped node abandoned is picked up again, if it started within the last 24 hours: one AnsibleForms process takes it over, follows it on the runner again, and the job ends with what really happened there. Jobs on the other runners, playbooks, workflows and multistep jobs stay abandoned.
 
+From 7.14.0 an abandoned job sends the form's [notification](../notifications/jobs.html#when-it-is-sent) for `abandoned` or `any`, once, 10 minutes or more after it was abandoned and only when it still is. Jobs abandoned before the upgrade to 7.14.0, jobs quiet for 30 days and the abandoned jobs of a restored backup send none.
+
 An abandoned playbook may have run partly. Check the managed hosts before you relaunch it; see [A job shows the status abandoned](../troubleshooting.html#a-job-shows-the-status-abandoned).
 
 ---
@@ -33,5 +35,7 @@ An abandoned playbook may have run partly. Check the managed hosts before you re
 ## Job retention
 
 Finished jobs are kept for as many days as the administrator sets in [`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS). The nightly system task **Remove old jobs** (at 2:30) deletes the finished jobs, with their output and steps, that ended more than that many days ago. It only removes jobs with status `success`, `failed`, `warning`, `aborted`, `rejected` or `abandoned`, so running jobs and jobs waiting for approval are kept however old they are. The default is `90` since 7.6.0 (`0` before), and `0` keeps every job.
+
+From 7.14.0 the last good build job of each [execution environment](../rte/designer.html) is kept too, however old it is: it holds the image the environment's jobs run in. Deleting that job by hand is refused while the environment exists: build it again first. Its earlier and failed builds are removed as any other job. Up to 7.13 the forms of an environment failed once that job was gone; build such an environment once more.
 
 These times are the defaults: from 7.8.0 an admin changes them on the task's page, under **Jobs > System**, and sees each of its runs there (see [System tasks](system-tasks.html)). From 7.9.0 **Remove old jobs** can also be turned off there.

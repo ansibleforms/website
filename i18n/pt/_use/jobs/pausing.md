@@ -3,7 +3,7 @@ layout: default
 title: "Pausar tarefas"
 parent: "Tarefas"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Pausar tarefas
@@ -43,14 +43,14 @@ A saída indica `Paused by` e `Resumed by` com o utilizador, e a duração não 
 
 ## Quem pode pausar uma tarefa
 
-Pausar e retomar exigem os mesmos direitos que interromper, sem uma opção de função própria:
+Pausar e retomar não têm uma opção de função própria; são para quem pode agir sobre a tarefa:
 
 | Utilizador | Pode pausar e retomar |
 |---|---|
 | O dono da tarefa | As suas próprias tarefas |
 | Admin (função `admin`), ou opção de função `manageAllJobs` | Qualquer tarefa |
 
-`showAllJobLogs` mostra as tarefas de outros utilizadores, mas não permite pausá-las.
+`showAllJobLogs` mostra as tarefas de outros utilizadores, mas não permite pausá-las. O `abortable: false` de um formulário, que a partir da 7.14.0 só deixa um administrador [interromper as suas tarefas](actions.html#abort-a-job), não impede a sua pausa nem a sua retoma.
 
 ---
 

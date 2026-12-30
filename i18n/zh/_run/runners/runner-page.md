@@ -3,7 +3,7 @@ layout: default
 title: "运行器的设置"
 parent: "连接运行器"
 nav_order: 3
-translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
+translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 ---
 
 # 运行器的设置
@@ -31,7 +31,7 @@ translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 
 每个选项卡都有自己的地址，例如设置选项卡的 `/settings/runners/<id>/rte`，因此链接或书签可以直接打开它。没有该选项卡的运行器会打开详情选项卡。
 
-**名称** 是运行器登录时使用的名称，即其 `RTE_NAME`。在此处重命名后，请在运行器运行的地方将 `RTE_NAME` 设为新名称并重启它，否则带有 `CONTROLLER_URL` 的运行器会以旧名称作为新运行器请求加入。指定了它的表单的 `runner:` 也要一并修改。
+**名称** 是运行器登录时使用的名称，即其 `RTE_NAME`。在此处重命名后，请在运行器运行的地方将 `RTE_NAME` 设为新名称并重启它，否则带有 `CONTROLLER_URL` 的运行器会以旧名称作为新运行器请求加入。指定了它的表单的 `runner:` 也要一并修改。从 7.14.0 起，它运行过的作业会跟随新名称；7.13 及之前，它们保留旧名称。
 
 **类型** 和 **模式** 为只读：运行器的类型保持不变，其模式就是它加入时的模式。**版本** 是 AnsibleForms 运行器的版本，在它连接之前显示短横线；对于其他产品，则是上次连接测试读取到的版本。
 
@@ -79,4 +79,6 @@ translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 | 出站或入站 | 每个控制器节点所记录的套接字持有者，以及运行器连接时所报告的内容。它不调用任何东西 | 没有任何控制器节点持有到它的套接字：*the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller*，对于入站运行器则为 *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner*。或者运行器使用的协议约定不是 3 |
 | 数据库（已弃用） | 使用其令牌调用运行器的 `/rte/v1/health` | 运行器在其地址上没有应答、拒绝令牌，或使用的协议约定不是 2 |
 
-详情选项卡的 **连接** 标记无需测试即可显示同样的套接字状态。
+从 7.14.0 起，对于已连接但无法使用其引擎（Docker、Podman 或 Kubernetes）的运行器，例如 `ENGINE_SOCKET_GID` 错误时，测试也会失败，并给出原因：*the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied*。此时 **状态** 页面会对它显示 **cannot run jobs**。运行器本身必须为 7.14.0 或更高版本：更早的版本不会报告，其测试会显示正常。
+
+详情选项卡的 **连接** 标记无需测试即可显示套接字状态：无法使用其引擎的运行器在那里显示为 **已连接**。

@@ -80,7 +80,7 @@ From 7.3.0 a long output, on the job's page and under a form after **Submit**, h
 | **2 failed** | Counts the failed tasks, leaving out the failures Ansible was told to ignore; each click goes to the next one, unfolded and highlighted. Without failed tasks, **1 error** counts the error lines instead |
 | Line numbers | Each line number links to its line, such as `#L45` in the address: opening that address scrolls to the line and highlights it |
 | Up and down buttons | Shown at the bottom right once the page is scrolled, to go back to the top or to the end |
-| **Running** and **Abort** | While the job runs, a bar with its status is held at the bottom of the window. **Abort** there stops the job at once, where **Abort job** at the top asks first |
+| **Running** and **Abort** | While the job runs, and from 7.14.0 while a workflow waits at an approval node, a bar with its status is held at the bottom of the window. **Abort** there stops the job at once, where **Abort job** at the top asks first |
 
 ---
 

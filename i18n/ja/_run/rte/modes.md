@@ -3,7 +3,7 @@ layout: default
 title: "モード"
 parent: "AnsibleForms ランナー"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # ランナーとコントローラーの通信方法
@@ -44,7 +44,7 @@ translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
 * **ネットワーク** ：ランナーのゾーンからコントローラーへ、コントローラーのポートでのみ通信します。 `HTTPS_PROXY` の指定があればプロキシを経由します。コントローラーの前にあるリバースプロキシは、そのパスで WebSocket を通す必要があります（ [ランナーの WebSocket](../production/reverse-proxy.html#runner-websockets) を参照）
 * **証明書** ：コントローラーの証明書が検証されます。プライベート CA は `NODE_EXTRA_CA_CERTS` で指定するか、信頼できる一つのネットワークの中でだけ [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) で検証をオフにします
 * **ランナー** ：アドレスは不要なので、AnsibleForms 認証情報はトークンだけを保持します
-* **準備完了** ：コントローラーへのソケットが開くまで、 `/ready` は `503` を返します
+* **準備完了** ：コントローラーへのソケットが開くまで、 `/ready` は `503` を返します。 [AnsibleForms ランナー](runner/) では、7.14.0 からはエンジンを使えない間も同様です
 
 ロードバランサーの背後に複数のコントローラーノードがある場合、ランナーが到達したノードがそのソケットを持ちます。どのノードでもジョブを起動でき、ソケットを持つノードがランナーにジョブを送ります。ジョブが別のノードで起動された場合は 2 秒以内に送ります。
 

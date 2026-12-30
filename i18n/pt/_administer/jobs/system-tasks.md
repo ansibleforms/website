@@ -3,7 +3,7 @@ layout: default
 title: "Processos do sistema"
 parent: "Manutenção"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # Processos do sistema
@@ -35,7 +35,7 @@ O servidor executa estes processos sozinho, cada um num cron no fuso horário do
 | **Sincronizar agendamentos** | A cada 5 minutos | Volta a ler da base de dados os agendamentos e as atualizações de repositórios, caso se tenha perdido um aviso de alteração |
 | **Remover tokens expirados** | Todos os dias às 03:00 | Remove os tokens de início de sessão expirados, as revogações de tokens e os tokens de API |
 | **Remover auditoria antiga** | Todos os dias às 03:30 | Remove as entradas de auditoria mais antigas do que `AUDIT_RETENTION_DAYS` |
-| **Remover tarefas antigas** | Todos os dias às 02:30 | Remove as tarefas terminadas mais antigas do que `JOB_RETENTION_DAYS`, com a sua saída |
+| **Remover tarefas antigas** | Todos os dias às 02:30 | Remove as tarefas terminadas mais antigas do que `JOB_RETENTION_DAYS`, com a sua saída; a partir da 7.14.0, exceto a última compilação bem-sucedida de um [ambiente de execução](cleanup.html#job-retention) |
 | **Fazer cópia da base de dados** | Todos os dias à meia-noite | Faz a cópia de segurança da base de dados e remove as cópias noturnas mais antigas além de `NIGHTLY_BACKUP_RETENTION` |
 | **Remover tarefas guardadas sem uso** | Todos os dias às 04:00 | Remove as tarefas guardadas expiradas ou sem uso há `STORED_JOB_UNUSED_DAYS`, e esquece os nós ausentes há um dia |
 | **Reaplicar o config seed** | A cada minuto | Volta a aplicar o [config seed](../seed/reloading.html) quando o seu ficheiro mudou |

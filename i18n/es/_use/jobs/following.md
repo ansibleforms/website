@@ -3,7 +3,7 @@ layout: default
 title: "Seguir un trabajo"
 parent: "Trabajos"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Seguir un trabajo
@@ -81,7 +81,7 @@ Desde la 7.3.0 una salida larga, en la página del trabajo y bajo un formulario 
 | **2 fallidas** | Cuenta las tareas fallidas, sin contar los fallos que se indicó a Ansible que ignorara; cada clic va a la siguiente, desplegada y resaltada. Sin tareas fallidas, **1 error** cuenta en su lugar las líneas de error |
 | Números de línea | Cada número de línea enlaza a su línea, como `#L45` en la dirección: al abrir esa dirección se desplaza a la línea y la resalta |
 | Botones arriba y abajo | Se muestran abajo a la derecha una vez desplazada la página, para volver al principio o ir al final |
-| **En ejecución** y **Abortar** | Mientras el trabajo se ejecuta, una barra con su estado se mantiene en la parte inferior de la ventana. **Abortar** allí detiene el trabajo al instante, mientras que **Abortar trabajo** arriba pregunta primero |
+| **En ejecución** y **Abortar** | Mientras el trabajo se ejecuta, y desde la 7.14.0 mientras un workflow espera en un nodo de aprobación, una barra con su estado se mantiene en la parte inferior de la ventana. **Abortar** allí detiene el trabajo al instante, mientras que **Abortar trabajo** arriba pregunta primero |
 
 ---
 

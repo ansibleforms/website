@@ -3,7 +3,7 @@ layout: default
 title: "Suivre un job"
 parent: "Jobs"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Suivre un job
@@ -81,7 +81,7 @@ Depuis la 7.3.0, une longue sortie, sur la page du job et sous un formulaire apr
 | **2 en échec** | Compte les tâches en échec, sans les échecs qu'Ansible devait ignorer ; chaque clic passe à la suivante, dépliée et mise en évidence. Sans tâche en échec, **1 erreur** compte plutôt les lignes d'erreur |
 | Numéros de ligne | Chaque numéro de ligne renvoie vers sa ligne, comme `#L45` dans l'adresse : ouvrir cette adresse fait défiler jusqu'à la ligne et la met en évidence |
 | Boutons haut et bas | Affichés en bas à droite dès que la page a défilé, pour revenir en haut ou aller à la fin |
-| **En cours** et **Interrompre** | Pendant l'exécution du job, une barre avec son statut reste en bas de la fenêtre. **Interrompre** y arrête le job immédiatement, alors qu'**Interrompre le job** en haut demande d'abord confirmation |
+| **En cours** et **Interrompre** | Pendant l'exécution du job, et depuis la 7.14.0 pendant qu'un workflow attend à un nœud d'approbation, une barre avec son statut reste en bas de la fenêtre. **Interrompre** y arrête le job immédiatement, alors qu'**Interrompre le job** en haut demande d'abord confirmation |
 
 ---
 

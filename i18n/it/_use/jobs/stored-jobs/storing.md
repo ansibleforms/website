@@ -3,7 +3,7 @@ layout: default
 title: "Salvare e caricare"
 parent: "Job salvati"
 nav_order: 1
-translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
+translated_from: d36d758e375f574b555b98f93461278715017aad
 ---
 
 # Salvare e caricare
@@ -30,5 +30,7 @@ Dalla 7.5.0 un job salvato si può condividere. Resta tuo: gli altri possono car
 | `allowStoredJobsViewAll` | Vedere quelli condivisi da altri utenti in **Carica da archivio**, ognuno con il nome del suo proprietario |
 
 Per impostazione predefinita le hanno solo gli admin. Gli altri vedono solo un job salvato di un modulo che possono aprire, senza i valori delle sue password, e un modulo con `allowStoredJobSharing: false` disattiva la condivisione dei suoi job salvati.
+
+Dalla 7.14.0 un job salvato non conserva password a nessun livello: anche quelle digitate nelle righe di una lista, in un sottomodulo YAML o nella finestra di un sottomodulo, che fino alla 7.13 venivano salvate, vengono lasciate fuori. I job salvati più vecchi vengono ripuliti al primo avvio dopo l'aggiornamento. Uno il cui modulo non si può caricare viene mostrato senza alcun valore, indicato nel log e riprovato ogni giorno e a ogni avvio. I [backup](../../production/backups.html) fatti prima, compreso quello preso prima dell'aggiornamento, contengono ancora i vecchi valori.
 
 I job salvati vengono conservati nel database di AnsibleForms (tabella `stored_jobs`), con il nome del modulo, il tuo utente come `<type>/<username>` (per esempio `local/admin`) e i valori in JSON. Un nome deve essere univoco per utente e modulo; salvarne un secondo con lo stesso nome fallisce con "A saved form with this name already exists."

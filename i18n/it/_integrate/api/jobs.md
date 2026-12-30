@@ -3,7 +3,7 @@ layout: default
 title: "Job"
 parent: "API REST"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Job
@@ -173,7 +173,7 @@ Questi endpoint agiscono su un job esistente:
 
 | Chiamata | Azione |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Interrompe un job in esecuzione o in pausa |
+| `POST /api/v2/job/{id}/abort` | Interrompe un job in esecuzione o in pausa, o un job di workflow in attesa a un nodo di approvazione. Dalla 7.14.0 un job di un modulo con `abortable: false` risponde `403`, a meno che tu non sia un admin |
 | `POST /api/v2/job/{id}/pause` | Mette in pausa un job di playbook o di workflow in esecuzione dopo il passo corrente (vedi [Mettere in pausa e riprendere](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Riprende un job in pausa, o annulla una pausa non ancora raggiunta |
 | `POST /api/v2/job/{id}/relaunch` | Rilancia un job, così come è stato eseguito o con modifiche (vedi [Rilancio](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Una pausa risponde appena è richiesta: il job finisce il suo task (un playbook)
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Entrambe richiedono gli stessi diritti di un'interruzione: il proprietario del job, un admin o un ruolo con `manageAllJobs`, non solo `showAllJobLogs`.
+Entrambe sono per il proprietario del job, un admin o un ruolo con `manageAllJobs`, non solo `showAllJobLogs`. L'`abortable: false` di un modulo rifiuta solo l'interruzione dei suoi job, non la loro pausa o ripresa.
 
 Rifiutano con queste risposte:
 

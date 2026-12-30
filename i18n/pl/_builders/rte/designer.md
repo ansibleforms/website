@@ -3,7 +3,7 @@ layout: default
 title: "W Projektancie"
 parent: "Środowiska wykonawcze"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Środowiska wykonawcze w Projektancie
@@ -31,7 +31,7 @@ Od 7.9.0 opisujesz środowisko wykonawcze w Projektancie; [builder](builder.html
 
 Każde środowisko wykonawcze jest budowane z `ansibleforms-rte-base` w wydaniu aplikacji, więc środowisko z tagiem `app`, którego obraz zbudowano dla starszego wydania, jest wymieniane w powiadomieniu nad edytorem, z **Przebuduj**. **Zbuduj** wymaga buildera, który jest online, i zmienia kolor na pomarańczowy, gdy definicja zmieniła się od ostatniego udanego budowania.
 
-Formularz uruchamia swoje zadania w środowisku wykonawczym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze, który uruchamia każde zadanie w osobnym kontenerze (zobacz [Środowisko wykonawcze](../forms/ansible.html#its-execution-environment)).
+Formularz uruchamia swoje zadania w środowisku wykonawczym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze, który uruchamia każde zadanie w osobnym kontenerze (zobacz [Środowisko wykonawcze](../forms/ansible.html#its-execution-environment)). Znajduje obraz przez zadanie ostatniego udanego buildu, które od wersji 7.14.0 jest [zachowywane](../jobs/cleanup.html#job-retention), dopóki środowisko istnieje.
 
 ---
 

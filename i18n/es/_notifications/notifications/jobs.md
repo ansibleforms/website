@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Notificaciones de trabajos
@@ -54,14 +54,17 @@ Dos listas dicen cuándo: `onStatus` para cómo termina un trabajo, `onEvent` pa
 - `success`, `failed` o `aborted`, el resultado del trabajo;
 - `warning`, un trabajo que terminó pero [requiere atención](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (desde la 7.12.0), un trabajo que terminó en éxito, aviso o fallo y cambió algo en un host; el mensaje nombra los hosts que cambió;
+- `abandoned` (desde la 7.14.0), un trabajo que AnsibleForms perdió, porque desapareció su runner o el nodo que lo seguía;
 - `any`, cualquiera de estos finales.
 
-Un trabajo rechazado no es aquí un final, sino el evento `reject` de más abajo, o `timeout` cuando se agotó el tiempo de su aprobación. Un trabajo `abandoned` no envía nada.
+Un trabajo rechazado no es aquí un final, sino el evento `reject` de más abajo, o `timeout` cuando se agotó el tiempo de su aprobación. Hasta la 7.13 un trabajo `abandoned` no envía nada.
+
+Desde la 7.14.0 `any`, o la ausencia de `onStatus`, incluye un [trabajo abandonado](../jobs/cleanup.html#abandoned-jobs), y `failed` no. Su mensaje se envía una vez, 10 minutos o más después de que se abandone el trabajo, y solo si lo sigue estando: un trabajo que se vuelve a seguir y termina en ese tiempo envía en su lugar su final real.
 
 `onEvent` se dispara cuando le pasa algo a un trabajo por el camino:
 
 - `launch` y `relaunch`, cuando empieza o vuelve a empezar;
-- `approve` y `reject`, cuando se decide su aprobación, y `timeout`, cuando la decidió el tiempo de espera de la aprobación;
+- `approve` y `reject`, cuando se decide su aprobación, y `timeout`, cuando la decidió el tiempo de espera de la aprobación o, desde la 7.14.0, el límite de tiempo de la instancia (`APPROVAL_MAX_HOURS`);
 - `delete`, cuando se elimina el trabajo;
 - `any`, cualquiera de ellos.
 

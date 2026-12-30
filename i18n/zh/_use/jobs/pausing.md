@@ -3,7 +3,7 @@ layout: default
 title: "暂停作业"
 parent: "作业"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # 暂停作业
@@ -43,14 +43,14 @@ translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 
 ## 谁可以暂停作业
 
-暂停和恢复需要与中止相同的权限，没有专门的角色选项：
+暂停和恢复没有专门的角色选项，可以操作该作业的人都可以使用：
 
 | 用户 | 可以暂停和恢复 |
 |---|---|
 | 作业的所有者 | 自己的作业 |
 | 管理员（ `admin` 角色），或 `manageAllJobs` 角色选项 | 所有作业 |
 
-`showAllJobLogs` 可以查看其他用户的作业，但不能暂停它们。
+`showAllJobLogs` 可以查看其他用户的作业，但不能暂停它们。表单的 `abortable: false` 从 7.14.0 起只允许管理员[中止其作业](actions.html#abort-a-job)，但不会阻止暂停或恢复它们。
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Notifications de jobs
@@ -54,14 +54,17 @@ Deux listes disent quand : `onStatus` pour la façon dont un job se termine, `on
 - `success`, `failed` ou `aborted`, le résultat du job ;
 - `warning`, un job qui s'est terminé mais [requiert une attention](../jobs/statuses.html#a-job-that-needs-attention) ;
 - `changed` (depuis la 7.12.0), un job terminé en succès, avertissement ou échec qui a modifié quelque chose sur un hôte ; le message nomme les hôtes modifiés ;
+- `abandoned` (depuis la 7.14.0), un job qu'AnsibleForms a perdu, parce que son runner ou le nœud qui le suivait a disparu ;
 - `any`, chacune de ces fins.
 
-Un job rejeté n'est pas une fin ici mais l'événement `reject` ci-dessous, ou `timeout` quand son approbation a expiré. Un job `abandoned` n'envoie rien.
+Un job rejeté n'est pas une fin ici mais l'événement `reject` ci-dessous, ou `timeout` quand son approbation a expiré. Jusqu'à la 7.13, un job `abandoned` n'envoie rien.
+
+Depuis la 7.14.0, `any`, ou l'absence de `onStatus`, couvre un [job abandonné](../jobs/cleanup.html#abandoned-jobs), et `failed` ne le couvre pas. Son message est envoyé une seule fois, 10 minutes ou plus après l'abandon du job, et seulement s'il est toujours abandonné : un job qui est de nouveau suivi et se termine dans ce délai envoie sa vraie fin à la place.
 
 `onEvent` se déclenche quand quelque chose arrive à un job en cours de route :
 
 - `launch` et `relaunch`, quand il démarre ou redémarre ;
-- `approve` et `reject`, quand son approbation est décidée, et `timeout`, quand c'est le délai de l'approbation qui l'a décidée ;
+- `approve` et `reject`, quand son approbation est décidée, et `timeout`, quand c'est le délai de l'approbation qui l'a décidée ou, depuis la 7.14.0, la limite de temps de l'instance (`APPROVAL_MAX_HOURS`) ;
 - `delete`, quand le job est supprimé ;
 - `any`, chacun d'eux.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Limpeza"
 parent: "Manutenção"
 nav_order: 2
-translated_from: 2e7d40bfaa19d962f581c8a95e972f1e148d8d7c
+translated_from: fe829832120835fcc845a0225bf68610920d2180
 ---
 
 # Limpeza
@@ -27,6 +27,8 @@ Uma tarefa em execução é seguida pelo processo do AnsibleForms que a iniciou.
 
 A partir da 7.3.0, uma tarefa de template em AWX, AAP ou Ascender que um reinício ou um nó parado abandonou é retomada, se tiver começado nas últimas 24 horas: um processo do AnsibleForms assume-a, volta a segui-la no runner, e a tarefa termina com o que realmente aconteceu lá. As tarefas nos outros runners, os playbooks, os workflows e as tarefas multistep continuam abandonados.
 
+A partir da 7.14.0 uma tarefa abandonada envia a [notificação](../notifications/jobs.html#when-it-is-sent) do formulário para `abandoned` ou `any`, uma vez, 10 minutos ou mais depois de ter sido abandonada e só quando ainda o está. As tarefas abandonadas antes da atualização para a 7.14.0, as tarefas paradas há 30 dias e as tarefas abandonadas de uma cópia de segurança restaurada não enviam nenhuma.
+
 Um playbook abandonado pode ter sido executado em parte. Verifique os hosts geridos antes de o relançar; consulte [Uma tarefa mostra o estado abandoned](../troubleshooting.html#a-job-shows-the-status-abandoned).
 
 ---
@@ -34,5 +36,7 @@ Um playbook abandonado pode ter sido executado em parte. Verifique os hosts geri
 ## Retenção de tarefas
 
 As tarefas terminadas são guardadas durante os dias que o administrador define em [`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS). O processo do sistema noturno **Remover tarefas antigas** (às 2:30) elimina as tarefas terminadas, com a sua saída e os seus passos, que terminaram há mais desse número de dias. Só remove tarefas com o estado `success`, `failed`, `warning`, `aborted`, `rejected` ou `abandoned`, pelo que as tarefas em execução e as tarefas à espera de aprovação são mantidas, por mais antigas que sejam. A predefinição é `90` desde a 7.6.0 (`0` antes), e `0` guarda todas as tarefas.
+
+A partir da 7.14.0 a última tarefa de compilação bem-sucedida de cada [ambiente de execução](../rte/designer.html) também é guardada, por mais antiga que seja: contém a imagem em que correm as tarefas do ambiente. Eliminar essa tarefa à mão é recusado enquanto o ambiente existir: compile-o primeiro de novo. As suas compilações anteriores e falhadas são removidas como qualquer outra tarefa. Até à 7.13 os formulários de um ambiente falhavam assim que essa tarefa desaparecia; compile um ambiente nessa situação mais uma vez.
 
 Estas horas são as predefinidas: a partir da 7.8.0 um administrador altera-as na página do processo, em **Tarefas > Sistema**, e vê lá cada uma das suas execuções (consulte [Processos do sistema](system-tasks.html)). A partir da 7.9.0, **Remover tarefas antigas** também pode ser desligado aí.

@@ -3,7 +3,7 @@ layout: default
 title: "In de Designer"
 parent: "Uitvoeringsomgevingen"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Uitvoeringsomgevingen in de Designer
@@ -31,7 +31,7 @@ Vanaf 7.9.0 beschrijf je een uitvoeringsomgeving in de Designer; een [builder](b
 
 Elke uitvoeringsomgeving wordt gebouwd vanaf `ansibleforms-rte-base` van de release van de app, dus een met de tag `app` waarvan het image voor een oudere release is gebouwd, staat in een melding boven de editor, met **Opnieuw bouwen**. **Bouwen** heeft een builder nodig die online is, en wordt oranje als de definitie sinds haar laatste geslaagde build is gewijzigd.
 
-Een formulier draait zijn jobs in een uitvoeringsomgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner die elke job in een eigen container draait (zie [Zijn uitvoeringsomgeving](../forms/ansible.html#its-execution-environment)).
+Een formulier draait zijn jobs in een uitvoeringsomgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner die elke job in een eigen container draait (zie [Zijn uitvoeringsomgeving](../forms/ansible.html#its-execution-environment)). Het vindt het image via de job van de laatste geslaagde build, die vanaf 7.14.0 [bewaard blijft](../jobs/cleanup.html#job-retention) zolang de omgeving bestaat.
 
 ---
 

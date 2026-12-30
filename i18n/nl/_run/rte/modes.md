@@ -3,7 +3,7 @@ layout: default
 title: "Modi"
 parent: "AnsibleForms-runner"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Hoe een runner met de controller praat
@@ -44,7 +44,7 @@ De runner opent de verbinding, dus het werkt vanuit een netwerk dat helemaal gee
 * **Het netwerk** : alleen van de zone van de runner naar de controller, op de poort van de controller, via een proxy als `HTTPS_PROXY` dat zegt. Een reverse proxy voor de controller moet de WebSocket op dat pad doorlaten (zie [runner-WebSockets](../production/reverse-proxy.html#runner-websockets))
 * **Het certificaat** : het certificaat van de controller wordt gecontroleerd. Noem een private CA met `NODE_EXTRA_CA_CERTS`, of schakel, alleen binnen één vertrouwd netwerk, de controle uit met [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **De runner** : die heeft geen adres nodig, dus zijn AnsibleForms-referentie bevat alleen het token
-* **Gereed** : `/ready` antwoordt `503` totdat de socket naar de controller open is
+* **Gereed** : `/ready` antwoordt `503` totdat de socket naar de controller open is, en bij de [AnsibleForms-runner](runner/) vanaf 7.14.0 ook zolang die zijn engine niet kan gebruiken
 
 Met meerdere controller-nodes achter een load balancer houdt de node die de runner bereikt zijn socket vast. Elke node mag een job starten: de node die de socket vasthoudt, stuurt hem naar de runner, binnen twee seconden als de job op een andere node is gestart.
 

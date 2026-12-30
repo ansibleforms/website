@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Häufig gestellte Fragen
@@ -828,7 +828,7 @@ Mehr Informationen über ytt finden Sie unter https://carvel.dev/ytt/.
 
 {: .important }  
 > Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.
-> Wenn die Basiskonfiguration oder die Datei eines Repositorys mit Kategorien, Konstanten oder Rollen ein ytt-Template ist, zeigt der Designer die Formulare, Kategorien und Konstanten schreibgeschützt. Eine Formulardatei mit ytt-Syntax wird nicht erkannt: Ein Speichern im Designer ersetzt das Template durch sein Ergebnis, ändern Sie sie also dort, wo sie aufbewahrt wird.
+> Wenn die Basiskonfiguration oder die Datei eines Repositorys mit Kategorien, Konstanten oder Rollen ein ytt-Template ist, zeigt der Designer die Formulare, Kategorien und Konstanten schreibgeschützt. Ab 7.14.0 ist auch eine Formulardatei, die ein ytt-Template ist, im Designer schreibgeschützt, und ein Speichern, das sie ändert, wird verweigert, während die anderen Formulardateien bearbeitbar bleiben. Bis 7.13 wird sie nicht erkannt: Ein Speichern im Designer ersetzt das Template durch sein Ergebnis, ändern Sie sie also dort, wo sie aufbewahrt wird.
 
 Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen. Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:
 

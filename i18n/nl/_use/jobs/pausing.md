@@ -3,7 +3,7 @@ layout: default
 title: "Jobs pauzeren"
 parent: "Jobs"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Jobs pauzeren
@@ -43,14 +43,14 @@ De uitvoer meldt `Paused by` en `Resumed by` met de gebruiker, en de duur laat d
 
 ## Wie een job mag pauzeren
 
-Pauzeren en hervatten vragen dezelfde rechten als afbreken, zonder een eigen rolinstelling:
+Pauzeren en hervatten hebben geen eigen rolinstelling; ze zijn voor wie iets met de job mag doen:
 
 | Gebruiker | Mag pauzeren en hervatten |
 |---|---|
 | De eigenaar van de job | Zijn eigen jobs |
 | Admin (rol `admin`), of rolinstelling `manageAllJobs` | Elke job |
 
-`showAllJobLogs` toont de jobs van andere gebruikers, maar laat je ze niet pauzeren.
+`showAllJobLogs` toont de jobs van andere gebruikers, maar laat je ze niet pauzeren. De `abortable: false` van een formulier, waarmee vanaf 7.14.0 alleen een admin [zijn jobs kan afbreken](actions.html#abort-a-job), houdt het pauzeren of hervatten ervan niet tegen.
 
 ---
 

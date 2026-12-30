@@ -4,7 +4,7 @@ title: "Còpies de seguretat"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: cceb34e2e749b0568946a890def2541bbde831de
+translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
 ---
 
 # Còpies de seguretat
@@ -112,13 +112,13 @@ Una importació admet com a màxim 10 GiB, i 20 GiB un cop desempaquetada. Es re
 
 Restaura des de la [pàgina **Còpies de seguretat**](../gui/administration.html#restore), amb **Crea una còpia de seguretat nova abans de restaurar** marcat. Una restauració:
 
-* reprodueix `ansibleforms.sql`, que substitueix tota la base de dades; des de la 7.3.0 una còpia d'una versió anterior es torna a actualitzar després, com a l'inici d'una versió nova, i s'informa d'un pedaç que falla
+* reprodueix `ansibleforms.sql`, que substitueix tota la base de dades; des de la 7.3.0 una còpia d'una versió anterior es torna a actualitzar després, com a l'inici d'una versió nova, i s'informa d'un pedaç que falla. Des de la 7.14.0 les taules que la còpia no conté, afegides per una versió més nova, s'eliminen abans d'aquesta actualització, o es podrien perdre el token d'una connexió AWX i l'inici de sessió del servidor de correu
 * torna a copiar `config.yaml` quan la còpia en té un, i substitueix cada carpeta que conté per la seva còpia: els fitxers que no són a la còpia s'eliminen en lloc de conservar-se, els enllaços i el mode de la carpeta es mantenen, i una còpia fallida torna la carpeta al seu estat anterior. Una carpeta que la còpia no conté, com en una còpia d'abans de la 7.11.0 que només conté els formularis, es queda com està
 * **no** restaura `managed.env`, perquè descriu l'amfitrió d'on prové la còpia. El botó **Restaura l'entorn** el torna a posar si es demana, conserva el fitxer actual com a `.env.bak`, i necessita un reinici.
 
 Per tornar a una versió anterior, restaura la còpia amb **aquella** versió en marxa, o a mà, mai amb la més nova, que torna a actualitzar la base de dades de seguida: consulta [Tornar a una versió anterior](../upgrading/index.html#going-back-to-an-older-release).
 
-Una còpia de seguretat sense un bolcat utilitzable es rebutja; després d'una restauració interrompuda, corregeix la causa i torna a restaurar.
+Una còpia de seguretat sense un bolcat utilitzable es rebutja; des de la 7.14.0 també una amb el bolcat tallat, abans de tocar res. Una restauració que falla a mig camí deixa la base de dades restaurada en part: corregeix la causa i torna a executar la restauració, abans que AnsibleForms es reiniciï.
 
 Les tasques que s'estaven executant quan es va fer la còpia tornen com a `abandoned`, perquè ja no les segueix res.
 

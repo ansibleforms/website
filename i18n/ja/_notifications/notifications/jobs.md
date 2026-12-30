@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # ジョブ通知
@@ -54,14 +54,17 @@ notifications:
 - `success`、 `failed`、 `aborted`：ジョブの結果。
 - `warning`：終わったものの [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ。
 - `changed`（7.12.0 から）：success、warning、failed で終わり、ホスト上で何かを変更したジョブ。メッセージには変更したホストが示されます。
+- `abandoned`（7.14.0 から）：ランナー、またはジョブを追跡していたノードがなくなり、AnsibleForms が見失ったジョブ。
 - `any`：これらの終了すべて。
 
-却下されたジョブは、ここでは終了ではなく、下のイベント `reject` です。承認がタイムアウトした場合は `timeout` です。 `abandoned` のジョブでは何も送られません。
+却下されたジョブは、ここでは終了ではなく、下のイベント `reject` です。承認がタイムアウトした場合は `timeout` です。 7.13 までは、 `abandoned` のジョブでは何も送られません。
+
+7.14.0 からは、 `any` または `onStatus` なしの場合に [放棄されたジョブ](../jobs/cleanup.html#abandoned-jobs) も対象になりますが、 `failed` は対象にしません。メッセージは、ジョブが放棄されてから 10 分以上たった後に 1 回だけ、まだ放棄されたままの場合に限って送られます。その間に再び追跡されて終了したジョブでは、代わりに実際の終了が送られます。
 
 `onEvent` は、途中でジョブに何かが起きたときに働きます。
 
 - `launch` と `relaunch`：開始したとき、または再び開始したとき。
-- `approve` と `reject`：承認が決まったとき。 `timeout`：承認のタイムアウトで決まったとき。
+- `approve` と `reject`：承認が決まったとき。 `timeout`：承認のタイムアウト、または 7.14.0 からはインスタンスの制限時間（ `APPROVAL_MAX_HOURS` ）で決まったとき。
 - `delete`：ジョブが削除されたとき。
 - `any`：これらすべて。
 

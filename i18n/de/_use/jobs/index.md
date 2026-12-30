@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Jobs
@@ -98,10 +98,10 @@ Welche Jobs ein Benutzer sieht, hängt von seinen Rollen ab:
 |---|---|
 | Admin (Rolle `admin`) | Jeden Job |
 | Rollenoption `showAllJobLogs` | Jeden Job |
-| Rollenoption `manageAllJobs` (ab 7.3.0) | Jeden Job, und darf ihn abbrechen, löschen und neu starten |
+| Rollenoption `manageAllJobs` (ab 7.3.0) | Jeden Job, und darf ihn abbrechen, löschen und neu starten; ab 7.14.0 keinen eines Formulars mit `abortable: false` abbrechen |
 | Jeder andere Benutzer | Ihre eigenen Jobs und die Jobs, die auf eine Genehmigung warten, die sie erteilen dürfen: über ihre Rolle und ab 7.12.0 über eine Gruppe, als Benutzer oder als [Vertreter](../profile/approvals/delegating.html) |
 
-Bis 7.2 konnte jeder Benutzer jeden Job öffnen, der auf eine Genehmigung wartete, einschließlich Extravars und Ausgabe; ab 7.3.0 können das nur sein Besitzer und seine Genehmiger. Einen Job zu sehen, erlaubt nicht jede Aktion darauf: Den Job eines anderen Benutzers abzubrechen, zu löschen und neu zu starten, erfordert einen Admin oder `manageAllJobs`, und `showAllJobLogs` zeigt die Jobs nur an. Löschen braucht außerdem `allowJobDeletion` und Neustarten `allowJobRelaunch`.
+Bis 7.2 konnte jeder Benutzer jeden Job öffnen, der auf eine Genehmigung wartete, einschließlich Extravars und Ausgabe; ab 7.3.0 können das nur sein Besitzer und seine Genehmiger. Einen Job zu sehen, erlaubt nicht jede Aktion darauf: Den Job eines anderen Benutzers abzubrechen, zu löschen und neu zu starten, erfordert einen Admin oder `manageAllJobs`, und `showAllJobLogs` zeigt die Jobs nur an. Ab 7.14.0 bricht nur ein Admin die Jobs eines Formulars mit `abortable: false` ab. Löschen braucht außerdem `allowJobDeletion` und Neustarten `allowJobRelaunch`.
 
 ---
 

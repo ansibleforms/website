@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST API"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Jobs
@@ -173,7 +173,7 @@ Deze endpoints werken op een bestaande job:
 
 | Aanroep | Actie |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Een lopende of gepauzeerde job afbreken |
+| `POST /api/v2/job/{id}/abort` | Een lopende of gepauzeerde job afbreken, of een workflowjob die bij een goedkeuringsknooppunt wacht. Vanaf 7.14.0 antwoordt een job van een formulier met `abortable: false` met `403`, tenzij je een admin bent |
 | `POST /api/v2/job/{id}/pause` | Een lopende playbook- of workflowjob pauzeren na zijn huidige stap (zie [Pauzeren en hervatten](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Een gepauzeerde job hervatten, of een nog niet bereikte pauze intrekken |
 | `POST /api/v2/job/{id}/relaunch` | Een job opnieuw starten, zoals hij draaide of met wijzigingen (zie [Opnieuw starten](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Een pauze antwoordt zodra ze is gevraagd: de job maakt zijn taak (een playbook) 
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Beide vragen dezelfde rechten als afbreken: de eigenaar van de job, een admin, of een rol met `manageAllJobs`, niet `showAllJobLogs` alleen.
+Beide zijn voor de eigenaar van de job, een admin, of een rol met `manageAllJobs`, niet `showAllJobLogs` alleen. De `abortable: false` van een formulier weigert alleen het afbreken van zijn jobs, niet het pauzeren of hervatten ervan.
 
 Ze weigeren met deze antwoorden:
 

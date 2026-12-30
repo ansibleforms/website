@@ -3,7 +3,7 @@ layout: default
 title: "Runnerinstellingen"
 parent: "Een runner verbinden"
 nav_order: 3
-translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
+translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 ---
 
 # De instellingen van een runner
@@ -31,7 +31,7 @@ De pagina van een runner toont zijn velden in tabbladen, plus wat erop draait:
 
 Elk tabblad heeft een eigen adres, zoals `/settings/runners/<id>/rte` voor Instellingen, zodat een link of een bladwijzer het opent. Een runner zonder dat tabblad opent op Details.
 
-**Naam** is de naam waarmee de runner zich aanmeldt, zijn `RTE_NAME`. Zet na een hernoeming hier `RTE_NAME` op de nieuwe naam waar de runner draait en herstart hem, anders vraagt een runner met een `CONTROLLER_URL` om als nieuwe runner aan te sluiten onder de oude naam. Wijzig ook de `runner:` van de formulieren die hem noemen.
+**Naam** is de naam waarmee de runner zich aanmeldt, zijn `RTE_NAME`. Zet na een hernoeming hier `RTE_NAME` op de nieuwe naam waar de runner draait en herstart hem, anders vraagt een runner met een `CONTROLLER_URL` om als nieuwe runner aan te sluiten onder de oude naam. Wijzig ook de `runner:` van de formulieren die hem noemen. Vanaf 7.14.0 volgen de jobs die hij draaide de nieuwe naam; tot en met 7.13 houden ze de oude.
 
 **Type** en **Modus** zijn alleen-lezen: een runner houdt zijn type, en zijn modus is die waarmee hij is aangesloten. **Versie** is de release van een AnsibleForms-runner, een streepje tot hij verbinding maakt; bij een ander product de versie die de laatste verbindingstest las.
 
@@ -79,4 +79,6 @@ De knoppen rechtsboven werken op de runner zoals hij is opgeslagen. Naast **Opsl
 | Uitgaand of Inkomend | Wie zijn socket vasthoudt, zoals elke controller-node dat vastlegt, en wat de runner zei toen hij verbinding maakte. Hij roept niets aan | Geen enkele controller-node houdt een socket naar hem vast: *the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller*, of voor een inkomende, *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner*. Of de runner spreekt een ander contract dan 3 |
 | Database (verouderd) | De `/rte/v1/health` van de runner, aangeroepen met zijn token | De runner antwoordt niet op zijn adres, weigert het token, of spreekt een ander contract dan 2 |
 
-De badge **Verbinding** van het tabblad Details toont dezelfde socketstatus zonder test.
+Vanaf 7.14.0 mislukt de test ook voor een runner die verbonden is maar zijn engine (Docker, Podman of Kubernetes) niet kan gebruiken, bijvoorbeeld met een verkeerde `ENGINE_SOCKET_GID`, en geeft hij de reden: *the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied*. De pagina **Status** zegt er dan **cannot run jobs** bij. De runner zelf moet van 7.14.0 of later zijn: een oudere meldt het niet, en zijn test zegt OK.
+
+De badge **Verbinding** van het tabblad Details toont de socketstatus zonder test: een runner die zijn engine niet kan gebruiken, is daar **Verbonden**.

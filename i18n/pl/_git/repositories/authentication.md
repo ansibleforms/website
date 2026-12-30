@@ -3,7 +3,7 @@ layout: default
 title: "Uwierzytelnianie"
 parent: "Repozytoria git"
 nav_order: 2
-translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
+translated_from: a1ad1cbd59ce3e2f12d5366c3db495e9e07c5da2
 ---
 
 # Uwierzytelnianie
@@ -39,7 +39,7 @@ Dla repozytorium zdalnego SSH AnsibleForms uwierzytelnia się własną parą klu
 
 Para kluczy znajduje się w `.ssh/id_rsa` w [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), więc trzymaj ten folder na pamięci trwałej, w przeciwnym razie klucz zmieni się przy ponownym utworzeniu kontenera.
 
-Aby użyć innego klucza, wklej go w **Klucz prywatny** na tej samej karcie i kliknij **Zapisz**. Zastępuje on obecny, którego nie da się odczytać z powrotem, a jego klucz publiczny jest z niego tworzony: ten dodaj na serwerach git.
+Aby użyć innego klucza, wklej go w **Klucz prywatny** na tej samej karcie i kliknij **Zapisz**. Zastępuje on obecny, którego nie da się odczytać z powrotem, a jego klucz publiczny jest z niego tworzony: ten dodaj na serwerach git. Od wersji 7.14.0 klucz, którego nie da się użyć, nieprawidłowy, urwany lub z hasłem, jest odrzucany, a używany zostaje; [config seed](../seed/), który taki klucz wprowadza, zatrzymuje uruchamianie. Do wersji 7.13 zastępował działający klucz.
 
 Przy klonowaniu z Uri w postaci `user@host:path` AnsibleForms najpierw uruchamia `ssh-keyscan` na hoście i dodaje jego klucz do znanych hostów. Dla innych repozytoriów zdalnych dodaj host na karcie **Znane hosty** tej samej strony **SSH** przed pierwszym klonowaniem.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Zapisywanie i wczytywanie"
 parent: "Zapisane zadania"
 nav_order: 1
-translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
+translated_from: d36d758e375f574b555b98f93461278715017aad
 ---
 
 # Zapisywanie i wczytywanie
@@ -30,5 +30,7 @@ Od wersji 7.5.0 zapisane zadanie można udostępnić. Pozostaje twoje: inni mog�
 | `allowStoredJobsViewAll` | Wyświetlanie zadań udostępnionych przez innych użytkowników w **Wczytaj z zapisanych**, każde z nazwą właściciela |
 
 Domyślnie mają je tylko administratorzy. Inni widzą tylko zapisane zadanie formularza, który mogą otworzyć, bez wartości jego haseł, a formularz z `allowStoredJobSharing: false` wyłącza udostępnianie swoich zapisanych zadań.
+
+Od wersji 7.14.0 zapisane zadanie nie przechowuje żadnego hasła na żadnym poziomie: pomijane są też hasła wpisane w wierszach listy, w podformularzu YAML lub w oknie podformularza, które do wersji 7.13 były zapisywane. Starsze zapisane zadania są czyszczone przy pierwszym uruchomieniu po aktualizacji. Zadanie, którego formularza nie da się wczytać, jest pokazywane bez żadnych wartości, wymieniane w dzienniku i sprawdzane ponownie codziennie i przy każdym uruchomieniu. [Kopie zapasowe](../../production/backups.html) utworzone wcześniej, także ta sprzed aktualizacji, nadal zawierają stare wartości.
 
 Zapisane zadania są przechowywane w bazie danych AnsibleForms (tabela `stored_jobs`), z nazwą formularza, twoim użytkownikiem jako `<type>/<username>` (na przykład `local/admin`) i wartościami jako JSON. Nazwa musi być unikalna dla użytkownika i formularza; zapisanie drugiego z tą samą nazwą kończy się błędem „Zapisany formularz o tej nazwie już istnieje.”

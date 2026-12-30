@@ -3,7 +3,7 @@ layout: default
 title: "Accions sobre les tasques"
 parent: "Tasques"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Accions sobre les tasques
@@ -116,7 +116,7 @@ Un formulari també pot iniciar una tasca sense que cap persona premi **Envia**:
 
 ## Avortar una tasca
 
-**Avorta** al menú de la fila (⋮) de la llista, o **Avorta la tasca** a la pàgina de la tasca, atura una tasca amb l'estat `running` o `paused`. Després que ho confirmis, AnsibleForms marca la tasca perquè s'avorti:
+**Avorta** al menú de la fila (⋮) de la llista, o **Avorta la tasca** a la pàgina de la tasca, atura una tasca amb l'estat `running` o `paused`, i des de la 7.14.0 un workflow que espera en un dels seus nodes d'aprovació. Després que ho confirmis, AnsibleForms marca la tasca perquè s'avorti:
 
 * **Un playbook**: el [runner d'AnsibleForms](../rte/runner/) atura el contenidor de la tasca, el runner de Node el procés del playbook amb els seus forks, i la tasca acaba `aborted` (`Playbook was aborted by the operator`). Una tasca que encara espera un runner s'avorta abans de començar.
 * **Una tasca de plantilla** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms demana al runner que cancel·li o aturi el job, i la tasca acaba com a `aborted`. Quan el runner s'hi nega, la sortida mostra `Abort request denied`, seguit de `reverting abort request`, i la tasca continua executant-se. Un build de Jenkins que encara és a la cua se'n treu.
@@ -124,6 +124,8 @@ Un formulari també pot iniciar una tasca sense que cap persona premi **Envia**:
 * **`multistep`**: el pas que s'està executant també s'avorta, els passos que encara no han començat s'ometen (`skipping: [Abort is requested]`), i la tasca principal acaba com a `aborted`.
 
 Pots avortar les teves pròpies tasques; un administrador, o a partir de la 7.3.0 un usuari el rol del qual defineix `manageAllJobs`, pot avortar qualsevol tasca. `showAllJobLogs` permet a un usuari veure les tasques d'altres usuaris, no avortar-les.
+
+Un formulari amb `abortable: false` evita que s'avortin les seves tasques. Des de la 7.14.0 això val a tot arreu i per a tothom tret d'un admin: ningú més no té un botó **Avorta**, i l'API ho rebutja amb `403`, també per a un rol amb `manageAllJobs`. Fins a la 7.13 només amagava el botó de la pàgina del mateix formulari. Decideix el formulari tal com és ara, també per a una tasca en execució, i les tasques d'un formulari que s'ha eliminat o que ha canviat de nom s'avorten com sempre. El [límit de temps d'una tasca en pausa](pausing.html#the-pause-time-limit) es continua aplicant.
 
 ---
 

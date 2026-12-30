@@ -3,7 +3,7 @@ layout: default
 title: "Ustawienia runnera"
 parent: "Podłączanie runnera"
 nav_order: 3
-translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
+translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 ---
 
 # Ustawienia runnera
@@ -31,7 +31,7 @@ Strona runnera pokazuje jego pola na kartach, a do tego to, co na nim działa:
 
 Każda karta ma własny adres, np. `/settings/runners/<id>/rte` dla Ustawień, więc link lub zakładka ją otwiera. Runner bez danej karty otwiera się na Szczegóły.
 
-**Nazwa** to nazwa, którą runner się loguje, czyli jego `RTE_NAME`. Po zmianie nazwy tutaj ustaw `RTE_NAME` na nową nazwę tam, gdzie działa runner, i zrestartuj go, w przeciwnym razie runner z `CONTROLLER_URL` prosi o dołączenie jako nowy, pod starą nazwą. Zmień też `runner:` w formularzach, które go wskazują.
+**Nazwa** to nazwa, którą runner się loguje, czyli jego `RTE_NAME`. Po zmianie nazwy tutaj ustaw `RTE_NAME` na nową nazwę tam, gdzie działa runner, i zrestartuj go, w przeciwnym razie runner z `CONTROLLER_URL` prosi o dołączenie jako nowy, pod starą nazwą. Zmień też `runner:` w formularzach, które go wskazują. Od wersji 7.14.0 zadania, które wykonał, przechodzą na nową nazwę; do wersji 7.13 zachowują starą.
 
 **Typ** i **Tryb** są tylko do odczytu: runner zachowuje swój typ, a jego tryb to ten, z którym dołączył. **Wersja** to wydanie runnera AnsibleForms, kreska, dopóki się nie połączy; dla innego produktu to wersja odczytana przy ostatnim teście połączenia.
 
@@ -79,4 +79,6 @@ Przyciski w prawym górnym rogu działają na runnerze w zapisanej postaci. Obok
 | Wychodzący lub przychodzący | Kto trzyma jego gniazdo, według zapisu każdego węzła kontrolera, i co runner podał przy połączeniu. Niczego nie wywołuje | Żaden węzeł kontrolera nie trzyma do niego gniazda: *the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller*, a dla przychodzącego *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner*. Albo runner mówi innym kontraktem niż 3 |
 | Baza danych (przestarzały) | `/rte/v1/health` runnera, wywoływane z jego tokenem | Runner nie odpowiada pod swoim adresem, odrzuca token lub mówi innym kontraktem niż 2 |
 
-Plakietka **Połączenie** na karcie Szczegóły pokazuje ten sam stan gniazda bez testu.
+Od wersji 7.14.0 test kończy się niepowodzeniem także dla runnera, który jest połączony, ale nie może używać swojego silnika (Docker, Podman lub Kubernetes), na przykład z niewłaściwym `ENGINE_SOCKET_GID`, i podaje przyczynę: *the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied*. Strona **Stan** pokazuje wtedy dla niego **cannot run jobs**. Sam runner musi mieć wersję 7.14.0 lub nowszą: starszy tego nie zgłasza, a jego test daje wynik OK.
+
+Plakietka **Połączenie** na karcie Szczegóły pokazuje stan gniazda bez testu: runner, który nie może używać swojego silnika, jest tam **Połączony**.

@@ -3,7 +3,7 @@ layout: default
 title: "Trabajos"
 parent: "API REST"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Trabajos
@@ -173,7 +173,7 @@ Estos endpoints actúan sobre un trabajo existente:
 
 | Llamada | Acción |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Abortar un trabajo en ejecución o en pausa |
+| `POST /api/v2/job/{id}/abort` | Abortar un trabajo en ejecución o en pausa, o un trabajo de workflow que espera en un nodo de aprobación. Desde la 7.14.0, un trabajo de un formulario con `abortable: false` responde `403`, salvo que seas admin |
 | `POST /api/v2/job/{id}/pause` | Pausar un trabajo de playbook o de workflow en ejecución tras su paso actual (consulta [Pausar y reanudar](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Reanudar un trabajo en pausa, o retirar una pausa que aún no se ha alcanzado |
 | `POST /api/v2/job/{id}/relaunch` | Relanzar un trabajo, tal como se ejecutó o con cambios (consulta [Relanzar](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Una pausa responde en cuanto se pide: el trabajo termina su tarea (un playbook) 
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Ambas requieren los mismos permisos que abortar: el propietario del trabajo, un admin, o un rol con `manageAllJobs`, no `showAllJobLogs` solo.
+Ambas son para el propietario del trabajo, un admin, o un rol con `manageAllJobs`, no `showAllJobLogs` solo. El `abortable: false` de un formulario solo rechaza que se aborten sus trabajos, no su pausa ni su reanudación.
 
 Se rechazan con estas respuestas:
 

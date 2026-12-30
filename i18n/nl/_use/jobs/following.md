@@ -3,7 +3,7 @@ layout: default
 title: "Een job volgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Een job volgen
@@ -81,7 +81,7 @@ Vanaf 7.3.0 heeft een lange uitvoer, op de pagina van de job en onder een formul
 | **2 mislukt** | Telt de mislukte taken, zonder de fouten die Ansible moest negeren; elke klik gaat naar de volgende, uitgeklapt en gemarkeerd. Zonder mislukte taken telt **1 fout** in plaats daarvan de foutregels |
 | Regelnummers | Elk regelnummer linkt naar zijn regel, zoals `#L45` in het adres: wie dat adres opent, scrolt naar de regel en ziet hem gemarkeerd |
 | Knoppen omhoog en omlaag | Verschijnen rechtsonder zodra de pagina is gescrold, om terug te gaan naar het begin of naar het eind |
-| **Bezig** en **Afbreken** | Terwijl de job draait, blijft onderaan het venster een balk met zijn status staan. **Afbreken** daar stopt de job meteen, terwijl **Job afbreken** bovenaan het eerst vraagt |
+| **Bezig** en **Afbreken** | Terwijl de job draait, en vanaf 7.14.0 terwijl een workflow bij een goedkeuringsknooppunt wacht, blijft onderaan het venster een balk met zijn status staan. **Afbreken** daar stopt de job meteen, terwijl **Job afbreken** bovenaan het eerst vraagt |
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Nel Designer"
 parent: "Ambienti di esecuzione"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Ambienti di esecuzione nel Designer
@@ -31,7 +31,7 @@ Dalla 7.9.0 descrivi un ambiente di esecuzione nel Designer; un [builder](builde
 
 Ogni ambiente di esecuzione è costruito a partire da `ansibleforms-rte-base` della release dell'app, quindi uno con il tag `app` la cui immagine è stata costruita per una release precedente viene elencato in un avviso sopra l'editor, con **Ricrea**. **Build** richiede un builder online, e diventa arancione quando la definizione è cambiata dall'ultima build riuscita.
 
-Un modulo esegue i suoi job in un ambiente di esecuzione con una build riuscita indicandolo, `executionEnvironment: rte-netapp`, su un runner che esegue ogni job in un container a sé (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-execution-environment)).
+Un modulo esegue i suoi job in un ambiente di esecuzione con una build riuscita indicandolo, `executionEnvironment: rte-netapp`, su un runner che esegue ogni job in un container a sé (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-execution-environment)). Trova l'immagine tramite il job dell'ultima build riuscita, che dalla 7.14.0 viene [conservato](../jobs/cleanup.html#job-retention) finché l'ambiente esiste.
 
 ---
 

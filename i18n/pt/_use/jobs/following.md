@@ -3,7 +3,7 @@ layout: default
 title: "Acompanhar uma tarefa"
 parent: "Tarefas"
 nav_order: 3
-translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
+translated_from: c595af546236bcff9106938012c99979a85a01bf
 ---
 
 # Acompanhar uma tarefa
@@ -81,7 +81,7 @@ A partir da 7.3.0, uma saída longa, na página da tarefa e por baixo de um form
 | **2 falhadas** | Conta as tarefas falhadas, deixando de fora as falhas que o Ansible foi instruído a ignorar; cada clique vai para a seguinte, expandida e destacada. Sem tarefas falhadas, **1 erro** conta antes as linhas de erro |
 | Números de linha | Cada número de linha é uma ligação para a sua linha, como `#L45` no endereço: abrir esse endereço desloca até à linha e destaca-a |
 | Botões para cima e para baixo | Mostrados no canto inferior direito depois de a página ser deslocada, para voltar ao topo ou ir para o fim |
-| **Em execução** e **Interromper** | Enquanto a tarefa corre, uma barra com o seu estado fica presa ao fundo da janela. **Interromper** aí para a tarefa de imediato, ao passo que **Interromper tarefa** no topo pergunta primeiro |
+| **Em execução** e **Interromper** | Enquanto a tarefa corre, e a partir da 7.14.0 enquanto um workflow espera num nó de aprovação, uma barra com o seu estado fica presa ao fundo da janela. **Interromper** aí para a tarefa de imediato, ao passo que **Interromper tarefa** no topo pergunta primeiro |
 
 ---
 

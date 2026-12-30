@@ -111,13 +111,13 @@ An import takes at most 10 GiB, and 20 GiB unpacked. An archive that is not a ba
 
 Restore from the [**Backups** page](../gui/administration.html#restore), with **Create a new backup before restoring** ticked. A restore:
 
-* replays `ansibleforms.sql`, which replaces the whole database; from 7.3.0 a backup of an older release is then upgraded again, as at the start of a new release, and a patch that fails is reported
+* replays `ansibleforms.sql`, which replaces the whole database; from 7.3.0 a backup of an older release is then upgraded again, as at the start of a new release, and a patch that fails is reported. From 7.14.0 the tables the backup does not hold, added by a newer release, are dropped before that upgrade: otherwise the token of an AWX connection and the login of the mail server could be lost
 * copies `config.yaml` back when the backup has one, and replaces each folder it holds with the backup's copy: files that are not in the backup are removed instead of kept, the folder's links and mode stay, and a failed copy rolls the folder back. A folder the backup does not hold, as in a backup of before 7.11.0 holding the forms only, is left as it is
 * does **not** restore `managed.env`, because it describes the host the backup came from. The **Restore environment** button puts it back on request, keeps the current file as `.env.bak`, and needs a restart.
 
 To go back to an older release, restore the backup with **that** release running, or by hand, never with the newer one, which upgrades the database again at once: see [Going back to an older release](../upgrading/index.html#going-back-to-an-older-release).
 
-A backup without a usable dump is refused; after an interrupted restore, fix the cause and restore again.
+A backup without a usable dump is refused; from 7.14.0 one whose dump is cut short is too, before anything is touched. A restore that fails halfway leaves the database partly restored: fix the cause and run the restore again, before AnsibleForms restarts.
 
 Jobs that were running when the backup was taken come back as `abandoned`, since nothing follows them any more.
 

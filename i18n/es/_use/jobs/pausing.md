@@ -3,7 +3,7 @@ layout: default
 title: "Pausar trabajos"
 parent: "Trabajos"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Pausar trabajos
@@ -43,14 +43,14 @@ La salida indica `Paused by` y `Resumed by` con el usuario, y la duración no cu
 
 ## Quién puede pausar un trabajo
 
-Pausar y reanudar requieren los mismos permisos que abortar, sin una opción de rol propia:
+Pausar y reanudar no tienen una opción de rol propia; son para quien puede actuar sobre el trabajo:
 
 | Usuario | Puede pausar y reanudar |
 |---|---|
 | El propietario del trabajo | Sus propios trabajos |
 | Admin (rol `admin`), u opción de rol `manageAllJobs` | Cualquier trabajo |
 
-`showAllJobLogs` muestra los trabajos de otros usuarios, pero no permite pausarlos.
+`showAllJobLogs` muestra los trabajos de otros usuarios, pero no permite pausarlos. El `abortable: false` de un formulario, que desde la 7.14.0 solo deja [abortar sus trabajos](actions.html#abort-a-job) a un admin, no impide su pausa ni su reanudación.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Estats de les tasques"
 parent: "Tasques"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Estats de les tasques
@@ -25,7 +25,7 @@ AnsibleForms assigna els estats següents a una tasca. La llista mostra cada est
 | Estat | Significat | Què pots fer |
 |---|---|---|
 | `running` | La tasca s'està executant, o una tasca aprovada o en pausa s'ha reprès | Seguir-ne la sortida, avortar-la, posar en pausa un playbook o un workflow |
-| `approve` | La tasca espera en un [punt d'aprovació](../forms/approval.html) abans d'executar-se, abans d'un pas d'una tasca multipas, o en un node d'aprovació d'un workflow | Aprova-la o rebutja-la, si n'ets un dels aprovadors |
+| `approve` | La tasca espera en un [punt d'aprovació](../forms/approval.html) abans d'executar-se, abans d'un pas d'una tasca multipas, o en un node d'aprovació d'un workflow | Aprova-la o rebutja-la, si n'ets un dels aprovadors; des de la 7.14.0 avorta un workflow en un node d'aprovació, si pots avortar la tasca |
 | `paused` | La tasca espera entre dos passos: algú l'ha [posada en pausa](pausing.html), o el seu runner s'ha reiniciat sota un playbook | Reprendre-la, avortar-la. Si continua en pausa més de [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 hores per defecte), s'avorta |
 | `success` | El playbook, la plantilla o tots els passos han acabat sense errors | Veure'n la sortida, rellançar-la, suprimir-la |
 | `failed` | La tasca ha acabat amb un error, o ha fallat el llançament mateix | Veure'n la sortida per saber per què, rellançar-la, suprimir-la |

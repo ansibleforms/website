@@ -3,7 +3,7 @@ layout: default
 title: "另一个数据中心"
 parent: "AnsibleForms 运行器"
 nav_order: 6
-translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
+translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
 ---
 
 # 位于另一个数据中心的运行器
@@ -332,7 +332,7 @@ docker run -d --name af-runner-dc2 --hostname af-runner-dc2 --restart unless-sto
 容器的状态、日志和就绪状态可以说明运行器是否已连上控制器：
 
 ```bash
-docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens
+docker ps --filter name=af-runner-dc2     # STATUS ends in (healthy): the process listens and can use the engine
 docker logs -f af-runner-dc2              # Ctrl+C to stop following
 curl -s http://127.0.0.1:8000/ready       # {"status":"ready"} once the socket to the controller is open
 ```
@@ -348,7 +348,7 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 
 没有加入令牌时，还会多一行说明它正在等待，并附上其令牌的指纹。请记下该指纹：`warning: Runner 'rte-dc2': waiting for an admin to approve it in Connections > Runners (token abcd-ef12)`。
 
-在套接字打开之前，`/ready` 返回 `503` 和 `not connected to the controller`。健康检查只能说明进程在监听。
+在套接字打开之前，`/ready` 返回 `503` 和 `not connected to the controller`。从 7.14.0 起，当运行器无法使用其引擎时（例如 `DOCKER_GID` 错误），它也返回 `503`：此时容器为不健康，日志会给出原因。健康检查不会说明到控制器的套接字是否打开；7.13 及之前，它只能说明进程在监听。
 
 ---
 
@@ -367,11 +367,11 @@ notice: Runner 'rte-dc2': connected to the controller (node af-app1-8000)
 1. **连接 > 运行器** 列出运行器 `rte-dc2`，类型为 AnsibleForms。打开 **列 > 连接**，即可在列表中看到 **已连接**
 2. 打开它。其 **详情** 选项卡显示 **模式** 为出站，**连接** 标记为 **已连接**；悬停时会显示持有该套接字的控制器节点、运行器的版本以及其正在运行的作业数量
 3. 在其 **设置** 选项卡上，**默认镜像** 保持为 **自身镜像 (RTE_IMAGE)**，或为此运行器的作业指定另一个镜像
-4. 点击 **测试连接**：显示 **运行器连接正常**，以及运行器的版本和控制器节点。它不调用任何东西：它读取哪个控制器节点持有运行器的套接字（`runner_leases`），并检查运行器连接时使用的协议约定
+4. 点击 **测试连接**：显示 **运行器连接正常**，以及运行器的版本和控制器节点。它不调用任何东西：它读取哪个控制器节点持有运行器的套接字（`runner_leases`），并检查运行器连接时使用的协议约定。从 7.14.0 起，当运行器无法使用其引擎时，测试会失败并给出原因
 5. 为它添加描述，例如 *Datacenter 2*
 6. 将 **默认** 保留在数据中心 1 的运行器上，除非所有没有 `runner:` 的 playbook 表单都应该在数据中心 2 运行
 
-**状态** 页面会在其他运行器旁边列出新的运行器及其版本。
+**状态** 页面会在其他运行器旁边列出新的运行器及其版本。从 7.14.0 起，对于已连接但无法使用其引擎的运行器，它会显示 **cannot run jobs**。
 
 ---
 
@@ -444,7 +444,7 @@ executionEnvironment: rte-vmware     # optional: an execution environment of the
 | `the controller speaks another contract than 3 (an upgrade in progress?)` | `docker logs` | 控制器和运行器运行的版本使用不同的 [协议约定](images.html#the-contract)：将运行器更新到控制器的版本（参见“更新”） |
 | **未连接**，或 **测试连接** 显示 *the runner 'rte-dc2' (outbound) is not connected: it has not dialed the controller* | 控制器 | 没有任何控制器节点持有其套接字：运行器已停止，或无法访问控制器。请查看其 `docker logs` |
 | 作业等待后失败，显示 *no controller node holds a socket to runner 'rte-dc2' and it took no job for 60 minutes (RTE_QUEUE_MINUTES): is it connected?* | 作业的输出 | 作业等待期间运行器没有连接 |
-| `[ERROR]: the job's container could not start: ... permission denied` | 作业的输出 | 运行器无法打开引擎的套接字：将套接字的组赋予它（`DOCKER_GID`，第 6 步） |
+| `[ERROR]: the job's container could not start: ... permission denied`，或从 7.14.0 起 *... is connected but cannot use its engine, so no job can run: ...* | 作业的输出，或 **测试连接** | 运行器无法打开引擎的套接字：将套接字的组赋予它（`DOCKER_GID`，第 6 步） |
 | `[ERROR]: the job's container could not start: the image ... cannot be pulled: ...` | 作业的输出 | 引擎无法访问镜像仓库：在主机上加载镜像（第 4 步）、设置引擎的代理，或登录镜像仓库 |
 | `the image ... is not one this runner runs its jobs in (RTE_IMAGES_ALLOWED)` | 作业的输出 | 为该镜像在 `RTE_IMAGES_ALLOWED` 中添加一个模式，或指定一个允许的镜像 |
 | `[ERROR]: Failed to get ansible credentials` | 作业的输出 | 表单的 `ansibleCredentials` 指定的凭据不存在，或用户无权使用 |

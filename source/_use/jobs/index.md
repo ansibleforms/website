@@ -97,10 +97,10 @@ The jobs a user sees depend on their roles:
 |---|---|
 | Admin (`admin` role) | Every job |
 | Role option `showAllJobLogs` | Every job |
-| Role option `manageAllJobs` (from 7.3.0) | Every job, and may abort, delete and relaunch it |
+| Role option `manageAllJobs` (from 7.3.0) | Every job, and may abort, delete and relaunch it; from 7.14.0 not abort one of a form with `abortable: false` |
 | Any other user | Their own jobs, and the jobs waiting for an approval they may give: by their role and, from 7.12.0, by group, by user or as a [delegate](../profile/approvals/delegating.html) |
 
-Up to 7.2, every user could open any job waiting for approval, its extravars and output included; from 7.3.0 only its owner and its approvers can. Seeing a job does not grant every action on it: aborting, deleting and relaunching another user's job takes an admin or `manageAllJobs`, and `showAllJobLogs` only shows the jobs. Deleting also needs `allowJobDeletion` and relaunching `allowJobRelaunch`.
+Up to 7.2, every user could open any job waiting for approval, its extravars and output included; from 7.3.0 only its owner and its approvers can. Seeing a job does not grant every action on it: aborting, deleting and relaunching another user's job takes an admin or `manageAllJobs`, and `showAllJobLogs` only shows the jobs. From 7.14.0 only an admin aborts the jobs of a form with `abortable: false`. Deleting also needs `allowJobDeletion` and relaunching `allowJobRelaunch`.
 
 ---
 

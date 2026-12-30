@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Actualització"
 nav_order: 2
-translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
+translated_from: 10e2c253e5dce90efd9a02e9093f626bcff17364
 ---
 
 # Docker Compose
@@ -107,7 +107,7 @@ L'[instal·lador](../installation/installer.html#upgrade) fa aquests passos pel 
 Des de la 7.9.0 el servei `rte` és el [runner d'AnsibleForms](../rte/runner/), en lloc del runner de Node: inicia cada tasca en un contenidor propi, des de `RTE_IMAGE`, a través del socket del motor. Agafa `docker-compose.yml` de la branca `main` del repositori, i conserva el teu `.env`:
 
 * Afegeix `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` i `RTE_USER` al teu `.env`, com els té el `.env` del repositori
-* Posa a `ENGINE_SOCKET_GID` el grup del socket del motor al teu amfitrió, no el `0` del repositori. Amb el grup equivocat el runner sembla que estigui bé, però totes les tasques fallen amb `permission denied` a `/run/engine.sock`:
+* Posa a `ENGINE_SOCKET_GID` el grup del socket del motor al teu amfitrió, no el `0` del repositori. Amb el grup equivocat totes les tasques fallen amb `permission denied` a `/run/engine.sock`. Un runner de la 7.14.0 o posterior es mostra llavors com a unhealthy, i el seu registre indica el grup que cal posar; un de més antic sembla que estigui bé:
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

@@ -30,7 +30,7 @@ From 7.9.0 you describe an execution environment in the Designer; a [builder](bu
 
 Every execution environment is built from `ansibleforms-rte-base` of the app's release, so one tagged `app` whose image was built for an older release is listed in a notice above the editor, with **Rebuild**. **Build** needs a builder that is online, and turns orange when the definition changed since its last good build.
 
-A form runs its jobs in an execution environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner that runs each job in a container of its own (see [Its execution environment](../forms/ansible.html#its-execution-environment)).
+A form runs its jobs in an execution environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner that runs each job in a container of its own (see [Its execution environment](../forms/ansible.html#its-execution-environment)). It finds the image through the job of the last good build, which from 7.14.0 is [kept](../jobs/cleanup.html#job-retention) as long as the environment exists.
 
 ---
 

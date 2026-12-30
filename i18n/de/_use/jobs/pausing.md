@@ -3,7 +3,7 @@ layout: default
 title: "Jobs pausieren"
 parent: "Jobs"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Jobs pausieren
@@ -43,14 +43,14 @@ Die Ausgabe nennt mit `Paused by` und `Resumed by` den Benutzer, und die Dauer l
 
 ## Wer einen Job pausieren darf
 
-Pausieren und Fortsetzen erfordern dieselben Rechte wie das Abbrechen, ohne eigene Rollenoption:
+Pausieren und Fortsetzen haben keine eigene Rollenoption; sie sind für alle, die auf den Job einwirken dürfen:
 
 | Benutzer | Darf pausieren und fortsetzen |
 |---|---|
 | Der Besitzer des Jobs | Seine eigenen Jobs |
 | Admin (Rolle `admin`) oder Rollenoption `manageAllJobs` | Jeden Job |
 
-`showAllJobLogs` zeigt die Jobs anderer Benutzer, erlaubt aber nicht, sie zu pausieren.
+`showAllJobLogs` zeigt die Jobs anderer Benutzer, erlaubt aber nicht, sie zu pausieren. `abortable: false` eines Formulars, mit dem ab 7.14.0 nur ein Admin [seine Jobs abbrechen](actions.html#abort-a-job) darf, verhindert ihr Pausieren oder Fortsetzen nicht.
 
 ---
 

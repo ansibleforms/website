@@ -172,7 +172,7 @@ These endpoints act on an existing job:
 
 | Call | Action |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Abort a running or paused job |
+| `POST /api/v2/job/{id}/abort` | Abort a running or paused job, or a workflow job waiting at an approval node. From 7.14.0 a job of a form with `abortable: false` answers `403`, unless you are an admin |
 | `POST /api/v2/job/{id}/pause` | Pause a running playbook or workflow job after its current step (see [Pause and resume](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Resume a paused job, or take back a pause not reached yet |
 | `POST /api/v2/job/{id}/relaunch` | Relaunch a job, as it ran or with changes (see [Relaunching](../launch-validation/relaunching.html)) |
@@ -246,7 +246,7 @@ A pause answers once it is asked: the job finishes its task (a playbook) or its 
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Both take the same rights as an abort: the job's owner, an admin, or a role with `manageAllJobs`, not `showAllJobLogs` alone.
+Both are for the job's owner, an admin, or a role with `manageAllJobs`, not `showAllJobLogs` alone. A form's `abortable: false` refuses the abort of its jobs only, not their pause or resume.
 
 They refuse with these answers:
 

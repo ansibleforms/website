@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Job
@@ -98,10 +98,10 @@ I job che un utente vede dipendono dai suoi ruoli:
 |---|---|
 | Admin (ruolo `admin`) | Tutti i job |
 | Opzione di ruolo `showAllJobLogs` | Tutti i job |
-| Opzione di ruolo `manageAllJobs` (dalla 7.3.0) | Tutti i job, e può interromperli, eliminarli e rilanciarli |
+| Opzione di ruolo `manageAllJobs` (dalla 7.3.0) | Tutti i job, e può interromperli, eliminarli e rilanciarli; dalla 7.14.0 non può interrompere quelli di un modulo con `abortable: false` |
 | Qualsiasi altro utente | I propri job, e i job in attesa di un'approvazione che possono dare: per ruolo e, dalla 7.12.0, per gruppo, per utente o come [delegato](../profile/approvals/delegating.html) |
 
-Fino alla 7.2, ogni utente poteva aprire qualsiasi job in attesa di approvazione, extravars e output compresi; dalla 7.3.0 possono farlo solo il suo proprietario e i suoi approvatori. Vedere un job non concede tutte le azioni su di esso: interrompere, eliminare e rilanciare il job di un altro utente richiede un amministratore o `manageAllJobs`, e `showAllJobLogs` mostra soltanto i job. Per eliminare serve anche `allowJobDeletion` e per rilanciare `allowJobRelaunch`.
+Fino alla 7.2, ogni utente poteva aprire qualsiasi job in attesa di approvazione, extravars e output compresi; dalla 7.3.0 possono farlo solo il suo proprietario e i suoi approvatori. Vedere un job non concede tutte le azioni su di esso: interrompere, eliminare e rilanciare il job di un altro utente richiede un amministratore o `manageAllJobs`, e `showAllJobLogs` mostra soltanto i job. Dalla 7.14.0 solo un admin interrompe i job di un modulo con `abortable: false`. Per eliminare serve anche `allowJobDeletion` e per rilanciare `allowJobRelaunch`.
 
 ---
 

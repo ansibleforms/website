@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # 作业通知
@@ -54,14 +54,17 @@ notifications:
 - `success`、`failed` 或 `aborted`，作业的结果；
 - `warning`，已结束但[需要关注](../jobs/statuses.html#a-job-that-needs-attention)的作业；
 - `changed`（从 7.12.0 起），以成功、警告或失败结束并在某台主机上做了更改的作业；消息会写明它更改了哪些主机；
+- `abandoned`（从 7.14.0 起），AnsibleForms 丢失的作业，因为其运行器或跟踪它的节点已消失；
 - `any`，以上每一种结束。
 
-被拒绝的作业在这里不算结束，而是下面的事件 `reject`；如果其审批超时，则为 `timeout`。`abandoned` 作业不发送任何内容。
+被拒绝的作业在这里不算结束，而是下面的事件 `reject`；如果其审批超时，则为 `timeout`。7.13 及之前，`abandoned` 作业不发送任何内容。
+
+从 7.14.0 起，`any` 或没有 `onStatus` 时包括[已放弃的作业](../jobs/cleanup.html#abandoned-jobs)，而 `failed` 不包括。其消息只发送一次，在作业被放弃 10 分钟或更久之后，且仅当它仍处于已放弃状态时：如果作业在此期间被重新跟踪并结束，则改为发送其真实的结果。
 
 `onEvent` 在作业运行过程中发生某事时触发：
 
 - `launch` 和 `relaunch`，在作业启动或重新启动时；
-- `approve` 和 `reject`，在其审批被决定时，以及 `timeout`，在审批超时做出决定时；
+- `approve` 和 `reject`，在其审批被决定时，以及 `timeout`，在审批超时做出决定时，或从 7.14.0 起由实例的时间上限（`APPROVAL_MAX_HOURS`）做出决定时；
 - `delete`，在作业被删除时；
 - `any`，以上每一种。
 

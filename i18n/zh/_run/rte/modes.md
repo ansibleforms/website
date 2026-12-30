@@ -3,7 +3,7 @@ layout: default
 title: "模式"
 parent: "AnsibleForms 运行器"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # 运行器如何与控制器通信
@@ -44,7 +44,7 @@ translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
 * **网络**：只需从运行器所在区域到控制器的控制器端口的连接，当 `HTTPS_PROXY` 指定时经过代理。控制器前面的反向代理必须允许该路径上的 WebSocket 通过（参见 [运行器 WebSocket](../production/reverse-proxy.html#runner-websockets)）
 * **证书**：会校验控制器的证书。用 `NODE_EXTRA_CA_CERTS` 指定私有 CA，或者仅在一个受信任的网络内部，用 [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY) 关闭校验
 * **运行器**：它不需要地址，因此其 AnsibleForms 凭据只保存令牌
-* **就绪**：在与控制器的套接字打开之前，`/ready` 返回 `503`
+* **就绪**：在与控制器的套接字打开之前，`/ready` 返回 `503`；从 7.14.0 起，[AnsibleForms 运行器](runner/) 在无法使用其引擎时也返回 `503`
 
 当负载均衡器之后有多个控制器节点时，由运行器连接到的节点持有其套接字。任何节点都可以启动作业：持有套接字的节点会将作业发给运行器；如果作业是在另一个节点上启动的，会在两秒内发送。
 
