@@ -4,7 +4,7 @@ title: "Còpies de seguretat"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Còpies de seguretat
@@ -44,14 +44,14 @@ AnsibleForms fa una còpia de seguretat de si mateix cada nit a mitjanit, a la z
 | Variable | Predeterminat | Significat |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | On s'escriuen les còpies de seguretat, cadascuna en una carpeta amb marca de temps |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Quantes còpies nocturnes es conserven; `0` les conserva totes; fins a la 7.5 el valor per defecte era `7` |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Quantes còpies automàtiques es conserven, les nocturnes i les d'abans d'una actualització; `0` les conserva totes; fins a la 7.5 el valor per defecte era `7` |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | L'ordre que bolca la base de dades |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | L'ordre que reprodueix un bolcat en restaurar |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Quant de temps poden durar el bolcat i la restauració |
 
-Els usuaris amb l'opció de rol `allowBackupOps` també poden fer una còpia de seguretat en qualsevol moment amb **Crea una còpia de seguretat** a la pàgina **Còpies de seguretat**. La retenció només elimina les còpies nocturnes, i només hi compten les còpies amb un bolcat utilitzable, de manera que una sèrie de nits fallides mai no fa fora l'última còpia bona.
+Els usuaris amb l'opció de rol `allowBackupOps` també poden fer una còpia de seguretat en qualsevol moment amb **Crea una còpia de seguretat** a la pàgina **Còpies de seguretat**. La retenció només elimina aquestes còpies automàtiques, i només hi compten les còpies amb un bolcat utilitzable, de manera que una sèrie de nits fallides mai no fa fora l'última còpia bona.
 
-Abans que una actualització canviï la base de dades, el worker fa primer una còpia de seguretat normal, una per versió, anomenada *Before the upgrade to &lt;version&gt;*. Es mostra a la pàgina **Còpies de seguretat** i la retenció nocturna no l'elimina mai. Si falla (no hi ha eina de bolcat, no es pot escriure a `BACKUP_PATH`), l'actualització s'atura i n'explica el motiu, de manera que l'aplicació mai no arrenca sobre una base de dades a mig actualitzar. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` actualitza sense còpia de seguretat.
+Abans que una actualització canviï la base de dades, el worker fa primer una còpia de seguretat normal, una per versió, anomenada *Before the upgrade to &lt;version&gt;*. Es mostra a la pàgina **Còpies de seguretat**. Des de la 7.15.0 la retenció la compta i l'elimina juntament amb les nocturnes; abans no s'eliminava mai. Si falla (no hi ha eina de bolcat, no es pot escriure a `BACKUP_PATH`), l'actualització s'atura i n'explica el motiu, de manera que l'aplicació mai no arrenca sobre una base de dades a mig actualitzar. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` actualitza sense còpia de seguretat.
 
 Les ordres poden ser embolcalls com ara `docker exec <container> mysqldump`, si la seva primera paraula existeix localment. Des de la 7.3.0 s'executen sense shell: les cometes i `$NAME` de l'entorn de l'ordre funcionen, però `;`, `|`, `&&`, `>` i `<` es rebutgen.
 

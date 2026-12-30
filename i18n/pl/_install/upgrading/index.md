@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Aktualizacja
@@ -82,7 +82,7 @@ Starsze wydanie uruchamia się na bazie danych zaktualizowanej przez nowsze i mo
 | 7.7.x lub starszej | Całą kopię zapasową | 7.8.0 zmieniło też sposób, w jaki harmonogram jednorazowy przechowuje swój termin, a 7.6.0 zmieniło nazwę kolumny ustawień |
 | 6.5 | Całą kopię zapasową | Połączenia AWX, ustawienia poczty i definicje źródeł danych zostały przeniesione lub usunięte, a 6.5 pokazuje stronę schematu zamiast formularzy |
 
-Użyj kopii zapasowej wykonanej **przed** aktualizacją: własnej lub tej, którą AnsibleForms wykonuje samo przed aktualizacją bazy danych, od wersji 7.3.0, z opisem *Before the upgrade to* i nową wersją. Kopia wykonana w nowym wydaniu zawiera pusty `config.yaml`. Wszystko, co zapisano po wykonaniu kopii zapasowej, także zadania, przepada przy przywróceniu całości.
+Użyj kopii zapasowej wykonanej **przed** aktualizacją: własnej lub tej, którą AnsibleForms wykonuje samo przed aktualizacją bazy danych, od wersji 7.3.0, z opisem *Before the upgrade to* i nową wersją. Od wersji 7.15.0 retencja z czasem usuwa tę drugą, więc pobierz ją, jeśli może być potrzebna później. Kopia wykonana w nowym wydaniu zawiera pusty `config.yaml`. Wszystko, co zapisano po wykonaniu kopii zapasowej, także zadania, przepada przy przywróceniu całości.
 
 Trzy rzeczy dotyczą każdej metody:
 

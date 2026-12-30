@@ -4,7 +4,7 @@ title: "Cópias de segurança"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Cópias de segurança
@@ -44,14 +44,14 @@ O AnsibleForms faz uma cópia de segurança de si próprio todas as noites à me
 | Variável | Predefinição | Significado |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Onde são escritas as cópias de segurança, cada uma numa pasta com data e hora |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Quantas cópias de segurança noturnas se mantêm, `0` mantém-nas todas; a predefinição era `7` até à 7.5 |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Quantas cópias de segurança automáticas se mantêm, as noturnas e as de antes de uma atualização, `0` mantém-nas todas; a predefinição era `7` até à 7.5 |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | O comando que faz o dump da base de dados |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | O comando que reproduz um dump no restauro |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Quanto tempo podem correr o dump e o restauro |
 
-Os utilizadores com a opção de função `allowBackupOps` também podem fazer uma cópia de segurança a qualquer momento com **Criar cópia de segurança** na página **Cópias de segurança**. Só as cópias de segurança noturnas são removidas pela retenção, e só as cópias com um dump utilizável contam para ela, por isso uma série de noites falhadas nunca empurra para fora a última cópia boa.
+Os utilizadores com a opção de função `allowBackupOps` também podem fazer uma cópia de segurança a qualquer momento com **Criar cópia de segurança** na página **Cópias de segurança**. Só estas cópias de segurança automáticas são removidas pela retenção, e só as cópias com um dump utilizável contam para ela, por isso uma série de noites falhadas nunca empurra para fora a última cópia boa.
 
-Antes de uma atualização alterar a base de dados, o worker faz primeiro uma cópia de segurança normal, uma vez por versão, chamada *Before the upgrade to &lt;version&gt;*. Aparece na página **Cópias de segurança** e nunca é removida pela retenção noturna. Se falhar (sem ferramenta de dump, `BACKUP_PATH` sem permissão de escrita), a atualização para e diz porquê, para que a aplicação nunca arranque sobre uma base de dados meio atualizada. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` atualiza sem cópia de segurança.
+Antes de uma atualização alterar a base de dados, o worker faz primeiro uma cópia de segurança normal, uma vez por versão, chamada *Before the upgrade to &lt;version&gt;*. Aparece na página **Cópias de segurança**. A partir da 7.15.0 a retenção conta-a e remove-a juntamente com as noturnas; antes nunca era removida. Se falhar (sem ferramenta de dump, `BACKUP_PATH` sem permissão de escrita), a atualização para e diz porquê, para que a aplicação nunca arranque sobre uma base de dados meio atualizada. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` atualiza sem cópia de segurança.
 
 Os comandos podem ser wrappers como `docker exec <container> mysqldump`, se a sua primeira palavra existir localmente. A partir da 7.3.0 correm sem shell: as aspas e `$NAME` do ambiente do comando funcionam, mas `;`, `|`, `&&`, `>` e `<` são recusados.
 

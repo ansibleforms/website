@@ -4,7 +4,7 @@ title: "Backup"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Backup
@@ -44,14 +44,14 @@ AnsibleForms fa il backup di se stesso ogni notte a mezzanotte, nel fuso orario 
 | Variabile | Predefinito | Significato |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Dove si scrivono i backup, ognuno in una cartella con data e ora |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Quanti backup notturni si conservano, `0` li conserva tutti; il valore predefinito era `7` fino alla 7.5 |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Quanti backup automatici si conservano, quelli notturni e quelli prima di un aggiornamento, `0` li conserva tutti; il valore predefinito era `7` fino alla 7.5 |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | Il comando che fa il dump del database |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | Il comando che riapplica un dump durante il ripristino |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Per quanto tempo possono girare il dump e il ripristino |
 
-Gli utenti con l'opzione di ruolo `allowBackupOps` possono anche fare un backup in qualsiasi momento con **Crea backup** nella pagina **Backup**. La conservazione rimuove solo i backup notturni, e contano solo i backup con un dump utilizzabile, così una serie di notti fallite non spinge mai fuori l'ultimo backup buono.
+Gli utenti con l'opzione di ruolo `allowBackupOps` possono anche fare un backup in qualsiasi momento con **Crea backup** nella pagina **Backup**. La conservazione rimuove solo questi backup automatici, e contano solo i backup con un dump utilizzabile, così una serie di notti fallite non spinge mai fuori l'ultimo backup buono.
 
-Prima che un aggiornamento modifichi il database, il worker fa prima un backup normale, una volta per versione, chiamato *Before the upgrade to &lt;version&gt;*. Compare nella pagina **Backup** e la conservazione notturna non lo rimuove mai. Se non riesce (nessuno strumento di dump, `BACKUP_PATH` non scrivibile), l'aggiornamento si ferma e dice perché, così l'app non parte mai su un database aggiornato a metà. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` aggiorna senza backup.
+Prima che un aggiornamento modifichi il database, il worker fa prima un backup normale, una volta per versione, chiamato *Before the upgrade to &lt;version&gt;*. Compare nella pagina **Backup**. Dalla 7.15.0 la conservazione lo conta e lo rimuove insieme a quelli notturni; prima non veniva mai rimosso. Se non riesce (nessuno strumento di dump, `BACKUP_PATH` non scrivibile), l'aggiornamento si ferma e dice perché, così l'app non parte mai su un database aggiornato a metà. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` aggiorna senza backup.
 
 I comandi possono essere wrapper come `docker exec <container> mysqldump`, se la loro prima parola esiste in locale. Dalla 7.3.0 girano senza shell: le virgolette e `$NAME` dall'ambiente del comando funzionano, ma `;`, `|`, `&&`, `>` e `<` vengono rifiutati.
 

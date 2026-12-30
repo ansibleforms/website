@@ -4,7 +4,7 @@ title: "备份"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # 备份
@@ -44,14 +44,14 @@ AnsibleForms 每晚午夜自动备份，时区为 [`LOG_TZ`](../customization/lo
 | 变量 | 默认值 | 含义 |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | 备份写入的位置，每个备份一个带时间戳的文件夹 |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | 保留多少个每晚备份，`0` 表示全部保留；在 7.5 及更早版本中默认为 `7` |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | 保留多少个自动备份（每晚备份和升级前的备份），`0` 表示全部保留；在 7.5 及更早版本中默认为 `7` |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | 导出数据库的命令 |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | 恢复时重放导出文件的命令 |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | 导出和恢复可以运行的时长 |
 
-拥有 `allowBackupOps` 角色选项的用户也可以随时在 **备份** 页面上用 **创建备份** 创建备份。保留策略只删除每晚备份，并且只有包含可用导出文件的备份才计入其中，因此连续几晚失败也绝不会把最后一个正常的备份挤掉。
+拥有 `allowBackupOps` 角色选项的用户也可以随时在 **备份** 页面上用 **创建备份** 创建备份。保留策略只删除这些自动备份，并且只有包含可用导出文件的备份才计入其中，因此连续几晚失败也绝不会把最后一个正常的备份挤掉。
 
-在升级修改数据库之前，worker 会先创建一个常规备份，每个版本一次，名为 *Before the upgrade to &lt;version&gt;*。它会显示在 **备份** 页面上，永远不会被每晚备份的保留策略删除。如果它失败（没有导出工具、 `BACKUP_PATH` 不可写），升级会停止并说明原因，因此应用永远不会在升级了一半的数据库上启动。 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` 表示升级时不做备份。
+在升级修改数据库之前，worker 会先创建一个常规备份，每个版本一次，名为 *Before the upgrade to &lt;version&gt;*。它会显示在 **备份** 页面上。从 7.15.0 起，保留策略将它与每晚备份一起计数和删除；此前它永远不会被删除。如果它失败（没有导出工具、 `BACKUP_PATH` 不可写），升级会停止并说明原因，因此应用永远不会在升级了一半的数据库上启动。 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` 表示升级时不做备份。
 
 这些命令可以是包装命令，例如 `docker exec <container> mysqldump`，只要其第一个词在本地存在。从 7.3.0 起，它们不经过shell 运行：引号和命令环境中的 `$NAME` 可以使用，但 `;`、`|`、`&&`、`>` 和 `<` 会被拒绝。
 

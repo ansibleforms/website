@@ -3,7 +3,7 @@ layout: default
 title: "Attività di sistema"
 parent: "Manutenzione"
 nav_order: 1
-translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
+translated_from: 7e1fe19ecea738cef7130f056da7b5364c2be557
 ---
 
 # Attività di sistema
@@ -36,7 +36,7 @@ Il server esegue queste attività da solo, ciascuna su un cron nel fuso orario d
 | **Rimuovi i token scaduti** | Ogni giorno alle 03:00 | Rimuove i token di accesso scaduti, le revoche di token e i token API scaduti |
 | **Rimuovi le voci di audit vecchie** | Ogni giorno alle 03:30 | Rimuove le voci di audit più vecchie di `AUDIT_RETENTION_DAYS` |
 | **Rimuovi i job vecchi** | Ogni giorno alle 02:30 | Rimuove i job terminati più vecchi di `JOB_RETENTION_DAYS`, con il loro output; dalla 7.14.0 non l'ultima build riuscita di un [ambiente di esecuzione](cleanup.html#job-retention) |
-| **Esegui il backup del database** | Ogni giorno a mezzanotte | Esegue il backup del database e rimuove i backup notturni più vecchi oltre `NIGHTLY_BACKUP_RETENTION` |
+| **Esegui il backup del database** | Ogni giorno a mezzanotte | Esegue il backup del database e rimuove i backup automatici più vecchi oltre `NIGHTLY_BACKUP_RETENTION` |
 | **Rimuovi i job salvati inutilizzati** | Ogni giorno alle 04:00 | Rimuove i job salvati scaduti o inutilizzati da `STORED_JOB_UNUSED_DAYS`, e dimentica i nodi spariti da un giorno |
 | **Riapplica il config seed** | Ogni minuto | Applica di nuovo il [config seed](../seed/reloading.html) quando il suo file è cambiato |
 

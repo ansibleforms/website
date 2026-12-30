@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Aggiornamento
@@ -82,7 +82,7 @@ Una release più vecchia si avvia su un database aggiornato da una più recente,
 | 7.7.x o più vecchia | L'intero backup | La 7.8.0 ha cambiato anche il modo in cui una pianificazione una tantum conserva il suo momento, e la 7.6.0 ha rinominato una colonna delle impostazioni |
 | 6.5 | L'intero backup | Le connessioni AWX, le impostazioni mail e le definizioni dei datasource sono state spostate o non ci sono più, e la 6.5 mostra la sua pagina dello schema invece dei moduli |
 
-Usa un backup fatto **prima** dell'aggiornamento: il tuo, o quello che AnsibleForms fa da sé prima di aggiornare il database, dalla 7.3.0, descritto come *Before the upgrade to* e la nuova versione. Uno fatto sulla nuova release contiene un `config.yaml` vuoto. Tutto ciò che è stato salvato dopo il backup, job compresi, va perso con un ripristino completo.
+Usa un backup fatto **prima** dell'aggiornamento: il tuo, o quello che AnsibleForms fa da sé prima di aggiornare il database, dalla 7.3.0, descritto come *Before the upgrade to* e la nuova versione. Dalla 7.15.0 la conservazione dei backup prima o poi rimuove quest'ultimo, quindi scaricalo se potrebbe servirti più avanti. Uno fatto sulla nuova release contiene un `config.yaml` vuoto. Tutto ciò che è stato salvato dopo il backup, job compresi, va perso con un ripristino completo.
 
 Tre cose valgono per ogni metodo:
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Upgraden
@@ -82,7 +82,7 @@ Een oudere release start op een database die een nieuwere heeft geüpgraded, en 
 | 7.7.x of ouder | De hele back-up | 7.8.0 heeft ook gewijzigd hoe een eenmalige planning haar moment bewaart, en 7.6.0 heeft een kolom van de instellingen hernoemd |
 | 6.5 | De hele back-up | De AWX-verbindingen, de mailinstellingen en de datasourcedefinities zijn verplaatst of verdwenen, en 6.5 toont zijn schemapagina in plaats van de formulieren |
 
-Gebruik een back-up die **vóór** de upgrade is gemaakt: je eigen, of die welke AnsibleForms vanaf 7.3.0 zelf maakt voordat het de database upgradet, met als beschrijving *Before the upgrade to* en de nieuwe versie. Een back-up die op de nieuwe release is gemaakt, bevat een lege `config.yaml`. Alles wat na de back-up is opgeslagen, ook jobs, gaat verloren als je de hele back-up herstelt.
+Gebruik een back-up die **vóór** de upgrade is gemaakt: je eigen, of die welke AnsibleForms vanaf 7.3.0 zelf maakt voordat het de database upgradet, met als beschrijving *Before the upgrade to* en de nieuwe versie. Vanaf 7.15.0 verwijdert de bewaartermijn die laatste na verloop van tijd, dus download haar als je haar later nog nodig kunt hebben. Een back-up die op de nieuwe release is gemaakt, bevat een lege `config.yaml`. Alles wat na de back-up is opgeslagen, ook jobs, gaat verloren als je de hele back-up herstelt.
 
 Drie dingen gelden voor elke methode:
 

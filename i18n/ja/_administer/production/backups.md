@@ -4,7 +4,7 @@ title: "バックアップ"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # バックアップ
@@ -44,14 +44,14 @@ AnsibleForms は毎晩午前 0 時に、 [`LOG_TZ`](../customization/logging.htm
 | 変数 | 既定値 | 意味 |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | バックアップの書き込み先。バックアップごとにタイムスタンプ付きのフォルダーが一つ作られます |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | 保持する夜間バックアップの数。 `0` ですべて保持します。7.5 までの既定は `7` でした |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | 保持する自動バックアップ（夜間のものとアップグレード前のもの）の数。 `0` ですべて保持します。7.5 までの既定は `7` でした |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | データベースをダンプするコマンド |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | 復元時にダンプを再生するコマンド |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | ダンプと復元を実行できる時間 |
 
-ロールオプション `allowBackupOps` を持つユーザーは、 **バックアップ** ページの **バックアップを作成** でいつでもバックアップを取ることもできます。保持期間によって削除されるのは夜間バックアップだけで、数に含まれるのは使用可能なダンプを持つバックアップだけです。そのため、何晩も続けて失敗しても、最後の正常なバックアップが押し出されることはありません。
+ロールオプション `allowBackupOps` を持つユーザーは、 **バックアップ** ページの **バックアップを作成** でいつでもバックアップを取ることもできます。保持設定によって削除されるのはこれらの自動バックアップだけで、数に含まれるのは使用可能なダンプを持つバックアップだけです。そのため、何晩も続けて失敗しても、最後の正常なバックアップが押し出されることはありません。
 
-アップグレードでデータベースが変更される前に、ワーカーはまず通常のバックアップを、リリースごとに一度、 *Before the upgrade to &lt;version&gt;* という名前で取ります。これは **バックアップ** ページに表示され、夜間バックアップの保持期間で削除されることはありません。失敗した場合（ダンプツールがない、 `BACKUP_PATH` に書き込めないなど）、アップグレードは理由を示して停止するため、アップグレードが中途半端なデータベースでアプリが起動することはありません。 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` にすると、バックアップなしでアップグレードします。
+アップグレードでデータベースが変更される前に、ワーカーはまず通常のバックアップを、リリースごとに一度、 *Before the upgrade to &lt;version&gt;* という名前で取ります。これは **バックアップ** ページに表示されます。7.15.0 以降は夜間バックアップと合わせて保持数に数えられ、削除されます。それより前は削除されることはありませんでした。失敗した場合（ダンプツールがない、 `BACKUP_PATH` に書き込めないなど）、アップグレードは理由を示して停止するため、アップグレードが中途半端なデータベースでアプリが起動することはありません。 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` にすると、バックアップなしでアップグレードします。
 
 コマンドは、最初の単語がローカルに存在すれば、 `docker exec <container> mysqldump` のようなラッパーでもかまいません。7.3.0 からはシェルなしで実行されます。引用符とコマンドの環境の `$NAME` は使えますが、 `;` 、 `|` 、 `&&` 、 `>` 、 `<` は拒否されます。
 

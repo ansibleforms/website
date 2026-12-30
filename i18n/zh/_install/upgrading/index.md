@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # 升级
@@ -82,7 +82,7 @@ translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
 | 7.7.x 或更早版本 | 整个备份 | 7.8.0 还改变了一次性调度保存其运行时间的方式，7.6.0 重命名了设置的一个列 |
 | 6.5 | 整个备份 | AWX 连接、邮件设置和数据源定义已被迁移或不复存在，6.5 会显示其 schema 页面而不是表单 |
 
-请使用升级 **之前** 创建的备份：您自己的备份，或 AnsibleForms 从 7.3.0 起在升级数据库之前自行创建的备份，其描述为 *Before the upgrade to* 加上新版本号。在新版本上创建的备份，其中的 `config.yaml` 是空的。恢复整个备份时，备份之后保存的所有内容（包括作业）都会丢失。
+请使用升级 **之前** 创建的备份：您自己的备份，或 AnsibleForms 从 7.3.0 起在升级数据库之前自行创建的备份，其描述为 *Before the upgrade to* 加上新版本号。从 7.15.0 起，保留策略最终会删除后者，因此如果以后可能需要，请先下载它。在新版本上创建的备份，其中的 `config.yaml` 是空的。恢复整个备份时，备份之后保存的所有内容（包括作业）都会丢失。
 
 以下三点适用于每种方式：
 

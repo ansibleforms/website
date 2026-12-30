@@ -4,7 +4,7 @@ title: "Sauvegardes"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Sauvegardes
@@ -44,14 +44,14 @@ AnsibleForms se sauvegarde chaque nuit à minuit, dans le fuseau horaire de [`LO
 | Variable | Défaut | Signification |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Où les sauvegardes sont écrites, chacune dans un dossier horodaté |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Combien de sauvegardes nocturnes sont conservées, `0` les garde toutes ; la valeur par défaut était `7` jusqu'à la 7.5 |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Combien de sauvegardes automatiques sont conservées, les nocturnes et celles d'avant une mise à jour, `0` les garde toutes ; la valeur par défaut était `7` jusqu'à la 7.5 |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | La commande qui fait le dump de la base de données |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | La commande qui rejoue un dump lors d'une restauration |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Combien de temps le dump et la restauration peuvent durer |
 
-Les utilisateurs ayant l'option de rôle `allowBackupOps` peuvent aussi faire une sauvegarde à tout moment avec **Créer une sauvegarde** sur la page **Sauvegardes**. Seules les sauvegardes nocturnes sont supprimées par la conservation, et seules les sauvegardes avec un dump utilisable y sont comptées, si bien qu'une série de nuits en échec n'évince jamais la dernière bonne.
+Les utilisateurs ayant l'option de rôle `allowBackupOps` peuvent aussi faire une sauvegarde à tout moment avec **Créer une sauvegarde** sur la page **Sauvegardes**. Seules ces sauvegardes automatiques sont supprimées par la conservation, et seules les sauvegardes avec un dump utilisable y sont comptées, si bien qu'une série de nuits en échec n'évince jamais la dernière bonne.
 
-Avant qu'une mise à jour ne modifie la base de données, le worker fait d'abord une sauvegarde normale, une fois par version, nommée *Before the upgrade to &lt;version&gt;*. Elle apparaît sur la page **Sauvegardes** et n'est jamais supprimée par la conservation nocturne. Si elle échoue (pas d'outil de dump, `BACKUP_PATH` non accessible en écriture), la mise à jour s'arrête et explique pourquoi, afin que l'application ne démarre jamais sur une base à moitié mise à jour. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` met à jour sans sauvegarde.
+Avant qu'une mise à jour ne modifie la base de données, le worker fait d'abord une sauvegarde normale, une fois par version, nommée *Before the upgrade to &lt;version&gt;*. Elle apparaît sur la page **Sauvegardes**. Depuis la 7.15.0, la conservation la compte et la supprime avec les nocturnes ; avant, elle n'était jamais supprimée. Si elle échoue (pas d'outil de dump, `BACKUP_PATH` non accessible en écriture), la mise à jour s'arrête et explique pourquoi, afin que l'application ne démarre jamais sur une base à moitié mise à jour. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` met à jour sans sauvegarde.
 
 Les commandes peuvent être des wrappers comme `docker exec <container> mysqldump`, si leur premier mot existe localement. Depuis la 7.3.0, elles s'exécutent sans shell : les guillemets et `$NAME` provenant de l'environnement de la commande fonctionnent, mais `;`, `|`, `&&`, `>` et `<` sont refusés.
 
