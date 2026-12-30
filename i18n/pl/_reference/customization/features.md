@@ -3,13 +3,13 @@ layout: default
 title: "Funkcje"
 parent: "Zmienne środowiskowe"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Funkcje
 {: .no_toc }
 
-Projektant, MCP, czat, walidacja uruchomień, lista zadań, metryki, śledzenie, API AWX i logowanie zapytań
+Projektant, strony obserwowalności, MCP, czat, walidacja uruchomień, limity czasu zatwierdzeń i pauz, metryki, śledzenie, API AWX i logowanie zapytań
 {: .fs-6 .fw-300 }
 
 1. TOC

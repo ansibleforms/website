@@ -2,7 +2,7 @@
 layout: default
 title: "运行工作流"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # 运行工作流
@@ -67,7 +67,7 @@ translated_from: 64703da6570549e206ec39fc8084f797500d3224
 审批节点会让工作流作业暂停，直到有人回应。当工作流到达审批节点时，作业的状态会变为**等待审批**：它会显示在铃铛图标中以及作业页面上，与表单的[审批点](../forms/approval.html)相同。节点的名称就是审批的标题，其描述就是消息；其余部分来自表单的 `approval` ：
 
 - 其 `roles` ，以及从 7.12.0 起的 `groups` 和 `users` ，决定谁可以批准或拒绝它， `allowSelf` 决定启动者是否也可以批准它；
-- 其 `required` 、 `timeout` 和 `onTimeout` （从 7.12.0 起）说明必须有多少人批准以及等待多久，除非节点设置了自己的 `required_approvals` 、 `timeout` 和 `on_timeout` （参见[节点类型](file.html#node-types)）；
+- 其 `required` 、 `timeout` 和 `onTimeout` （从 7.12.0 起）说明必须有多少人批准以及等待多久，除非节点设置了自己的 `required_approvals` 、 `timeout` 和 `on_timeout` （参见[节点类型](file.html#node-types)）；都未设置时，从 7.14.0 起适用实例的[时间上限](../forms/approval.html#a-time-limit)；
 - 其 `stages` （从 7.12.0 起）在每个审批节点处运行，此时不使用节点自己的法定人数和超时；
 - 请求会发送到其 `notifications` 和 `channels` 。
 

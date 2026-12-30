@@ -3,7 +3,7 @@ layout: default
 title: "Exemplo"
 parent: "Config seed"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Exemplo
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Desde a 7.8.0, o seed também declara definições de que a aplicação tem uma 
 | `defaults` | **Definições > Aparência > Predefinições** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Definições > Aparência > Marca**, nos separadores **Logótipo** e **Ícone** | `logo` ou `icon`: o caminho de um ficheiro de imagem, relativo ao ficheiro de seed; `""` repõe o incluído |
 | `name` | **Definições > Aparência > Marca**, no separador **Nome** | `app_name` |
-| `links` | **Definições > Aparência > Ligações** | `header_links` (cada um com `id`, `label`, `url`, `icon`, `newTab`, `parent`) e `show_designer` |
-| `mcp` | **Definições > Ligações > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Definições > Ligações > SSH** | `private_key` e `known_hosts` |
+| `links` | **Definições > Aparência > Ligações** | `header_links` (cada um com `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` e, a partir da 7.14.0, `show_observability` |
+| `mcp` | **Definições > Sistema > MCP** (**Ligações** até à 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Definições > Sistema > SSH** (**Ligações** até à 7.13) | `private_key` e `known_hosts` |
 | `announcements` | **Definições > Aparência > Anúncios** | Itens com `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Definições > Acesso > Aviso legal** | Itens com `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

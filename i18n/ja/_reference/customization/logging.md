@@ -3,7 +3,7 @@ layout: default
 title: "ログ"
 parent: "環境変数"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # ログ
@@ -23,13 +23,14 @@ translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
 
 ## 例
 
-コンソールよりファイルに多くのログを記録し、ログとジョブのタイムスタンプをアムステルダム時間で表示します。compose プロジェクトの `.env` では次のようにします。
+ファイルとコンソールにより多くのログを記録し、ログのタイムスタンプをアムステルダム時間で書き込みます。compose プロジェクトの `.env` では次のようにします。
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+7.14.0 からは、コンソールもファイルと同じく `LOG_LEVEL` に従います。7.13 までは独自のレベル `LOG_CONSOLE_LEVEL` がありましたが、これは読み込まれなくなりました。
 
 ---
 

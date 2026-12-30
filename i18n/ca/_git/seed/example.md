@@ -3,7 +3,7 @@ layout: default
 title: "Exemple"
 parent: "Config seed"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Exemple
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Des de la 7.8.0 el seed també declara ajustos dels quals l'aplicació en té un
 | `defaults` | **Configuració > Aparença > Valors predeterminats** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Configuració > Aparença > Marca**, a les pestanyes **Logotip** i **Icona** | `logo` o `icon`: el camí d'un fitxer d'imatge, relatiu al fitxer del seed; `""` restaura el que porta l'aplicació |
 | `name` | **Configuració > Aparença > Marca**, a la pestanya **Nom** | `app_name` |
-| `links` | **Configuració > Aparença > Enllaços** | `header_links` (cadascun `id`, `label`, `url`, `icon`, `newTab`, `parent`) i `show_designer` |
-| `mcp` | **Configuració > Connexions > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Configuració > Connexions > SSH** | `private_key` i `known_hosts` |
+| `links` | **Configuració > Aparença > Enllaços** | `header_links` (cadascun `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` i, des de la 7.14.0, `show_observability` |
+| `mcp` | **Configuració > Sistema > MCP** (**Connexions** fins a la 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Configuració > Sistema > SSH** (**Connexions** fins a la 7.13) | `private_key` i `known_hosts` |
 | `announcements` | **Configuració > Aparença > Anuncis** | Elements amb `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Configuració > Accés > Avís legal** | Elements amb `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

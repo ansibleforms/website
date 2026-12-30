@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Administração
@@ -33,7 +33,7 @@ O menu Definições: o sistema, a sua aparência, o acesso e as ligações, e as
 |---|---|
 | `showAppearanceSettings` | As páginas de **Aparência** |
 | `showAccessSettings` | As páginas de **Acesso**, exceto **LDAP** e **SSO**, a partir da 7.13.0; só pode ser alterado o que não tem mais direitos do que o próprio utilizador |
-| `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog** e **Rastreio**; os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
+| `showConnectionsSettings` | As páginas de **Ligações**, exceto **Syslog** e **Rastreio**, e **SSH**, **Assistente de chat** e **MCP** (em **Sistema** a partir da 7.14.0); os repositórios, os cofres de segredos e as credenciais protegidas continuam a ser alterados apenas por um administrador |
 
 Consulte [Funções](../repositories/role-options.html) para as opções de função.
 
@@ -59,13 +59,17 @@ As listas com uma coluna **Ativado** são os fornecedores de SSO, os diretórios
 
 ## Sistema
 
-A própria instância: as suas definições, a sua saúde e as suas cópias de segurança.
+A própria instância: as suas definições, as suas cópias de segurança e, a partir da 7.14.0, a sua chave SSH, o seu assistente de chat e o seu servidor MCP.
 
 | Página | Para que serve |
 |---|---|
-| **Geral** | As variáveis de ambiente do servidor, em separadores de Servidor a Registo, exceto as que outra página altera (**Segurança**, **MCP**, **Assistente de chat**, as [tarefas do sistema](../jobs/system-tasks.html)) ou que só o ambiente define, como `OTEL_*`. Consulte [Variáveis de ambiente](../customization/). |
+| **Geral** | As variáveis de ambiente do servidor, em separadores, a partir da 7.14.0 **Servidor**, **Base de dados**, **Pastas**, **Retenção**, **Cópias de segurança**, **Git**, **YTT** e **Registo**. Ficam de fora as que outra página altera (**Tarefas**, **Segurança**, **MCP**, **Assistente de chat**, as [tarefas do sistema](../jobs/system-tasks.html)) e as que só o ambiente define, como `OTEL_*`. Consulte [Variáveis de ambiente](../customization/). |
+| **Tarefas** | A partir da 7.14.0, como as tarefas são executadas e o que um lançamento pode fazer, em separadores: **Lançamento**, **Saída**, **Limites**, **Carregamentos** e **AWX / Ascender**. Até à 7.13 estas definições estavam em **Geral**. Consulte [Funcionalidades](../customization/features.html). |
 | **Cópias de segurança** | Fazer, restaurar e eliminar cópias de segurança da base de dados e das pastas locais do Designer. Consulte [Cópias de segurança](../production/backups.html). |
-| **Segurança** | A partir da 7.14.0, as regras que protegem a instância, em separadores: **Início de sessão**, **Sessões**, **Web**, **Expressões**, **Lançamentos** e **Segredos**. Até à 7.13 estas definições estavam em **Geral**. Consulte [Variáveis de segurança](../customization/security.html). |
+| **SSH** | O par de chaves com que a aplicação se liga ao git, e os hosts conhecidos. Em **Ligações** até à 7.13. Consulte [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Segurança** | A partir da 7.14.0, as regras que protegem a instância, em separadores: **Início de sessão**, **Tokens**, **HTTPS**, **Cabeçalhos** e **Expressões**. Até à 7.13 estas definições estavam em **Geral**. Consulte [Variáveis de segurança](../customization/security.html). |
+| **Assistente de chat** | O fornecedor de IA do assistente de chat. Em **Ligações** até à 7.13. Consulte [Assistente de chat](../chat/). |
+| **MCP** | O servidor MCP para agentes de IA. Em **Ligações** até à 7.13. Consulte [MCP](../mcp/). |
 
 ![Definições > Geral](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ O aspeto da instância para toda a gente, e as mensagens que mostra.
 |---|---|
 | **Predefinições** | O tema, o idioma, a vista dos formulários, o fuso horário, o formato de data e a largura do menu dos utilizadores que não escolheram nenhum. Consulte [Predefinições](../appearance.html#defaults). |
 | **Marca** | A partir da 7.12.0, uma página com três separadores: o [nome](../appearance.html#name) da aplicação, o [logótipo](../appearance.html#logo) no cabeçalho e o [ícone](../appearance.html#icon) no separador do navegador. |
-| **Ligações** | A ligação para o Designer, e as suas próprias ligações e menus no cabeçalho. Consulte [Ligações](../appearance.html#links). |
+| **Ligações** | A ligação para o Designer e, a partir da 7.14.0, a da Observabilidade, e as suas próprias ligações e menus no cabeçalho. Consulte [Ligações](../appearance.html#links). |
 | **Etiquetas** | Etiquetas ao lado do logótipo, como PRODUCTION e EU. Consulte [Etiquetas](../appearance.html#labels). |
 | **Anúncios** | Mensagens por baixo do cabeçalho, cada uma do seu início até ao seu fim. Consulte [Anúncios](../announcements.html). |
 
@@ -128,10 +132,7 @@ Os sistemas a que o AnsibleForms chega, e com o que inicia sessão neles.
 | **Bases de dados** | As bases de dados que os formulários consultam, cada uma com a sua credencial. Consulte [Bases de dados](../databases.html). |
 | **Runners** | Onde as tarefas são executadas: runners AnsibleForms para playbooks, e AWX e afins para templates. Consulte [runners](../runners.html). |
 | **Builders** | Os builders que compilam as imagens dos ambientes de execução, a partir da 7.9.0. Consulte [Builder AnsibleForms](../rte/builder.html). O separador **Definições** de cada builder define o seu **Máximo de compilações em simultâneo**. |
-| **SSH** | O par de chaves com que a aplicação se liga ao git, e os hosts conhecidos. Consulte [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificações** | Servidores SMTP, Slack, Microsoft Teams, Telegram e webhooks. Consulte [Canais de notificação](../notification-channels.html). |
-| **Assistente de chat** | O fornecedor de IA do assistente de chat. Consulte [Assistente de chat](../chat/). |
-| **MCP** | O servidor MCP para agentes de IA. Consulte [MCP](../mcp/). |
 | **Syslog** | Servidores syslog que recebem o registo do servidor, o registo de auditoria, ou ambos. Consulte [Syslog](../production/logs.html#syslog). |
 | **Rastreio** | Os coletores para onde é enviado o rastreio OpenTelemetry de cada job, a partir da 7.13.0. Consulte [Rastreio](../production/tracing.html). |
 

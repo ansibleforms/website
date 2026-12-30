@@ -11,7 +11,7 @@ retention:
   lead: "polecenia kopii zapasowej, kopia przed aktualizacją oraz czas przechowywania kopii, zadań i wpisów audytu"
 features:
   title: "Funkcje"
-  lead: "designer, MCP, czat, weryfikacja uruchomienia, lista zadań, metryki, śledzenie, API AWX i logowanie zapytań"
+  lead: "designer, strony obserwowalności, MCP, czat, weryfikacja uruchomienia, limity czasu zatwierdzeń i pauz, metryki, śledzenie, API AWX i logowanie zapytań"
 configuration:
   title: "Konfiguracja"
   lead: "config seed, miejsce przechowywania konfiguracji, git i ytt"

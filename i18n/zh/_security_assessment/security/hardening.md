@@ -4,7 +4,7 @@ title: "加固"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # 加固
@@ -133,7 +133,7 @@ AnsibleForms 将所有凭据和作业保存在其 MySQL 数据库中，因此请
 | `showSettings` | 打开管理页面。没有管理员角色时，它不能修改授予管理员权限的账户和组，参见 [用户和组](../users-and-groups/admin-accounts.html)。 |
 | `showAccessSettings` | 从 7.13.0 起，可管理用户、组、委托和免责声明，而不涉及其他设置。它只能修改权限不超过该用户自己的账户和组。 |
 | `showLogs` | 显示服务器日志，其中可能包含主机名、用户名和错误详情。 |
-| `showConnectionsSettings` | 打开连接页面：凭据、运行器、通知通道等。添加、修改和删除运行器及密钥库仍然只有管理员可以做，连接和登录所用的凭据也是如此。对于仓库，添加或删除它以及修改其地址、分支或 `use_for_*` 标志仍然只有管理员可以做。 |
+| `showConnectionsSettings` | 打开连接页面（凭据、运行器、通知通道等）以及 SSH、聊天助手和 MCP 页面。添加、修改和删除运行器及密钥库仍然只有管理员可以做，连接和登录所用的凭据也是如此。对于仓库，添加或删除它以及修改其地址、分支或 `use_for_*` 标志仍然只有管理员可以做。 |
 | `showAllJobLogs` | 显示所有用户的作业，而不仅是用户自己的。 |
 | `manageAllJobs` | 中止、删除和重新运行所有用户的作业。 |
 | `allowApiTokens` | 从 7.7.0 起对管理员开启。允许用户创建有效期最长为 [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS)（默认 90）的 API 令牌。使用令牌退出登录或撤销令牌会使其失效，修改密码会使该用户的所有令牌失效，参见 [提前结束](../sessions-and-tokens/ending.html)。 |

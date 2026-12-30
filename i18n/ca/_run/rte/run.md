@@ -3,7 +3,7 @@ layout: default
 title: "El runner de Node"
 parent: "Runner d'AnsibleForms"
 nav_order: 7
-translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
+translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
 ---
 
 # El runner de Node
@@ -186,11 +186,10 @@ Un runner en un mode de socket, `outbound` o `inbound`, també llegeix aquests, 
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | El nom del seu runner, el que els formularis nomenen amb `runner:`. Si no es defineix: el seu id de node, `rte-<hostname>-<port>`, que canvia amb el contenidor: defineix-lo en producció |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Opcional, només la primera vegada: un token d'unió, creat a través de l'API, que aprova el seu runner a l'instant en lloc d'esperar un admin (vegeu [Tokens d'unió](../runners/list.html#join-tokens)) |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | Entrant, quan demana unir-se: l'adreça a la qual truca el controlador, com ara `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (predeterminat): el controlador envia els playbooks i els inventaris amb la tasca. `local`: s'executa des de les seves pròpies carpetes muntades |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (predeterminat): el controlador envia els playbooks i els inventaris amb la tasca, carpetes de qualsevol mida des de la 7.14.0 (fins a la 7.13 `RTE_FILES_MAX_MB` al controlador limitava cadascuna, a 512 MB per defecte). `local`: s'executa des de les seves pròpies carpetes muntades |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | On esperen la sortida, els esdeveniments i el final de cada tasca fins que el controlador els ha desat, `<persistent>/rte-spool` per defecte: mantén-lo en un volum |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | Amb `transfer`: on es conserven les carpetes que ha enviat el controlador, `<persistent>/rte-files` per defecte |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Amb `transfer`: quant poden ocupar aquestes carpetes, `1024` per defecte; primer surten les que fa més temps que no es fan servir, i `0` no en conserva cap |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | La llegeix el controlador, no el runner: la carpeta més gran que envia amb `transfer`, `512` per defecte |
 
 `CONTROLLER_URL` i `CONTROLLER_TLS_VERIFY` són noves a la 7.8.0: un runner d'una versió anterior llegeix `APP_URL` i `APP_TLS_VERIFY`. Els noms antics són obsolets des de la 7.8.0 i s'eliminen a la 8.0. Un runner encara en llegeix un quan el seu nom nou no està definit, amb un avís en arrencar, i el nom nou guanya quan tots dos estan definits.
 

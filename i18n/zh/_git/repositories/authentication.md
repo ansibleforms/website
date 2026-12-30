@@ -3,7 +3,7 @@ layout: default
 title: "身份验证"
 parent: "Git 仓库"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # 身份验证
@@ -33,7 +33,7 @@ AnsibleForms 的身份验证方式取决于 **URI** 的形式。
 
 对于 SSH 远程仓库，AnsibleForms 使用自己的密钥对进行身份验证，该密钥对在首次启动时生成。
 
-1. 打开**设置 > 连接 > SSH**，在其**密钥**选项卡上复制**公钥**。
+1. 打开**设置 > 系统 > SSH**（7.13 及之前为**设置 > 连接 > SSH**），在其**密钥**选项卡上复制**公钥**。
 2. 在 git 服务器上添加它，作为该仓库的部署密钥（如果需要推送，请赋予写权限），或者添加给一个有访问权限的用户。
 3. 用 SSH **URI** 添加仓库，例如 `git@git.example.com:team/forms.git` ，并且不选择凭据。
 
@@ -41,7 +41,7 @@ AnsibleForms 的身份验证方式取决于 **URI** 的形式。
 
 要使用另一个密钥，请将其粘贴到同一选项卡的**私钥**中并点击**保存**。它会替换当前的私钥（无法再读回），并由它生成公钥：请把该公钥添加到 git 服务器上。
 
-对于使用 `user@host:path` 形式 URI 的克隆，AnsibleForms 会先对该主机运行 `ssh-keyscan` ，并把其密钥添加到已知主机中。对于其他远程仓库，请在首次克隆之前，在**设置 > 连接 > SSH** 的**已知主机**选项卡上添加该主机。
+对于使用 `user@host:path` 形式 URI 的克隆，AnsibleForms 会先对该主机运行 `ssh-keyscan` ，并把其密钥添加到已知主机中。对于其他远程仓库，请在首次克隆之前，在同一 **SSH** 页面的**已知主机**选项卡上添加该主机。
 
 ### 自定义 git 命令
 

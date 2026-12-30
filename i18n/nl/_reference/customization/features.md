@@ -3,13 +3,13 @@ layout: default
 title: "Functies"
 parent: "Omgevingsvariabelen"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Functies
 {: .no_toc }
 
-De designer, MCP, chat, validatie bij het starten, de jobslijst, metrics, tracing, de AWX API en het loggen van query's
+De designer, de observability-pagina's, MCP, chat, validatie bij het starten, de tijdslimieten van goedkeuringen en pauzes, metrics, tracing, de AWX API en het loggen van query's
 {: .fs-6 .fw-300 }
 
 1. TOC

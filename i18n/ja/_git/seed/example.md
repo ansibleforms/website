@@ -3,7 +3,7 @@ layout: default
 title: "例"
 parent: "構成シード"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # 例
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ ssh:
 | `defaults` | **設定 > 外観 > 既定値** | `default_theme` 、 `default_theme_color` 、 `default_forms_view` 、 `default_timezone` 、 `default_date_format` 、 `default_language` 、 `default_menu_width` |
 | `logo`, `icon` | **設定 > 外観 > ブランディング** の **ロゴ** タブと **アイコン** タブ | `logo` または `icon` ：シードファイルからの相対パスで示す画像ファイル。 `""` で同梱のものに戻ります |
 | `name` | **設定 > 外観 > ブランディング** の **名前** タブ | `app_name` |
-| `links` | **設定 > 外観 > リンク** | `header_links` （それぞれ `id` 、 `label` 、 `url` 、 `icon` 、 `newTab` 、 `parent` ）と `show_designer` |
-| `mcp` | **設定 > 接続 > MCP** | `enable_mcp` 、 `mcp_read_only` 、 `mcp_chat_forms_only` |
-| `ssh` | **設定 > 接続 > SSH** | `private_key` と `known_hosts` |
+| `links` | **設定 > 外観 > リンク** | `header_links` （それぞれ `id` 、 `label` 、 `url` 、 `icon` 、 `newTab` 、 `parent` ）、 `show_designer` と、7.14.0 からは `show_observability` |
+| `mcp` | **設定 > システム > MCP** （7.13 までは **接続** ） | `enable_mcp` 、 `mcp_read_only` 、 `mcp_chat_forms_only` |
+| `ssh` | **設定 > システム > SSH** （7.13 までは **接続** ） | `private_key` と `known_hosts` |
 | `announcements` | **設定 > 外観 > お知らせ** | `name` 、 `message` 、 `level` 、 `enabled` 、 `start_at` 、 `end_at` を持つ項目 |
 | `disclaimer` | **設定 > アクセス > 免責事項** | `version` 、 `title` 、 `text` 、 `checkbox_label` 、 `enabled` 、 `ask_again` を持つ項目 |
 

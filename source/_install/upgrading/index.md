@@ -39,6 +39,37 @@ The release you receive depends on the image tag you run: `latest` follows the n
 
 ---
 
+## From 7.13 to 7.14
+
+7.14.0 groups the settings by what they are for, and a few of them are gone or read differently. Check these after the upgrade, whatever the method:
+
+* **Settings that moved**: the settings of the jobs have a page of their own, **Settings > System > Jobs**, and those of sign-in, tokens, HTTPS, headers and expressions are under **Settings > System > Security**. **SSH**, **Chat assistant** and **MCP** went from **Connections** to **System**. Their values stay as they are
+* **The console's log level**: the console follows [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). If `LOG_CONSOLE_LEVEL` (`notice` when not set) differed from it, `docker logs` and `kubectl logs` show more or fewer lines than before
+* **The job output filter**: its default is the word `low`, no longer the text `[low]`. A value you set yourself stays (see [Following a job](../jobs/following.html#follow-a-job))
+* **The server log's search**: it looks for the text you type, no longer for a regular expression
+
+Four variables are no longer read. Remove them from the environment: one still set is named in the log at the start, and one in a repository's `controller_general:` is passed over, named in the pull output:
+
+| Variable | What holds now |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` is the console's level too |
+| `JOBS_LIST_SIZE` | The jobs list shows every job, in pages |
+| `LOG_VIEW_LINES` | The server log shows every line, in pages |
+| `RTE_FILES_MAX_MB` | The folders sent to a runner have no size limit |
+
+The old addresses of the pages that moved are not found, and do not redirect. Change the bookmarks and links that use them:
+
+| Up to 7.13 | From 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, or `/settings/jobs` for launch validation, the extravars to mask and the user's fields |
+| `/settings/general/jobs` | `/settings/jobs`, or `/settings/general/folders` for the folders |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` and `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
+
+---
+
 ## Going back to an older release
 
 An older release starts on a database a newer one upgraded, and can look healthy, but it no longer finds everything the upgrade moved. What you restore depends on the release you go back to:

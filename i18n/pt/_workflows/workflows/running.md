@@ -2,7 +2,7 @@
 layout: default
 title: "Executar um workflow"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Executar um workflow
@@ -67,7 +67,7 @@ A tarefa falha quando um nó falhou e nada tratou essa falha, segundo a regra do
 Um nó de aprovação retém a tarefa do workflow até alguém lhe responder. Quando o workflow chega a um nó de aprovação, o estado da tarefa passa a **À espera de aprovação**: aparece no sino e na página da tarefa, como um [ponto de aprovação](../forms/approval.html) de um formulário. O nome do nó é o título da aprovação e a sua descrição a mensagem; o resto vem do `approval` do formulário:
 
 - os seus `roles`, e a partir da 7.12.0 os seus `groups` e `users`, decidem quem a pode aprovar ou rejeitar, e `allowSelf` se quem lançou também a pode aprovar;
-- os seus `required`, `timeout` e `onTimeout` (a partir da 7.12.0) dizem quantos têm de aprovar e quanto tempo espera, a menos que o nó defina os seus próprios `required_approvals`, `timeout` e `on_timeout` (consulte [Tipos de nó](file.html#node-types));
+- os seus `required`, `timeout` e `onTimeout` (a partir da 7.12.0) dizem quantos têm de aprovar e quanto tempo espera, a menos que o nó defina os seus próprios `required_approvals`, `timeout` e `on_timeout` (consulte [Tipos de nó](file.html#node-types)); sem nenhum, aplica-se o [limite de tempo](../forms/approval.html#a-time-limit) da instância, a partir da 7.14.0;
 - as suas `stages` (a partir da 7.12.0) correm em todos os nós de aprovação, e o quórum e o tempo limite do próprio nó não são então usados;
 - o pedido é enviado para as suas `notifications` e os seus `channels`.
 

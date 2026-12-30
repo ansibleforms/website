@@ -3,7 +3,7 @@ layout: default
 title: "Runner Node"
 parent: "Runner AnsibleForms"
 nav_order: 7
-translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
+translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
 ---
 
 # Runner Node
@@ -186,11 +186,10 @@ Runner w trybie gniazda, `outbound` lub `inbound`, odczytuje też te zmienne, a 
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | Nazwa jego runnera, którą formularze wskazują przez `runner:`. Nieustawiona: jego id węzła, `rte-<hostname>-<port>`, które zmienia się z kontenerem: ustaw ją w produkcji |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Opcjonalny, tylko za pierwszym razem: token dołączenia, utworzony przez API, który od razu zatwierdza jego runner, zamiast czekać na admina (zobacz [Tokeny dołączenia](../runners/list.html#join-tokens)) |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | W trybie przychodzącym, gdy prosi o dołączenie: adres, pod który łączy się kontroler, np. `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (domyślnie): kontroler wysyła playbooki i inwentarze z zadaniem. `local`: działa z własnych zamontowanych folderów |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (domyślnie): kontroler wysyła playbooki i inwentarze z zadaniem, od wersji 7.14.0 foldery o dowolnym rozmiarze (do wersji 7.13 każdy ograniczało `RTE_FILES_MAX_MB` na kontrolerze, domyślnie do 512 MB). `local`: działa z własnych zamontowanych folderów |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | Gdzie wynik, zdarzenia i zakończenie każdego zadania czekają, aż kontroler je zapisze, domyślnie `<persistent>/rte-spool`: trzymaj to na wolumenie |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | Przy `transfer`: gdzie przechowywane są foldery wysłane przez kontroler, domyślnie `<persistent>/rte-files` |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Przy `transfer`: ile mogą zajmować te foldery, domyślnie `1024`; najdawniej używane idą pierwsze, a `0` nie zachowuje żadnych |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Odczytywane przez kontroler, nie przez runner: największy folder, jaki wysyła przy `transfer`, domyślnie `512` |
 
 `CONTROLLER_URL` i `CONTROLLER_TLS_VERIFY` są nowe w wersji 7.8.0: runner ze starszego wydania odczytuje `APP_URL` i `APP_TLS_VERIFY`. Stare nazwy są przestarzałe od wersji 7.8.0 i zostaną usunięte w 8.0. Runner nadal odczytuje starą nazwę, gdy nowa nie jest ustawiona, z ostrzeżeniem przy starcie, a gdy ustawione są obie, wygrywa nowa nazwa.
 

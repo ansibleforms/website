@@ -3,7 +3,7 @@ layout: default
 title: "系统任务"
 parent: "维护"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # 系统任务
@@ -31,7 +31,7 @@ AnsibleForms 自动运行的维护任务，以及它们的运行时间
 | **释放已停止的节点** | 每分钟 | 释放由停止应答的节点（AnsibleForms 进程或运行器）持有的作业、占用和运行器，并移除请求加入但一天内未获批准的运行器 |
 | **中止过期的暂停作业** | 每 5 分钟 | 中止[暂停](pausing.html#the-pause-time-limit)时间超过 `JOB_PAUSE_MAX_HOURS` 的作业，并删除已结束 Playbook 的检查点 |
 | **结束已到期的计划** | 每分钟 | 关闭或删除已到达结束条件的[调度](schedules.html) |
-| **结束过期的审批** | 每分钟 | 从 7.12.0 起，批准或拒绝[审批已超时](../forms/approval.html#a-time-limit)的作业 |
+| **结束过期的审批** | 每分钟 | 从 7.12.0 起，批准或拒绝[审批已超时](../forms/approval.html#a-time-limit)的作业。从 7.14.0 起，还会拒绝等待时间超过 `APPROVAL_MAX_HOURS` 的作业 |
 | **同步计划** | 每 5 分钟 | 从数据库重新读取计划和仓库拉取，以防漏掉某个变更通知 |
 | **删除过期令牌** | 每天 03:00 | 删除过期的登录令牌、令牌撤销记录和 API 令牌 |
 | **删除旧的审计条目** | 每天 03:30 | 删除早于 `AUDIT_RETENTION_DAYS` 的审计条目 |
@@ -42,7 +42,7 @@ AnsibleForms 自动运行的维护任务，以及它们的运行时间
 
 保留设置见[备份与保留](../customization/retention.html)，备份见[备份](../production/backups.html)。没有 [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) 时，**重新应用配置种子**处于关闭状态。
 
-暂停时间上限 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) 默认为 24 小时；设为 `0` 时，该任务不会中止任何作业。
+暂停时间上限 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) 默认为 24 小时；设为 `0` 时，该任务不会中止任何作业。审批时间上限 [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS) 默认为 `0`：只有自身设置了超时的审批才会过期。两者都在 **设置 > 系统 > 作业** 的 **限制** 选项卡中。
 
 这些任务在执行后台工作的节点上运行：没有 `AF_ROLE` 的进程，或在应用拆分到多个节点时持有 worker 锁的 `worker` （参见[扩展](../production/scaling.html#roles)）。
 

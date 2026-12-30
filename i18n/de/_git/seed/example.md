@@ -3,7 +3,7 @@ layout: default
 title: "Beispiel"
 parent: "Config-Seed"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Beispiel
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Seit 7.8.0 deklariert der Seed auch Einstellungen, von denen die App eine hat, j
 | `defaults` | **Einstellungen > Erscheinungsbild > Standardwerte** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Einstellungen > Erscheinungsbild > Branding**, in den Tabs **Logo** und **Symbol** | `logo` oder `icon`: der Pfad einer Bilddatei, relativ zur Seed-Datei; `""` stellt das mitgelieferte wieder her |
 | `name` | **Einstellungen > Erscheinungsbild > Branding**, im Tab **Name** | `app_name` |
-| `links` | **Einstellungen > Erscheinungsbild > Links** | `header_links` (jeweils `id`, `label`, `url`, `icon`, `newTab`, `parent`) und `show_designer` |
-| `mcp` | **Einstellungen > Verbindungen > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Einstellungen > Verbindungen > SSH** | `private_key` und `known_hosts` |
+| `links` | **Einstellungen > Erscheinungsbild > Links** | `header_links` (jeweils `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` und, ab 7.14.0, `show_observability` |
+| `mcp` | **Einstellungen > System > MCP** (bis 7.13 **Verbindungen**) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Einstellungen > System > SSH** (bis 7.13 **Verbindungen**) | `private_key` und `known_hosts` |
 | `announcements` | **Einstellungen > Erscheinungsbild > Ankündigungen** | Elemente mit `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Einstellungen > Zugriff > Haftungsausschluss** | Elemente mit `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

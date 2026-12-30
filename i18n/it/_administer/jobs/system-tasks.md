@@ -3,7 +3,7 @@ layout: default
 title: "Attività di sistema"
 parent: "Manutenzione"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Attività di sistema
@@ -31,7 +31,7 @@ Il server esegue queste attività da solo, ciascuna su un cron nel fuso orario d
 | **Libera i nodi fermati** | Ogni minuto | Libera i job, le prese in carico e i runner tenuti da nodi che hanno smesso di rispondere (processi AnsibleForms o runner), e rimuove i runner che hanno chiesto di unirsi e non sono stati approvati entro un giorno |
 | **Interrompi i job in pausa scaduti** | Ogni 5 minuti | Interrompe i job [in pausa](pausing.html#the-pause-time-limit) da più di `JOB_PAUSE_MAX_HOURS`, e rimuove i checkpoint dei playbook terminati |
 | **Termina le pianificazioni concluse** | Ogni minuto | Disattiva o rimuove le [pianificazioni](schedules.html) arrivate alla loro fine |
-| **Termina le approvazioni scadute** | Ogni minuto | Dalla 7.12.0, approva o rifiuta i job la cui [approvazione è scaduta](../forms/approval.html#a-time-limit) |
+| **Termina le approvazioni scadute** | Ogni minuto | Dalla 7.12.0, approva o rifiuta i job la cui [approvazione è scaduta](../forms/approval.html#a-time-limit). Dalla 7.14.0, rifiuta anche quelli che hanno atteso più di `APPROVAL_MAX_HOURS` |
 | **Sincronizza le pianificazioni** | Ogni 5 minuti | Rilegge dal database le pianificazioni e i pull dei repository, nel caso sia sfuggito un avviso di modifica |
 | **Rimuovi i token scaduti** | Ogni giorno alle 03:00 | Rimuove i token di accesso scaduti, le revoche di token e i token API scaduti |
 | **Rimuovi le voci di audit vecchie** | Ogni giorno alle 03:30 | Rimuove le voci di audit più vecchie di `AUDIT_RETENTION_DAYS` |
@@ -42,7 +42,7 @@ Il server esegue queste attività da solo, ciascuna su un cron nel fuso orario d
 
 Le impostazioni di conservazione sono descritte in [Backup e conservazione](../customization/retention.html), e i backup in [Backup](../production/backups.html). L'attività **Riapplica il config seed** è disattivata senza [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-Il limite di tempo della pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), è di 24 ore per impostazione predefinita; a `0` l'attività non interrompe alcun job.
+Il limite di tempo della pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), è di 24 ore per impostazione predefinita; a `0` l'attività non interrompe alcun job. Il limite di tempo delle approvazioni, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), è `0` per impostazione predefinita: scade solo un'approvazione con un proprio timeout. Entrambi si trovano in **Impostazioni > Sistema > Job**, nella scheda **Limiti**.
 
 Queste attività girano sul nodo che fa il lavoro in background: il processo senza `AF_ROLE`, o il `worker` che detiene il lock del worker quando l'app è divisa su più nodi (vedi [Scalabilità](../production/scaling.html#roles)).
 

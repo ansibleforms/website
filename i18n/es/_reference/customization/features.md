@@ -3,13 +3,13 @@ layout: default
 title: "Funciones"
 parent: "Variables de entorno"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Funciones
 {: .no_toc }
 
-El diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, las trazas, la API de AWX y el registro de consultas
+El diseñador, las páginas de observabilidad, MCP, el chat, la validación del lanzamiento, los límites de tiempo de las aprobaciones y las pausas, las métricas, las trazas, la API de AWX y el registro de consultas
 {: .fs-6 .fw-300 }
 
 1. TOC

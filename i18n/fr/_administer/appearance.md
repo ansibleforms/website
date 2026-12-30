@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Apparence
@@ -100,6 +100,13 @@ Choisissez un fichier, regardez son aperçu sous **Nouvelle icône**, puis cliqu
 
 **Intégrés** contient l'interrupteur **Designer**, conservé dans [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) et appliqué sans redémarrage. Désactivé, le designer disparaît pour tout le monde : son lien, sa page et son API.
 
+Depuis la 7.14.0, elle a aussi l'interrupteur **Observabilité**, conservé dans [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), activé par défaut et appliqué lui aussi sans redémarrage. Une fois désactivé :
+
+- Les [pages d'observabilité](observability/) disparaissent pour tout le monde, admins compris, et leurs adresses sont introuvables.
+- Le [journal d'audit](observability/audit-log.html) et le [journal du serveur](production/logs.html) restent pour ceux qui peuvent les lire, et le lien de l'en-tête s'appelle **Journaux**.
+- Rien n'est ajouté à l'historique que gardent ces pages. Ce qui était conservé avant est supprimé au bout de 90 jours.
+- L'API continue de répondre à ceux qui ont l'option de rôle.
+
 **Personnalisés** contient vos propres liens, comme un wiki, un runbook ou un portail de support. **Ajouter un lien** ajoute une ligne avec ces champs :
 
 | Champ | Signification |
@@ -147,7 +154,7 @@ Un aperçu montre l'en-tête avec toutes les étiquettes activées et la nouvell
 
 Jusqu'à la 7.2, **Paramètres > Apparence > Environnement** définissait une seule étiquette à côté du logo.
 
-Avec une seule étiquette, PRODUCTION EU et PRODUCTION US s'affichent toutes deux PRODUCTION quand plusieurs instances sont ouvertes côte à côte. Depuis la 7.3.0, la mise à jour fait de cette étiquette la première de la liste, avec son texte, sa couleur et le fait qu'elle s'affichait ou non, et l'ancienne adresse **Environnement** ouvre la liste.
+Avec une seule étiquette, PRODUCTION EU et PRODUCTION US s'affichent toutes deux PRODUCTION quand plusieurs instances sont ouvertes côte à côte. Depuis la 7.3.0, la mise à jour fait de cette étiquette la première de la liste, avec son texte, sa couleur et le fait qu'elle s'affichait ou non, et, jusqu'à la 7.13, l'ancienne adresse **Environnement** ouvre la liste.
 
 ### Les étiquettes dans le seed de configuration
 

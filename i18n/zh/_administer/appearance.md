@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # 外观
@@ -100,6 +100,13 @@ translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 
 **内置** 中有 **设计器** 开关，保存在 [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) 中，无需重启即可生效。关闭后，所有人都无法使用设计器：它的链接、页面和 API 都会消失。
 
+从 7.14.0 起，其中还有 **可观测性** 开关，保存在 [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY) 中，默认开启，同样无需重启即可生效。关闭后：
+
+- [可观测性页面](observability/)对所有人（包括管理员）都会消失，其地址也无法找到。
+- [审计日志](observability/audit-log.html)和[服务器日志](production/logs.html)对有权读取的用户仍然保留，页眉中的链接名为 **日志**。
+- 这些页面保存的历史记录不再增加内容。之前保存的内容会在 90 天后删除。
+- API 仍会响应拥有该角色选项的用户。
+
 **自定义** 中保存您自己的链接，例如 wiki、运维手册或支持门户。**添加链接** 会添加一行，包含以下字段：
 
 | 字段 | 含义 |
@@ -147,7 +154,7 @@ translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 
 在 7.2 及更早版本中，**设置 > 外观 > 环境** 只能在徽标旁设置一个标签。
 
-只有一个标签时，若同时打开多个实例，PRODUCTION EU 和 PRODUCTION US 都只显示为 PRODUCTION。从 7.3.0 起，升级会把该标签作为列表中的第一个标签，保留其文本、颜色以及是否显示，旧的 **环境** 地址会打开该列表。
+只有一个标签时，若同时打开多个实例，PRODUCTION EU 和 PRODUCTION US 都只显示为 PRODUCTION。从 7.3.0 起，升级会把该标签作为列表中的第一个标签，保留其文本、颜色以及是否显示；在 7.13 及之前，旧的 **环境** 地址会打开该列表。
 
 ### 配置种子中的标签
 

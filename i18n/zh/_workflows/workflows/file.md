@@ -2,7 +2,7 @@
 layout: default
 title: "工作流文件"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # 工作流文件
@@ -156,7 +156,7 @@ controller_workflows:
 | 键 | 含义 |
 |---|---|
 | `description` | 审批的消息 |
-| `timeout` | 等待多长时间，以秒为单位；`0` 或未设置时：使用表单审批的 `timeout`，如果也没有，则一直等待 |
+| `timeout` | 等待多长时间，以秒为单位；`0` 或未设置时：使用表单审批的 `timeout`，如果也没有，则一直等待，或者从 7.14.0 起，等到实例的[时间上限](../forms/approval.html#a-time-limit)为止 |
 | `required_approvals` | 必须有多少个不同的用户批准（从 7.12.0 起）；未设置时：使用表单审批的 `required`，否则为一个 |
 | `on_timeout` | 超时后的处理（从 7.12.0 起）：`approve`，或 `deny`，后者会使节点失败；未设置时：使用表单审批的 `onTimeout` |
 

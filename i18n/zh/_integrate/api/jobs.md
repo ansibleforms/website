@@ -3,7 +3,7 @@ layout: default
 title: "作业"
 parent: "REST API"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # 作业
@@ -134,7 +134,7 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 
 | 参数 | 含义 |
 |---|---|
-| `records` | 最多返回多少个作业。默认为 [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE)（1000），最多为 5000，除非 `JOBS_LIST_SIZE` 更高。 |
+| `records` | 返回多少个作业，默认为 `1000`，最多为 `5000`。7.13 及之前由 `JOBS_LIST_SIZE` 设置默认值，其值更高时也作为最大值。 |
 | `user`, `user_type` | 只返回该用户的作业。省略 `user_type` 时为 `local`（其他类型为 `ldap`、`azuread`、`oidc`）。 |
 | `runner` | 只返回在该运行器上运行的作业 |
 | `stored_job` | 仅限从具有此 ID 的保存的作业启动的作业（从 7.7.0 起） |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 用户可以看到自己的作业，以及等待其可给予的批准的作业。管理员，或带有 `showAllJobLogs` 或 `manageAllJobs` 选项的角色，可以看到所有作业。每条记录包含作业的摘要（`id`、`form`、`status`、`start`、`end`、`user`、`runner` 等）；要获取 extravars 和输出，请读取作业本身。
+
+从 7.14.0 起，`GET /api/v2/job/list` 读取保留的所有作业，每次一页，与作业页面相同：`limit`（默认 20，最多 500）和 `offset` 选择页，`status` 只保留一种状态，`sort` 和 `dir` 决定排序。其响应包含 `total`、该页的 `records` 及其多步骤作业的 `steps`。`GET /api/v2/job/counts` 统计每种状态的作业数量。
 
 `GET /api/v2/job/approvals` 返回一个数字：有多少个作业在等待该用户可给予且尚未投票的批准。从 7.12.0 起，`GET /api/v2/job/paused` 也返回一个数字：该用户在**作业 > 已暂停**下看到的已暂停作业数量。
 

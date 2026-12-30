@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Administration
@@ -33,7 +33,7 @@ Le menu Paramètres : le système, son apparence, les accès et les connexions, 
 |---|---|
 | `showAppearanceSettings` | Les pages **Apparence** |
 | `showAccessSettings` | Les pages **Accès**, sauf **LDAP** et **SSO**, depuis la 7.13.0 ; seul ce qui n'a pas plus de droits que l'utilisateur lui-même peut être modifié |
-| `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** et **Traçage** ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
+| `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** et **Traçage**, ainsi que **SSH**, **Assistant de chat** et **MCP** (sous **Système** depuis la 7.14.0) ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
 
 Voir [Rôles](../repositories/role-options.html) pour les options de rôle.
 
@@ -59,13 +59,17 @@ Les listes avec une colonne **Activé** sont les fournisseurs SSO, les annuaires
 
 ## Système
 
-L'instance elle-même : ses paramètres, son état de santé et ses sauvegardes.
+L'instance elle-même : ses paramètres, ses sauvegardes et, depuis la 7.14.0, sa clé SSH, son assistant de chat et son serveur MCP.
 
 | Page | À quoi elle sert |
 |---|---|
-| **Général** | Les variables d'environnement du serveur, en onglets de Serveur à Journalisation, sauf celles que modifie une autre page (**Sécurité**, **MCP**, **Assistant de chat**, les [tâches système](../jobs/system-tasks.html)) ou que seul l'environnement définit, comme `OTEL_*`. Voir [Variables d'environnement](../customization/). |
+| **Général** | Les variables d'environnement du serveur, en onglets, depuis la 7.14.0 **Serveur**, **Base de données**, **Dossiers**, **Conservation**, **Sauvegardes**, **Git**, **YTT** et **Journalisation**. Il y manque celles que modifie une autre page (**Jobs**, **Sécurité**, **MCP**, **Assistant de chat**, les [tâches système](../jobs/system-tasks.html)) et celles que seul l'environnement définit, comme `OTEL_*`. Voir [Variables d'environnement](../customization/). |
+| **Jobs** | Depuis la 7.14.0, comment les jobs s'exécutent et ce qu'un lancement peut faire, en onglets : **Lancement**, **Sortie**, **Limites**, **Envois** et **AWX / Ascender**. Jusqu'à la 7.13, ces paramètres étaient dans **Général**. Voir [Fonctionnalités](../customization/features.html). |
 | **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données et des dossiers locaux du concepteur. Voir [Sauvegardes](../production/backups.html). |
-| **Sécurité** | À partir de la 7.14.0, les règles qui protègent l'instance, en onglets : **Connexion**, **Sessions**, **Web**, **Expressions**, **Lancements** et **Secrets**. Jusqu'à la 7.13, ces paramètres étaient dans **Général**. Voir [Variables de sécurité](../customization/security.html). |
+| **SSH** | La paire de clés avec laquelle l'application se connecte à git, et les hôtes connus. Sous **Connexions** jusqu'à la 7.13. Voir [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Sécurité** | À partir de la 7.14.0, les règles qui protègent l'instance, en onglets : **Connexion**, **Jetons**, **HTTPS**, **En-têtes** et **Expressions**. Jusqu'à la 7.13, ces paramètres étaient dans **Général**. Voir [Variables de sécurité](../customization/security.html). |
+| **Assistant de chat** | Le fournisseur d'IA de l'assistant de chat. Sous **Connexions** jusqu'à la 7.13. Voir [Assistant de chat](../chat/). |
+| **MCP** | Le serveur MCP pour les agents d'IA. Sous **Connexions** jusqu'à la 7.13. Voir [MCP](../mcp/). |
 
 ![Paramètres > Général](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ L'aspect de l'instance pour tout le monde, et les messages qu'elle affiche.
 |---|---|
 | **Valeurs par défaut** | Le thème, la langue, l'affichage des formulaires, le fuseau horaire, le format de date et la largeur du menu des utilisateurs qui n'en ont choisi aucun. Voir [Valeurs par défaut](../appearance.html#defaults). |
 | **Image de marque** | Depuis la 7.12.0, une seule page avec trois onglets : le [nom](../appearance.html#name) de l'application, le [logo](../appearance.html#logo) dans l'en-tête et l'[icône](../appearance.html#icon) dans l'onglet du navigateur. |
-| **Liens** | Le lien du Concepteur, et vos propres liens et menus dans l'en-tête. Voir [Liens](../appearance.html#links). |
+| **Liens** | Le lien du Concepteur et, depuis la 7.14.0, celui d'Observabilité, et vos propres liens et menus dans l'en-tête. Voir [Liens](../appearance.html#links). |
 | **Étiquettes** | Des étiquettes à côté du logo, comme PRODUCTION et EU. Voir [Étiquettes](../appearance.html#labels). |
 | **Annonces** | Des messages sous l'en-tête, chacun de son début à sa fin. Voir [Annonces](../announcements.html). |
 
@@ -128,10 +132,7 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 | **Bases de données** | Les bases de données que les formulaires interrogent, chacune avec son identifiant. Voir [Bases de données](../databases.html). |
 | **Runners** | Là où les jobs s'exécutent : des runners AnsibleForms pour les playbooks, et AWX et consorts pour les modèles. Voir [Runners](../runners.html). |
 | **Builders** | Les builders qui construisent les images des environnements d'exécution, depuis la 7.9.0. Voir [Builder AnsibleForms](../rte/builder.html). L'onglet **Paramètres** de chaque builder fixe son **Nombre max. de builds simultanés**. |
-| **SSH** | La paire de clés avec laquelle l'application se connecte à git, et les hôtes connus. Voir [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifications** | Serveurs SMTP, Slack, Microsoft Teams, Telegram et webhooks. Voir [Canaux de notification](../notification-channels.html). |
-| **Assistant de chat** | Le fournisseur d'IA de l'assistant de chat. Voir [Assistant de chat](../chat/). |
-| **MCP** | Le serveur MCP pour les agents d'IA. Voir [MCP](../mcp/). |
 | **Syslog** | Des serveurs syslog qui reçoivent le journal du serveur, le journal d'audit, ou les deux. Voir [Syslog](../production/logs.html#syslog). |
 | **Traçage** | Les collecteurs auxquels la trace OpenTelemetry de chaque job est envoyée, depuis la 7.13.0. Voir [Traçage](../production/tracing.html). |
 

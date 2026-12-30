@@ -3,7 +3,7 @@ layout: default
 title: "Registrazione"
 parent: "Variabili d'ambiente"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Registrazione
@@ -23,13 +23,14 @@ Modificale per regolare quanto si registra, dove vanno i file di log, o per most
 
 ## Esempio
 
-Registra di più nei file che nella console, e mostra gli orari dei log e dei job nell'ora di Amsterdam. Nel `.env` del progetto compose:
+Registra di più, nei file e nella console, e scrivi gli orari del log nell'ora di Amsterdam. Nel `.env` del progetto compose:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Dalla 7.14.0 la console segue `LOG_LEVEL`, come i file. Fino alla 7.13 aveva un proprio livello, `LOG_CONSOLE_LEVEL`, che non viene più letto.
 
 ---
 

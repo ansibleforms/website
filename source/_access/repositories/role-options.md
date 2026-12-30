@@ -30,7 +30,7 @@ The `options` of a role switch features on or off for its members. The role's pa
 | `showSettings` | See and change every settings page; the server log and backups have their own options | Admins only |
 | `showAppearanceSettings` | Change the appearance settings, without the other settings (from 7.3.0) | Off |
 | `showAccessSettings` | Manage the users, groups, delegations and the disclaimer, up to their own rights, without the other settings (from 7.13.0) | Off |
-| `showConnectionsSettings` | Manage the connections settings (credentials, runners and more), without the other settings (from 7.3.0) | Off |
+| `showConnectionsSettings` | Manage the connections settings (credentials, runners and more), and SSH, the chat assistant and MCP, without the other settings (from 7.3.0) | Off |
 | `allowBackupOps` | Back up and restore the database | Admins only |
 | **Observability** | | |
 | `showObservability` | See Summary, Topology, Resources and Status, without the settings (from 7.13.0) | Admins only |

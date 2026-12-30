@@ -3,7 +3,7 @@ layout: default
 title: "Points d'approbation"
 parent: "Fichiers de formulaire"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # Points d'approbation
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- Sans `timeout`, ou avec `0`, le job attend que quelqu'un décide.
+- Sans `timeout`, ou avec `0`, le job attend que quelqu'un décide ou, depuis la 7.14.0, que la limite de temps de l'instance soit atteinte, quand elle en a une.
 - Avec un `required` supérieur à 1, `onTimeout` décide quel que soit le nombre d'approbations à ce moment-là.
 - Avec `stages`, chaque étape a le sien ; une étape approuvée par son délai démarre l'étape suivante.
 - La sortie du job le dit, `expired after 86400 seconds` ou `automatically approved after 86400 seconds`. Ce n'est pas un vote.
 - Une [notification](../notifications/jobs.html) avec `onEvent: [timeout]` vous en informe.
 
-La [tâche système](../jobs/system-tasks.html) **Terminer les approbations expirées** vérifie cela toutes les minutes.
+Depuis la 7.14.0, un admin peut fixer une limite de temps en heures pour chaque approbation sans `timeout` propre : [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), sous **Paramètres > Système > Jobs**, dans l'onglet **Limites**. Elle vaut `0` par défaut, ce qui ne fixe aucune limite.
+
+- Un job qui attend aussi longtemps est rejeté, et sa sortie indique `expired after 48 h (APPROVAL_MAX_HOURS)`. L'événement `timeout` est envoyé aussi.
+- Une approbation avec un `timeout` le garde, plus court ou plus long, avec son `onTimeout`.
+- Avec `stages`, chaque étape sans `timeout` compte à partir de son propre début.
+- Une modification s'applique sans redémarrage, aussi aux jobs déjà en attente.
+
+La [tâche système](../jobs/system-tasks.html) **Terminer les approbations expirées** vérifie les deux toutes les minutes.
 
 ---
 

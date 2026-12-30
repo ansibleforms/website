@@ -3,13 +3,13 @@ layout: default
 title: "Funktionen"
 parent: "Umgebungsvariablen"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Funktionen
 {: .no_toc }
 
-Der Designer, MCP, Chat, Start-Validierung, die Jobliste, Metriken, Tracing, die AWX-API und Abfrageprotokollierung
+Der Designer, die Seiten unter Observability, MCP, Chat, Start-Validierung, die Zeitlimits von Genehmigungen und Pausen, Metriken, Tracing, die AWX-API und Abfrageprotokollierung
 {: .fs-6 .fw-300 }
 
 1. TOC

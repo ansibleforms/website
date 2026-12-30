@@ -3,7 +3,7 @@ layout: default
 title: "Aggiornare alla v7"
 parent: "Aggiornamento"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # Aggiornare alla v7
@@ -81,7 +81,7 @@ La v2 risponde con codici di stato HTTP (`400`, `403`, `404`, `422`) e un corpo 
 
 ## Cosa cambia nella 7
 
-La versione 7 cambia il modo in cui vengono eseguiti i playbook e rende più restrittive diverse impostazioni predefinite. Controlla ogni punto qui sotto quando passi dalla 6.5.
+La versione 7 cambia il modo in cui vengono eseguiti i playbook e rende più restrittive diverse impostazioni predefinite. Controlla ogni punto qui sotto quando passi dalla 6.5, e [ciò che la 7.14.0 cambia nelle impostazioni](upgrading/index.html#from-713-to-714), come quattro variabili che non vengono più lette.
 
 ### I playbook girano su un runner
 

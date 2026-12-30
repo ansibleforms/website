@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # 管理
@@ -33,7 +33,7 @@ translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 |---|---|
 | `showAppearanceSettings` | **外观** 页面 |
 | `showAccessSettings` | **访问** 页面，**LDAP** 和 **SSO** 除外（从 7.13.0 起）；只能修改权限不超过用户自身的内容 |
-| `showConnectionsSettings` | **连接** 页面，**Syslog** 和 **追踪** 除外；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
+| `showConnectionsSettings` | **连接** 页面，**Syslog** 和 **追踪** 除外，以及 **SSH**、**聊天助手** 和 **MCP**（从 7.14.0 起位于 **系统** 下）；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
 
 关于角色选项，参见 [角色](../repositories/role-options.html)。
 
@@ -59,13 +59,17 @@ translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 
 ## 系统
 
-实例本身：其设置、健康状况和备份。
+实例本身：其设置、备份，以及从 7.14.0 起的 SSH 密钥、聊天助手和 MCP 服务器。
 
 | 页面 | 用途 |
 |---|---|
-| **常规** | 服务器的环境变量，分布在从服务器到日志的各个选项卡中，但由其他页面修改的变量（**安全**、**MCP**、**聊天助手**、[系统任务](../jobs/system-tasks.html)）或只能由环境设置的变量（例如 `OTEL_*`）除外。参见 [环境变量](../customization/)。 |
+| **常规** | 服务器的环境变量，分布在各个选项卡中，从 7.14.0 起为 **服务器**、**数据库**、**文件夹**、**保留期限**、**备份**、**Git**、**YTT** 和 **日志**。其中不包括由其他页面修改的变量（**作业**、**安全**、**MCP**、**聊天助手**、[系统任务](../jobs/system-tasks.html)）以及只能由环境设置的变量，例如 `OTEL_*`。参见 [环境变量](../customization/)。 |
+| **作业** | 从 7.14.0 起，作业如何运行以及启动时允许做什么，分为以下选项卡：**启动**、**输出**、**限制**、**上传** 和 **AWX / Ascender**。7.13 及之前，这些设置位于 **常规** 中。参见 [功能](../customization/features.html)。 |
 | **备份** | 创建、还原和删除数据库和设计器本地文件夹的备份。参见 [备份](../production/backups.html)。 |
-| **安全** | 自 7.14.0 起，保护实例的规则，分为以下选项卡：**登录**、**会话**、**Web**、**表达式**、**启动** 和 **机密**。7.13 及之前，这些设置位于 **常规** 中。参见 [安全变量](../customization/security.html)。 |
+| **SSH** | 应用连接 git 时所用的密钥对，以及已知主机。7.13 及之前位于 **连接** 下。参见 [SSH](../repositories/authentication.html#ssh-with-the-generated-key)。 |
+| **安全** | 自 7.14.0 起，保护实例的规则，分为以下选项卡：**登录**、**令牌**、**HTTPS**、**标头** 和 **表达式**。7.13 及之前，这些设置位于 **常规** 中。参见 [安全变量](../customization/security.html)。 |
+| **聊天助手** | 聊天助手的 AI 提供商。7.13 及之前位于 **连接** 下。参见 [聊天助手](../chat/)。 |
+| **MCP** | 供 AI 代理使用的 MCP 服务器。7.13 及之前位于 **连接** 下。参见 [MCP](../mcp/)。 |
 
 ![设置 > 常规](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
 |---|---|
 | **默认值** | 未自行选择的用户所使用的主题、语言、表单视图、时区、日期格式和菜单宽度。参见 [默认值](../appearance.html#defaults)。 |
 | **品牌** | 从 7.12.0 起，一个页面包含三个选项卡：应用的[名称](../appearance.html#name)、页眉中的[徽标](../appearance.html#logo)和浏览器标签页中的[图标](../appearance.html#icon)。 |
-| **链接** | 设计器链接，以及页眉中您自己的链接和菜单。参见 [链接](../appearance.html#links)。 |
+| **链接** | 设计器链接、从 7.14.0 起的可观测性链接，以及页眉中您自己的链接和菜单。参见 [链接](../appearance.html#links)。 |
 | **标签** | 徽标旁边的标签，例如 PRODUCTION 和 EU。参见 [标签](../appearance.html#labels)。 |
 | **公告** | 页眉下方的消息，每条从其开始时间显示到结束时间。参见 [公告](../announcements.html)。 |
 
@@ -128,10 +132,7 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 | **数据库** | 表单查询的数据库，各自带有其凭据。参见[数据库](../databases.html)。 |
 | **运行器** | 作业运行的地方：用于 playbook 的 AnsibleForms 运行器，以及用于模板的 AWX 等。参见 [运行器](../runners.html)。 |
 | **构建器** | 构建执行环境镜像的构建器，自 7.9.0 起。参见 [AnsibleForms 构建器](../rte/builder.html)。每个构建器的 **设置** 选项卡设置其 **最大并发构建数**。 |
-| **SSH** | 应用连接 git 时所用的密钥对，以及已知主机。参见 [SSH](../repositories/authentication.html#ssh-with-the-generated-key)。 |
 | **通知** | SMTP 服务器、Slack、Microsoft Teams、Telegram 和 Webhook。参见 [通知通道](../notification-channels.html)。 |
-| **聊天助手** | 聊天助手的 AI 提供商。参见 [聊天助手](../chat/)。 |
-| **MCP** | 供 AI 代理使用的 MCP 服务器。参见 [MCP](../mcp/)。 |
 | **Syslog** | 接收服务器日志、审计日志或两者的 syslog 服务器。参见 [Syslog](../production/logs.html#syslog)。 |
 | **追踪** | 接收每个作业 OpenTelemetry 追踪的收集器，自 7.13.0 起。参见 [追踪](../production/tracing.html)。 |
 

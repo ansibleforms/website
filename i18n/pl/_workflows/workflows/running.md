@@ -2,7 +2,7 @@
 layout: default
 title: "Uruchamianie workflow"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Uruchamianie workflow
@@ -67,7 +67,7 @@ Zadanie kończy się błędem, gdy węzeł zakończył się błędem i nic go ni
 Węzeł zatwierdzenia wstrzymuje zadanie workflow, dopóki ktoś nie udzieli odpowiedzi. Gdy workflow dochodzi do węzła zatwierdzenia, stan zadania zmienia się na **Oczekuje na zatwierdzenie**: widać to przy dzwonku i na stronie zadania, tak jak w przypadku [punktu zatwierdzenia](../forms/approval.html) formularza. Nazwa węzła jest tytułem zatwierdzenia, a jego opis komunikatem; reszta pochodzi z `approval` formularza:
 
 - jego `roles`, a od wersji 7.12.0 także `groups` i `users`, decydują, kto może je zatwierdzić lub odrzucić, a `allowSelf`, czy uruchamiający także może je zatwierdzić;
-- jego `required`, `timeout` i `onTimeout` (od wersji 7.12.0) mówią, ile osób musi zatwierdzić i jak długo czeka, chyba że węzeł ustawia własne `required_approvals`, `timeout` i `on_timeout` (zobacz [Typy węzłów](file.html#node-types));
+- jego `required`, `timeout` i `onTimeout` (od wersji 7.12.0) mówią, ile osób musi zatwierdzić i jak długo czeka, chyba że węzeł ustawia własne `required_approvals`, `timeout` i `on_timeout` (zobacz [Typy węzłów](file.html#node-types)); bez żadnego z nich obowiązuje, od wersji 7.14.0, [limit czasu](../forms/approval.html#a-time-limit) instancji;
 - jego `stages` (od wersji 7.12.0) obowiązują w każdym węźle zatwierdzenia, a wymagana liczba głosów i limit czasu samego węzła nie są wtedy używane;
 - do jego `notifications` i `channels` wysyłana jest prośba.
 

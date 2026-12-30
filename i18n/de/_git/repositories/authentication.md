@@ -3,7 +3,7 @@ layout: default
 title: "Authentifizierung"
 parent: "Git-Repositories"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # Authentifizierung
@@ -33,7 +33,7 @@ Bis 7.2.0 wurden beide in die URL eingefügt, als `https://<user>:<token>@git.ex
 
 Für ein SSH-Remote authentifiziert sich AnsibleForms mit einem eigenen Schlüsselpaar, das es beim ersten Start erzeugt.
 
-1. Öffnen Sie **Einstellungen > Verbindungen > SSH**, dort den Tab **Schlüssel**, und kopieren Sie den **Öffentlichen Schlüssel**.
+1. Öffnen Sie **Einstellungen > System > SSH** (bis 7.13 **Einstellungen > Verbindungen > SSH**), dort den Tab **Schlüssel**, und kopieren Sie den **Öffentlichen Schlüssel**.
 2. Fügen Sie ihn auf dem git-Server hinzu, als Deploy-Key des Repositorys (mit Schreibzugriff, wenn Sie pushen) oder bei einem Benutzer mit Zugriff.
 3. Fügen Sie das Repository mit einer SSH-**URI** hinzu, zum Beispiel `git@git.example.com:team/forms.git`, und wählen Sie keine Anmeldedaten.
 
@@ -41,7 +41,7 @@ Das Schlüsselpaar liegt in `.ssh/id_rsa` unter [`HOME_PATH`](../customization/p
 
 Um einen anderen Schlüssel zu verwenden, fügen Sie ihn im selben Tab in **Privater Schlüssel** ein und klicken auf **Speichern**. Er ersetzt den aktuellen, der sich nicht wieder auslesen lässt, und sein öffentlicher Schlüssel wird daraus erzeugt: Fügen Sie diesen auf den git-Servern hinzu.
 
-Bei einem Clone mit einer URI der Form `user@host:path` führt AnsibleForms zuerst `ssh-keyscan` auf dem Host aus und fügt seinen Schlüssel zu den bekannten Hosts hinzu. Für andere Remotes fügen Sie den Host vor dem ersten Clone im Tab **Bekannte Hosts** von **Einstellungen > Verbindungen > SSH** hinzu.
+Bei einem Clone mit einer URI der Form `user@host:path` führt AnsibleForms zuerst `ssh-keyscan` auf dem Host aus und fügt seinen Schlüssel zu den bekannten Hosts hinzu. Für andere Remotes fügen Sie den Host vor dem ersten Clone im Tab **Bekannte Hosts** derselben Seite **SSH** hinzu.
 
 ### Eigene git-Befehle
 

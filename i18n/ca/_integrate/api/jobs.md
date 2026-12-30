@@ -3,7 +3,7 @@ layout: default
 title: "Tasques"
 parent: "API REST"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Tasques
@@ -134,7 +134,7 @@ Un registre de la llista de tasques també inclou `paused_at`, `paused_seconds` 
 
 | Paràmetre | Significat |
 |---|---|
-| `records` | Quantes tasques, com a màxim. El valor predeterminat és [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), i 5000 el màxim tret que `JOBS_LIST_SIZE` sigui més alt. |
+| `records` | Quantes tasques, `1000` per defecte i `5000` com a màxim. Fins a la 7.13 `JOBS_LIST_SIZE` definia el valor per defecte, i un de més alt, el màxim. |
 | `user`, `user_type` | Només les tasques d'aquest usuari. `user_type` és `local` quan s'omet (`ldap`, `azuread`, `oidc` per als altres). |
 | `runner` | Només les tasques que s'han executat en aquest runner |
 | `stored_job` | Només les tasques llançades des de la tasca desada amb aquest ID (des de la 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Un usuari veu les seves pròpies tasques i les tasques que esperen una aprovació que pot donar. Un administrador, o un rol amb l'opció `showAllJobLogs` o `manageAllJobs`, veu totes les tasques. Un registre conté el resum de la tasca (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); llegeix la tasca mateixa per obtenir-ne les extravars i la sortida.
+
+Des de la 7.14.0 `GET /api/v2/job/list` llegeix totes les tasques conservades, una pàgina cada vegada, com fa la pàgina Tasques: `limit` (20 per defecte, 500 com a màxim) i `offset` trien la pàgina, `status` es queda amb un estat, i `sort` i `dir` l'ordenen. La seva resposta té el `total`, els `records` de la pàgina i els `steps` de les seves tasques multipas. `GET /api/v2/job/counts` compta les tasques de cada estat.
 
 `GET /api/v2/job/approvals` respon amb un número: quantes tasques esperen una aprovació que l'usuari pot donar i que encara no ha votat. Des de la 7.12.0 `GET /api/v2/job/paused` també respon amb un número: quantes tasques en pausa veu l'usuari a **Tasques > En pausa**.
 

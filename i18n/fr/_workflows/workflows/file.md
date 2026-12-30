@@ -2,7 +2,7 @@
 layout: default
 title: "Le fichier de workflow"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # Le fichier de workflow
@@ -156,7 +156,7 @@ Un nœud d'approbation prend quelques clés de plus, sous son `unified_job_templ
 | Clé | Ce que c'est |
 |---|---|
 | `description` | Le message de l'approbation |
-| `timeout` | Combien de temps il attend, en secondes ; `0` ou rien : le `timeout` de l'approbation du formulaire, et sans lui il attend aussi longtemps qu'il le faut |
+| `timeout` | Combien de temps il attend, en secondes ; `0` ou rien : le `timeout` de l'approbation du formulaire, et sans lui il attend aussi longtemps qu'il le faut ou, depuis la 7.14.0, jusqu'à la [limite de temps](../forms/approval.html#a-time-limit) de l'instance |
 | `required_approvals` | Combien d'utilisateurs différents doivent approuver (depuis la 7.12.0) ; rien : le `required` de l'approbation du formulaire, sinon un seul |
 | `on_timeout` | Ce que fait une expiration du délai (depuis la 7.12.0) : `approve`, ou `deny`, qui fait échouer le nœud ; rien : l'`onTimeout` de l'approbation du formulaire |
 

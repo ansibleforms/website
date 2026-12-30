@@ -2,7 +2,7 @@
 layout: default
 title: "Een workflow uitvoeren"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Een workflow uitvoeren
@@ -67,7 +67,7 @@ De job mislukt wanneer een knooppunt mislukte en niets dat opving, volgens de re
 Een goedkeuringsknooppunt houdt de workflowjob vast tot iemand antwoordt. Bereikt de workflow een goedkeuringsknooppunt, dan wordt de status van de job **Wacht op goedkeuring**: dat zie je bij de bel en op de pagina van de job, net als bij een [goedkeuringspunt](../forms/approval.html) van een formulier. De naam van het knooppunt is de titel van de goedkeuring en de beschrijving het bericht; de rest komt uit `approval` van het formulier:
 
 - haar `roles`, en vanaf 7.12.0 haar `groups` en `users`, bepalen wie hem kan goedkeuren of afwijzen, en `allowSelf` of degene die de job startte hem ook mag goedkeuren;
-- haar `required`, `timeout` en `onTimeout` (vanaf 7.12.0) zeggen hoeveel er moeten goedkeuren en hoelang ze wacht, tenzij het knooppunt een eigen `required_approvals`, `timeout` en `on_timeout` instelt (zie [Soorten knooppunten](file.html#node-types));
+- haar `required`, `timeout` en `onTimeout` (vanaf 7.12.0) zeggen hoeveel er moeten goedkeuren en hoelang ze wacht, tenzij het knooppunt een eigen `required_approvals`, `timeout` en `on_timeout` instelt (zie [Soorten knooppunten](file.html#node-types)); zonder een ervan geldt vanaf 7.14.0 de [tijdslimiet](../forms/approval.html#a-time-limit) van de instantie;
 - haar `stages` (vanaf 7.12.0) worden bij elk goedkeuringsknooppunt doorlopen, en het eigen quorum en de eigen time-out van het knooppunt worden dan niet gebruikt;
 - naar zijn `notifications` en `channels` wordt het verzoek gestuurd.
 

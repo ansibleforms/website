@@ -4,7 +4,7 @@ title: "Endurecimento"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Endurecimento
@@ -133,7 +133,7 @@ Algumas [opções de função](../repositories/role-options.html) dão mais do q
 | `showSettings` | Abre as páginas de administração. Sem a função admin, não pode alterar as contas e os grupos que dão administração, consulte [Utilizadores e grupos](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | A partir da 7.13.0, gere os utilizadores, os grupos, as delegações e o aviso legal sem as outras definições. Só pode alterar contas e grupos que não têm mais direitos do que os do próprio utilizador. |
 | `showLogs` | Mostra o registo do servidor, que pode conter nomes de host, nomes de utilizador e detalhes de erros. |
-| `showConnectionsSettings` | Abre as páginas de ligações: credenciais, runners, canais de notificação e mais. Adicionar, alterar e eliminar runners e cofres de segredos continua a caber a um administrador, tal como as credenciais das ligações e dos inícios de sessão. Num repositório, adicioná-lo ou eliminá-lo e alterar o seu endereço, ramo ou flags `use_for_*` continua a caber a um administrador. |
+| `showConnectionsSettings` | Abre as páginas de ligações: credenciais, runners, canais de notificação e mais, e as páginas de SSH, do assistente de chat e do MCP. Adicionar, alterar e eliminar runners e cofres de segredos continua a caber a um administrador, tal como as credenciais das ligações e dos inícios de sessão. Num repositório, adicioná-lo ou eliminá-lo e alterar o seu endereço, ramo ou flags `use_for_*` continua a caber a um administrador. |
 | `showAllJobLogs` | Mostra as tarefas de todos os utilizadores, não só as do próprio utilizador. |
 | `manageAllJobs` | Aborta, elimina e relança as tarefas de todos os utilizadores. |
 | `allowApiTokens` | Ligada para os administradores a partir da 7.7.0. Deixa o utilizador criar tokens de API que duram até [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (90 por predefinição). Terminar sessão com um token ou revogá-lo termina-o, e uma alteração de palavra-passe termina todos os tokens do utilizador, consulte [Terminá-los antes do tempo](../sessions-and-tokens/ending.html). |

@@ -2,7 +2,7 @@
 layout: default
 title: "El archivo del workflow"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # El archivo del workflow
@@ -156,7 +156,7 @@ Un nodo de aprobación admite algunas claves más, bajo su `unified_job_template
 | Clave | Qué es |
 |---|---|
 | `description` | El mensaje de la aprobación |
-| `timeout` | Cuánto espera, en segundos; `0` o ninguno: el `timeout` de la aprobación del formulario, y sin él espera el tiempo que haga falta |
+| `timeout` | Cuánto espera, en segundos; `0` o ninguno: el `timeout` de la aprobación del formulario, y sin él espera el tiempo que haga falta o, desde la 7.14.0, hasta el [límite de tiempo](../forms/approval.html#a-time-limit) de la instancia |
 | `required_approvals` | Cuántos usuarios distintos deben aprobar (desde la 7.12.0); si no se indica: el `required` de la aprobación del formulario, y si no, uno |
 | `on_timeout` | Qué hace al agotarse el tiempo (desde la 7.12.0): `approve`, o `deny`, que hace fallar el nodo; si no se indica: el `onTimeout` de la aprobación del formulario |
 

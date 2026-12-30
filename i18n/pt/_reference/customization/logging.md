@@ -3,7 +3,7 @@ layout: default
 title: "Registo"
 parent: "Variáveis de ambiente"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Registo
@@ -23,13 +23,14 @@ Altere estas para ajustar quanto se regista, para onde vão os ficheiros de regi
 
 ## Exemplo
 
-Registar mais nos ficheiros do que na consola, e mostrar as horas do registo e das tarefas na hora de Amesterdão. No `.env` do projeto compose:
+Registar mais, nos ficheiros e na consola, e escrever as horas do registo na hora de Amesterdão. No `.env` do projeto compose:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+A partir da 7.14.0 a consola segue `LOG_LEVEL`, tal como os ficheiros. Até à 7.13 tinha um nível próprio, `LOG_CONSOLE_LEVEL`, que já não é lido.
 
 ---
 

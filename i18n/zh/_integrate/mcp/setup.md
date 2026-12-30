@@ -3,7 +3,7 @@ layout: default
 title: "设置"
 parent: "MCP 服务器"
 nav_order: 1
-translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
+translated_from: 63288d66ba31c4a6df72fa829e7c4a6f00cb5086
 ---
 
 # 设置
@@ -19,7 +19,7 @@ translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 
 ## 启用
 
-把 [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) 设为 `1`，或在 **设置 > 连接 > MCP** 下开启它（参见 [MCP 页面](#the-mcp-page)）。在设置页面上修改后，开关立即生效，无需重启。关闭时，该端点返回 `404`。端点为：
+把 [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) 设为 `1`，或在 **设置 > 系统 > MCP**（7.13 及之前为 **设置 > 连接 > MCP**）下开启它（参见 [MCP 页面](#the-mcp-page)）。在设置页面上修改后，开关立即生效，无需重启。关闭时，该端点返回 `404`。端点为：
 
 ```
 POST <your url>/api/v2/mcp
@@ -44,9 +44,9 @@ POST <your url>/api/v2/mcp
 
 ## MCP 页面
 
-**设置 > 连接 > MCP** 在两个选项卡中保存 MCP 服务器的设置。
+**设置 > 系统 > MCP**（7.13 及之前为 **设置 > 连接 > MCP**）在两个选项卡中保存 MCP 服务器的设置。
 
-- **常规** 包含三个开关 `ENABLE_MCP`、`MCP_READ_ONLY` 和 `MCP_CHAT_FORMS_ONLY`，用 **保存** 保存。后两个只能在 MCP 服务器开启时修改。由 [配置种子](../seed/) 设置的开关在这里为只读。
+- **常规** 包含三个开关 `ENABLE_MCP`、`MCP_READ_ONLY` 和 `MCP_CHAT_FORMS_ONLY`，用 **保存** 保存。后两个只能在 MCP 服务器开启时修改；从 7.14.0 起，它们只在此时显示。由 [配置种子](../seed/) 设置的开关在这里为只读。
 - **客户端配置** 显示 **端点** 及一个复制按钮，并为 **Claude Code** （`.mcp.json`，或 `claude mcp add` 命令）、**Cursor**（`~/.cursor/mcp.json`）、**VS Code**（`.vscode/mcp.json`，在服务器首次启动时询问令牌）和 **Codex**（`~/.codex/config.toml`，令牌放在 `ANSIBLEFORMS_TOKEN` 环境变量中）提供现成的配置。每个配置都有复制按钮；请把 `<your-token>` 替换为您自己的令牌，可通过 **创建令牌** 链接生成。
 
 如果设置了**公共根 URL**（**设置 > 系统 > 常规**，**服务器**选项卡），端点就根据它构建，否则根据浏览器的地址构建。

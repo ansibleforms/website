@@ -3,7 +3,7 @@ layout: default
 title: "启用"
 parent: "聊天助手"
 nav_order: 1
-translated_from: 357b8f11a69c8a98c006fa12853eb2f16638833e
+translated_from: c2374b382741e05764f70d49889bac1dbcfea977
 ---
 
 # 开启助手
@@ -17,7 +17,7 @@ translated_from: 357b8f11a69c8a98c006fa12853eb2f16638833e
 助手需要同时满足以下四个条件：
 
 1. **`ENABLE_CHAT=1`**：环境变量。在设置页面（**常规** 选项卡）上开启或关闭后立即生效，无需重启；关闭时，聊天端点返回 `404`。参见 [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT)。
-2. **模型提供商**：设置 -> 连接 -> **聊天助手**（在 Kubernetes 上也可使用 [配置种子](../seed)）。
+2. **模型提供商**：设置 -> 系统 -> **聊天助手**，7.13 及之前位于连接下（在 Kubernetes 上也可使用 [配置种子](../seed)）。
 3. **参与的表单**：在每个表单上设置 `enableForChat: true`；助手会忽略其他所有表单。
 4. **可以使用它的用户**：角色选项 `allowChat`（默认：true）。在角色上设置 `allowChat: false` 可排除其成员。
 

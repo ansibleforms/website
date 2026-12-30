@@ -3,7 +3,7 @@ layout: default
 title: "Punts d'aprovació"
 parent: "Fitxers de formulari"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # Punts d'aprovació
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- Sense un `timeout`, o amb `0`, la tasca espera fins que algú decideixi.
+- Sense un `timeout`, o amb `0`, la tasca espera fins que algú decideixi o, des de la 7.14.0, fins al límit de temps de la instància, quan en té un.
 - Amb un `required` superior a 1, `onTimeout` decideix sigui quin sigui el nombre d'aprovacions fins llavors.
 - Amb `stages`, cada etapa té el seu; una etapa aprovada pel seu temps límit inicia la següent.
 - La sortida de la tasca ho diu, `expired after 86400 seconds` o `automatically approved after 86400 seconds`. No és un vot.
 - Una [notificació](../notifications/jobs.html) amb `onEvent: [timeout]` te n'informa.
 
-El [procés del sistema](../jobs/system-tasks.html) **Acabar aprovacions caducades** ho comprova cada minut.
+Des de la 7.14.0 un admin pot definir un límit de temps en hores per a totes les aprovacions sense un `timeout` propi: [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), a **Configuració > Sistema > Tasques**, a la pestanya **Límits**. És `0` per defecte, que no posa cap límit.
+
+- Una tasca que espera tant de temps es rebutja, i la seva sortida diu `expired after 48 h (APPROVAL_MAX_HOURS)`. També s'envia l'esdeveniment `timeout`.
+- Una aprovació amb un `timeout` el manté, sigui més curt o més llarg, amb el seu `onTimeout`.
+- Amb `stages`, cada etapa sense un `timeout` compta des del seu propi inici.
+- Un canvi s'aplica sense reiniciar, també a les tasques que ja esperen.
+
+El [procés del sistema](../jobs/system-tasks.html) **Acabar aprovacions caducades** comprova tots dos límits cada minut.
 
 ---
 

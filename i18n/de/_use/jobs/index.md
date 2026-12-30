@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Jobs
@@ -64,17 +64,17 @@ Die Zahl eines Eintrags unter **Gegenwart** wird orange, solange er einen Job en
 Über der Tabelle, in der Titelzeile:
 
 * das **Suchfeld** behält die Jobs, deren angezeigte Spalten den Text enthalten (ohne Beachtung der Groß- und Kleinschreibung), oder bei denen einer der Schritte ihn als ID oder Ziel hat;
-* **Alle auswählen** wählt jeden Job aus, den Sie löschen dürfen, und die pausierten, die Sie fortsetzen oder abbrechen dürfen, auf allen Seiten, und **Auswahl aufheben** hebt das wieder auf;
+* **Alle auswählen** wählt jeden Job der Liste aus, den Sie löschen dürfen, und die pausierten, die Sie fortsetzen oder abbrechen dürfen, auf allen Seiten und mit der angewendeten Suche und den Filtern, und **Auswahl aufheben** hebt das wieder auf;
 * **Löschen** (mit der Anzahl der markierten Jobs) löscht die in der ersten Spalte markierten Jobs gemeinsam;
 * **Fortsetzen** und **Abbrechen**, ab 7.10.0, wirken auf die pausierten unter den ausgewählten Jobs;
 * **Spalten** blendet die Spalten **ID**, **Formular**, **Job-Typ**, **Startzeit**, **Endzeit**, **Dauer**, **Status** und **Gestartet von** ein oder aus; die Dauer eines laufenden Jobs zählt hoch;
 * **Aktualisieren** lädt die Liste neu.
 
-Die Liste lädt die neuesten Jobs, so viele, wie die Einstellung [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) angibt (**Einstellungen > System > Allgemein**, Tab **Jobs**, standardmäßig `1000`); ihre Seiten, ihre Suche und die Zahlen im Menü beziehen sich auf diese Jobs.
+Ab 7.14.0 enthält die Liste jeden aufbewahrten Job, seitenweise vom Server gelesen: Ihre Suche, ihre Filter und ihre Reihenfolge gelten für alle, nicht nur für die angezeigte Seite. Das Menü zählt jeden Job, den Sie sehen dürfen, egal was gesucht oder gefiltert wird. Bis 7.13 bezogen sich die Liste, ihre Suche und die Zahlen im Menü nur auf die neuesten Jobs, `1000`, sofern `JOBS_LIST_SIZE` nichts anderes sagte.
 
 Ein Klick auf die Überschrift einer Spalte sortiert nach ihr. Ab 7.14.0 öffnet er stattdessen ein Menü unter der Überschrift, das die Liste in beide Richtungen sortiert und nach dieser Spalte filtert:
 
-* **Text**: ein Suchfeld und ein Kontrollkästchen für jeden Wert, mit **Alle auswählen**;
+* **Text**: ein Suchfeld und ein Kontrollkästchen für jeden Wert, den die Suche und die anderen Filter übrig lassen, mit **Alle auswählen**;
 * **Zahlen**: von und bis, eine Dauer in Minuten;
 * **Datumsangaben**: von und bis, jeweils in einem Kalender gewählt.
 

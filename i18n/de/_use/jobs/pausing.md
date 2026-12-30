@@ -3,7 +3,7 @@ layout: default
 title: "Jobs pausieren"
 parent: "Jobs"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # Jobs pausieren
@@ -82,7 +82,7 @@ Ein zu lange pausierter Job wird abgebrochen, denn ein pausiertes Playbook beleg
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Die Stunden, die ein Job pausiert bleiben darf; `0` bricht nie ab |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Wann die Prüfung läuft |
 
-Die [Systemaufgabe](system-tasks.html) **Abgelaufene Pausen-Jobs abbrechen** prüft alle 5 Minuten die pausierten Jobs und bricht die über dem Limit ab, was ihre Ausgabe sagt. Das Limit steht unter **Einstellungen > System > Allgemein**, Tab **Jobs**.
+Die [Systemaufgabe](system-tasks.html) **Abgelaufene Pausen-Jobs abbrechen** prüft alle 5 Minuten die pausierten Jobs und bricht die über dem Limit ab, was ihre Ausgabe sagt. Das Limit steht unter **Einstellungen > System > Jobs**, Tab **Grenzen** (bis 7.13 **Allgemein**, Tab **Jobs**).
 
 ---
 

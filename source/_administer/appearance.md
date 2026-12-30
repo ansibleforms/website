@@ -99,6 +99,13 @@ Pick a file, look at its preview under **New icon**, then click **Upload**; **Re
 
 **Built-in** has the **Designer** switch, kept in [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) and applied without a restart. Switched off, the designer is gone for everyone: its link, its page and its API.
 
+From 7.14.0 it also has the **Observability** switch, kept in [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), on by default and applied without a restart too. Switched off:
+
+- The [Observability pages](observability/) are gone for everyone, admins too, and their addresses are not found.
+- The [audit log](observability/audit-log.html) and the [server log](production/logs.html) stay for those who may read them, and the header's link is named **Logs**.
+- Nothing is added to the history these pages keep. What was kept before is removed after 90 days.
+- The API keeps answering those with the role option.
+
 **Custom** holds your own links, such as a wiki, a runbook or a support portal. **Add link** adds a row with these fields:
 
 | Field | Meaning |
@@ -146,7 +153,7 @@ A preview shows the header with every enabled label and the new one as it is typ
 
 Up to 7.2, **Settings > Appearance > Environment** set a single label beside the logo.
 
-With one label, PRODUCTION EU and PRODUCTION US both read PRODUCTION when several instances are open side by side. From 7.3.0 the upgrade makes that label the first of the list, with its text, its colour and whether it showed, and the old **Environment** address opens the list.
+With one label, PRODUCTION EU and PRODUCTION US both read PRODUCTION when several instances are open side by side. From 7.3.0 the upgrade makes that label the first of the list, with its text, its colour and whether it showed, and up to 7.13 the old **Environment** address opens the list.
 
 ### Labels in the config seed
 

@@ -3,7 +3,7 @@ layout: default
 title: "日志"
 parent: "环境变量"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # 日志
@@ -23,13 +23,14 @@ translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
 
 ## 示例
 
-在文件中记录比控制台更多的日志，并以阿姆斯特丹时间显示日志和作业的时间戳。在 compose 项目的 `.env` 中：
+在文件和控制台中记录更多日志，并以阿姆斯特丹时间写入日志的时间戳。在 compose 项目的 `.env` 中：
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+从 7.14.0 起，控制台与文件一样遵循 `LOG_LEVEL`。7.13 及之前它有自己的级别 `LOG_CONSOLE_LEVEL`，现已不再读取。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Odpowiadanie na prośbę o zatwierdzenie"
 parent: "Zatwierdzenia"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Odpowiadanie na prośbę o zatwierdzenie
@@ -54,7 +54,7 @@ Sposób działania Slacka wybiera administrator przy dodawaniu kanału (zobacz [
 
 ## Zatwierdzanie lub odrzucanie
 
-**Rozpatrz zatwierdzenie**, na stronie zadania lub w menu jego wiersza, pokazuje, o co chodzi w prośbie, formularz, kto i kiedy uruchomił zadanie. Pokazuje też, ile zatwierdzeń już ma i kiedy wygasa, jeśli formularz to ustawia.
+**Rozpatrz zatwierdzenie**, na stronie zadania lub w menu jego wiersza, pokazuje, o co chodzi w prośbie, formularz, kto i kiedy uruchomił zadanie. Pokazuje też, ile zatwierdzeń już ma i kiedy wygasa, jeśli formularz to ustawia albo, od wersji 7.14.0, instancja ma [limit czasu](../../forms/approval.html#a-time-limit).
 
 | Odpowiedź | Co się dzieje |
 |---|---|

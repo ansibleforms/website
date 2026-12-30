@@ -2,7 +2,7 @@
 layout: default
 title: "Die Workflow-Datei"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # Die Workflow-Datei
@@ -156,7 +156,7 @@ Ein Genehmigungsknoten nimmt einige weitere Schlüssel, unter seinem `unified_jo
 | Schlüssel | Was er ist |
 |---|---|
 | `description` | Die Nachricht der Genehmigung |
-| `timeout` | Wie lange er wartet, in Sekunden; `0` oder nicht gesetzt: das `timeout` der Genehmigung des Formulars, und ohne dieses wartet er, so lange es dauert |
+| `timeout` | Wie lange er wartet, in Sekunden; `0` oder nicht gesetzt: das `timeout` der Genehmigung des Formulars, und ohne dieses wartet er, so lange es dauert, oder, ab 7.14.0, bis zum [Zeitlimit](../forms/approval.html#a-time-limit) der Instanz |
 | `required_approvals` | Wie viele verschiedene Benutzer genehmigen müssen (ab 7.12.0); nicht gesetzt: das `required` der Genehmigung des Formulars, sonst einer |
 | `on_timeout` | Was bei Ablauf der Frist geschieht (ab 7.12.0): `approve` oder `deny`, das den Knoten fehlschlagen lässt; nicht gesetzt: das `onTimeout` der Genehmigung des Formulars |
 

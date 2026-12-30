@@ -3,7 +3,7 @@ layout: default
 title: "Zadania"
 parent: "API REST"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Zadania
@@ -134,7 +134,7 @@ Rekord listy zadań również zawiera `paused_at`, `paused_seconds` i `ran_befor
 
 | Parametr | Znaczenie |
 |---|---|
-| `records` | Maksymalna liczba zadań. Domyślnie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), a najwyżej 5000, chyba że `JOBS_LIST_SIZE` jest większe. |
+| `records` | Liczba zadań, domyślnie `1000`, a najwyżej `5000`. Do wersji 7.13 wartość domyślną ustawiało `JOBS_LIST_SIZE`, a gdy było wyższe, także najwyższą. |
 | `user`, `user_type` | Tylko zadania tego użytkownika. `user_type` ma wartość `local`, gdy zostanie pominięty (`ldap`, `azuread`, `oidc` dla pozostałych). |
 | `runner` | Tylko zadania, które działały na tym runnerze |
 | `stored_job` | Tylko zadania uruchomione z zapisanego zadania o tym ID (od wersji 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Użytkownik widzi własne zadania oraz zadania czekające na zatwierdzenie, którego może udzielić. Administrator lub rola z opcją `showAllJobLogs` albo `manageAllJobs` widzi wszystkie zadania. Rekord zawiera podsumowanie zadania (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); aby poznać jego extravars i wynik, odczytaj samo zadanie.
+
+Od wersji 7.14.0 `GET /api/v2/job/list` odczytuje każde przechowywane zadanie, strona po stronie, tak jak strona Zadania: `limit` (domyślnie 20, najwyżej 500) i `offset` wybierają stronę, `status` zostawia jeden stan, a `sort` i `dir` ustalają kolejność. Odpowiedź zawiera `total`, `records` strony i `steps` jej zadań wieloetapowych. `GET /api/v2/job/counts` liczy zadania w każdym stanie.
 
 `GET /api/v2/job/approvals` odpowiada liczbą: ile zadań czeka na zatwierdzenie, którego użytkownik może udzielić i w którym jeszcze nie głosował. Od wersji 7.12.0 `GET /api/v2/job/paused` również odpowiada liczbą: ile wstrzymanych zadań użytkownik widzi w **Zadania > Wstrzymane**.
 

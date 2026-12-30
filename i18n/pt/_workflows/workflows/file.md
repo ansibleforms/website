@@ -2,7 +2,7 @@
 layout: default
 title: "O ficheiro do workflow"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # O ficheiro do workflow
@@ -156,7 +156,7 @@ Um nó de aprovação aceita mais algumas chaves, no seu `unified_job_template`:
 | Chave | O que é |
 |---|---|
 | `description` | A mensagem da aprovação |
-| `timeout` | Quanto tempo espera, em segundos; `0` ou nenhum: o `timeout` da aprovação do formulário, e sem ele espera o tempo que for preciso |
+| `timeout` | Quanto tempo espera, em segundos; `0` ou nenhum: o `timeout` da aprovação do formulário, e sem ele espera o tempo que for preciso ou, a partir da 7.14.0, até ao [limite de tempo](../forms/approval.html#a-time-limit) da instância |
 | `required_approvals` | Quantos utilizadores diferentes têm de aprovar (a partir da 7.12.0); nenhum: o `required` da aprovação do formulário, senão um |
 | `on_timeout` | O que faz um tempo limite esgotado (a partir da 7.12.0): `approve`, ou `deny`, que faz falhar o nó; nenhum: o `onTimeout` da aprovação do formulário |
 

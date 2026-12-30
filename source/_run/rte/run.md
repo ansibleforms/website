@@ -185,11 +185,10 @@ A runner in a socket mode, `outbound` or `inbound`, also reads these, and no `DB
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | Its runner's name, which forms name with `runner:`. Not set: its node id, `rte-<hostname>-<port>`, which changes with the container: set it in production |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Optional, the first time only: a join token, made through the API, which approves its runner at once instead of waiting for an admin (see [Join tokens](../runners/list.html#join-tokens)) |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | Inbound, when it asks to join: the address the controller dials, such as `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (default): the controller sends the playbooks and inventories with the job. `local`: it runs from its own mounted folders |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (default): the controller sends the playbooks and inventories with the job, folders of any size from 7.14.0 (up to 7.13 `RTE_FILES_MAX_MB` on the controller limited each one, to 512 MB by default). `local`: it runs from its own mounted folders |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | Where each job's output, events and end wait until the controller stored them, `<persistent>/rte-spool` by default: keep it on a volume |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | With `transfer`: where the folders the controller sent are kept, `<persistent>/rte-files` by default |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | With `transfer`: how much those folders may take, `1024` by default; the ones used longest ago go first, and `0` keeps none |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Read by the controller, not the runner: the largest folder it sends with `transfer`, `512` by default |
 
 `CONTROLLER_URL` and `CONTROLLER_TLS_VERIFY` are new in 7.8.0: a runner of an older release reads `APP_URL` and `APP_TLS_VERIFY`. The old names are deprecated since 7.8.0 and removed in 8.0. A runner still reads one when its new name is not set, with a warning at its start, and the new name wins when both are set.
 

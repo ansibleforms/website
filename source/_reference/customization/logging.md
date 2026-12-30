@@ -22,13 +22,14 @@ Change these to adjust how much is logged, where the log files go, or show times
 
 ## Example
 
-Log more in the files than on the console, and show log and job timestamps in Amsterdam time. In the compose project's `.env`:
+Log more, in the files and on the console, and write the log's timestamps in Amsterdam time. In the compose project's `.env`:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+From 7.14.0 the console follows `LOG_LEVEL`, as the files do. Up to 7.13 it had a level of its own, `LOG_CONSOLE_LEVEL`, which is no longer read.
 
 ---
 

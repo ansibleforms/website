@@ -3,7 +3,7 @@ layout: default
 title: "Un altre centre de dades"
 parent: "Runner d'AnsibleForms"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Un runner en un altre centre de dades
@@ -406,7 +406,7 @@ fields: []
 
 Llança'l. La sortida comença amb `ok: [Running on runner rte-dc2 (outbound)]`, mostra `pong` per a cada host, i la tasca acaba amb èxit; la seva pàgina mostra la **Imatge** on s'ha executat. Mentre s'executa, `docker ps --filter label=ansibleforms.job` a l'host llista el contenidor de la tasca, i el runner elimina aquest contenidor un cop la tasca ha acabat.
 
-El controlador envia la carpeta de playbooks i l'inventari amb la tasca, i el runner els conserva pel seu hash, de manera que una carpeta sense canvis no s'envia mai dues vegades. Una carpeta més gran que [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 per defecte) no s'envia: la tasca falla i ho indica.
+El controlador envia la carpeta de playbooks i l'inventari amb la tasca, i el runner els conserva pel seu hash, de manera que una carpeta sense canvis no s'envia mai dues vegades. Des de la 7.14.0 s'envia una carpeta de qualsevol mida. Fins a la 7.13 una de més gran que `RTE_FILES_MAX_MB` (512 per defecte) no s'enviava: la tasca fallava i ho indicava.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "システム処理"
 parent: "メンテナンス"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # システム処理
@@ -31,7 +31,7 @@ AnsibleForms が自動で実行するメンテナンス処理と、その実行�
 | **停止したノードを解放** | 1 分ごと | 応答しなくなったノード（AnsibleForms のプロセスまたはランナー）が保持していたジョブ、占有、ランナーを解放し、参加を求めてから 1 日以内に承認されなかったランナーを削除します |
 | **期限切れの一時停止ジョブを中止** | 5 分ごと | `JOB_PAUSE_MAX_HOURS` を超えて [一時停止](pausing.html#the-pause-time-limit) しているジョブを中止し、終了したプレイブックのチェックポイントを削除します |
 | **終わったスケジュールを終了** | 1 分ごと | 終了に達した [スケジュール](schedules.html) をオフにするか削除します |
-| **期限切れの承認を終了** | 1 分ごと | 7.12.0 から、 [承認が時間切れになった](../forms/approval.html#a-time-limit) ジョブを承認または却下します |
+| **期限切れの承認を終了** | 1 分ごと | 7.12.0 から、 [承認が時間切れになった](../forms/approval.html#a-time-limit) ジョブを承認または却下します。7.14.0 からは、 `APPROVAL_MAX_HOURS` より長く待ったジョブも却下します |
 | **スケジュールを同期** | 5 分ごと | 変更通知を取りこぼした場合に備えて、スケジュールとリポジトリのプルをデータベースから読み直します |
 | **期限切れトークンを削除** | 毎日 03:00 | 期限切れのサインイントークン、トークン失効情報、API トークンを削除します |
 | **古い監査エントリを削除** | 毎日 03:30 | `AUDIT_RETENTION_DAYS` より古い監査エントリを削除します |
@@ -42,7 +42,7 @@ AnsibleForms が自動で実行するメンテナンス処理と、その実行�
 
 保持期間の設定は [バックアップと保持期間](../customization/retention.html) に、バックアップは [バックアップ](../production/backups.html) に説明があります。 **構成シードを再適用** は [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) がなければオフです。
 
-一時停止の制限時間 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) は既定で 24 時間です。 `0` にすると、このタスクはどのジョブも中止しません。
+一時停止の制限時間 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) は既定で 24 時間です。 `0` にすると、このタスクはどのジョブも中止しません。承認の制限時間 [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS) は既定で `0` で、独自のタイムアウトを持つ承認だけが期限切れになります。どちらも **設定 > システム > ジョブ** の **制限** タブにあります。
 
 これらの処理は、バックグラウンド処理を行うノードで実行されます。 `AF_ROLE` のないプロセス、またはアプリが複数のノードに分かれている場合はワーカーロックを持つ `worker` です（ [スケーリング](../production/scaling.html#roles) を参照）。
 

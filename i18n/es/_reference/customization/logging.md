@@ -3,7 +3,7 @@ layout: default
 title: "Registro"
 parent: "Variables de entorno"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Registro
@@ -23,13 +23,14 @@ Cambia estas variables para ajustar cuánto se registra, adónde van los archivo
 
 ## Ejemplo
 
-Registra más en los archivos que en la consola, y muestra las marcas de tiempo del log y de los trabajos en hora de Ámsterdam. En el `.env` del proyecto compose:
+Registra más, en los archivos y en la consola, y escribe las marcas de tiempo del log en hora de Ámsterdam. En el `.env` del proyecto compose:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Desde la 7.14.0 la consola sigue `LOG_LEVEL`, igual que los archivos. Hasta la 7.13 tenía un nivel propio, `LOG_CONSOLE_LEVEL`, que ya no se lee.
 
 ---
 

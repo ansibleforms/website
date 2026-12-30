@@ -2,7 +2,7 @@
 layout: default
 title: "Dépannage"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # Dépannage
@@ -573,7 +573,7 @@ Git n'a pas pu joindre le dépôt distant ou s'y authentifier. Pour les URL SSH 
 
 **Comment le corriger**
 
-Pour SSH, copiez la clé publique depuis l'onglet **Clé** de **Connexions > SSH** et ajoutez-la comme clé de déploiement, ou à un utilisateur qui a accès au dépôt. AnsibleForms ajoute l'hôte distant aux hôtes connus lors d'un clonage ; pour les autres hôtes, utilisez l'onglet **Hôtes connus** de la même page. Pour HTTPS, renouvelez le jeton. Voir [Dépôts git](gui/designer-and-git.html#git-repositories) et [À propos des dépôts](faq.html#about-repositories).
+Pour SSH, copiez la clé publique depuis l'onglet **Clé** de **Paramètres > Système > SSH** (**Connexions > SSH** jusqu'à la 7.13) et ajoutez-la comme clé de déploiement, ou à un utilisateur qui a accès au dépôt. AnsibleForms ajoute l'hôte distant aux hôtes connus lors d'un clonage ; pour les autres hôtes, utilisez l'onglet **Hôtes connus** de la même page. Pour HTTPS, renouvelez le jeton. Voir [Dépôts git](gui/designer-and-git.html#git-repositories) et [À propos des dépôts](faq.html#about-repositories).
 
 ---
 

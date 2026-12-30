@@ -3,13 +3,13 @@ layout: default
 title: "Fonctionnalités"
 parent: "Variables d'environnement"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Fonctionnalités
 {: .no_toc }
 
-Le concepteur, MCP, le chat, la validation au lancement, la liste des jobs, les métriques, le traçage, l'API AWX et la journalisation des requêtes
+Le concepteur, les pages d'observabilité, MCP, le chat, la validation au lancement, les limites de temps des approbations et des pauses, les métriques, le traçage, l'API AWX et la journalisation des requêtes
 {: .fs-6 .fw-300 }
 
 1. TOC

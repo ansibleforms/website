@@ -2,7 +2,7 @@
 layout: default
 title: "Il file di workflow"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # Il file di workflow
@@ -156,7 +156,7 @@ Un nodo di approvazione accetta qualche chiave in più, sotto il suo `unified_jo
 | Chiave | Cos'è |
 |---|---|
 | `description` | Il messaggio dell'approvazione |
-| `timeout` | Quanto attende, in secondi; `0` o nessuno: il `timeout` dell'approvazione del modulo, e senza quello attende tutto il tempo necessario |
+| `timeout` | Quanto attende, in secondi; `0` o nessuno: il `timeout` dell'approvazione del modulo, e senza quello attende tutto il tempo necessario o, dalla 7.14.0, fino al [limite di tempo](../forms/approval.html#a-time-limit) dell'istanza |
 | `required_approvals` | Quanti utenti diversi devono approvare (dalla 7.12.0); nessuno: il `required` dell'approvazione del modulo, altrimenti uno |
 | `on_timeout` | Cosa fa una scadenza (dalla 7.12.0): `approve`, o `deny`, che fa fallire il nodo; nessuno: l'`onTimeout` dell'approvazione del modulo |
 

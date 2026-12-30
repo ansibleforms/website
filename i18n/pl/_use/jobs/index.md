@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Zadania
@@ -64,17 +64,17 @@ Licznik wpisu w grupie **Bieżące** zmienia kolor na pomarańczowy, gdy jest w 
 Nad tabelą, w wierszu tytułu:
 
 * **pole wyszukiwania** zostawia zadania, których widoczne kolumny zawierają tekst (bez rozróżniania wielkości liter) lub których jeden z kroków ma go jako id albo cel;
-* **Zaznacz wszystkie** zaznacza wszystkie zadania, które możesz usunąć, oraz wstrzymane, które możesz wznowić lub przerwać, na wszystkich stronach, a **Wyczyść zaznaczenie** je odznacza;
+* **Zaznacz wszystkie** zaznacza wszystkie zadania z listy, które możesz usunąć, oraz wstrzymane, które możesz wznowić lub przerwać, na wszystkich stronach, z uwzględnieniem wyszukiwania i filtrów, a **Wyczyść zaznaczenie** je odznacza;
 * **Usuń** (z liczbą zaznaczonych zadań) usuwa razem zadania zaznaczone w pierwszej kolumnie;
 * **Wznów** i **Przerwij**, od wersji 7.10.0, działają na wstrzymane zadania spośród zaznaczonych;
 * **Kolumny** pokazuje lub ukrywa kolumny **ID**, **Formularz**, **Typ zadania**, **Czas rozpoczęcia**, **Czas zakończenia**, **Czas trwania**, **Stan** i **Uruchomione przez**; czas trwania działającego zadania rośnie na bieżąco;
 * **Odśwież** przeładowuje listę.
 
-Lista ładuje najnowsze zadania, tyle, ile określa ustawienie [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Ustawienia > System > Ogólne**, karta **Zadania**, domyślnie `1000`); jej strony, wyszukiwanie i liczniki menu obejmują te zadania.
+Od wersji 7.14.0 lista zawiera każde przechowywane zadanie, odczytywane z serwera strona po stronie: jej wyszukiwanie, filtry i kolejność obejmują wszystkie, a nie tylko pokazaną stronę. Menu liczy każde zadanie, które możesz zobaczyć, bez względu na wyszukiwanie i filtry. Do wersji 7.13 lista, jej wyszukiwanie i liczniki menu obejmowały tylko najnowsze zadania, `1000`, chyba że `JOBS_LIST_SIZE` określało inaczej.
 
 Kliknięcie nagłówka kolumny sortuje według niej. Od wersji 7.14.0 otwiera zamiast tego menu pod nagłówkiem, które sortuje listę w obu kierunkach i filtruje ją według tej kolumny:
 
-* **tekst**: pole wyszukiwania i pole wyboru dla każdej wartości, z opcją **Zaznacz wszystko**;
+* **tekst**: pole wyszukiwania i pole wyboru dla każdej wartości, którą zostawiają wyszukiwanie i pozostałe filtry, z opcją **Zaznacz wszystko**;
 * **liczby**: od i do, czas trwania w minutach;
 * **daty**: od i do, każda wybierana w kalendarzu.
 

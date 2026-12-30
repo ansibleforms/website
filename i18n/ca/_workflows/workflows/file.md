@@ -2,7 +2,7 @@
 layout: default
 title: "El fitxer de workflow"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # El fitxer de workflow
@@ -156,7 +156,7 @@ Un node d'aprovació admet unes quantes claus més, sota el seu `unified_job_tem
 | Clau | Què és |
 |---|---|
 | `description` | El missatge de l'aprovació |
-| `timeout` | Quant espera, en segons; `0` o cap: el `timeout` de l'aprovació del formulari, i sense ell espera el temps que calgui |
+| `timeout` | Quant espera, en segons; `0` o cap: el `timeout` de l'aprovació del formulari, i sense ell espera el temps que calgui o, des de la 7.14.0, fins al [límit de temps](../forms/approval.html#a-time-limit) de la instància |
 | `required_approvals` | Quants usuaris diferents han d'aprovar (des de la 7.12.0); cap: el `required` de l'aprovació del formulari, o si no un |
 | `on_timeout` | Què fa quan s'esgota el temps (des de la 7.12.0): `approve`, o `deny`, que fa fallar el node; cap: l'`onTimeout` de l'aprovació del formulari |
 

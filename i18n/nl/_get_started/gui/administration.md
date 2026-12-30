@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Beheer
@@ -33,7 +33,7 @@ Het menu Instellingen: het systeem, het uiterlijk, toegang en verbindingen, en d
 |---|---|
 | `showAppearanceSettings` | De pagina's onder **Uiterlijk** |
 | `showAccessSettings` | De pagina's onder **Toegang**, behalve **LDAP** en **SSO**, vanaf 7.13.0; alleen wat niet meer rechten heeft dan de gebruiker zelf kan worden gewijzigd |
-| `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog** en **Tracing**; repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
+| `showConnectionsSettings` | De pagina's onder **Verbindingen**, behalve **Syslog** en **Tracing**, en **SSH**, **Chat-assistent** en **MCP** (vanaf 7.14.0 onder **Systeem**); repositories, secret stores en beschermde referenties blijven door een beheerder te wijzigen |
 
 Zie [Rollen](../repositories/role-options.html) voor de rolinstellingen.
 
@@ -59,13 +59,17 @@ De lijsten met een kolom **Ingeschakeld** zijn de SSO-providers, de LDAP-directo
 
 ## Systeem
 
-De instantie zelf: de instellingen, de gezondheid en de back-ups.
+De instantie zelf: de instellingen, de back-ups en, vanaf 7.14.0, de SSH-sleutel, de chatassistent en de MCP-server.
 
 | Pagina | Waarvoor het dient |
 |---|---|
-| **Algemeen** | De omgevingsvariabelen van de server, in tabbladen van Server tot Logboek, behalve die welke een andere pagina wijzigt (**Beveiliging**, **MCP**, **Chat-assistent**, de [systeemtaken](../jobs/system-tasks.html)) of die alleen de omgeving instelt, zoals `OTEL_*`. Zie [Omgevingsvariabelen](../customization/). |
+| **Algemeen** | De omgevingsvariabelen van de server, in tabbladen, vanaf 7.14.0 **Server**, **Database**, **Mappen**, **Bewaartermijn**, **Back-ups**, **Git**, **YTT** en **Logboek**. Weggelaten zijn die welke een andere pagina wijzigt (**Jobs**, **Beveiliging**, **MCP**, **Chat-assistent**, de [systeemtaken](../jobs/system-tasks.html)) en die welke alleen de omgeving instelt, zoals `OTEL_*`. Zie [Omgevingsvariabelen](../customization/). |
+| **Jobs** | Vanaf 7.14.0, hoe de jobs draaien en wat een start mag doen, in tabbladen: **Starten**, **Uitvoer**, **Limieten**, **Uploads** en **AWX / Ascender**. Tot en met 7.13 stonden deze instellingen onder **Algemeen**. Zie [Functies](../customization/features.html). |
 | **Back-ups** | Back-ups maken, herstellen en verwijderen van de database en de lokale mappen van de designer. Zie [Back-ups](../production/backups.html). |
-| **Beveiliging** | Vanaf 7.14.0 de regels die de instantie veilig houden, in tabbladen: **Aanmelden**, **Sessies**, **Web**, **Expressies**, **Starts** en **Geheimen**. Tot en met 7.13 stonden deze instellingen onder **Algemeen**. Zie [Beveiligingsvariabelen](../customization/security.html). |
+| **SSH** | Het sleutelpaar waarmee de app verbinding maakt met git, en de known hosts. Tot en met 7.13 onder **Verbindingen**. Zie [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Beveiliging** | Vanaf 7.14.0 de regels die de instantie veilig houden, in tabbladen: **Aanmelden**, **Tokens**, **HTTPS**, **Headers** en **Expressies**. Tot en met 7.13 stonden deze instellingen onder **Algemeen**. Zie [Beveiligingsvariabelen](../customization/security.html). |
+| **Chat-assistent** | De AI-provider van de chatassistent. Tot en met 7.13 onder **Verbindingen**. Zie [Chat-assistent](../chat/). |
+| **MCP** | De MCP-server voor AI-agents. Tot en met 7.13 onder **Verbindingen**. Zie [MCP](../mcp/). |
 
 ![Instellingen > Algemeen](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ Hoe de instantie er voor iedereen uitziet, en de berichten die ze toont.
 |---|---|
 | **Standaardwaarden** | Het thema, de taal, de formulierweergave, de tijdzone, het datumformaat en de menubreedte van gebruikers die niets hebben gekozen. Zie [Standaardwaarden](../appearance.html#defaults). |
 | **Huisstijl** | Vanaf 7.12.0 één pagina met drie tabbladen: de [naam](../appearance.html#name) van de applicatie, het [logo](../appearance.html#logo) in de kopbalk en het [pictogram](../appearance.html#icon) in het browsertabblad. |
-| **Links** | De link naar de Designer, en je eigen links en menu's in de kopbalk. Zie [Links](../appearance.html#links). |
+| **Links** | De link naar de Designer en, vanaf 7.14.0, die naar Observability, en je eigen links en menu's in de kopbalk. Zie [Links](../appearance.html#links). |
 | **Labels** | Labels naast het logo, zoals PRODUCTION en EU. Zie [Labels](../appearance.html#labels). |
 | **Aankondigingen** | Berichten onder de kopbalk, elk van zijn begin tot zijn einde. Zie [Aankondigingen](../announcements.html). |
 
@@ -128,10 +132,7 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | **Databases** | De databases die formulieren bevragen, elk met zijn referentie. Zie [Databases](../databases.html). |
 | **Runners** | Waar jobs draaien: AnsibleForms-runners voor playbooks, en AWX en dergelijke voor templates. Zie [runners](../runners.html). |
 | **Builders** | De builders die de images van de uitvoeringsomgevingen bouwen, vanaf 7.9.0. Zie [AnsibleForms-builder](../rte/builder.html). Het tabblad **Instellingen** van elke builder stelt zijn **Max. gelijktijdige builds** in. |
-| **SSH** | Het sleutelpaar waarmee de app verbinding maakt met git, en de known hosts. Zie [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Meldingen** | SMTP-servers, Slack, Microsoft Teams, Telegram en webhooks. Zie [Meldingskanalen](../notification-channels.html). |
-| **Chat-assistent** | De AI-provider van de chatassistent. Zie [Chat-assistent](../chat/). |
-| **MCP** | De MCP-server voor AI-agents. Zie [MCP](../mcp/). |
 | **Syslog** | Syslogservers die het serverlog, het auditlogboek of beide ontvangen. Zie [Syslog](../production/logs.html#syslog). |
 | **Tracing** | De collectors waar de OpenTelemetry-trace van elke job heen gaat, vanaf 7.13.0. Zie [Tracing](../production/tracing.html). |
 

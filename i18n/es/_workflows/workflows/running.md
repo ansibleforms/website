@@ -2,7 +2,7 @@
 layout: default
 title: "Ejecutar un workflow"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Ejecutar un workflow
@@ -67,7 +67,7 @@ El trabajo falla cuando un nodo ha fallado y nada lo ha gestionado, según la re
 Un nodo de aprobación retiene el trabajo del workflow hasta que alguien responde. Cuando el workflow llega a un nodo de aprobación, el estado del trabajo pasa a **Esperando aprobación**: se muestra en la campana y en la página del trabajo, como un [punto de aprobación](../forms/approval.html) de un formulario. El nombre del nodo es el título de la aprobación y su descripción el mensaje; el resto viene del `approval` del formulario:
 
 - sus `roles`, y desde la 7.12.0 sus `groups` y `users`, deciden quién puede aprobarla o rechazarla, y `allowSelf` si quien la lanzó también puede aprobarla;
-- su `required`, su `timeout` y su `onTimeout` (desde la 7.12.0) dicen cuántos deben aprobar y cuánto espera, salvo que el nodo defina sus propios `required_approvals`, `timeout` y `on_timeout` (consulta [Tipos de nodo](file.html#node-types));
+- su `required`, su `timeout` y su `onTimeout` (desde la 7.12.0) dicen cuántos deben aprobar y cuánto espera, salvo que el nodo defina sus propios `required_approvals`, `timeout` y `on_timeout` (consulta [Tipos de nodo](file.html#node-types)); sin ninguno, se aplica el [límite de tiempo](../forms/approval.html#a-time-limit) de la instancia, desde la 7.14.0;
 - sus `stages` (desde la 7.12.0) se recorren en cada nodo de aprobación, y entonces no se usan el quórum ni el tiempo de espera propios del nodo;
 - a sus `notifications` y `channels` se les envía la solicitud.
 

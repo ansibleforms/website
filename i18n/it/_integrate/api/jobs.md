@@ -3,7 +3,7 @@ layout: default
 title: "Job"
 parent: "API REST"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Job
@@ -134,7 +134,7 @@ Un record dell'elenco dei job contiene anche `paused_at`, `paused_seconds` e `ra
 
 | Parametro | Significato |
 |---|---|
-| `records` | Quanti job, al massimo. Il valore predefinito è [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), e 5000 il massimo a meno che `JOBS_LIST_SIZE` non sia più alto. |
+| `records` | Quanti job, `1000` per impostazione predefinita e `5000` al massimo. Fino alla 7.13 `JOBS_LIST_SIZE` impostava il valore predefinito, e uno più alto il massimo. |
 | `user`, `user_type` | Solo i job di questo utente. `user_type` è `local` se omesso (`ldap`, `azuread`, `oidc` per gli altri). |
 | `runner` | Solo i job eseguiti su questo runner |
 | `stored_job` | Solo i job avviati dal job salvato con questo ID (dalla 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Un utente vede i propri job e i job che attendono un'approvazione che può dare. Un admin, o un ruolo con l'opzione `showAllJobLogs` o `manageAllJobs`, vede tutti i job. Un record contiene il riepilogo del job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leggi il job stesso per le sue extravars e il suo output.
+
+Dalla 7.14.0 `GET /api/v2/job/list` legge tutti i job conservati, una pagina alla volta, come fa la pagina Job: `limit` (20 per impostazione predefinita, 500 al massimo) e `offset` scelgono la pagina, `status` tiene un solo stato, e `sort` e `dir` la ordinano. La sua risposta ha il `total`, i `records` della pagina e gli `steps` dei suoi job multistep. `GET /api/v2/job/counts` conta i job di ogni stato.
 
 `GET /api/v2/job/approvals` risponde con un numero: quanti job attendono un'approvazione che l'utente può dare e su cui non ha ancora votato. Dalla 7.12.0 anche `GET /api/v2/job/paused` risponde con un numero: quanti job in pausa l'utente vede sotto **Job > In pausa**.
 

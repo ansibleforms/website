@@ -3,7 +3,7 @@ layout: default
 title: "Anderes Rechenzentrum"
 parent: "AnsibleForms-Runner"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Ein Runner in einem anderen Rechenzentrum
@@ -406,7 +406,7 @@ fields: []
 
 Starten Sie es. Die Ausgabe beginnt mit `ok: [Running on runner rte-dc2 (outbound)]`, zeigt `pong` für jeden Host, und der Job endet erfolgreich; seine Seite zeigt das **Image**, in dem er lief. Während er läuft, listet `docker ps --filter label=ansibleforms.job` auf dem Host den Container des Jobs, und der Runner entfernt diesen Container, sobald der Job beendet ist.
 
-Der Controller sendet den Playbook-Ordner und das Inventar mit dem Job, und der Runner bewahrt sie nach ihrem Hash auf, sodass ein unveränderter Ordner nie zweimal gesendet wird. Ein Ordner, der größer ist als [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (standardmäßig 512), wird nicht gesendet: Der Job schlägt fehl und sagt das.
+Der Controller sendet den Playbook-Ordner und das Inventar mit dem Job, und der Runner bewahrt sie nach ihrem Hash auf, sodass ein unveränderter Ordner nie zweimal gesendet wird. Ab 7.14.0 wird ein Ordner jeder Größe gesendet. Bis 7.13 wurde einer, der größer war als `RTE_FILES_MAX_MB` (standardmäßig 512), nicht gesendet: Der Job schlug fehl und sagte das.
 
 ---
 

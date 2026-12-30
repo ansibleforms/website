@@ -3,7 +3,7 @@ layout: default
 title: "Uwierzytelnianie"
 parent: "Repozytoria git"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # Uwierzytelnianie
@@ -33,7 +33,7 @@ Do wersji 7.2.0 oba były wstawiane do URL, jako `https://<user>:<token>@git.exa
 
 Dla repozytorium zdalnego SSH AnsibleForms uwierzytelnia się własną parą kluczy, którą generuje przy pierwszym starcie.
 
-1. Otwórz **Ustawienia > Połączenia > SSH**, na karcie **Klucz**, i skopiuj **Klucz publiczny**.
+1. Otwórz **Ustawienia > System > SSH** (**Ustawienia > Połączenia > SSH** do wersji 7.13), na karcie **Klucz**, i skopiuj **Klucz publiczny**.
 2. Dodaj go na serwerze git jako klucz wdrożeniowy repozytorium (z uprawnieniem do zapisu, jeśli wykonujesz push) lub do użytkownika z dostępem.
 3. Dodaj repozytorium z **Uri** SSH, na przykład `git@git.example.com:team/forms.git`, i nie wybieraj żadnego poświadczenia.
 
@@ -41,7 +41,7 @@ Para kluczy znajduje się w `.ssh/id_rsa` w [`HOME_PATH`](../customization/paths
 
 Aby użyć innego klucza, wklej go w **Klucz prywatny** na tej samej karcie i kliknij **Zapisz**. Zastępuje on obecny, którego nie da się odczytać z powrotem, a jego klucz publiczny jest z niego tworzony: ten dodaj na serwerach git.
 
-Przy klonowaniu z Uri w postaci `user@host:path` AnsibleForms najpierw uruchamia `ssh-keyscan` na hoście i dodaje jego klucz do znanych hostów. Dla innych repozytoriów zdalnych dodaj host na karcie **Znane hosty** w **Ustawienia > Połączenia > SSH** przed pierwszym klonowaniem.
+Przy klonowaniu z Uri w postaci `user@host:path` AnsibleForms najpierw uruchamia `ssh-keyscan` na hoście i dodaje jego klucz do znanych hostów. Dla innych repozytoriów zdalnych dodaj host na karcie **Znane hosty** tej samej strony **SSH** przed pierwszym klonowaniem.
 
 ### Własne polecenia git
 

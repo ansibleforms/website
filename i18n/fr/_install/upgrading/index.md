@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Mise à niveau
@@ -37,6 +37,37 @@ La procédure de mise à niveau dépend de la façon dont vous avez installé An
 > **Sauvegardez d'abord** Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**). Le schéma de la base de données est mis à niveau au premier démarrage de la nouvelle version, la sauvegarde est donc votre point de retour si quelque chose se passe mal. Depuis la 7.3.0, le worker en fait aussi une lui-même avant de mettre à niveau depuis une version plus ancienne, nommée d'après la version, sauf si [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) vaut `0`.
 
 La version que vous recevez dépend du tag d'image que vous utilisez : `latest` suit la version majeure la plus récente, tandis qu'un tag comme `7` reste sur cette version majeure. Tous les tags sont listés sous [Tags d'image](../installation/#image-tags).
+
+---
+
+## De la 7.13 à la 7.14
+
+La 7.14.0 regroupe les paramètres selon leur usage, et quelques-uns ont disparu ou se lisent autrement. Vérifiez ces points après la mise à niveau, quelle que soit la méthode :
+
+* **Paramètres déplacés** : les paramètres des jobs ont leur propre page, **Paramètres > Système > Jobs**, et ceux de la connexion, des jetons, de HTTPS, des en-têtes et des expressions sont sous **Paramètres > Système > Sécurité**. **SSH**, **Assistant de chat** et **MCP** sont passés de **Connexions** à **Système**. Leurs valeurs restent telles quelles
+* **Le niveau de journalisation de la console** : la console suit [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Si `LOG_CONSOLE_LEVEL` (`notice` quand elle n'est pas définie) en différait, `docker logs` et `kubectl logs` affichent plus ou moins de lignes qu'avant
+* **Le filtre de la sortie des jobs** : sa valeur par défaut est le mot `low`, et non plus le texte `[low]`. Une valeur que vous avez définie vous-même reste (voir [Suivre un job](../jobs/following.html#follow-a-job))
+* **La recherche du journal du serveur** : elle cherche le texte que vous saisissez, et non plus une expression régulière
+
+Quatre variables ne sont plus lues. Retirez-les de l'environnement : celle qui est encore définie est nommée dans le journal au démarrage, et celle du `controller_general:` d'un dépôt est ignorée et nommée dans la sortie du pull :
+
+| Variable | Ce qui vaut maintenant |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` est aussi le niveau de la console |
+| `JOBS_LIST_SIZE` | La liste des jobs affiche tous les jobs, par pages |
+| `LOG_VIEW_LINES` | Le journal du serveur affiche toutes les lignes, par pages |
+| `RTE_FILES_MAX_MB` | Les dossiers envoyés à un runner n'ont pas de limite de taille |
+
+Les anciennes adresses des pages déplacées sont introuvables, sans redirection. Modifiez les favoris et les liens qui les utilisent :
+
+| Jusqu'à la 7.13 | Depuis la 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, ou `/settings/jobs` pour la validation au lancement, les extravars à masquer et les champs de l'utilisateur |
+| `/settings/general/jobs` | `/settings/jobs`, ou `/settings/general/folders` pour les dossiers |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` et `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

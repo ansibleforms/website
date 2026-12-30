@@ -3,7 +3,7 @@ layout: default
 title: "Rispondere a un'approvazione"
 parent: "Approvazioni"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Rispondere a un'approvazione
@@ -54,7 +54,7 @@ Un admin sceglie come funziona Slack quando aggiunge il canale (vedi [Votare da 
 
 ## Approvare o rifiutare
 
-**Esamina approvazione**, nella pagina del job o nel menu della sua riga, mostra cosa viene chiesto, il modulo, chi ha avviato il job e quando. Mostra anche quante approvazioni ha finora e quando scade, se il modulo lo imposta.
+**Esamina approvazione**, nella pagina del job o nel menu della sua riga, mostra cosa viene chiesto, il modulo, chi ha avviato il job e quando. Mostra anche quante approvazioni ha finora e quando scade, se il modulo lo imposta o, dalla 7.14.0, se l'istanza ha un [limite di tempo](../../forms/approval.html#a-time-limit).
 
 | Risposta | Cosa succede |
 |---|---|

@@ -2,7 +2,7 @@
 layout: default
 title: "ワークフローファイル"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # ワークフローファイル
@@ -156,7 +156,7 @@ controller_workflows:
 | キー | 内容 |
 |---|---|
 | `description` | 承認のメッセージ |
-| `timeout` | 待機する時間 (秒)。 `0` または指定なしの場合は、フォームの承認の `timeout` を使います。それもなければ、いつまでも待機します |
+| `timeout` | 待機する時間 (秒)。 `0` または指定なしの場合は、フォームの承認の `timeout` を使います。それもなければ、いつまでも待機します。7.14.0 からは、インスタンスの [制限時間](../forms/approval.html#a-time-limit) があれば、その時間までです |
 | `required_approvals` | 承認が必要な異なるユーザーの数 (7.12.0 から)。指定なしの場合は、フォームの承認の `required`、それもなければ 1 人 |
 | `on_timeout` | タイムアウト時の動作 (7.12.0 から): `approve`、またはノードを失敗させる `deny`。指定なしの場合は、フォームの承認の `onTimeout` |
 

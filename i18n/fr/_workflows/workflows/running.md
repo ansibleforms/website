@@ -2,7 +2,7 @@
 layout: default
 title: "Exécuter un workflow"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Exécuter un workflow
@@ -67,7 +67,7 @@ Le job échoue quand un nœud a échoué et que rien ne l'a pris en charge, selo
 Un nœud d'approbation retient le job de workflow jusqu'à ce que quelqu'un y réponde. Quand le workflow atteint un nœud d'approbation, le statut du job passe à **En attente d'approbation** : il apparaît dans la cloche et sur la page du job, comme le [point d'approbation](../forms/approval.html) d'un formulaire. Le nom du nœud est le titre de l'approbation et sa description le message ; le reste provient de l'`approval` du formulaire :
 
 - ses `roles`, et depuis la 7.12.0 ses `groups` et ses `users`, décident qui peut l'approuver ou la rejeter, et `allowSelf` si celui qui a lancé le job peut aussi l'approuver ;
-- ses `required`, `timeout` et `onTimeout` (depuis la 7.12.0) disent combien de personnes doivent approuver et combien de temps il attend, sauf si le nœud définit ses propres `required_approvals`, `timeout` et `on_timeout` (voir [Types de nœud](file.html#node-types)) ;
+- ses `required`, `timeout` et `onTimeout` (depuis la 7.12.0) disent combien de personnes doivent approuver et combien de temps il attend, sauf si le nœud définit ses propres `required_approvals`, `timeout` et `on_timeout` (voir [Types de nœud](file.html#node-types)) ; sans aucun d'eux, la [limite de temps](../forms/approval.html#a-time-limit) de l'instance s'applique, depuis la 7.14.0 ;
 - ses `stages` (depuis la 7.12.0) se déroulent à chaque nœud d'approbation, et le quorum et le délai propres au nœud ne sont alors pas utilisés ;
 - ses `notifications` et ses `channels` reçoivent la demande.
 

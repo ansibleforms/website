@@ -3,7 +3,7 @@ layout: default
 title: "Logging"
 parent: "Omgevingsvariabelen"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Logging
@@ -23,13 +23,14 @@ Wijzig deze om aan te passen hoeveel er wordt gelogd, waar de logbestanden terec
 
 ## Voorbeeld
 
-Log meer in de bestanden dan op de console, en toon de tijdstempels van log en jobs in Amsterdamse tijd. In de `.env` van het compose-project:
+Log meer, in de bestanden en op de console, en schrijf de tijdstempels van het log in Amsterdamse tijd. In de `.env` van het compose-project:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Vanaf 7.14.0 volgt de console `LOG_LEVEL`, net als de bestanden. Tot en met 7.13 had ze een eigen niveau, `LOG_CONSOLE_LEVEL`, dat niet meer wordt gelezen.
 
 ---
 

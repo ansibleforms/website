@@ -3,7 +3,7 @@ layout: default
 title: "Sessions del navegador"
 parent: "Sessions i tokens"
 nav_order: 1
-translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
+translated_from: c4da245cc6b923a1ba29a82bced988d6fd87ff32
 ---
 
 # Sessions del navegador
@@ -41,7 +41,7 @@ Els tokens es desen a l'emmagatzematge local del navegador: totes les pestanyes 
 
 ## Quant dura
 
-Ho decideixen dues opcions. Un canvi desat a **Configuració > Sistema > Seguretat** (**General** fins a la 7.13), a la pestanya **Sessions**, s'aplica sense reiniciar, als tokens que es donen a partir de llavors:
+Ho decideixen dues opcions. Un canvi desat a **Configuració > Sistema > Seguretat**, a la pestanya **Tokens** (**General**, a la pestanya **Autenticació**, fins a la 7.13), s'aplica sense reiniciar, als tokens que es donen a partir de llavors:
 
 | Opció | Predeterminat | Què decideix |
 |---|---|---|

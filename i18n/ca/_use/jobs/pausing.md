@@ -3,7 +3,7 @@ layout: default
 title: "Posar tasques en pausa"
 parent: "Tasques"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # Posar tasques en pausa
@@ -82,7 +82,7 @@ Una tasca en pausa massa temps s'avorta: un playbook en pausa ocupa un lloc del 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Les hores que una tasca pot estar en pausa; `0` no n'avorta mai cap |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quan s'executa la comprovació |
 
-El [procés del sistema](system-tasks.html) **Avortar tasques en pausa vençudes** revisa les tasques en pausa cada 5 minuts i avorta les que passen del límit, com diu la seva sortida. El límit es defineix a **Configuració > Sistema > General**, pestanya **Tasques**.
+El [procés del sistema](system-tasks.html) **Avortar tasques en pausa vençudes** revisa les tasques en pausa cada 5 minuts i avorta les que passen del límit, com diu la seva sortida. El límit es defineix a **Configuració > Sistema > Tasques**, a la pestanya **Límits** (**General**, a la pestanya **Tasques**, fins a la 7.13).
 
 ---
 

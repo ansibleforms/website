@@ -2,7 +2,7 @@
 layout: default
 title: "Resolución de problemas"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # Resolución de problemas
@@ -573,7 +573,7 @@ Git no pudo llegar al remoto o autenticarse en él. Para URL SSH (`git@host:path
 
 **Cómo corregirlo**
 
-Para SSH, copia la clave pública de la pestaña **Clave** de **Conexiones > SSH** y añádela como deploy key, o a un usuario con acceso al repositorio. AnsibleForms añade el host remoto a los hosts conocidos al clonar; para otros hosts, usa la pestaña **Hosts conocidos** de la misma página. Para HTTPS, renueva el token. Consulta [Repositorios git](gui/designer-and-git.html#git-repositories) y [Sobre los repositorios](faq.html#about-repositories).
+Para SSH, copia la clave pública de la pestaña **Clave** de **Configuración > Sistema > SSH** (**Conexiones > SSH** hasta la 7.13) y añádela como deploy key, o a un usuario con acceso al repositorio. AnsibleForms añade el host remoto a los hosts conocidos al clonar; para otros hosts, usa la pestaña **Hosts conocidos** de la misma página. Para HTTPS, renueva el token. Consulta [Repositorios git](gui/designer-and-git.html#git-repositories) y [Sobre los repositorios](faq.html#about-repositories).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Rejestrowanie"
 parent: "Zmienne środowiskowe"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Rejestrowanie
@@ -23,13 +23,14 @@ Zmień je, aby ustawić, ile jest zapisywane w dzienniku, gdzie trafiają pliki 
 
 ## Przykład
 
-Zapisuj w plikach więcej niż na konsoli i pokazuj znaczniki czasu dziennika i zadań w czasie Amsterdamu. W `.env` projektu compose:
+Zapisuj więcej, w plikach i na konsoli, i podawaj znaczniki czasu dziennika w czasie Amsterdamu. W `.env` projektu compose:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Od wersji 7.14.0 konsola stosuje `LOG_LEVEL`, tak jak pliki. Do wersji 7.13 miała własny poziom, `LOG_CONSOLE_LEVEL`, który nie jest już odczytywany.
 
 ---
 

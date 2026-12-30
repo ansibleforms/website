@@ -4,7 +4,7 @@ title: "Hardening"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Hardening
@@ -133,7 +133,7 @@ Sommige [rolinstellingen](../repositories/role-options.html) geven meer dan hun 
 | `showSettings` | Opent de beheerpagina's. Zonder de rol admin kan ze de accounts en groepen die admin toekennen niet wijzigen, zie [Gebruikers en groepen](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Beheert vanaf 7.13.0 de gebruikers, groepen, delegaties en de disclaimer zonder de andere instellingen. Ze kan alleen accounts en groepen wijzigen met niet meer rechten dan die van de gebruiker zelf. |
 | `showLogs` | Toont het serverlog, dat hostnamen, gebruikersnamen en foutdetails kan bevatten. |
-| `showConnectionsSettings` | Opent de verbindingspagina's: referenties, runners, meldingskanalen en meer. Runners en secret stores toevoegen, wijzigen en verwijderen blijft voorbehouden aan een admin, net als de referenties van verbindingen en aanmeldingen. Bij een repository blijven toevoegen of verwijderen en het wijzigen van het adres, de branch of de vlaggen `use_for_*` voorbehouden aan een admin. |
+| `showConnectionsSettings` | Opent de verbindingspagina's: referenties, runners, meldingskanalen en meer, en de pagina's van SSH, de chatassistent en MCP. Runners en secret stores toevoegen, wijzigen en verwijderen blijft voorbehouden aan een admin, net als de referenties van verbindingen en aanmeldingen. Bij een repository blijven toevoegen of verwijderen en het wijzigen van het adres, de branch of de vlaggen `use_for_*` voorbehouden aan een admin. |
 | `showAllJobLogs` | Toont de jobs van elke gebruiker, niet alleen de eigen. |
 | `manageAllJobs` | Breekt de jobs van elke gebruiker af, verwijdert ze en start ze opnieuw. |
 | `allowApiTokens` | Aan voor admins vanaf 7.7.0. Laat de gebruiker API-tokens maken die tot [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) leven (standaard 90). Afmelden met een token of het intrekken ervan beëindigt het, en een wachtwoordwijziging beëindigt alle tokens van de gebruiker, zie [Eerder beëindigen](../sessions-and-tokens/ending.html). |

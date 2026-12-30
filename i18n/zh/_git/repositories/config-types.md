@@ -3,7 +3,7 @@ layout: default
 title: "每种类型及示例"
 parent: "git 中的配置"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # 每种类型及示例
@@ -98,7 +98,7 @@ controller_schedules:
 
 ## 常规
 
-**常规**设置是一个映射，键为其环境变量名的小写形式。**安全** 页面的设置也包含在内。
+**常规**设置是一个映射，键为其环境变量名的小写形式。**作业** 和 **安全** 页面的设置也包含在内。
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-只接受常规页面可以更改的变量；大写的键，或已在真实环境中设置的变量，会被拒绝。决定服务器运行、读取或信任什么的变量也会被拒绝，它们只能在页面上更改：`*_COMMAND` 和 `*_PATH` 变量、`DB_*`、`HTTPS*`、`PORT`、`ENABLE_CONFIG_IN_DATABASE`、`USE_YTT`、`YTT_*`、`EXPRESSION_SANITIZER`、`CONTENT_SECURITY_POLICY`、`REST_ALLOWED_HOSTS`、`REST_DENIED_HOSTS`、`REST_IGNORE_CERTS`、`TRUST_PROXY`，以及 Microsoft 登录的 `ENTRA_AUTHORITY_URI`、`ENTRA_GRAPH_URI`、`AZURE_AUTHORITY_URI` 和 `AZURE_GRAPH_URI`。名称以 `_PASSWORD`、`_PASSPHRASE`、`_SECRET`、`_SECRET_PREVIOUS` 或 `_TOKEN` 结尾的变量只能是 `${ENV}` 引用，且指向另一个名称的变量：`${METRICS_TOKEN}` 本身属于服务器，会被拒绝。
+只接受这些页面可以更改的变量；大写的键，或已在真实环境中设置的变量，会被拒绝。决定服务器运行、读取或信任什么的变量也会被拒绝，它们只能在这些页面上更改：`*_COMMAND` 和 `*_PATH` 变量、`DB_*`、`HTTPS*`、`PORT`、`ENABLE_CONFIG_IN_DATABASE`、`USE_YTT`、`YTT_*`、`EXPRESSION_SANITIZER`、`CONTENT_SECURITY_POLICY`、`REST_ALLOWED_HOSTS`、`REST_DENIED_HOSTS`、`REST_IGNORE_CERTS`、`TRUST_PROXY`，以及 Microsoft 登录的 `ENTRA_AUTHORITY_URI`、`ENTRA_GRAPH_URI`、`AZURE_AUTHORITY_URI` 和 `AZURE_GRAPH_URI`。名称以 `_PASSWORD`、`_PASSPHRASE`、`_SECRET`、`_SECRET_PREVIOUS` 或 `_TOKEN` 结尾的变量只能是 `${ENV}` 引用，且指向另一个名称的变量：`${METRICS_TOKEN}` 本身属于服务器，会被拒绝。
+
+从 7.14.0 起，应用不再读取的变量（例如 `jobs_list_size`）会被跳过，而不是被拒绝。文件的其余部分会被应用，拉取输出中的一行 `Deprecated` 会写明该变量（参见 [不再读取的变量](../upgrading/#from-713-to-714)）。
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

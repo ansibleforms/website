@@ -30,7 +30,7 @@ The server runs these tasks on its own, each on a cron in the server's time zone
 | **Release stopped nodes** | Every minute | Frees the jobs, claims and runners held by nodes that stopped answering (AnsibleForms processes or runners), and removes the runners that asked to join and were not approved within a day |
 | **Abort expired paused jobs** | Every 5 minutes | Aborts the jobs [paused](pausing.html#the-pause-time-limit) longer than `JOB_PAUSE_MAX_HOURS`, and removes the checkpoints of ended playbooks |
 | **End finished schedules** | Every minute | Turns off or removes the [schedules](schedules.html) that reached their end |
-| **End expired approvals** | Every minute | From 7.12.0, approves or rejects the jobs whose [approval timed out](../forms/approval.html#a-time-limit) |
+| **End expired approvals** | Every minute | From 7.12.0, approves or rejects the jobs whose [approval timed out](../forms/approval.html#a-time-limit). From 7.14.0, also rejects those that waited longer than `APPROVAL_MAX_HOURS` |
 | **Sync schedules** | Every 5 minutes | Reads the schedules and the repository pulls from the database again, in case a change notice was missed |
 | **Remove expired tokens** | Every day at 03:00 | Removes the expired sign-in tokens, token revocations and API tokens |
 | **Remove old audit entries** | Every day at 03:30 | Removes the audit entries older than `AUDIT_RETENTION_DAYS` |
@@ -41,7 +41,7 @@ The server runs these tasks on its own, each on a cron in the server's time zone
 
 The retention settings are described in [Backups and retention](../customization/retention.html), and the backups in [Backups](../production/backups.html). **Reapply the config seed** is off without [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-The pause time limit, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is 24 hours by default; at `0` the task aborts no job.
+The pause time limit, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is 24 hours by default; at `0` the task aborts no job. The approval time limit, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), is `0` by default: only an approval with a timeout of its own expires. Both are under **Settings > System > Jobs**, on the **Limits** tab.
 
 These tasks run on the node that does the background work: the process without `AF_ROLE`, or the `worker` that holds the worker lock when the app is split over several nodes (see [Scaling](../production/scaling.html#roles)).
 

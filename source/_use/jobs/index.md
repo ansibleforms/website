@@ -63,17 +63,17 @@ The count of a **Present** entry turns orange while it has any job. The menu has
 Above the table, on the title line:
 
 * the **search box** keeps the jobs whose shown columns hold the text (case-insensitive), or one of whose steps has it as its id or target;
-* **Select all** ticks every job you may delete, and the paused ones you may resume or abort, on all pages, and **Clear selection** unticks them;
+* **Select all** ticks every job of the list you may delete, and the paused ones you may resume or abort, on all pages, with the search and the filters applied, and **Clear selection** unticks them;
 * **Delete** (with the number of jobs ticked) deletes the jobs ticked in the first column together;
 * **Resume** and **Abort**, from 7.10.0, act on the paused jobs among the ticked ones;
 * **Columns** shows or hides the columns **ID**, **Form**, **Job Type**, **Start Time**, **End Time**, **Duration**, **Status** and **Launched By**; a running job's duration counts up;
 * **Refresh** reloads the list.
 
-The list loads the newest jobs, as many as the [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) setting says (**Settings > System > General**, **Jobs** tab, `1000` by default); its pages, search and menu counts cover those jobs.
+From 7.14.0 the list has every job kept, read from the server a page at a time: its search, its filters and its order cover them all, not only the page shown. The menu counts every job you may see, whatever is searched or filtered. Up to 7.13 the list, its search and the menu counts covered only the newest jobs, `1000` unless `JOBS_LIST_SIZE` said otherwise.
 
 A click on a column's header sorts by it. From 7.14.0 it opens a menu under the header instead, which sorts the list both ways and filters it by that column:
 
-* **text**: a search box, and a checkbox for each value, with **Select all**;
+* **text**: a search box, and a checkbox for each value the search and the other filters leave, with **Select all**;
 * **numbers**: from and to, a duration in minutes;
 * **dates**: from and to, each picked in a calendar.
 

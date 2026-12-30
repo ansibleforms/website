@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Jobs
@@ -64,17 +64,17 @@ Het aantal bij een item onder **Heden** wordt oranje zolang er een job in zit. H
 Boven de tabel, op de titelregel:
 
 * het **zoekvak** houdt de jobs over waarvan de getoonde kolommen de tekst bevatten (niet hoofdlettergevoelig), of waarvan een stap die tekst als id of doel heeft;
-* **Alle selecteren** vinkt elke job aan die je mag verwijderen, en de gepauzeerde die je mag hervatten of afbreken, op alle pagina's, en **Selectie wissen** vinkt ze weer uit;
+* **Alle selecteren** vinkt elke job van de lijst aan die je mag verwijderen, en de gepauzeerde die je mag hervatten of afbreken, op alle pagina's, met het zoeken en de filters toegepast, en **Selectie wissen** vinkt ze weer uit;
 * **Verwijderen** (met het aantal aangevinkte jobs) verwijdert de jobs die in de eerste kolom zijn aangevinkt in één keer;
 * **Hervatten** en **Afbreken**, vanaf 7.10.0, werken op de gepauzeerde jobs onder de aangevinkte;
 * **Kolommen** toont of verbergt de kolommen **ID**, **Formulier**, **Type**, **Starttijd**, **Eindtijd**, **Duur**, **Status** en **Gestart door**; de duur van een draaiende job telt op;
 * **Vernieuwen** laadt de lijst opnieuw.
 
-De lijst laadt de nieuwste jobs, zoveel als de instelling [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) aangeeft (**Instellingen > Systeem > Algemeen**, tabblad **Jobs**, standaard `1000`); de pagina's, het zoeken en de aantallen in het menu gelden voor die jobs.
+Vanaf 7.14.0 bevat de lijst elke bewaarde job, een pagina tegelijk van de server gelezen: het zoeken, de filters en de volgorde gelden voor allemaal, niet alleen voor de getoonde pagina. Het menu telt elke job die je mag zien, wat je ook zoekt of filtert. Tot en met 7.13 golden de lijst, het zoeken en de aantallen in het menu alleen voor de nieuwste jobs, `1000` tenzij `JOBS_LIST_SIZE` iets anders zei.
 
 Een klik op de kop van een kolom sorteert erop. Vanaf 7.14.0 opent die in plaats daarvan een menu onder de kop, dat de lijst in beide richtingen sorteert en op die kolom filtert:
 
-* **tekst**: een zoekvak en een selectievakje voor elke waarde, met **Alles selecteren**;
+* **tekst**: een zoekvak en een selectievakje voor elke waarde die het zoeken en de andere filters overlaten, met **Alles selecteren**;
 * **getallen**: van en tot, een duur in minuten;
 * **datums**: van en tot, elk gekozen in een kalender.
 

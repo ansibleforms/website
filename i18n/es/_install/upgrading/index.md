@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Actualizar
@@ -37,6 +37,37 @@ El procedimiento de actualización depende de cómo instalaste AnsibleForms. Cad
 > **Primero, una copia de seguridad** Haz una copia de seguridad antes de actualizar (**Configuración → Copias de seguridad**). El esquema de la base de datos se actualiza en el primer arranque de la nueva release, así que la copia de seguridad es tu punto de vuelta atrás si algo sale mal. Desde la 7.3.0, el worker también hace una por sí mismo antes de actualizar desde una release anterior, con el nombre de la release, salvo que [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) sea `0`.
 
 La release que recibes depende de la etiqueta de imagen que ejecutes: `latest` sigue la versión mayor más reciente, mientras que una etiqueta como `7` se queda en esa versión mayor. Todas las etiquetas aparecen en [Etiquetas de imagen](../installation/#image-tags).
+
+---
+
+## De la 7.13 a la 7.14
+
+La 7.14.0 agrupa los ajustes según para qué sirven, y unos pocos desaparecen o se leen de otra manera. Revisa esto después de la actualización, sea cual sea el método:
+
+* **Ajustes que se movieron**: los ajustes de los trabajos tienen una página propia, **Configuración > Sistema > Trabajos**, y los de inicio de sesión, tokens, HTTPS, cabeceras y expresiones están en **Configuración > Sistema > Seguridad**. **SSH**, **Asistente de chat** y **MCP** pasaron de **Conexiones** a **Sistema**. Sus valores siguen como están
+* **El nivel de log de la consola**: la consola sigue [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Si `LOG_CONSOLE_LEVEL` (`notice` cuando no está definida) era distinta, `docker logs` y `kubectl logs` muestran más o menos líneas que antes
+* **El filtro de la salida de los trabajos**: su valor predeterminado es la palabra `low`, ya no el texto `[low]`. Un valor que definiste tú se conserva (consulta [Seguir un trabajo](../jobs/following.html#follow-a-job))
+* **La búsqueda del registro del servidor**: busca el texto que escribes, ya no una expresión regular
+
+Cuatro variables ya no se leen. Quítalas del entorno: una que siga definida se nombra en el log al arrancar, y una que esté en el `controller_general:` de un repositorio se pasa por alto, y la salida del pull la nombra:
+
+| Variable | Qué vale ahora |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` es también el nivel de la consola |
+| `JOBS_LIST_SIZE` | La lista de trabajos muestra todos los trabajos, por páginas |
+| `LOG_VIEW_LINES` | El registro del servidor muestra todas las líneas, por páginas |
+| `RTE_FILES_MAX_MB` | Las carpetas que se envían a un runner no tienen límite de tamaño |
+
+Las direcciones antiguas de las páginas que se movieron no se encuentran, y no redirigen. Cambia los marcadores y los enlaces que las usan:
+
+| Hasta la 7.13 | Desde la 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, o `/settings/jobs` para la validación del lanzamiento, las extravars que se enmascaran y los campos del usuario |
+| `/settings/general/jobs` | `/settings/jobs`, o `/settings/general/folders` para las carpetas |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` y `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Node ランナー"
 parent: "AnsibleForms ランナー"
 nav_order: 7
-translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
+translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
 ---
 
 # Node ランナー
@@ -186,11 +186,10 @@ Node ランナーは、コントローラーの隣または別のネットワー
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | ランナーの名前で、フォームは `runner:` でこれを指定します。未設定の場合はノード ID `rte-<hostname>-<port>` で、コンテナーとともに変わります。本番環境では設定してください |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | 任意。初回のみ：API で作成する参加トークン。管理者を待たずにすぐにランナーを承認します（ [参加トークン](../runners/list.html#join-tokens) を参照） |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | インバウンドで参加を申請する場合：コントローラーが接続するアドレス。例： `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` （既定）：コントローラーがプレイブックとインベントリをジョブとともに送ります。 `local` ：マウントした自分のフォルダーから実行します |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` （既定）：コントローラーがプレイブックとインベントリをジョブとともに送ります。7.14.0 からはフォルダーのサイズに制限はありません（7.13 まではコントローラーの `RTE_FILES_MAX_MB` がそれぞれを制限し、既定は 512 MB でした）。 `local` ：マウントした自分のフォルダーから実行します |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | 各ジョブの出力、イベント、終了が、コントローラーが保存するまで待機する場所。既定は `<persistent>/rte-spool` 。ボリューム上に置いてください |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | `transfer` の場合：コントローラーが送ったフォルダーを保持する場所。既定は `<persistent>/rte-files` |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | `transfer` の場合：それらのフォルダーが使える容量。既定は `1024` 。最も長く使われていないものから削除され、 `0` では何も保持しません |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | ランナーではなくコントローラーが読み込みます： `transfer` で送る最大のフォルダー。既定は `512` |
 
 `CONTROLLER_URL` と `CONTROLLER_TLS_VERIFY` は 7.8.0 で追加されました。それより古いリリースのランナーは `APP_URL` と `APP_TLS_VERIFY` を読み込みます。古い名前は 7.8.0 から非推奨で、8.0 で削除されます。新しい名前が設定されていない場合、ランナーは起動時に警告を出したうえで古い名前をまだ読み込みます。両方が設定されている場合は新しい名前が優先されます。
 

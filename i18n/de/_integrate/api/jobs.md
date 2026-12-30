@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST-API"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Jobs
@@ -134,7 +134,7 @@ Ein Eintrag der Jobliste enthält ebenfalls `paused_at`, `paused_seconds` und `r
 
 | Parameter | Bedeutung |
 |---|---|
-| `records` | Wie viele Jobs höchstens. Der Standard ist [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), und 5000 das Maximum, sofern `JOBS_LIST_SIZE` nicht höher ist. |
+| `records` | Wie viele Jobs, standardmäßig `1000` und höchstens `5000`. Bis 7.13 setzte `JOBS_LIST_SIZE` den Standard und, wenn höher, auch das Maximum. |
 | `user`, `user_type` | Nur die Jobs dieses Benutzers. `user_type` ist `local`, wenn es weggelassen wird (`ldap`, `azuread`, `oidc` für die anderen). |
 | `runner` | Nur die Jobs, die auf diesem Runner liefen |
 | `stored_job` | Nur die aus dem gespeicherten Job mit dieser ID gestarteten Jobs (ab 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Ein Benutzer sieht seine eigenen Jobs und die Jobs, die auf eine Genehmigung warten, die er erteilen darf. Ein Admin oder eine Rolle mit der Option `showAllJobLogs` oder `manageAllJobs` sieht jeden Job. Ein Datensatz enthält die Zusammenfassung des Jobs (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lesen Sie den Job selbst für seine Extravars und seine Ausgabe.
+
+Ab 7.14.0 liest `GET /api/v2/job/list` jeden aufbewahrten Job, eine Seite nach der anderen, wie es die Seite Jobs tut: `limit` (standardmäßig 20, höchstens 500) und `offset` wählen die Seite, `status` behält einen Status, und `sort` und `dir` ordnen sie. Die Antwort enthält `total`, die `records` der Seite und die `steps` ihrer Multistep-Jobs. `GET /api/v2/job/counts` zählt die Jobs jedes Status.
 
 `GET /api/v2/job/approvals` antwortet mit einer Zahl: wie viele Jobs auf eine Genehmigung warten, die der Benutzer erteilen darf und über die er noch nicht abgestimmt hat. Ab 7.12.0 antwortet `GET /api/v2/job/paused` ebenfalls mit einer Zahl: wie viele pausierte Jobs der Benutzer unter **Jobs > Pausiert** sieht.
 

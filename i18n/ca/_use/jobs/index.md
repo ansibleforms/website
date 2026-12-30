@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Tasques
@@ -64,17 +64,17 @@ El recompte d'una entrada de **Present** es torna taronja mentre té alguna tasc
 A sobre de la taula, a la línia del títol:
 
 * el **quadre de cerca** conserva les tasques les columnes visibles de les quals contenen el text (sense distingir majúscules i minúscules), o un dels passos de les quals el té com a id o destinació;
-* **Selecciona'ls tots** marca totes les tasques que pots suprimir, i les que estan en pausa i pots reprendre o avortar, a totes les pàgines, i **Esborra la selecció** les desmarca;
+* **Selecciona'ls tots** marca totes les tasques de la llista que pots suprimir, i les que estan en pausa i pots reprendre o avortar, a totes les pàgines, amb la cerca i els filtres aplicats, i **Esborra la selecció** les desmarca;
 * **Suprimeix** (amb el nombre de tasques marcades) suprimeix juntes les tasques marcades a la primera columna;
 * **Reprèn** i **Avorta**, des de la 7.10.0, actuen sobre les tasques en pausa d'entre les marcades;
 * **Columnes** mostra o amaga les columnes **ID**, **Formulari**, **Tipus de tasca**, **Hora d'inici**, **Hora de finalització**, **Durada**, **Estat** i **Llançat per**; la durada d'una tasca en execució va augmentant;
 * **Actualitza** torna a carregar la llista.
 
-La llista carrega les tasques més recents, tantes com indiqui l'opció [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuració > Sistema > General**, pestanya **Tasques**, `1000` per defecte); les seves pàgines, la cerca i els recomptes del menú cobreixen aquestes tasques.
+Des de la 7.14.0 la llista té totes les tasques conservades, llegides del servidor una pàgina cada vegada: la cerca, els filtres i l'ordre les cobreixen totes, no només la pàgina que es mostra. El menú compta totes les tasques que pots veure, sigui què sigui el que es cerca o es filtra. Fins a la 7.13 la llista, la cerca i els recomptes del menú només cobrien les tasques més recents, `1000` tret que `JOBS_LIST_SIZE` digués una altra cosa.
 
 Un clic a la capçalera d'una columna ordena la llista per aquella columna. Des de la 7.14.0 obre en lloc d'això un menú sota la capçalera, que ordena la llista en els dos sentits i la filtra per aquella columna:
 
-* **text**: un quadre de cerca i una casella per a cada valor, amb **Selecciona-ho tot**;
+* **text**: un quadre de cerca i una casella per a cada valor que deixen la cerca i els altres filtres, amb **Selecciona-ho tot**;
 * **nombres**: des de i fins a, una durada en minuts;
 * **dates**: des de i fins a, cadascuna triada en un calendari.
 

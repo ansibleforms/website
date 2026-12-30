@@ -3,7 +3,7 @@ layout: default
 title: "Node 运行器"
 parent: "AnsibleForms 运行器"
 nav_order: 7
-translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
+translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
 ---
 
 # Node 运行器
@@ -186,11 +186,10 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | 其运行器的名称，表单用 `runner:` 引用它。未设置时：使用其节点 ID `rte-<hostname>-<port>`，它会随容器变化：在生产环境中请设置它 |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | 可选，仅首次使用：通过 API 生成的加入令牌，可以立即批准其运行器，而无需等待管理员（参见 [加入令牌](../runners/list.html#join-tokens)） |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | 入站，请求加入时：控制器连接的地址，例如 `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer`（默认）：控制器随作业发送 playbook 和清单。`local`：它从自己挂载的文件夹运行 |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer`（默认）：控制器随作业发送 playbook 和清单，从 7.14.0 起文件夹大小不限（7.13 及之前，控制器上的 `RTE_FILES_MAX_MB` 限制每个文件夹的大小，默认为 512 MB）。`local`：它从自己挂载的文件夹运行 |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | 每个作业的输出、事件和结束状态在控制器保存之前的暂存位置，默认为 `<persistent>/rte-spool`：请放在卷上 |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | 使用 `transfer` 时：保存控制器发来的文件夹的位置，默认为 `<persistent>/rte-files` |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | 使用 `transfer` 时：这些文件夹可以占用的空间，默认为 `1024`；最久未使用的先被清除，`0` 表示不保留 |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | 由控制器读取，而不是运行器：使用 `transfer` 时它发送的最大文件夹，默认为 `512` |
 
 `CONTROLLER_URL` 和 `CONTROLLER_TLS_VERIFY` 是 7.8.0 新增的：更早版本的运行器读取的是 `APP_URL` 和 `APP_TLS_VERIFY`。旧名称自 7.8.0 起已弃用，并将在 8.0 中移除。未设置新名称时，运行器仍会读取旧名称，并在启动时给出警告；两者都设置时，以新名称为准。
 

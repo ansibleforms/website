@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Tarefas
@@ -64,17 +64,17 @@ A contagem de uma entrada de **Presente** fica laranja enquanto tiver alguma tar
 Por cima da tabela, na linha do título:
 
 * a **caixa de pesquisa** mantém as tarefas cujas colunas visíveis contêm o texto (sem distinguir maiúsculas de minúsculas), ou que tenham um passo com esse texto como id ou destino;
-* **Selecionar todos** marca todas as tarefas que pode eliminar, e as que estão em pausa e pode retomar ou interromper, em todas as páginas, e **Limpar seleção** desmarca-as;
+* **Selecionar todos** marca todas as tarefas da lista que pode eliminar, e as que estão em pausa e pode retomar ou interromper, em todas as páginas, com a pesquisa e os filtros aplicados, e **Limpar seleção** desmarca-as;
 * **Eliminar** (com o número de tarefas marcadas) elimina em conjunto as tarefas marcadas na primeira coluna;
 * **Retomar** e **Interromper**, a partir da 7.10.0, atuam sobre as tarefas em pausa entre as marcadas;
 * **Colunas** mostra ou esconde as colunas **ID**, **Formulário**, **Tipo de tarefa**, **Hora de início**, **Hora de fim**, **Duração**, **Estado** e **Iniciado por**; a duração de uma tarefa em execução vai aumentando;
 * **Atualizar** recarrega a lista.
 
-A lista carrega as tarefas mais recentes, tantas quantas indica a definição [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Definições > Sistema > Geral**, separador **Tarefas**, `1000` por predefinição); as suas páginas, a pesquisa e as contagens do menu abrangem essas tarefas.
+A partir da 7.14.0 a lista tem todas as tarefas guardadas, lidas do servidor uma página de cada vez: a sua pesquisa, os seus filtros e a sua ordem abrangem-nas todas, não só a página mostrada. O menu conta todas as tarefas que pode ver, seja o que for que se pesquise ou filtre. Até à 7.13 a lista, a sua pesquisa e as contagens do menu abrangiam só as tarefas mais recentes, `1000` salvo indicação em contrário de `JOBS_LIST_SIZE`.
 
 Um clique no cabeçalho de uma coluna ordena por ela. A partir da 7.14.0 abre, em vez disso, um menu por baixo do cabeçalho, que ordena a lista nos dois sentidos e a filtra por essa coluna:
 
-* **texto**: uma caixa de pesquisa e uma caixa de seleção para cada valor, com **Selecionar tudo**;
+* **texto**: uma caixa de pesquisa e uma caixa de seleção para cada valor que a pesquisa e os outros filtros deixam, com **Selecionar tudo**;
 * **números**: de e até, uma duração em minutos;
 * **datas**: de e até, cada uma escolhida num calendário.
 

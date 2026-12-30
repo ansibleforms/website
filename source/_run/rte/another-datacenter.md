@@ -405,7 +405,7 @@ fields: []
 
 Launch it. The output starts with `ok: [Running on runner rte-dc2 (outbound)]`, shows `pong` for every host, and the job ends in success; its page shows the **Image** it ran in. While it runs, `docker ps --filter label=ansibleforms.job` on the host lists the container of the job, and the runner removes that container once the job has ended.
 
-The controller sends the playbooks folder and the inventory with the job, and the runner keeps them by their hash, so an unchanged folder is never sent twice. A folder bigger than [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 by default) is not sent: the job fails and says so.
+The controller sends the playbooks folder and the inventory with the job, and the runner keeps them by their hash, so an unchanged folder is never sent twice. From 7.14.0 a folder of any size is sent. Up to 7.13 one bigger than `RTE_FILES_MAX_MB` (512 by default) was not: the job failed and said so.
 
 ---
 

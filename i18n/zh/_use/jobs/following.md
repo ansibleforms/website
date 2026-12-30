@@ -3,7 +3,7 @@ layout: default
 title: "跟踪作业"
 parent: "作业"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # 跟踪作业
@@ -55,7 +55,9 @@ translated_from: b864657b77cc2094e7694b747a6db15019901799
 
 **显示 Extravars** 需要 `showExtravars` 角色选项，**显示工件**需要 `showArtifacts` 角色选项（参见 [角色选项](../repositories/role-options.html)）。密码字段的值以及与 [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) 匹配的键的值都会被掩码。
 
-筛选条件由 [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) 设置，默认为 `\[low\]` 。在输出很多的任务名称中加上 `[low]` ，**应用筛选**就会隐藏该任务及其输出行。
+从 7.14.0 起，筛选条件是一个单词列表，在**设置 > 系统 > 作业**的**输出**选项卡中设置。**应用筛选**会隐藏名称中含有其中任一单词的每个任务及其输出行。默认值是单词 `low`，不区分大小写：在输出很多的任务名称中加上 `[low]` 即可隐藏它，而 `Allow the port` 会保留。7.13 及之前，筛选条件是一个正则表达式，位于**常规**的**作业**选项卡中，默认值是文本 `[low]`，包括方括号。
+
+筛选条件以正则表达式的形式保存在 [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) 中，例如两个单词为 `\blow\b|\bdebug\b`。手动设置的值仍然有效：以前的 `\[low\]` 隐藏的任务与之前相同，并在列表中显示为 `[low]`。
 
 多步骤作业的页面会在主作业下方逐个显示每个步骤，每个步骤位于一个标题栏下，例如 **步骤 1 · Prepare the server (作业 ID 98)**，并显示其状态。点击标题（或在标题上按 Enter 或空格键）可折叠该输出，再次点击则展开。AWX/AAP 工作流还会显示其节点的状态。
 

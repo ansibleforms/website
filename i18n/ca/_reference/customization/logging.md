@@ -3,7 +3,7 @@ layout: default
 title: "Registre"
 parent: "Variables d'entorn"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Registre
@@ -23,13 +23,14 @@ Canvia aquestes variables per ajustar quant es registra, on van els fitxers de r
 
 ## Exemple
 
-Registra més als fitxers que a la consola, i mostra les marques de temps del registre i de les tasques en hora d'Amsterdam. Al `.env` del projecte compose:
+Registra més, als fitxers i a la consola, i escriu les marques de temps del registre en hora d'Amsterdam. Al `.env` del projecte compose:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Des de la 7.14.0 la consola segueix `LOG_LEVEL`, com els fitxers. Fins a la 7.13 tenia un nivell propi, `LOG_CONSOLE_LEVEL`, que ja no es llegeix.
 
 ---
 

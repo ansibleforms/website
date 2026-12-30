@@ -3,7 +3,7 @@ layout: default
 title: "Autenticação"
 parent: "Repositórios git"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # Autenticação
@@ -33,7 +33,7 @@ Até à 7.2.0, ambos eram inseridos no URL, como `https://<user>:<token>@git.exa
 
 Para um remoto SSH, o AnsibleForms autentica-se com o seu próprio par de chaves, que gera no primeiro arranque.
 
-1. Abra **Definições > Ligações > SSH**, no separador **Chave**, e copie a **Chave pública**.
+1. Abra **Definições > Sistema > SSH** (**Definições > Ligações > SSH** até à 7.13), no separador **Chave**, e copie a **Chave pública**.
 2. Acrescente-a no servidor git, como deploy key do repositório (com acesso de escrita se fizer push), ou a um utilizador com acesso.
 3. Acrescente o repositório com um **Uri** SSH, por exemplo `git@git.example.com:team/forms.git`, e não escolha nenhuma credencial.
 
@@ -41,7 +41,7 @@ O par de chaves fica em `.ssh/id_rsa` dentro de [`HOME_PATH`](../customization/p
 
 Para usar outra chave, cole-a em **Chave privada** no mesmo separador e clique em **Guardar**. Substitui a atual, que não pode voltar a ser lida, e a sua chave pública é criada a partir dela: acrescente essa nos servidores git.
 
-Num clone com um Uri `user@host:path`, o AnsibleForms executa primeiro `ssh-keyscan` sobre o host e acrescenta a sua chave aos hosts conhecidos. Para outros remotos, acrescente o host no separador **Hosts conhecidos** de **Definições > Ligações > SSH** antes do primeiro clone.
+Num clone com um Uri `user@host:path`, o AnsibleForms executa primeiro `ssh-keyscan` sobre o host e acrescenta a sua chave aos hosts conhecidos. Para outros remotos, acrescente o host no separador **Hosts conhecidos** da mesma página **SSH** antes do primeiro clone.
 
 ### Comandos git personalizados
 

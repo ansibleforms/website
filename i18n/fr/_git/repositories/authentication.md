@@ -3,7 +3,7 @@ layout: default
 title: "Authentification"
 parent: "Dépôts git"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # Authentification
@@ -33,7 +33,7 @@ Jusqu'à la 7.2.0, les deux étaient insérés dans l'URL, sous la forme `https:
 
 Pour un dépôt distant SSH, AnsibleForms s'authentifie avec sa propre paire de clés, qu'il génère au premier démarrage.
 
-1. Ouvrez **Paramètres > Connexions > SSH**, dans son onglet **Clé**, et copiez la **Clé publique**.
+1. Ouvrez **Paramètres > Système > SSH** (**Paramètres > Connexions > SSH** jusqu'à la 7.13), dans son onglet **Clé**, et copiez la **Clé publique**.
 2. Ajoutez-la sur le serveur git, comme clé de déploiement du dépôt (avec un accès en écriture si vous faites des push), ou à un utilisateur qui a accès.
 3. Ajoutez le dépôt avec une **URI** SSH, par exemple `git@git.example.com:team/forms.git`, et ne choisissez aucun identifiant.
 
@@ -41,7 +41,7 @@ La paire de clés se trouve dans `.ssh/id_rsa` sous [`HOME_PATH`](../customizati
 
 Pour utiliser une autre clé, collez-la dans **Clé privée** sur le même onglet et cliquez sur **Enregistrer**. Elle remplace la clé actuelle, qui ne peut pas être relue, et sa clé publique en est dérivée : ajoutez celle-ci sur les serveurs git.
 
-Lors du clonage avec une URI `user@host:path`, AnsibleForms exécute d'abord `ssh-keyscan` sur l'hôte et ajoute sa clé aux hôtes connus. Pour les autres dépôts distants, ajoutez l'hôte dans l'onglet **Hôtes connus** de **Paramètres > Connexions > SSH** avant le premier clonage.
+Lors du clonage avec une URI `user@host:path`, AnsibleForms exécute d'abord `ssh-keyscan` sur l'hôte et ajoute sa clé aux hôtes connus. Pour les autres dépôts distants, ajoutez l'hôte dans l'onglet **Hôtes connus** de la même page **SSH** avant le premier clonage.
 
 ### Commandes git personnalisées
 

@@ -3,7 +3,7 @@ layout: default
 title: "Przykład"
 parent: "Config seed"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Przykład
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Od wersji 7.8.0 seed deklaruje też ustawienia, które aplikacja ma w jednym egz
 | `defaults` | **Ustawienia > Wygląd > Wartości domyślne** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Ustawienia > Wygląd > Branding**, na kartach **Logo** i **Ikona** | `logo` lub `icon`: ścieżka pliku obrazu, względna wobec pliku seed; `""` przywraca dołączony |
 | `name` | **Ustawienia > Wygląd > Branding**, na karcie **Nazwa** | `app_name` |
-| `links` | **Ustawienia > Wygląd > Linki** | `header_links` (każdy z `id`, `label`, `url`, `icon`, `newTab`, `parent`) i `show_designer` |
-| `mcp` | **Ustawienia > Połączenia > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Ustawienia > Połączenia > SSH** | `private_key` i `known_hosts` |
+| `links` | **Ustawienia > Wygląd > Linki** | `header_links` (każdy z `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` i, od 7.14.0, `show_observability` |
+| `mcp` | **Ustawienia > System > MCP** (**Połączenia** do wersji 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Ustawienia > System > SSH** (**Połączenia** do wersji 7.13) | `private_key` i `known_hosts` |
 | `announcements` | **Ustawienia > Wygląd > Ogłoszenia** | Elementy z `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Ustawienia > Dostęp > Zastrzeżenie** | Elementy z `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

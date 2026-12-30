@@ -3,7 +3,7 @@ layout: default
 title: "Journalisation"
 parent: "Variables d'environnement"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Journalisation
@@ -23,13 +23,14 @@ Modifiez-les pour régler la quantité de journalisation, l'emplacement des fich
 
 ## Exemple
 
-Journaliser davantage dans les fichiers que sur la console, et afficher les horodatages des journaux et des jobs à l'heure d'Amsterdam. Dans le `.env` du projet compose :
+Journaliser davantage, dans les fichiers et sur la console, et écrire les horodatages du journal à l'heure d'Amsterdam. Dans le `.env` du projet compose :
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Depuis la 7.14.0, la console suit `LOG_LEVEL`, comme les fichiers. Jusqu'à la 7.13, elle avait son propre niveau, `LOG_CONSOLE_LEVEL`, qui n'est plus lu.
 
 ---
 

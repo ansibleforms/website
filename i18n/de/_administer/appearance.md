@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Erscheinungsbild
@@ -100,6 +100,13 @@ Wählen Sie eine Datei aus, sehen Sie sich ihre Vorschau unter **Neues Symbol** 
 
 **Integriert** enthält den Schalter **Designer**, gespeichert in [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) und angewendet ohne Neustart. Ausgeschaltet ist der Designer für alle verschwunden: sein Link, seine Seite und seine API.
 
+Ab 7.14.0 enthält der Tab auch den Schalter **Observability**, gespeichert in [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), standardmäßig eingeschaltet und ebenfalls ohne Neustart angewendet. Ausgeschaltet:
+
+- Die [Seiten unter Observability](observability/) sind für alle verschwunden, auch für Admins, und ihre Adressen werden nicht gefunden.
+- Das [Audit-Protokoll](observability/audit-log.html) und das [Serverprotokoll](production/logs.html) bleiben für alle, die sie lesen dürfen, und der Link in der Kopfzeile heißt **Protokolle**.
+- Zum Verlauf, den diese Seiten führen, kommt nichts hinzu. Was vorher aufbewahrt wurde, wird nach 90 Tagen entfernt.
+- Die API antwortet weiterhin allen mit der Rollenoption.
+
 **Eigene** enthält Ihre eigenen Links, etwa ein Wiki, ein Runbook oder ein Supportportal. **Link hinzufügen** fügt eine Zeile mit diesen Feldern hinzu:
 
 | Feld | Bedeutung |
@@ -147,7 +154,7 @@ Eine Vorschau zeigt die Kopfzeile mit jedem aktivierten Label und dem neuen, wä
 
 Bis 7.2 legte **Einstellungen > Erscheinungsbild > Umgebung** ein einziges Label neben dem Logo fest.
 
-Mit nur einem Label zeigen PRODUCTION EU und PRODUCTION US beide PRODUCTION, wenn mehrere Instanzen nebeneinander geöffnet sind. Ab 7.3.0 macht das Upgrade dieses Label zum ersten der Liste, mit seinem Text, seiner Farbe und dem Wissen, ob es angezeigt wurde, und die alte Adresse **Umgebung** öffnet die Liste.
+Mit nur einem Label zeigen PRODUCTION EU und PRODUCTION US beide PRODUCTION, wenn mehrere Instanzen nebeneinander geöffnet sind. Ab 7.3.0 macht das Upgrade dieses Label zum ersten der Liste, mit seinem Text, seiner Farbe und dem Wissen, ob es angezeigt wurde, und bis 7.13 öffnet die alte Adresse **Umgebung** die Liste.
 
 ### Labels im Config-Seed
 

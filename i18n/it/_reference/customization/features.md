@@ -3,13 +3,13 @@ layout: default
 title: "Funzionalità"
 parent: "Variabili d'ambiente"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Funzionalità
 {: .no_toc }
 
-Il designer, MCP, la chat, la validazione all'avvio, la lista dei job, le metriche, il tracciamento, l'API AWX e il log delle query
+Il designer, le pagine di osservabilità, MCP, la chat, la validazione all'avvio, i limiti di tempo di approvazioni e pause, le metriche, il tracciamento, l'API AWX e il log delle query
 {: .fs-6 .fw-300 }
 
 1. TOC

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Trabajos
@@ -64,17 +64,17 @@ El contador de una entrada de **Presente** se vuelve naranja mientras tenga alg�
 Encima de la tabla, en la línea del título:
 
 * el **cuadro de búsqueda** conserva los trabajos cuyas columnas visibles contienen el texto (sin distinguir mayúsculas), o alguno de cuyos pasos lo tiene como id o destino;
-* **Seleccionar todo** marca todos los trabajos que puedes eliminar, y los que están en pausa y puedes reanudar o abortar, en todas las páginas, y **Limpiar selección** los desmarca;
+* **Seleccionar todo** marca todos los trabajos de la lista que puedes eliminar, y los que están en pausa y puedes reanudar o abortar, en todas las páginas, con la búsqueda y los filtros aplicados, y **Limpiar selección** los desmarca;
 * **Eliminar** (con el número de trabajos marcados) elimina a la vez los trabajos marcados en la primera columna;
 * **Reanudar** y **Abortar**, desde la 7.10.0, actúan sobre los trabajos en pausa entre los marcados;
 * **Columnas** muestra u oculta las columnas **ID**, **Formulario**, **Tipo de trabajo**, **Hora de inicio**, **Hora de finalización**, **Duración**, **Estado** y **Lanzado por**; la duración de un trabajo en ejecución va aumentando;
 * **Actualizar** recarga la lista.
 
-La lista carga los trabajos más recientes, tantos como indique el ajuste [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuración > Sistema > General**, pestaña **Trabajos**, `1000` por defecto); sus páginas, la búsqueda y los contadores del menú abarcan esos trabajos.
+Desde la 7.14.0 la lista tiene todos los trabajos conservados, leídos del servidor una página cada vez: su búsqueda, sus filtros y su orden los abarcan todos, no solo la página mostrada. El menú cuenta todos los trabajos que puedes ver, sea cual sea la búsqueda o el filtro. Hasta la 7.13 la lista, su búsqueda y los contadores del menú solo abarcaban los trabajos más recientes, `1000` salvo que `JOBS_LIST_SIZE` dijera otra cosa.
 
 Un clic en la cabecera de una columna ordena por ella. Desde la 7.14.0 abre en su lugar un menú bajo la cabecera, que ordena la lista en los dos sentidos y la filtra por esa columna:
 
-* **texto**: un cuadro de búsqueda y una casilla por cada valor, con **Seleccionar todo**;
+* **texto**: un cuadro de búsqueda y una casilla por cada valor que dejan la búsqueda y los demás filtros, con **Seleccionar todo**;
 * **números**: desde y hasta, una duración en minutos;
 * **fechas**: desde y hasta, cada una elegida en un calendario.
 

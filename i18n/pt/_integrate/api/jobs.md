@@ -3,7 +3,7 @@ layout: default
 title: "Tarefas"
 parent: "API REST"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Tarefas
@@ -134,7 +134,7 @@ Um registo da lista de tarefas contém também `paused_at`, `paused_seconds` e `
 
 | Parâmetro | Significado |
 |---|---|
-| `records` | Quantas tarefas, no máximo. A predefinição é [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), e 5000 no máximo, a menos que `JOBS_LIST_SIZE` seja maior. |
+| `records` | Quantas tarefas, `1000` por predefinição e `5000` no máximo. Até à 7.13 `JOBS_LIST_SIZE` definia a predefinição e, quando era maior, o máximo. |
 | `user`, `user_type` | Apenas as tarefas deste utilizador. `user_type` é `local` quando omitido (`ldap`, `azuread`, `oidc` para os outros). |
 | `runner` | Apenas as tarefas executadas neste runner |
 | `stored_job` | Só as tarefas lançadas a partir da tarefa guardada com este ID (a partir da 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Um utilizador vê as suas próprias tarefas e as tarefas que aguardam uma aprovação que ele pode dar. Um administrador, ou uma função com a opção `showAllJobLogs` ou `manageAllJobs`, vê todas as tarefas. Um registo contém o resumo da tarefa (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leia a própria tarefa para obter as suas extravars e a sua saída.
+
+A partir da 7.14.0 `GET /api/v2/job/list` lê todas as tarefas guardadas, uma página de cada vez, como faz a página Tarefas: `limit` (20 por predefinição, 500 no máximo) e `offset` escolhem a página, `status` mantém um só estado, e `sort` e `dir` ordenam-na. A sua resposta tem o `total`, os `records` da página e os `steps` das suas tarefas multistep. `GET /api/v2/job/counts` conta as tarefas de cada estado.
 
 `GET /api/v2/job/approvals` responde com um número: quantas tarefas aguardam uma aprovação que o utilizador pode dar e em que ainda não votou. A partir da 7.12.0 `GET /api/v2/job/paused` também responde com um número: quantas tarefas em pausa o utilizador vê em **Tarefas > Em pausa**.
 

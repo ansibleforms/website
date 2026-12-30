@@ -3,7 +3,7 @@ layout: default
 title: "Mettre des jobs en pause"
 parent: "Jobs"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # Mettre des jobs en pause
@@ -82,7 +82,7 @@ Un job resté trop longtemps en pause est arrêté : un playbook en pause garde 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Les heures qu'un job peut rester en pause ; `0` n'en arrête jamais |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quand la vérification s'exécute |
 
-La [tâche système](system-tasks.html) **Interrompre les pauses expirées** vérifie les jobs en pause toutes les 5 minutes et arrête ceux au-delà de la limite. La limite se règle sous **Paramètres > Système > Général**, onglet **Jobs**.
+La [tâche système](system-tasks.html) **Interrompre les pauses expirées** vérifie les jobs en pause toutes les 5 minutes et arrête ceux en pause depuis plus longtemps que la limite, ce qu'indique leur sortie. La limite se règle sous **Paramètres > Système > Jobs**, dans l'onglet **Limites** (**Général**, dans l'onglet **Jobs**, jusqu'à la 7.13).
 
 ---
 

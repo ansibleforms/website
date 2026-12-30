@@ -8,7 +8,7 @@ nav_order: 4
 # Features
 {: .no_toc }
 
-The designer, MCP, chat, launch validation, the jobs list, metrics, tracing, the AWX API and query logging
+The designer, the observability pages, MCP, chat, launch validation, the time limits of approvals and pauses, metrics, tracing, the AWX API and query logging
 {: .fs-6 .fw-300 }
 
 1. TOC

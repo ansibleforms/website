@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
+translated_from: e92526f5107b00b48ba461f57b2b303b5f498bdb
 ---
 
 # Omgevingsvariabelen
@@ -31,9 +31,9 @@ De server leest elke variabele uit de eerste van deze bronnen die haar instelt, 
 3. **`server/.env.<NODE_ENV>`**, bijvoorbeeld `.env.development`. Alleen gelezen als `NODE_ENV` niet `production` is (of met `FORCE_DOTENV=1`), in de praktijk wanneer je [vanuit de broncode](../installation/from-source.html) in ontwikkelmodus draait.
 4. **De ingebouwde standaardwaarde**, getoond in de tabellen van elke groep.
 
-De instellingenpagina's, onder **Instellingen > Systeem > Algemeen** en, vanaf 7.14.0, **Beveiliging**, tonen de geldende waarde en slaan wijzigingen op in `persistent/.env`. Veel variabelen gelden zodra ze zijn opgeslagen; de andere worden opgeslagen maar vereisen een herstart, en de pagina toont ze na het opslaan. Een variabele die in de procesomgeving is ingesteld, kan daar niet worden gewijzigd: de pagina toont haar als *Ingesteld in de omgeving en hier niet aanpasbaar.* Een paar variabelen, zoals `ENCRYPTION_SECRET` en `ACCESS_TOKEN_SECRET`, kunnen nooit vanaf de pagina worden gewijzigd.
+De instellingenpagina's, onder **Instellingen > Systeem > Algemeen** en, vanaf 7.14.0, **Jobs** en **Beveiliging**, tonen de geldende waarde en slaan wijzigingen op in `persistent/.env`. Veel variabelen gelden zodra ze zijn opgeslagen; de andere worden opgeslagen maar vereisen een herstart, en de pagina toont ze na het opslaan. Een variabele die in de procesomgeving is ingesteld, kan daar niet worden gewijzigd: de pagina toont haar als *Ingesteld in de omgeving en hier niet aanpasbaar.* Een paar variabelen, zoals `ENCRYPTION_SECRET` en `ACCESS_TOKEN_SECRET`, kunnen nooit vanaf de pagina worden gewijzigd.
 
-De variabelen die een [runner](../rte/runner/settings.html) leest, zoals `RTE_MODE`, `CONTROLLER_URL` of `RTE_MAX_JOBS`, en `AF_ROLE` voor de Node-runner, staan helemaal niet op de instellingenpagina's: de controller gebruikt ze niet, dus stel ze in in de omgeving waar de runner draait. De `RTE_*`-variabelen die de controller zelf leest, `RTE_QUEUE_MINUTES` en `RTE_FILES_MAX_MB`, zijn de uitzondering en blijven op de pagina's. Vier runnervariabelen, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` en `RTE_DRAIN_SECONDS`, kunnen in plaats daarvan per runner op zijn pagina worden ingesteld, waar een waarde voorgaat op de variabele (zie [Het tabblad Instellingen](../runners/runner-page.html#the-settings-tab)).
+De variabelen die een [runner](../rte/runner/settings.html) leest, zoals `RTE_MODE`, `CONTROLLER_URL` of `RTE_MAX_JOBS`, en `AF_ROLE` voor de Node-runner, staan helemaal niet op de instellingenpagina's: de controller gebruikt ze niet, dus stel ze in in de omgeving waar de runner draait. `RTE_QUEUE_MINUTES`, die de controller zelf leest, is de uitzondering en blijft op de pagina's. Vier runnervariabelen, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` en `RTE_DRAIN_SECONDS`, kunnen in plaats daarvan per runner op zijn pagina worden ingesteld, waar een waarde voorgaat op de variabele (zie [Het tabblad Instellingen](../runners/runner-page.html#the-settings-tab)).
 
 Met [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` tonen de pagina's alleen de waarden en wordt het opslaan geweigerd. Gebruik dit wanneer de omgeving in een manifest is gedeclareerd, zoals beschreven in [Bewerken en audit](../seed/environment-and-audit.html).
 

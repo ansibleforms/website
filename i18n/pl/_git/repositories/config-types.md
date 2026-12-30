@@ -3,7 +3,7 @@ layout: default
 title: "Każdy typ z przykładem"
 parent: "Konfiguracja w git"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # Każdy typ z przykładem
@@ -98,7 +98,7 @@ Zadania „Uruchom później” planowane przez użytkowników zostają w aplika
 
 ## Ogólne
 
-Ustawienia **Ogólne** to jedna mapa, według nazw ich zmiennych środowiskowych pisanych małymi literami. Należą do nich także ustawienia strony **Bezpieczeństwo**.
+Ustawienia **Ogólne** to jedna mapa, według nazw ich zmiennych środowiskowych pisanych małymi literami. Należą do nich także ustawienia stron **Zadania** i **Bezpieczeństwo**.
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-Przyjmowane są tylko zmienne, które zmienia strona Ogólne; klucz pisany wielkimi literami lub zmienna ustawiona w rzeczywistym środowisku są odrzucane. Tak samo zmienne, które decydują, co serwer uruchamia, odczytuje lub czemu ufa, a które zmienia tylko strona: `*_COMMAND` i `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` oraz zmienne logowania Microsoft: `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` i `AZURE_GRAPH_URI`. Zmienna, której nazwa kończy się na `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` lub `_TOKEN`, to tylko odwołanie `${ENV}` do zmiennej o innej nazwie: samo `${METRICS_TOKEN}` należy do serwera i jest odrzucane.
+Przyjmowane są tylko zmienne, które zmieniają te strony; klucz pisany wielkimi literami lub zmienna ustawiona w rzeczywistym środowisku są odrzucane. Tak samo zmienne, które decydują, co serwer uruchamia, odczytuje lub czemu ufa, a które zmieniają tylko strony: `*_COMMAND` i `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` oraz zmienne logowania Microsoft: `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` i `AZURE_GRAPH_URI`. Zmienna, której nazwa kończy się na `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` lub `_TOKEN`, to tylko odwołanie `${ENV}` do zmiennej o innej nazwie: samo `${METRICS_TOKEN}` należy do serwera i jest odrzucane.
+
+Od wersji 7.14.0 zmienna, której aplikacja już nie odczytuje, np. `jobs_list_size`, jest pomijana zamiast odrzucana. Reszta pliku jest stosowana, a wiersz `Deprecated` w wyniku pull ją wymienia (zobacz [zmienne już nieodczytywane](../upgrading/#from-713-to-714)).
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

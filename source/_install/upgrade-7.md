@@ -80,7 +80,7 @@ v2 responds with HTTP status codes (`400`, `403`, `404`, `422`) and a plain JSON
 
 ## What changes in 7
 
-Version 7 changes how playbooks run and tightens several defaults. Check each item below when you move from 6.5.
+Version 7 changes how playbooks run and tightens several defaults. Check each item below when you move from 6.5, and what [7.14.0 changes in the settings](upgrading/index.html#from-713-to-714), such as four variables that are no longer read.
 
 ### Playbooks run on a runner
 

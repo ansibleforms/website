@@ -3,7 +3,7 @@ layout: default
 title: "Rollenoptionen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
+translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 ---
 
 # Rollenoptionen
@@ -31,7 +31,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | `showSettings` | Jede Einstellungsseite sehen und ändern; das Serverprotokoll und die Backups haben eigene Optionen | Nur Admins |
 | `showAppearanceSettings` | Die Erscheinungsbild-Einstellungen ändern, ohne die übrigen Einstellungen (ab 7.3.0) | Aus |
 | `showAccessSettings` | Benutzer, Gruppen, Vertretungen und den Haftungsausschluss verwalten, bis zu den eigenen Rechten, ohne die übrigen Einstellungen (ab 7.13.0) | Aus |
-| `showConnectionsSettings` | Die Verbindungs-Einstellungen verwalten (Anmeldedaten, Runner und mehr), ohne die übrigen Einstellungen (ab 7.3.0) | Aus |
+| `showConnectionsSettings` | Die Verbindungs-Einstellungen verwalten (Anmeldedaten, Runner und mehr) sowie SSH, den Chat-Assistenten und MCP, ohne die übrigen Einstellungen (ab 7.3.0) | Aus |
 | `allowBackupOps` | Die Datenbank sichern und wiederherstellen | Nur Admins |
 | **Observability** | | |
 | `showObservability` | Zusammenfassung, Topologie, Ressourcen und Status sehen, ohne die Einstellungen (ab 7.13.0) | Nur Admins |

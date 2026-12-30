@@ -3,7 +3,7 @@ layout: default
 title: "Exemple"
 parent: "Seed de configuration"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Exemple
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Depuis la 7.8.0, le seed déclare aussi des paramètres dont l'application n'a q
 | `defaults` | **Paramètres > Apparence > Valeurs par défaut** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Paramètres > Apparence > Image de marque**, dans les onglets **Logo** et **Icône** | `logo` ou `icon` : le chemin d'un fichier image, relatif au fichier seed ; `""` rétablit celui fourni |
 | `name` | **Paramètres > Apparence > Image de marque**, dans l'onglet **Nom** | `app_name` |
-| `links` | **Paramètres > Apparence > Liens** | `header_links` (chacun `id`, `label`, `url`, `icon`, `newTab`, `parent`) et `show_designer` |
-| `mcp` | **Paramètres > Connexions > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Paramètres > Connexions > SSH** | `private_key` et `known_hosts` |
+| `links` | **Paramètres > Apparence > Liens** | `header_links` (chacun `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` et, depuis la 7.14.0, `show_observability` |
+| `mcp` | **Paramètres > Système > MCP** (**Connexions** jusqu'à la 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Paramètres > Système > SSH** (**Connexions** jusqu'à la 7.13) | `private_key` et `known_hosts` |
 | `announcements` | **Paramètres > Apparence > Annonces** | Des éléments avec `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Paramètres > Accès > Avertissement** | Des éléments avec `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

@@ -40,7 +40,7 @@ The tokens are kept in the browser's local storage: every tab shares the session
 
 ## How long it lasts
 
-Two settings decide it. A change saved in **Settings > System > Security** (**General** up to 7.13), on the **Sessions** tab, applies without a restart, to the tokens given from then on:
+Two settings decide it. A change saved in **Settings > System > Security**, on the **Tokens** tab (**General**, on the **Authentication** tab, up to 7.13), applies without a restart, to the tokens given from then on:
 
 | Setting | Default | What it decides |
 |---|---|---|

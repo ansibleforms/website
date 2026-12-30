@@ -3,7 +3,7 @@ layout: default
 title: "Processos del sistema"
 parent: "Manteniment"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Processos del sistema
@@ -31,7 +31,7 @@ El servidor executa aquests processos sol, cadascun amb un cron a la zona horàr
 | **Alliberar els nodes aturats** | Cada minut | Allibera les tasques, les reserves i els runners que retenen els nodes que han deixat de respondre (processos o runners d'AnsibleForms), i elimina els runners que van demanar unir-se i no es van aprovar en un dia |
 | **Avortar tasques en pausa vençudes** | Cada 5 minuts | Avorta les tasques [en pausa](pausing.html#the-pause-time-limit) més temps que `JOB_PAUSE_MAX_HOURS`, i elimina els punts de control dels playbooks acabats |
 | **Acabar programacions vençudes** | Cada minut | Desactiva o elimina les [programacions](schedules.html) que han arribat al seu final |
-| **Acabar aprovacions caducades** | Cada minut | Des de la 7.12.0, aprova o rebutja les tasques l'[aprovació de les quals ha esgotat el temps](../forms/approval.html#a-time-limit) |
+| **Acabar aprovacions caducades** | Cada minut | Des de la 7.12.0, aprova o rebutja les tasques l'[aprovació de les quals ha esgotat el temps](../forms/approval.html#a-time-limit). Des de la 7.14.0, també rebutja les que han esperat més que `APPROVAL_MAX_HOURS` |
 | **Sincronitzar les programacions** | Cada 5 minuts | Torna a llegir de la base de dades les programacions i els pulls dels repositoris, per si s'ha perdut un avís de canvi |
 | **Eliminar els tokens caducats** | Cada dia a les 03:00 | Elimina els tokens d'inici de sessió caducats, les revocacions de tokens i els tokens d'API |
 | **Eliminar auditoria antiga** | Cada dia a les 03:30 | Elimina les entrades d'auditoria més antigues que `AUDIT_RETENTION_DAYS` |
@@ -42,7 +42,7 @@ El servidor executa aquests processos sol, cadascun amb un cron a la zona horàr
 
 Els ajustos de retenció es descriuen a [Còpies de seguretat i retenció](../customization/retention.html), i les còpies a [Còpies de seguretat](../production/backups.html). El procés **Tornar a aplicar el config seed** està desactivat sense [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-El límit de temps de la pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), és de 24 hores per defecte; amb `0` el procés no avorta cap tasca.
+El límit de temps de la pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), és de 24 hores per defecte; amb `0` el procés no avorta cap tasca. El límit de temps de les aprovacions, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), és `0` per defecte: només caduca una aprovació amb un temps límit propi. Tots dos són a **Configuració > Sistema > Tasques**, a la pestanya **Límits**.
 
 Aquests processos s'executen al node que fa la feina de fons: el procés sense `AF_ROLE`, o el `worker` que té el bloqueig de worker quan l'app es reparteix en diversos nodes (vegeu [Escalat](../production/scaling.html#roles)).
 

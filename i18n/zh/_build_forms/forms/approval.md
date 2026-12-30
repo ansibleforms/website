@@ -3,7 +3,7 @@ layout: default
 title: "审批点"
 parent: "表单文件"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # 审批点
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- 没有 `timeout` 或其值为 `0` 时，作业会一直等待，直到有人作出决定。
+- 没有 `timeout` 或其值为 `0` 时，作业会一直等待，直到有人作出决定，或者从 7.14.0 起，直到达到实例的时间上限（如果设置了的话）。
 - 当 `required` 大于 1 时，无论届时有多少人已批准，都由 `onTimeout` 决定。
 - 使用 `stages` 时，每个阶段都有自己的时间限制；因超时而获批的阶段会启动下一个阶段。
 - 作业的输出会说明这一点： `expired after 86400 seconds` 或 `automatically approved after 86400 seconds` 。这不算投票。
 - 带有 `onEvent: [timeout]` 的[通知](../notifications/jobs.html)会告知您。
 
-**结束过期的审批**[系统任务](../jobs/system-tasks.html)每分钟检查一次。
+从 7.14.0 起，管理员可以为每个自身没有 `timeout` 的审批设置以小时为单位的时间上限：[`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS)，位于 **设置 > 系统 > 作业** 的 **限制** 选项卡中。默认为 `0`，即不设上限。
+
+- 等待达到该时长的作业会被拒绝，其输出会显示 `expired after 48 h (APPROVAL_MAX_HOURS)`。`timeout` 事件也会发送。
+- 设置了 `timeout` 的审批保留自己的值，无论更短还是更长，并使用其 `onTimeout`。
+- 使用 `stages` 时，每个没有 `timeout` 的阶段从自己的开始时间算起。
+- 更改无需重启即可生效，也适用于已在等待的作业。
+
+**结束过期的审批**[系统任务](../jobs/system-tasks.html)每分钟检查这两种情况。
 
 ---
 

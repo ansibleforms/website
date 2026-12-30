@@ -2,7 +2,7 @@
 layout: default
 title: "故障排查"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # 故障排查
@@ -573,7 +573,7 @@ Git 无法访问远程仓库或无法通过身份验证。对于 SSH URL（`git@
 
 **解决方法**
 
-对于 SSH，从 **连接 > SSH** 的 **密钥** 选项卡复制公钥，并将其添加为部署密钥，或添加到有权访问该仓库的用户上。AnsibleForms 在克隆时会把远程主机添加到已知主机中；对于其他主机，请使用同一页面的 **已知主机** 选项卡。对于 HTTPS，请更新令牌。参见 [Git 仓库](gui/designer-and-git.html#git-repositories) 和 [关于仓库](faq.html#about-repositories)。
+对于 SSH，从 **设置 > 系统 > SSH**（7.13 及之前为 **连接 > SSH**）的 **密钥** 选项卡复制公钥，并将其添加为部署密钥，或添加到有权访问该仓库的用户上。AnsibleForms 在克隆时会把远程主机添加到已知主机中；对于其他主机，请使用同一页面的 **已知主机** 选项卡。对于 HTTPS，请更新令牌。参见 [Git 仓库](gui/designer-and-git.html#git-repositories) 和 [关于仓库](faq.html#about-repositories)。
 
 ---
 

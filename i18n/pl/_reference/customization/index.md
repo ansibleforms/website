@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
+translated_from: e92526f5107b00b48ba461f57b2b303b5f498bdb
 ---
 
 # Zmienne środowiskowe
@@ -31,9 +31,9 @@ Serwer odczytuje każdą zmienną z pierwszego z tych źródeł, które ją usta
 3. **`server/.env.<NODE_ENV>`**, np. `.env.development`. Odczytywany tylko wtedy, gdy `NODE_ENV` nie jest `production` (lub z `FORCE_DOTENV=1`), w praktyce przy uruchamianiu [ze źródeł](../installation/from-source.html) w trybie deweloperskim.
 4. **Wbudowana wartość domyślna**, pokazana w tabelach każdej grupy.
 
-Strony ustawień, w **Ustawienia > System > Ogólne** oraz, od 7.14.0, **Bezpieczeństwo**, pokazują obowiązującą wartość i zapisują zmiany w `persistent/.env`. Wiele zmiennych działa od razu po zapisaniu; pozostałe są zapisywane, ale wymagają restartu, a strona wymienia je po zapisie. Zmiennej ustawionej w środowisku procesu nie można tam zmienić: strona pokazuje ją jako *Ustawione w środowisku, więc nie można tego tutaj zmienić.* Kilku zmiennych, takich jak `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, nigdy nie można zmienić ze strony.
+Strony ustawień, w **Ustawienia > System > Ogólne** oraz, od 7.14.0, **Zadania** i **Bezpieczeństwo**, pokazują obowiązującą wartość i zapisują zmiany w `persistent/.env`. Wiele zmiennych działa od razu po zapisaniu; pozostałe są zapisywane, ale wymagają restartu, a strona wymienia je po zapisie. Zmiennej ustawionej w środowisku procesu nie można tam zmienić: strona pokazuje ją jako *Ustawione w środowisku, więc nie można tego tutaj zmienić.* Kilku zmiennych, takich jak `ENCRYPTION_SECRET` i `ACCESS_TOKEN_SECRET`, nigdy nie można zmienić ze strony.
 
-Zmiennych odczytywanych przez [runner](../rte/runner/settings.html), takich jak `RTE_MODE`, `CONTROLLER_URL` czy `RTE_MAX_JOBS`, oraz `AF_ROLE` dla runnera Node, w ogóle nie ma na stronach ustawień: kontroler ich nie używa, więc ustaw je w środowisku, w którym działa runner. Wyjątkiem są zmienne `RTE_*` odczytywane przez sam kontroler, `RTE_QUEUE_MINUTES` i `RTE_FILES_MAX_MB`, które zostają na stronach. Cztery zmienne runnera, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, można zamiast tego ustawić dla każdego runnera na jego stronie, gdzie wartość wygrywa ze zmienną (zobacz [Karta Ustawienia](../runners/runner-page.html#the-settings-tab)).
+Zmiennych odczytywanych przez [runner](../rte/runner/settings.html), takich jak `RTE_MODE`, `CONTROLLER_URL` czy `RTE_MAX_JOBS`, oraz `AF_ROLE` dla runnera Node, w ogóle nie ma na stronach ustawień: kontroler ich nie używa, więc ustaw je w środowisku, w którym działa runner. Wyjątkiem jest `RTE_QUEUE_MINUTES`, odczytywana przez sam kontroler, która zostaje na stronach. Cztery zmienne runnera, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` i `RTE_DRAIN_SECONDS`, można zamiast tego ustawić dla każdego runnera na jego stronie, gdzie wartość wygrywa ze zmienną (zobacz [Karta Ustawienia](../runners/runner-page.html#the-settings-tab)).
 
 Przy [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` strony tylko pokazują wartości, a zapis jest odrzucany. Używaj tego, gdy środowisko jest zadeklarowane w manifeście, jak opisano w [Edycja i audyt](../seed/environment-and-audit.html).
 

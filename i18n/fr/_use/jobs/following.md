@@ -3,7 +3,7 @@ layout: default
 title: "Suivre un job"
 parent: "Jobs"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Suivre un job
@@ -55,7 +55,9 @@ La barre d'outils de la sortie contient :
 
 **Afficher les variables supplémentaires** nécessite l'option de rôle `showExtravars` et **Afficher les artefacts** l'option de rôle `showArtifacts` (voir les [options de rôle](../repositories/role-options.html)). Les valeurs des champs mot de passe et des clés qui correspondent à [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) sont masquées.
 
-Le filtre est défini par [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` par défaut. Mettez `[low]` dans le nom d'une tâche bavarde, et **Appliquer le filtre** masque cette tâche et ses lignes.
+Depuis la 7.14.0, le filtre est une liste de mots, définie sous **Paramètres > Système > Jobs**, dans l'onglet **Sortie**. **Appliquer le filtre** masque chaque tâche dont le nom contient l'un d'eux, et ses lignes. La valeur par défaut est le mot `low`, en majuscules ou en minuscules : mettez `[low]` dans le nom d'une tâche bavarde pour la masquer, tandis que `Allow the port` reste. Jusqu'à la 7.13, le filtre était une expression régulière, dans l'onglet **Jobs** de **Général**, et sa valeur par défaut était le texte `[low]`, crochets compris.
+
+Le filtre est conservé dans [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) sous la forme d'une expression régulière, comme `\blow\b|\bdebug\b` pour deux mots. Une valeur définie à la main fonctionne toujours : le `\[low\]` d'avant masque les mêmes tâches qu'auparavant, et s'affiche comme `[low]` dans la liste.
 
 La page d'un job multistep affiche chaque étape sous le job principal, l'une sous l'autre, chacune sous une barre de titre comme **Étape 1 · Prepare the server (id du job 98)** avec son statut. Cliquez sur un titre (ou appuyez sur Entrée ou Espace dessus) pour replier cette sortie, et de nouveau pour la déplier. Les workflows AWX/AAP affichent aussi le statut de leurs nœuds.
 

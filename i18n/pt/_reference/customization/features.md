@@ -3,13 +3,13 @@ layout: default
 title: "Funcionalidades"
 parent: "Variáveis de ambiente"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # Funcionalidades
 {: .no_toc }
 
-O designer, MCP, chat, a validação no lançamento, a lista de tarefas, métricas, rastreio, a API do AWX e o registo de consultas
+O designer, as páginas de observabilidade, MCP, chat, a validação no lançamento, os limites de tempo das aprovações e das pausas, métricas, rastreio, a API do AWX e o registo de consultas
 {: .fs-6 .fw-300 }
 
 1. TOC

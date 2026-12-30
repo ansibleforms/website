@@ -3,7 +3,7 @@ layout: default
 title: "Einen Job verfolgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Einen Job verfolgen
@@ -55,7 +55,9 @@ Links in der Werkzeugleiste klappt die Schaltfläche **Alle einklappen** jeden A
 
 **Extra-Variablen anzeigen** setzt die Rollenoption `showExtravars` voraus und **Artefakte anzeigen** die Rollenoption `showArtifacts` (siehe [Rollenoptionen](../repositories/role-options.html)). Werte von Passwortfeldern und von Schlüsseln, die auf [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) passen, werden maskiert.
 
-Der Filter wird über [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) gesetzt, standardmäßig `\[low\]`. Setzen Sie `[low]` in den Namen eines geschwätzigen Tasks, und **Filter anwenden** blendet diesen Task und seine Zeilen aus.
+Ab 7.14.0 ist der Filter eine Liste von Wörtern, gesetzt unter **Einstellungen > System > Jobs**, Tab **Ausgabe**. **Filter anwenden** blendet jeden Task aus, der eines davon im Namen hat, samt seinen Zeilen. Der Standard ist das Wort `low`, ohne Rücksicht auf Groß- und Kleinschreibung: Setzen Sie `[low]` in den Namen eines geschwätzigen Tasks, um ihn auszublenden, während `Allow the port` bleibt. Bis 7.13 war der Filter ein regulärer Ausdruck, im Tab **Jobs** von **Allgemein**, und sein Standard war der Text `[low]` samt den Klammern.
+
+Der Filter wird in [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) als regulärer Ausdruck gespeichert, etwa `\blow\b|\bdebug\b` für zwei Wörter. Ein von Hand gesetzter Wert funktioniert weiterhin: Das frühere `\[low\]` blendet dieselben Tasks aus wie zuvor und erscheint in der Liste als `[low]`.
 
 Die Seite eines Multistep-Jobs zeigt jeden Schritt unter dem Hauptjob, einen unter dem anderen, jeden unter einer Titelleiste wie **Schritt 1 · Prepare the server (Job-ID 98)** mit seinem Status. Klicken Sie auf einen Titel (oder drücken Sie darauf Enter oder Leertaste), um diese Ausgabe einzuklappen, und erneut, um sie aufzuklappen. AWX/AAP-Workflows zeigen auch den Status ihrer Knoten.
 

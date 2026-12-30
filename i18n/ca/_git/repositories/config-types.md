@@ -3,7 +3,7 @@ layout: default
 title: "Tots els tipus, amb un exemple"
 parent: "Configuració a git"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # Tots els tipus, amb un exemple
@@ -98,7 +98,7 @@ Les tasques "Executa més tard" que planifiquen els usuaris es queden a l'aplica
 
 ## General
 
-Els ajustos de **General** són un mapa, pels seus noms de variable d'entorn en minúscules. Els de la pàgina **Seguretat** en formen part.
+Els ajustos de **General** són un mapa, pels seus noms de variable d'entorn en minúscules. Els de les pàgines **Tasques** i **Seguretat** en formen part.
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-Només s'accepten les variables que canvia la pàgina General; es rebutja una clau en majúscules, o una variable definida a l'entorn real. També es rebutgen les variables que decideixen què executa, què llegeix o en què confia el servidor, que només canvia la pàgina: les `*_COMMAND` i `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` i les de l'inici de sessió de Microsoft, `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` i `AZURE_GRAPH_URI`. Una variable el nom de la qual acaba en `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` o `_TOKEN` és només una referència `${ENV}`, a una variable amb un altre nom: `${METRICS_TOKEN}` mateixa és del servidor, i es rebutja.
+Només s'accepten les variables que canvien aquestes pàgines; es rebutja una clau en majúscules, o una variable definida a l'entorn real. També es rebutgen les variables que decideixen què executa, què llegeix o en què confia el servidor, que només canvien les pàgines: les `*_COMMAND` i `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` i les de l'inici de sessió de Microsoft, `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` i `AZURE_GRAPH_URI`. Una variable el nom de la qual acaba en `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` o `_TOKEN` és només una referència `${ENV}`, a una variable amb un altre nom: `${METRICS_TOKEN}` mateixa és del servidor, i es rebutja.
+
+Des de la 7.14.0 una variable que l'aplicació ja no llegeix, com ara `jobs_list_size`, s'ignora en lloc de rebutjar-se. La resta del fitxer s'aplica, i una línia `Deprecated` de la sortida del pull l'anomena (vegeu [les variables que ja no es llegeixen](../upgrading/#from-713-to-714)).
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # des de la 7.14.0
   show_designer: true
   header_links:
     - id: docs

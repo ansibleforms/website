@@ -4,7 +4,7 @@ title: "Bastionado"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Bastionado
@@ -133,7 +133,7 @@ Algunas [opciones de rol](../repositories/role-options.html) dan más de lo que 
 | `showSettings` | Abre las páginas de administración. Sin el rol admin, no puede cambiar las cuentas y los grupos que conceden admin, consulta [Usuarios y grupos](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Desde la 7.13.0, gestiona los usuarios, los grupos, las delegaciones y el aviso legal sin el resto de la configuración. Solo puede cambiar cuentas y grupos sin más permisos que los del propio usuario. |
 | `showLogs` | Muestra el registro del servidor, que puede contener nombres de host, nombres de usuario y detalles de errores. |
-| `showConnectionsSettings` | Abre las páginas de conexiones: credenciales, runners, canales de notificación y más. Añadir, cambiar y eliminar runners y almacenes de secretos sigue siendo cosa de un admin, igual que las credenciales de las conexiones y de los inicios de sesión. De un repositorio, añadirlo o eliminarlo y cambiar su dirección, su rama o sus indicadores `use_for_*` sigue siendo cosa de un admin. |
+| `showConnectionsSettings` | Abre las páginas de conexiones: credenciales, runners, canales de notificación y más, y las páginas de SSH, del asistente de chat y de MCP. Añadir, cambiar y eliminar runners y almacenes de secretos sigue siendo cosa de un admin, igual que las credenciales de las conexiones y de los inicios de sesión. De un repositorio, añadirlo o eliminarlo y cambiar su dirección, su rama o sus indicadores `use_for_*` sigue siendo cosa de un admin. |
 | `showAllJobLogs` | Muestra los trabajos de todos los usuarios, no solo los del propio usuario. |
 | `manageAllJobs` | Aborta, elimina y relanza los trabajos de todos los usuarios. |
 | `allowApiTokens` | Activada para los admins desde la 7.7.0. Permite al usuario crear tokens de API que duran hasta [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (90 por defecto). Cerrar sesión con un token o revocarlo lo termina, y un cambio de contraseña termina todos los tokens del usuario, consulta [Terminarlos antes](../sessions-and-tokens/ending.html). |

@@ -3,7 +3,7 @@ layout: default
 title: "De Node-runner"
 parent: "AnsibleForms-runner"
 nav_order: 7
-translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
+translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
 ---
 
 # De Node-runner
@@ -186,11 +186,10 @@ Een runner in een socketmodus, `outbound` of `inbound`, leest ook deze, en geen 
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | De naam van zijn runner, die formulieren noemen met `runner:`. Niet ingesteld: zijn node-id, `rte-<hostname>-<port>`, dat met de container verandert: stel het in productie in |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Optioneel, alleen de eerste keer: een jointoken, gemaakt via de API, dat zijn runner meteen goedkeurt in plaats van op een admin te wachten (zie [Jointokens](../runners/list.html#join-tokens)) |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | Inkomend, als hij vraagt om aan te sluiten: het adres waarmee de controller verbinding maakt, zoals `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (standaard): de controller stuurt de playbooks en inventarissen met de job mee. `local`: hij draait vanuit zijn eigen gekoppelde mappen |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (standaard): de controller stuurt de playbooks en inventarissen met de job mee, vanaf 7.14.0 mappen van elke grootte (tot en met 7.13 begrensde `RTE_FILES_MAX_MB` op de controller elke map, standaard tot 512 MB). `local`: hij draait vanuit zijn eigen gekoppelde mappen |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | Waar de uitvoer, de events en het einde van elke job wachten tot de controller ze heeft opgeslagen, standaard `<persistent>/rte-spool`: houd het op een volume |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | Met `transfer`: waar de mappen die de controller stuurde worden bewaard, standaard `<persistent>/rte-files` |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Met `transfer`: hoeveel ruimte die mappen mogen innemen, standaard `1024`; de mappen die het langst geleden zijn gebruikt gaan eerst, en `0` bewaart er geen |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Gelezen door de controller, niet door de runner: de grootste map die hij met `transfer` verstuurt, standaard `512` |
 
 `CONTROLLER_URL` en `CONTROLLER_TLS_VERIFY` zijn nieuw in 7.8.0: een runner van een oudere release leest `APP_URL` en `APP_TLS_VERIFY`. De oude namen zijn verouderd sinds 7.8.0 en verdwijnen in 8.0. Een runner leest er nog een als de nieuwe naam niet is ingesteld, met een waarschuwing bij het starten, en de nieuwe naam wint als beide zijn ingesteld.
 

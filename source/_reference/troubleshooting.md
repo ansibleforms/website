@@ -572,7 +572,7 @@ Git could not reach or authenticate to the remote. For SSH URLs (`git@host:path`
 
 **How to fix it**
 
-For SSH, copy the public key from the **Key** tab of **Connections > SSH** and add it as a deploy key, or to a user with access to the repository. AnsibleForms adds the remote host to the known hosts on a clone; for other hosts, use the **Known hosts** tab of the same page. For HTTPS, renew the token. See [Git Repositories](gui/designer-and-git.html#git-repositories) and [About Repositories](faq.html#about-repositories).
+For SSH, copy the public key from the **Key** tab of **Settings > System > SSH** (**Connections > SSH** up to 7.13) and add it as a deploy key, or to a user with access to the repository. AnsibleForms adds the remote host to the known hosts on a clone; for other hosts, use the **Known hosts** tab of the same page. For HTTPS, renew the token. See [Git Repositories](gui/designer-and-git.html#git-repositories) and [About Repositories](faq.html#about-repositories).
 
 ---
 

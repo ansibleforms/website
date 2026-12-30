@@ -3,7 +3,7 @@ layout: default
 title: "暂停作业"
 parent: "作业"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # 暂停作业
@@ -82,7 +82,7 @@ translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | 作业可保持暂停的小时数； `0` 表示从不中止 |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | 检查的运行时间 |
 
-[系统任务](system-tasks.html)**中止过期的暂停作业**每 5 分钟检查一次已暂停的作业，中止超过上限的作业，并在其输出中说明。上限在**设置 > 系统 > 常规**的**作业**选项卡中设置。
+[系统任务](system-tasks.html)**中止过期的暂停作业**每 5 分钟检查一次已暂停的作业，中止超过上限的作业，并在其输出中说明。上限在**设置 > 系统 > 作业**的**限制**选项卡中设置（7.13 及之前为**常规**的**作业**选项卡）。
 
 ---
 

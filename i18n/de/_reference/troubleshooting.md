@@ -2,7 +2,7 @@
 layout: default
 title: "Fehlerbehebung"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # Fehlerbehebung
@@ -573,7 +573,7 @@ Git konnte das Remote nicht erreichen oder sich dort nicht authentifizieren. Bei
 
 **Wie Sie es beheben**
 
-Bei SSH kopieren Sie den öffentlichen Schlüssel aus dem Tab **Schlüssel** von **Verbindungen > SSH** und fügen ihn als Deploy Key hinzu oder einem Benutzer mit Zugriff auf das Repository. AnsibleForms fügt den Remote-Host beim Klonen zu den bekannten Hosts hinzu; für andere Hosts verwenden Sie den Tab **Bekannte Hosts** derselben Seite. Bei HTTPS erneuern Sie das Token. Siehe [Git-Repositories](gui/designer-and-git.html#git-repositories) und [Über Repositories](faq.html#about-repositories).
+Bei SSH kopieren Sie den öffentlichen Schlüssel aus dem Tab **Schlüssel** von **Einstellungen > System > SSH** (bis 7.13 **Verbindungen > SSH**) und fügen ihn als Deploy Key hinzu oder einem Benutzer mit Zugriff auf das Repository. AnsibleForms fügt den Remote-Host beim Klonen zu den bekannten Hosts hinzu; für andere Hosts verwenden Sie den Tab **Bekannte Hosts** derselben Seite. Bei HTTPS erneuern Sie das Token. Siehe [Git-Repositories](gui/designer-and-git.html#git-repositories) und [Über Repositories](faq.html#about-repositories).
 
 ---
 

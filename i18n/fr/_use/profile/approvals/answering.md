@@ -3,7 +3,7 @@ layout: default
 title: "Répondre à une approbation"
 parent: "Approbations"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Répondre à une approbation
@@ -54,7 +54,7 @@ Un admin choisit comment fonctionne Slack quand il ajoute le canal (voir [Voter 
 
 ## Approuver ou rejeter
 
-**Examiner l'approbation**, sur la page du job ou dans le menu de sa ligne, montre ce qui est demandé, le formulaire, qui a lancé le job et quand. Cela montre aussi combien d'approbations le job a déjà reçues et quand la demande expire, si le formulaire les définit.
+**Examiner l'approbation**, sur la page du job ou dans le menu de sa ligne, montre ce qui est demandé, le formulaire, qui a lancé le job et quand. Cela montre aussi combien d'approbations le job a déjà reçues et quand la demande expire, si le formulaire les définit ou si, depuis la 7.14.0, l'instance a une [limite de temps](../../forms/approval.html#a-time-limit).
 
 | Réponse | Ce qui se passe |
 |---|---|

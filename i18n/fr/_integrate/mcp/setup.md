@@ -3,7 +3,7 @@ layout: default
 title: "Configuration"
 parent: "Serveur MCP"
 nav_order: 1
-translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
+translated_from: 63288d66ba31c4a6df72fa829e7c4a6f00cb5086
 ---
 
 # Configuration
@@ -19,7 +19,7 @@ Activer le serveur et authentifier le client
 
 ## L'activer
 
-Mettez [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) à `1`, ou activez-le sous **Paramètres > Connexions > MCP** (voir [La page MCP](#the-mcp-page)). Modifié sur la page des paramètres, l'interrupteur s'applique immédiatement, sans redémarrage. Tant qu'il est désactivé, l'endpoint répond `404`. L'endpoint est :
+Mettez [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) à `1`, ou activez-le sous **Paramètres > Système > MCP**, ou **Paramètres > Connexions > MCP** jusqu'à la 7.13 (voir [La page MCP](#the-mcp-page)). Modifié sur la page des paramètres, l'interrupteur s'applique immédiatement, sans redémarrage. Tant qu'il est désactivé, l'endpoint répond `404`. L'endpoint est :
 
 ```
 POST <your url>/api/v2/mcp
@@ -44,9 +44,9 @@ Les deux sont désactivés par défaut : les agents voient chaque formulaire que
 
 ## La page MCP
 
-**Paramètres > Connexions > MCP** contient les paramètres du serveur MCP dans deux onglets.
+**Paramètres > Système > MCP** (**Paramètres > Connexions > MCP** jusqu'à la 7.13) contient les paramètres du serveur MCP dans deux onglets.
 
-- **Général** a les trois interrupteurs, `ENABLE_MCP`, `MCP_READ_ONLY` et `MCP_CHAT_FORMS_ONLY`, enregistrés avec **Enregistrer**. Les deux autres ne peuvent être modifiés que lorsque le serveur MCP est activé. Un interrupteur que définit le [seed de configuration](../seed/) est en lecture seule ici.
+- **Général** a les trois interrupteurs, `ENABLE_MCP`, `MCP_READ_ONLY` et `MCP_CHAT_FORMS_ONLY`, enregistrés avec **Enregistrer**. Les deux autres ne peuvent être modifiés que lorsque le serveur MCP est activé ; depuis la 7.14.0, ils ne s'affichent qu'à ce moment-là. Un interrupteur que définit le [seed de configuration](../seed/) est en lecture seule ici.
 - **Configuration du client** affiche le **Point de terminaison**, avec un bouton pour le copier, et une configuration prête pour **Claude Code** (`.mcp.json`, ou une commande `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, qui demande le jeton au premier démarrage du serveur) et **Codex** (`~/.codex/config.toml`, avec le jeton dans la variable d'environnement `ANSIBLEFORMS_TOKEN`). Chacune a son bouton de copie ; remplacez `<your-token>` par un jeton à vous, créé avec le lien **Créer un jeton**.
 
 L'endpoint est construit à partir de l'**URL racine publique** (**Paramètres > Système > Général**, onglet **Serveur**) quand elle est définie, sinon à partir de l'adresse du navigateur.

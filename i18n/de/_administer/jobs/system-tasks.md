@@ -3,7 +3,7 @@ layout: default
 title: "Systemaufgaben"
 parent: "Wartung"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Systemaufgaben
@@ -31,7 +31,7 @@ Der Server führt diese Aufgaben selbst aus, jede nach einem Cron in der Zeitzon
 | **Gestoppte Knoten freigeben** | Jede Minute | Gibt die Jobs, Reservierungen und Runner frei, die von nicht mehr antwortenden Knoten (AnsibleForms-Prozessen oder Runnern) gehalten werden, und entfernt die Runner, die um Beitritt gebeten haben und nicht innerhalb eines Tages freigegeben wurden |
 | **Abgelaufene Pausen-Jobs abbrechen** | Alle 5 Minuten | Bricht die Jobs ab, die länger als `JOB_PAUSE_MAX_HOURS` [pausiert](pausing.html#the-pause-time-limit) sind, und entfernt die Checkpoints beendeter Playbooks |
 | **Abgelaufene Zeitpläne beenden** | Jede Minute | Schaltet die [Zeitpläne](schedules.html), die ihr Ende erreicht haben, ab oder entfernt sie |
-| **Abgelaufene Genehmigungen beenden** | Jede Minute | Genehmigt oder lehnt ab 7.12.0 die Jobs ab, deren [Genehmigung abgelaufen ist](../forms/approval.html#a-time-limit) |
+| **Abgelaufene Genehmigungen beenden** | Jede Minute | Genehmigt oder lehnt ab 7.12.0 die Jobs ab, deren [Genehmigung abgelaufen ist](../forms/approval.html#a-time-limit). Lehnt ab 7.14.0 auch die ab, die länger als `APPROVAL_MAX_HOURS` gewartet haben |
 | **Zeitpläne abgleichen** | Alle 5 Minuten | Liest die Zeitpläne und die Repository-Pulls erneut aus der Datenbank, falls eine Änderungsmeldung verpasst wurde |
 | **Abgelaufene Tokens entfernen** | Täglich um 03:00 | Entfernt die abgelaufenen Anmelde-Tokens, Token-Sperren und API-Token |
 | **Alte Audit-Einträge entfernen** | Täglich um 03:30 | Entfernt die Audit-Einträge, die älter als `AUDIT_RETENTION_DAYS` sind |
@@ -42,7 +42,7 @@ Der Server führt diese Aufgaben selbst aus, jede nach einem Cron in der Zeitzon
 
 Die Aufbewahrungseinstellungen sind in [Backups und Aufbewahrung](../customization/retention.html) beschrieben, die Backups in [Backups](../production/backups.html). **Config-Seed neu anwenden** ist ohne [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) aus.
 
-Das Zeitlimit der Pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), beträgt standardmäßig 24 Stunden; bei `0` bricht die Aufgabe keinen Job ab.
+Das Zeitlimit der Pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), beträgt standardmäßig 24 Stunden; bei `0` bricht die Aufgabe keinen Job ab. Das Zeitlimit der Genehmigung, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), ist standardmäßig `0`: Nur eine Genehmigung mit eigenem Timeout läuft ab. Beide stehen unter **Einstellungen > System > Jobs**, Tab **Grenzen**.
 
 Diese Aufgaben laufen auf dem Knoten, der die Hintergrundarbeit erledigt: dem Prozess ohne `AF_ROLE`, oder dem `worker`, der die Worker-Sperre hält, wenn die App auf mehrere Knoten verteilt ist (siehe [Skalierung](../production/scaling.html#roles)).
 

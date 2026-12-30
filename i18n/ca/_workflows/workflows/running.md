@@ -2,7 +2,7 @@
 layout: default
 title: "Executar un workflow"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Executar un workflow
@@ -67,7 +67,7 @@ La tasca falla quan un node ha fallat i res no ho ha gestionat, segons la regla 
 Un node d'aprovació reté la tasca del workflow fins que algú hi respon. Quan el workflow arriba a un node d'aprovació, l'estat de la tasca passa a **Esperant aprovació**: es mostra a la campana i a la pàgina de la tasca, com un [punt d'aprovació](../forms/approval.html) d'un formulari. El nom del node és el títol de l'aprovació, i la seva descripció, el missatge; la resta surt de l'`approval` del formulari:
 
 - els seus `roles` i, des de la 7.12.0, els seus `groups` i `users`, decideixen qui la pot aprovar o rebutjar, i `allowSelf`, si qui l'ha llançada també la pot aprovar;
-- els seus `required`, `timeout` i `onTimeout` (des de la 7.12.0) diuen quants han d'aprovar i quant espera, tret que el node defineixi els seus propis `required_approvals`, `timeout` i `on_timeout` (vegeu [Tipus de node](file.html#node-types));
+- els seus `required`, `timeout` i `onTimeout` (des de la 7.12.0) diuen quants han d'aprovar i quant espera, tret que el node defineixi els seus propis `required_approvals`, `timeout` i `on_timeout` (vegeu [Tipus de node](file.html#node-types)); sense cap d'ells s'aplica el [límit de temps](../forms/approval.html#a-time-limit) de la instància, des de la 7.14.0;
 - les seves `stages` (des de la 7.12.0) s'executen a cada node d'aprovació, i llavors no es fan servir el quòrum ni el temps límit propis del node;
 - la sol·licitud s'envia a les seves `notifications` i `channels`.
 

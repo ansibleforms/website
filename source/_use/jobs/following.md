@@ -54,7 +54,9 @@ At the left of the toolbar, the **Collapse all** button folds every section of t
 
 **Show extravars** requires the `showExtravars` role option and **Show artifacts** the `showArtifacts` role option (see [role options](../repositories/role-options.html)). Values of password fields and keys matching [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) are masked.
 
-The filter is set by [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` by default. Put `[low]` in the name of a noisy task, and **Apply filter** hides that task and its lines.
+From 7.14.0 the filter is a list of words, set under **Settings > System > Jobs**, on the **Output** tab. **Apply filter** hides each task with one of them in its name, and its lines. The default is the word `low`, whatever its case: put `[low]` in the name of a noisy task to hide it, while `Allow the port` stays. Up to 7.13 the filter was a regular expression, on the **Jobs** tab of **General**, and its default was the text `[low]`, brackets included.
+
+The filter is kept in [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) as a regular expression, such as `\blow\b|\bdebug\b` for two words. A value set by hand still works: the `\[low\]` of before hides the same tasks as it did, and shows as `[low]` in the list.
 
 A multistep job's page shows every step under the main job, one under the other, each under a title bar such as **Step 1 · Prepare the server (job id 98)** with its status. Click a title (or press Enter or Space on it) to fold that output away, and again to unfold it. AWX/AAP workflows also show their nodes' status.
 

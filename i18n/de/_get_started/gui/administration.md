@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Administration
@@ -33,7 +33,7 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff und Verbindu
 |---|---|
 | `showAppearanceSettings` | Die Seiten unter **Erscheinungsbild** |
 | `showAccessSettings` | Die Seiten unter **Zugriff**, außer **LDAP** und **SSO**, ab 7.13.0; ändern lässt sich nur, was nicht mehr Rechte hat als der Benutzer selbst |
-| `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog** und **Tracing**; Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
+| `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog** und **Tracing**, und **SSH**, **Chat-Assistent** und **MCP** (ab 7.14.0 unter **System**); Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
 
 Siehe [Rollen](../repositories/role-options.html) für die Rollenoptionen.
 
@@ -59,13 +59,17 @@ Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzei
 
 ## System
 
-Die Instanz selbst: ihre Einstellungen, ihr Zustand und ihre Backups.
+Die Instanz selbst: ihre Einstellungen, ihre Backups und, ab 7.14.0, ihr SSH-Schlüssel, ihr Chat-Assistent und ihr MCP-Server.
 
 | Seite | Wofür sie da ist |
 |---|---|
-| **Allgemein** | Die Umgebungsvariablen des Servers, in Tabs von Server bis Protokollierung, außer denen, die eine andere Seite ändert (**Sicherheit**, **MCP**, **Chat-Assistent**, die [Systemaufgaben](../jobs/system-tasks.html)) oder die nur die Umgebung setzt, etwa `OTEL_*`. Siehe [Umgebungsvariablen](../customization/). |
+| **Allgemein** | Die Umgebungsvariablen des Servers, in Tabs, ab 7.14.0 **Server**, **Datenbank**, **Ordner**, **Aufbewahrung**, **Backups**, **Git**, **YTT** und **Protokollierung**. Es fehlen die, die eine andere Seite ändert (**Jobs**, **Sicherheit**, **MCP**, **Chat-Assistent**, die [Systemaufgaben](../jobs/system-tasks.html)), und die, die nur die Umgebung setzt, etwa `OTEL_*`. Siehe [Umgebungsvariablen](../customization/). |
+| **Jobs** | Ab 7.14.0, wie die Jobs laufen und was ein Start darf, in Tabs: **Start**, **Ausgabe**, **Grenzen**, **Uploads** und **AWX / Ascender**. Bis 7.13 standen diese Einstellungen unter **Allgemein**. Siehe [Funktionen](../customization/features.html). |
 | **Backups** | Backups der Datenbank und der lokalen Ordner des Designers erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
-| **Sicherheit** | Ab 7.14.0 die Regeln, die die Instanz schützen, in Tabs: **Anmeldung**, **Sitzungen**, **Web**, **Ausdrücke**, **Starts** und **Geheimnisse**. Bis 7.13 standen diese Einstellungen unter **Allgemein**. Siehe [Sicherheitsvariablen](../customization/security.html). |
+| **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Bis 7.13 unter **Verbindungen**. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Sicherheit** | Ab 7.14.0 die Regeln, die die Instanz schützen, in Tabs: **Anmeldung**, **Token**, **HTTPS**, **Header** und **Ausdrücke**. Bis 7.13 standen diese Einstellungen unter **Allgemein**. Siehe [Sicherheitsvariablen](../customization/security.html). |
+| **Chat-Assistent** | Der KI-Anbieter des Chat-Assistenten. Bis 7.13 unter **Verbindungen**. Siehe [Chat-Assistent](../chat/). |
+| **MCP** | Der MCP-Server für KI-Agenten. Bis 7.13 unter **Verbindungen**. Siehe [MCP](../mcp/). |
 
 ![Einstellungen > Allgemein](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ Wie die Instanz für alle aussieht, und die Meldungen, die sie zeigt.
 |---|---|
 | **Standardwerte** | Theme, Sprache, Formularansicht, Zeitzone, Datumsformat und Menübreite für Benutzer, die keine gewählt haben. Siehe [Standardwerte](../appearance.html#defaults). |
 | **Branding** | Ab 7.12.0 eine Seite mit drei Tabs: der [Name](../appearance.html#name) der Anwendung, das [Logo](../appearance.html#logo) in der Kopfzeile und das [Symbol](../appearance.html#icon) im Browser-Tab. |
-| **Links** | Der Designer-Link und Ihre eigenen Links und Menüs in der Kopfzeile. Siehe [Links](../appearance.html#links). |
+| **Links** | Der Designer-Link, ab 7.14.0 der Observability-Link und Ihre eigenen Links und Menüs in der Kopfzeile. Siehe [Links](../appearance.html#links). |
 | **Labels** | Labels neben dem Logo, etwa PRODUCTION und EU. Siehe [Labels](../appearance.html#labels). |
 | **Ankündigungen** | Meldungen unter der Kopfzeile, jede von ihrem Beginn bis zu ihrem Ende. Siehe [Ankündigungen](../announcements.html). |
 
@@ -128,10 +132,7 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
 | **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
 | **Builder** | Die Builder, die die Images der Ausführungsumgebungen bauen, ab 7.9.0. Siehe [AnsibleForms-Builder](../rte/builder.html). Der Tab **Einstellungen** jedes Builders legt **Max. gleichzeitige Builds** fest. |
-| **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
-| **Chat-Assistent** | Der KI-Anbieter des Chat-Assistenten. Siehe [Chat-Assistent](../chat/). |
-| **MCP** | Der MCP-Server für KI-Agenten. Siehe [MCP](../mcp/). |
 | **Syslog** | Syslog-Server, die das Serverprotokoll, das Audit-Protokoll oder beides empfangen. Siehe [Syslog](../production/logs.html#syslog). |
 | **Tracing** | Die Collectors, an die der OpenTelemetry-Trace jedes Jobs gesendet wird, ab 7.13.0. Siehe [Tracing](../production/tracing.html). |
 

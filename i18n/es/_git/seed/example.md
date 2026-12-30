@@ -3,7 +3,7 @@ layout: default
 title: "Ejemplo"
 parent: "Semilla de configuración"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Ejemplo
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # desde la 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Desde la 7.8.0 la semilla también declara ajustes de los que la aplicación tie
 | `defaults` | **Configuración > Apariencia > Valores predeterminados** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Configuración > Apariencia > Marca**, en las pestañas **Logo** e **Icono** | `logo` o `icon`: la ruta de un archivo de imagen, relativa al archivo de semilla; `""` restaura el incluido |
 | `name` | **Configuración > Apariencia > Marca**, en la pestaña **Nombre** | `app_name` |
-| `links` | **Configuración > Apariencia > Enlaces** | `header_links` (cada uno `id`, `label`, `url`, `icon`, `newTab`, `parent`) y `show_designer` |
-| `mcp` | **Configuración > Conexiones > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Configuración > Conexiones > SSH** | `private_key` y `known_hosts` |
+| `links` | **Configuración > Apariencia > Enlaces** | `header_links` (cada uno `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` y, desde la 7.14.0, `show_observability` |
+| `mcp` | **Configuración > Sistema > MCP** (**Conexiones** hasta la 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Configuración > Sistema > SSH** (**Conexiones** hasta la 7.13) | `private_key` y `known_hosts` |
 | `announcements` | **Configuración > Apariencia > Anuncios** | Elementos con `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Configuración > Acceso > Aviso legal** | Elementos con `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

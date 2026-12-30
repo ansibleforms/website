@@ -3,7 +3,7 @@ layout: default
 title: "Un autre datacenter"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Un runner dans un autre datacenter
@@ -406,7 +406,7 @@ fields: []
 
 Lancez-le. La sortie commence par `ok: [Running on runner rte-dc2 (outbound)]`, montre `pong` pour chaque hôte, et le job se termine en succès ; sa page montre l'**Image** dans laquelle il a tourné. Pendant qu'il tourne, `docker ps --filter label=ansibleforms.job` sur l'hôte liste le conteneur du job, et le runner supprime ce conteneur une fois le job terminé.
 
-Le contrôleur envoie le dossier des playbooks et l'inventaire avec le job, et le runner les conserve par leur hash, si bien qu'un dossier inchangé n'est jamais envoyé deux fois. Un dossier plus gros que [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 par défaut) n'est pas envoyé : le job échoue et l'indique.
+Le contrôleur envoie le dossier des playbooks et l'inventaire avec le job, et le runner les conserve par leur hash, si bien qu'un dossier inchangé n'est jamais envoyé deux fois. Depuis la 7.14.0, un dossier est envoyé quelle que soit sa taille. Jusqu'à la 7.13, un dossier plus gros que `RTE_FILES_MAX_MB` (512 par défaut) ne l'était pas : le job échouait et l'indiquait.
 
 ---
 

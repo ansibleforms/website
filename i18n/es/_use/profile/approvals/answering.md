@@ -3,7 +3,7 @@ layout: default
 title: "Responder a una aprobación"
 parent: "Aprobaciones"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Responder a una aprobación
@@ -54,7 +54,7 @@ Un admin elige cómo funciona Slack al añadir el canal (consulta [Votar desde S
 
 ## Aprobar o rechazar
 
-**Revisar aprobación**, en la página del trabajo o en el menú de su fila, muestra qué se pide, el formulario, quién lanzó el trabajo y cuándo. También muestra cuántas aprobaciones tiene hasta el momento y cuándo caduca, si el formulario lo define.
+**Revisar aprobación**, en la página del trabajo o en el menú de su fila, muestra qué se pide, el formulario, quién lanzó el trabajo y cuándo. También muestra cuántas aprobaciones tiene hasta el momento y cuándo caduca, si el formulario lo define o, desde la 7.14.0, la instancia tiene un [límite de tiempo](../../forms/approval.html#a-time-limit).
 
 | Respuesta | Qué ocurre |
 |---|---|

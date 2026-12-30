@@ -3,7 +3,7 @@ layout: default
 title: "ロールオプション"
 parent: "ロール"
 nav_order: 4
-translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
+translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 ---
 
 # ロールオプション
@@ -31,7 +31,7 @@ translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 | `showSettings` | すべての設定ページの表示と変更。サーバーログとバックアップには専用のオプションがあります | 管理者のみ |
 | `showAppearanceSettings` | ほかの設定なしで、外観の設定を変更（7.3.0 から） | オフ |
 | `showAccessSettings` | ほかの設定なしで、自分の権限の範囲内でユーザー、グループ、委任、免責事項を管理（7.13.0 から） | オフ |
-| `showConnectionsSettings` | ほかの設定なしで、接続の設定（認証情報、ランナーなど）を管理（7.3.0 から） | オフ |
+| `showConnectionsSettings` | ほかの設定なしで、接続の設定（認証情報、ランナーなど）と、SSH、チャットアシスタント、MCP を管理（7.3.0 から） | オフ |
 | `allowBackupOps` | データベースのバックアップと復元 | 管理者のみ |
 | **可観測性** | | |
 | `showObservability` | 設定なしで、概要、トポロジー、リソース、ステータスを表示（7.13.0 から） | 管理者のみ |
