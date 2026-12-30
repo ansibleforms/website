@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Referenties
@@ -35,7 +35,7 @@ Voor beheerders: voeg de gebruikers, wachtwoorden en tokens toe waarmee AnsibleF
 
 ## Hoe het werkt
 
-Een **referentie** is een benoemde aanmelding, toegevoegd onder **Verbindingen > Referenties**. Formulieren en de andere beheerobjecten verwijzen ernaar met haar naam, zodat het wachtwoord zelf nooit in een formulier verschijnt. Vanaf 7.11.0 moet een reguliere expressie die haar in een formulier noemt, met haar hele naam overeenkomen. De gebruiker en het wachtwoord worden ofwel in de AnsibleForms-database bewaard, versleuteld met `ENCRYPTION_SECRET`, ofwel elke keer dat de referentie wordt gebruikt uit een [secret store](secret-stores/) gelezen.
+Een **referentie** is een benoemde aanmelding, toegevoegd onder **Toegang > Referenties**. Formulieren en de andere beheerobjecten verwijzen ernaar met haar naam, zodat het wachtwoord zelf nooit in een formulier verschijnt. Vanaf 7.11.0 moet een reguliere expressie die haar in een formulier noemt, met haar hele naam overeenkomen. De gebruiker en het wachtwoord worden ofwel in de AnsibleForms-database bewaard, versleuteld met `ENCRYPTION_SECRET`, ofwel elke keer dat de referentie wordt gebruikt uit een [secret store](secret-stores/) gelezen.
 
 Vanaf 7.5.0 bevragen formulieren een [database](databases.html) uit **Verbindingen > Databases**, die de referentie van het type **Database** noemt waarmee hij verbinding maakt; een formulier dat de referentie zelf in `dbConfig` noemt, werkt nog steeds, zoals voorheen.
 

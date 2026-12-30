@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registres
@@ -35,7 +35,7 @@ Depuis la 7.9.0, un **registre** est une connexion à part entière, ajoutée da
 | Description | À quoi il sert, facultatif |
 | Adresse | L'hôte du registre, avec son port et son chemin s'il y en a : `ghcr.io/myorg`, `registry.example.com:5000` |
 | Vérification TLS | Activée par défaut : le certificat du registre est vérifié. Désactivée pour un registre au certificat auto-signé |
-| Identifiant | Facultatif : un identifiant de [Connexions > Identifiants](credentials.html), de type **Registre de conteneurs**. Aucun pour un registre public |
+| Identifiant | Facultatif : un identifiant d'[Accès > Identifiants](credentials.html), de type **Registre de conteneurs**. Aucun pour un registre public |
 | Activé | Activé par défaut. Désactivé, rien n'y est construit ni n'en est tiré, voir [Désactiver un registre](#turning-a-registry-off) |
 
 Un registre est toujours joint en https. Une adresse saisie avec `https://` est conservée sans lui, et tout autre schéma, `http://` compris, est refusé. Avec la **Vérification TLS** désactivée, un [builder](rte/builder.html) pousse l'image et la signe sans vérifier le certificat du registre, et **Tester la connexion** ne le vérifie pas non plus. Les runners ne reçoivent pas ce réglage : le moteur de conteneurs qui tire l'image vérifie le certificat selon la configuration de son hôte.
@@ -68,7 +68,7 @@ La page **Connexions > Registres** liste chaque registre avec ces colonnes :
 | Adresse | Son hôte, avec son port et son chemin s'il y en a |
 | Description | À quoi elle sert |
 
-**Colonnes** ajoute **Utilisé par**, masquée par défaut : le nombre d'environnements d'exécution qui le nomment (voir [Utilisé par](#used-by)). Aucune colonne n'affiche un utilisateur ni un mot de passe : l'accès est celui de son identifiant, dans **Connexions > Identifiants**.
+**Colonnes** ajoute **Utilisé par**, masquée par défaut : le nombre d'environnements d'exécution qui le nomment (voir [Utilisé par](#used-by)). Aucune colonne n'affiche un utilisateur ni un mot de passe : l'accès est celui de son identifiant, dans **Accès > Identifiants**.
 
 ---
 
@@ -106,7 +106,7 @@ La page d'un registre affiche les étapes de sa boîte de dialogue sous forme d'
 | Onglet | Ce qu'il contient |
 |---|---|
 | Détails | Le **Nom**, celui que donne le `registry` d'un environnement d'exécution, la **Description**, l'**Adresse** et la **Vérification TLS**, puis **Activé** |
-| Identifiants | L'**Identifiant** avec lequel il se connecte, un identifiant de Connexions > Identifiants de type **Registre de conteneurs**, ou aucun pour un registre public |
+| Identifiants | L'**Identifiant** avec lequel il se connecte, un identifiant d'Accès > Identifiants de type **Registre de conteneurs**, ou aucun pour un registre public |
 | Utilisé par | Les environnements d'exécution qui y sont poussés, avec leur nombre sur l'onglet, voir [Utilisé par](#used-by) |
 
 Chaque onglet a sa propre adresse, comme `/settings/registries/<id>/used-by`, si bien qu'un lien ou un favori l'ouvre. La recherche de la ligne de titre filtre tous les onglets à la fois.
@@ -125,7 +125,7 @@ L'onglet **Utilisé par** liste les environnements d'exécution du concepteur do
 
 Les boutons en haut à droite agissent sur le registre tel qu'il est enregistré. **Tester la connexion** envoie une requête à l'API v2 du registre, `https://<host>/v2/`, avec l'utilisateur et le mot de passe ou jeton de son identifiant. À un registre qui demande un jeton, on en demande d'abord un avec cet accès. Sans identifiant, il suffit d'un registre qui répond sur son API. Le message indique **Connexion &lt;name&gt; OK**, ou la raison de l'échec : `the registry refused the login`, ou `the registry needs a login: choose its credential`. Avec la **Vérification TLS** désactivée, le certificat n'est pas vérifié.
 
-**Supprimer** demande d'abord, puis supprime le registre et revient à la liste. C'est refusé tant qu'un environnement d'exécution le nomme, et le refus les nomme chacun. Son identifiant reste dans **Connexions > Identifiants**. À côté, **Enregistrer** enregistre les onglets Détails et Identifiants.
+**Supprimer** demande d'abord, puis supprime le registre et revient à la liste. C'est refusé tant qu'un environnement d'exécution le nomme, et le refus les nomme chacun. Son identifiant reste dans **Accès > Identifiants**. À côté, **Enregistrer** enregistre les onglets Détails et Identifiants.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Installatieprogramma"
 parent: "Installatie"
 nav_order: 1
-translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
+translated_from: 240431c52e197401f82b818e5e26b93dda0950b4
 ---
 
 # Het installatieprogramma
@@ -465,7 +465,7 @@ Als het installatieprogramma geen token uit de oude container kan lezen, kies je
 
 | Keuze | Wat er volgt |
 |---|---|
-| Het token van de runner typen | Het wachtwoord van de referentie van de runner onder **Verbindingen > Referenties**. De runner behoudt zijn naam en jobs |
+| Het token van de runner typen | Het wachtwoord van de referentie van de runner onder **Toegang > Referenties**. De runner behoudt zijn naam en jobs |
 | Als nieuwe runner aansluiten met een jointoken | Een [jointoken](../runners/list.html#join-tokens) voegt een nieuwe runner toe onder een andere naam. Zet de oude runner met de hand buiten gebruik |
 
 Als de nieuwe runner geen verbinding maakt, biedt het installatieprogramma aan de oude bestanden terug te zetten en de oude container opnieuw te starten; als AnsibleForms de runner al had overgezet, zet je de `rte_mode` ervan terug op `database` via de API (`PUT /api/v2/runner/<id>`), omdat zijn pagina de modus toont maar niet kan wijzigen. Zodra de nieuwe runner verbonden is, is er geen weg terug: de oude bestanden blijven in `installer-backups`.

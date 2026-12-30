@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Database
@@ -41,7 +41,7 @@ Dalla 7.5.0 un **database** è una connessione a sé, aggiunta in **Connessioni 
 |---|---|
 | Nome | Il nome che il `dbConfig` di un campo indica per interrogarlo, come `cmdb` |
 | Descrizione | A cosa serve |
-| Credenziale | La credenziale di [Connessioni > Credenziali](credentials.html), di tipo **Database**, con cui si connette |
+| Credenziale | La credenziale di [Accesso > Credenziali](credentials.html), di tipo **Database**, con cui si connette |
 
 La credenziale conserva tutto ciò che riguarda la connessione, come prima: il tipo di database (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB), l'host e la porta, il nome del database, il TLS, e l'utente e la password, conservati cifrati o letti da un [archivio di segreti](secret-stores/). Un database non ha né indirizzo né segreto propri, così un database e un runner scelgono la loro credenziale allo stesso modo.
 

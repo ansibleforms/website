@@ -49,7 +49,7 @@ Adding a directory asks its fields in four steps, the tabs of its page. **Detail
 
 | Tab | Setting | Meaning |
 |---|---|---|
-| Credentials | Credential | Required. An `ldap` credential of [Connections > Credentials](../credentials.html), which holds the connection, see below |
+| Credentials | Credential | Required. An `ldap` credential of [Access > Credentials](../credentials.html), which holds the connection, see below |
 | Users | Search base | DN where the user search starts, e.g. `OU=Users,DC=example,DC=com`. Subtrees are searched too |
 | Users | Username attribute | Attribute matched against the login name: `sAMAccountName` in AD (the default), `uid` in OpenLDAP |
 | Users | Mail attribute | Attribute holding the email address, usually `mail` |

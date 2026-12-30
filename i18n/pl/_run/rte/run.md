@@ -3,7 +3,7 @@ layout: default
 title: "Runner Node"
 parent: "Runner AnsibleForms"
 nav_order: 7
-translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
+translated_from: 077b9a8152b49c5762738a17c6ede9ab3053d527
 ---
 
 # Runner Node
@@ -266,7 +266,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Albo dodaj te same dwa elementy ręcznie: poświadczenie w **Połączenia > Poświadczenia**, typ AnsibleForms, i runner w **Połączenia > Runnery**, typ AnsibleForms, tryb **Przychodzący**, z tym poświadczeniem. Aby zamiast tego runner poprosił o dołączenie, uruchom go z `CONTROLLER_URL` i `RTE_URL` i zatwierdź go w **Połączenia > Runnery** (zobacz [Przychodzący](modes.html#inbound)).
+Albo dodaj te same dwa elementy ręcznie: poświadczenie w **Dostęp > Poświadczenia**, typ AnsibleForms, i runner w **Połączenia > Runnery**, typ AnsibleForms, tryb **Przychodzący**, z tym poświadczeniem. Aby zamiast tego runner poprosił o dołączenie, uruchom go z `CONTROLLER_URL` i `RTE_URL` i zatwierdź go w **Połączenia > Runnery** (zobacz [Przychodzący](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

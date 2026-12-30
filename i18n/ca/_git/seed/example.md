@@ -3,7 +3,7 @@ layout: default
 title: "Exemple"
 parent: "Config seed"
 nav_order: 1
-translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
+translated_from: f2c1e6b975405e8b44de2f28a1a07485f1c61c5d
 ---
 
 # Exemple
@@ -404,8 +404,8 @@ Des de la 7.8.0 cada tipus d'ús té el seu indicador. `use_for_forms`, `use_for
 | Tasques | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Aparença | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Accés | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (des de la 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (des de la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (des de la 7.13.0) |
+| Accés | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (des de la 7.12.0), `use_for_ldap`, `use_for_sso`, `use_for_credentials` |
+| Connexions | `use_for_repositories`, `use_for_secret_stores`, `use_for_registries` (des de la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (des de la 7.13.0) |
 
 Diversos repositoris poden contenir formularis, playbooks, workflows, inventaris i entorns d'execució. Cada altre tipus el conté com a màxim un repositori: un seed que posa un mateix d'aquests indicadors a dos repositoris es rebutja. El que cada tipus desa a git es descriu a [Repositoris Git](../repositories/).
 

@@ -23,7 +23,7 @@ A database's page shows the steps of its dialog as tabs, plus the forms that que
 | Tab | What it holds |
 |---|---|
 | Details | The **Name**, the one a field's `dbConfig` gives, the **Description**, and from 7.9.0 **Enabled**, written by **Save** |
-| Credentials | The **Credential** it connects with, a credential of Connections > Credentials of type **Database**, which holds its database type, host, port, database, TLS and login |
+| Credentials | The **Credential** it connects with, a credential of Access > Credentials of type **Database**, which holds its database type, host, port, database, TLS and login |
 | Used by | The forms that query it, with the count on the tab, see [Used by](#used-by) |
 
 Each tab has its own address, such as `/settings/databases/<id>/used-by`, so a link or a bookmark opens it. The search of the title line narrows every tab at once.
@@ -52,4 +52,4 @@ The buttons top right act on the database as it is saved.
 
 **Test connection** connects with its credential and runs the least query of its database type, then says so in a message, **&lt;name&gt; connection ok**, or why it failed. It is the same test as the **Test connection** of the credential itself. A database turned off is not tested: the message says it is disabled.
 
-**Delete** asks first, then deletes the database and goes back to the list. Its credential stays under **Connections > Credentials**. Next to them, **Save** saves the Details and Credentials tabs.
+**Delete** asks first, then deletes the database and goes back to the list. Its credential stays under **Access > Credentials**. Next to them, **Save** saves the Details and Credentials tabs.

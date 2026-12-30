@@ -3,7 +3,7 @@ layout: default
 title: "La pagina delle credenziali"
 parent: "Credenziali"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # La pagina delle credenziali
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 La lista delle credenziali, e la finestra di dialogo che ne aggiunge una
 {: .fs-6 .fw-300 }
 
-La pagina in **Connessioni > Credenziali** elenca ogni credenziale con il suo **Abilitato**, **Nome**, **Tipo**, **Descrizione** e **Usato da**, il numero di record, moduli e workflow che la indicano (vedi [Credenziali in uso](../credentials.html#credentials-in-use)).
+La pagina in **Accesso > Credenziali** elenca ogni credenziale con il suo **Abilitato**, **Nome**, **Tipo**, **Descrizione** e **Usato da**, il numero di record, moduli e workflow che la indicano (vedi [Credenziali in uso](../credentials.html#credentials-in-use)).
 
 **Aggiungi credenziale** apre una finestra di dialogo a passaggi:
 

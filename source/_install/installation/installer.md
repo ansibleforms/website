@@ -464,7 +464,7 @@ When the installer cannot read a token from the old container, you choose how th
 
 | Choice | What follows |
 |---|---|
-| Type the runner's token | The password of the runner's credential under **Connections > Credentials**. The runner keeps its name and jobs |
+| Type the runner's token | The password of the runner's credential under **Access > Credentials**. The runner keeps its name and jobs |
 | Join as a new runner with a join token | A [join token](../runners/list.html#join-tokens) adds a new runner under another name. Retire the old runner by hand |
 
 When the new runner does not connect, the installer offers to put the old files back and start the old container again; if AnsibleForms had already moved the runner, set its `rte_mode` back to `database` through the API (`PUT /api/v2/runner/<id>`), since its page shows the mode but cannot change it. Once the new runner is connected, there is no going back: the old files stay in `installer-backups`.

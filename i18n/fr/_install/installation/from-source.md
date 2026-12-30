@@ -3,7 +3,7 @@ layout: default
 title: "Depuis les sources"
 parent: "Installation"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # Depuis les sources
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-Sans seed, ajoutez-les sous **Connexions > Identifiants** (un identifiant AnsibleForms avec cette adresse et le jeton) et **Connexions > Runners** (type AnsibleForms, **Mode** **Entrant**). Démarrez ensuite le runner Node, sur `127.0.0.1` uniquement :
+Sans seed, ajoutez-les sous **Accès > Identifiants** (un identifiant AnsibleForms avec cette adresse et le jeton) et **Connexions > Runners** (type AnsibleForms, **Mode** **Entrant**). Démarrez ensuite le runner Node, sur `127.0.0.1` uniquement :
 
 ```bash
 cd /srv/apps/ansibleforms/server

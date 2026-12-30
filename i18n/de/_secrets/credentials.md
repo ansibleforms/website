@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Anmeldedaten
@@ -35,7 +35,7 @@ Für Administratoren: Hinterlegen Sie die Benutzer, Passwörter und Token, mit d
 
 ## Funktionsweise
 
-Ein **Anmeldedaten-Eintrag** ist eine benannte Anmeldung, angelegt unter **Verbindungen > Anmeldedaten**. Formulare und die anderen Admin-Objekte verweisen über seinen Namen darauf, sodass das Passwort selbst nie in einem Formular erscheint. Ab 7.11.0 muss ein regulärer Ausdruck, der ihn in einem Formular nennt, auf seinen ganzen Namen passen. Benutzer und Passwort werden entweder in der AnsibleForms-Datenbank gespeichert, verschlüsselt mit `ENCRYPTION_SECRET`, oder bei jeder Verwendung der Anmeldedaten aus einem [Secret Store](secret-stores/) gelesen.
+Ein **Anmeldedaten-Eintrag** ist eine benannte Anmeldung, angelegt unter **Zugriff > Anmeldedaten**. Formulare und die anderen Admin-Objekte verweisen über seinen Namen darauf, sodass das Passwort selbst nie in einem Formular erscheint. Ab 7.11.0 muss ein regulärer Ausdruck, der ihn in einem Formular nennt, auf seinen ganzen Namen passen. Benutzer und Passwort werden entweder in der AnsibleForms-Datenbank gespeichert, verschlüsselt mit `ENCRYPTION_SECRET`, oder bei jeder Verwendung der Anmeldedaten aus einem [Secret Store](secret-stores/) gelesen.
 
 Ab 7.5.0 fragen Formulare eine [Datenbank](databases.html) unter **Verbindungen > Datenbanken** ab, die die Anmeldedaten vom Typ **Datenbank** nennt, mit denen sie sich verbindet; ein Formular, das die Anmeldedaten selbst in `dbConfig` nennt, funktioniert weiterhin wie bisher.
 

@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Connexion"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ L'ajout d'un annuaire demande ses champs en quatre étapes, les onglets de sa pa
 
 | Onglet | Paramètre | Signification |
 |---|---|---|
-| Identifiants | Identifiant | Obligatoire. Un identifiant `ldap` de [Connexions > Identifiants](../credentials.html), qui contient la connexion, voir plus bas |
+| Identifiants | Identifiant | Obligatoire. Un identifiant `ldap` d'[Accès > Identifiants](../credentials.html), qui contient la connexion, voir plus bas |
 | Utilisateurs | Base de recherche | DN où commence la recherche d'utilisateurs, par ex. `OU=Users,DC=example,DC=com`. Les sous-arbres sont aussi parcourus |
 | Utilisateurs | Attribut nom d'utilisateur | Attribut comparé au nom de connexion : `sAMAccountName` dans AD (par défaut), `uid` dans OpenLDAP |
 | Utilisateurs | Attribut mail | Attribut contenant l'adresse e-mail, généralement `mail` |

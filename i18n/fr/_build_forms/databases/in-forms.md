@@ -3,7 +3,7 @@ layout: default
 title: "Les bases de données dans les formulaires"
 parent: "Bases de données"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # Les bases de données dans les formulaires
@@ -33,7 +33,7 @@ Depuis la 7.5.0, le nom est cherché dans cet ordre :
 | Ordre | Le nom est | La requête se connecte avec |
 |---|---|---|
 | 1 | Une base de données de **Connexions > Bases de données** | L'identifiant que nomme cette base de données |
-| 2 | Sinon un identifiant de type **Base de données** de **Connexions > Identifiants** | Cet identifiant, comme avant la 7.5.0 |
+| 2 | Sinon un identifiant de type **Base de données** d'**Accès > Identifiants** | Cet identifiant, comme avant la 7.5.0 |
 
 Le type de base de données (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB) vient de l'identifiant, si bien que le formulaire ne le donne jamais. Un identifiant sans type est lu comme MySQL.
 

@@ -64,7 +64,7 @@ Add the provider under **Access > SSO**: a wizard asks its fields in four steps,
 |---|---|---|
 | Details | Name, Description | A unique name for the provider, and an optional description |
 | Type | Provider | **Open ID**; set when it is made, it stays |
-| Credentials | Credential | An **Open ID** credential of [Connections > Credentials](../credentials.html), see below |
+| Credentials | Credential | An **Open ID** credential of [Access > Credentials](../credentials.html), see below |
 | Groups | Group filter | Regular expression; only the values of the `groups` claim that match are kept. Empty keeps every group |
 
 The credential holds the client, so only an admin can add or change it:

@@ -3,7 +3,7 @@ layout: default
 title: "从源码安装"
 parent: "安装"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # 从源码安装
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-如果不使用种子，请在 **连接 > 凭据**（一个包含该地址和令牌的 AnsibleForms 凭据）和 **连接 > 运行器**（类型 AnsibleForms，**模式** 为 **入站**）下添加它们。然后启动 Node 运行器，只监听 `127.0.0.1`：
+如果不使用种子，请在 **访问 > 凭据**（一个包含该地址和令牌的 AnsibleForms 凭据）和 **连接 > 运行器**（类型 AnsibleForms，**模式** 为 **入站**）下添加它们。然后启动 Node 运行器，只监听 `127.0.0.1`：
 
 ```bash
 cd /srv/apps/ansibleforms/server

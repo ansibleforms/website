@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Secret Stores"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ Zusätzlich zu den [Feldern, die jeder Store hat](./#adding-a-store), hat ein Cy
 
 | Feld | Bedeutung |
 |---|---|
-| Anmeldeinformation | **CyberArk**-Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html): die Basis-URL des CCP, z. B. `https://ccp.example.com` (`/AIMWebService/api/Accounts` wird angehängt), seine TLS-Einstellungen, seine AppID (die in CyberArk für AnsibleForms definierte Anwendung) sowie ein Client-Zertifikat und ein Schlüssel in PEM, nur wenn die AppID eines verlangt. |
+| Anmeldeinformation | **CyberArk**-Anmeldedaten aus [Zugriff > Anmeldedaten](../credentials.html): die Basis-URL des CCP, z. B. `https://ccp.example.com` (`/AIMWebService/api/Accounts` wird angehängt), seine TLS-Einstellungen, seine AppID (die in CyberArk für AnsibleForms definierte Anwendung) sowie ein Client-Zertifikat und ein Schlüssel in PEM, nur wenn die AppID eines verlangt. |
 
 ---
 

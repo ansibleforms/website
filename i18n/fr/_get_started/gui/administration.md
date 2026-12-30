@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administration
@@ -32,8 +32,8 @@ Le menu Paramètres : le système, son apparence, les accès et les connexions, 
 | Option de rôle | Ouvre |
 |---|---|
 | `showAppearanceSettings` | Les pages **Apparence** |
-| `showAccessSettings` | Les pages **Accès**, sauf **LDAP** et **SSO**, depuis la 7.13.0 ; seul ce qui n'a pas plus de droits que l'utilisateur lui-même peut être modifié |
-| `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** et **Traçage**, ainsi que **SSH**, **Assistant de chat** et **MCP** (sous **Système** depuis la 7.14.0) ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
+| `showAccessSettings` | Les pages **Accès**, sauf **LDAP**, **SSO** et **Identifiants**, depuis la 7.13.0 ; seul ce qui n'a pas plus de droits que l'utilisateur lui-même peut être modifié |
+| `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** et **Traçage**, ainsi que **Identifiants** (sous **Accès** depuis la 7.15.0), **SSH**, **Assistant de chat** et **MCP** (sous **Système** depuis la 7.14.0) ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
 
 Voir [Rôles](../repositories/role-options.html) pour les options de rôle.
 
@@ -108,6 +108,7 @@ Qui peut se connecter, et ce qu'il peut faire une fois connecté.
 | Page | À quoi elle sert |
 |---|---|
 | **Avertissement** | Des conditions que chaque utilisateur accepte une fois, et qui a accepté quelle version. Voir [Avertissement](../disclaimer.html). |
+| **Identifiants** | Les comptes et les secrets qu'utilisent les formulaires, les playbooks et les connexions. Sous **Connexions** jusqu'à la 7.14. Voir [Identifiants](../credentials.html). |
 | **Utilisateurs** | Les utilisateurs locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups.html). |
 | **Groupes** | Les groupes locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups/local-group.html). |
 | **Rôles** | Les rôles : qui les a et ce qu'ils permettent. Voir [Rôles](../repositories/roles.html). |
@@ -116,6 +117,8 @@ Qui peut se connecter, et ce qu'il peut faire une fois connecté.
 | **SSO** | L'authentification unique avec des fournisseurs Entra ID ou OpenID Connect. Voir [Authentification](../authentication/). |
 
 ![Accès > LDAP, l'annuaire principal](../assets/screenshots/ldap.jpg)
+
+![Accès > Identifiants, l'onglet Connexion d'un identifiant](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 |---|---|
 | **Dépôts** | Les dépôts git d'où viennent les formulaires et les playbooks. Voir [Dépôts git](../repositories/). |
 | **Registres** | Les registres de conteneurs où les environnements d'exécution sont poussés, depuis la 7.9.0. Voir [Registres](../registries.html). |
-| **Identifiants** | Les comptes et les secrets qu'utilisent les formulaires, les playbooks et les connexions. Voir [Identifiants](../credentials.html). |
 | **Coffres de secrets** | HashiCorp Vault et CyberArk, où les identifiants peuvent être lus. Voir [Coffres de secrets](../secret-stores/). |
 | **Bases de données** | Les bases de données que les formulaires interrogent, chacune avec son identifiant. Voir [Bases de données](../databases.html). |
 | **Runners** | Là où les jobs s'exécutent : des runners AnsibleForms pour les playbooks, et AWX et consorts pour les modèles. Voir [Runners](../runners.html). |
@@ -135,8 +137,6 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 | **Notifications** | Serveurs SMTP, Slack, Microsoft Teams, Telegram et webhooks. Voir [Canaux de notification](../notification-channels.html). |
 | **Syslog** | Des serveurs syslog qui reçoivent le journal du serveur, le journal d'audit, ou les deux. Voir [Syslog](../production/logs.html#syslog). |
 | **Traçage** | Les collecteurs auxquels la trace OpenTelemetry de chaque job est envoyée, depuis la 7.13.0. Voir [Traçage](../production/tracing.html). |
-
-![Connexions > Identifiants, l'onglet Connexion d'un identifiant](../assets/screenshots/credentials.jpg)
 
 ---
 

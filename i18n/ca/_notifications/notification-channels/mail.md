@@ -3,7 +3,7 @@ layout: default
 title: "Correu"
 parent: "Canals"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Correu
@@ -25,7 +25,7 @@ Un canal de correu és un servidor de correu pel qual envia AnsibleForms: les so
 
 ## Què necessites abans
 
-L'adreça i el port del servidor de correu, si fa servir TLS, i el compte amb què inicia la sessió, si n'hi ha. A AnsibleForms això va en una credencial: a [Connexions > Credencials](../credentials.html), crea una credencial **smtp** amb el **Servidor de correu**, el **Port de correu**, **Utilitza TLS** i l'inici de sessió. Un relay que accepta correu sense inici de sessió rep una credencial smtp amb **Sense inici de sessió**: només el servidor, el port i TLS, sense usuari ni contrasenya.
+L'adreça i el port del servidor de correu, si fa servir TLS, i el compte amb què inicia la sessió, si n'hi ha. A AnsibleForms això va en una credencial: a [Accés > Credencials](../credentials.html), crea una credencial **smtp** amb el **Servidor de correu**, el **Port de correu**, **Utilitza TLS** i l'inici de sessió. Un relay que accepta correu sense inici de sessió rep una credencial smtp amb **Sense inici de sessió**: només el servidor, el port i TLS, sense usuari ni contrasenya.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Webhook"
 parent: "Kanäle"
 nav_order: 6
-translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
+translated_from: d38d9082a800f60f83acc8d8d462d7e9c305811c
 ---
 
 # Webhook
@@ -27,7 +27,7 @@ Ein Webhook-Kanal sendet eine JSON-Anfrage an eine beliebige Webadresse: ein Tic
 
 Unter **Verbindungen > Benachrichtigungen**, **Benachrichtigungskanal hinzufügen**, geben Sie ihm einen Namen wie `servicedesk` und wählen den Typ **Webhook**. Drei Schritte folgen:
 
-- **Anmeldedaten**: das **Bearer-Token**, **api**-Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html), deren Passwort als `Authorization: Bearer <password>` gesendet wird. Leer lassen, wenn der Endpunkt kein Token braucht.
+- **Anmeldedaten**: das **Bearer-Token**, **api**-Anmeldedaten aus [Zugriff > Anmeldedaten](../credentials.html), deren Passwort als `Authorization: Bearer <password>` gesendet wird. Leer lassen, wenn der Endpunkt kein Token braucht.
 - **Endpunkt**: die **Url**, an die die Anfrage geht, die **Methode**, standardmäßig `POST` oder `PUT`, und **TLS-Zertifikat prüfen**, standardmäßig ein. Schalten Sie die Prüfung nur für einen Endpunkt mit selbstsigniertem Zertifikat aus.
 - **Payload**: zusätzliche **Header** als JSON-Objekt, etwa `{ "X-Source": "ansibleforms" }`, und der **Payload**, die JSON-Vorlage des Bodys. Lassen Sie den Payload leer, um den unten gezeigten Standard zu senden.
 

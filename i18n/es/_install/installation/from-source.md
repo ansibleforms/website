@@ -3,7 +3,7 @@ layout: default
 title: "Desde el código fuente"
 parent: "Instalación"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # Desde el código fuente
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-Sin semilla, añádelos en **Conexiones > Credenciales** (una credencial AnsibleForms con esa dirección y el token) y **Conexiones > Runners** (tipo AnsibleForms, **Modo** **Entrante**). Después arranca el runner de Node, solo en `127.0.0.1`:
+Sin semilla, añádelos en **Acceso > Credenciales** (una credencial AnsibleForms con esa dirección y el token) y **Conexiones > Runners** (tipo AnsibleForms, **Modo** **Entrante**). Después arranca el runner de Node, solo en `127.0.0.1`:
 
 ```bash
 cd /srv/apps/ansibleforms/server

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Credenciais
@@ -35,7 +35,7 @@ Para administradores: adicione os utilizadores, palavras-passe e tokens com que 
 
 ## Como funciona
 
-Uma **credencial** é um acesso com nome, adicionado em **Ligações > Credenciais**. Os formulários e os outros objetos de administração referem-se a ela pelo seu nome, por isso a palavra-passe propriamente dita nunca aparece num formulário. A partir da 7.11.0, uma expressão regular que a nomeia num formulário tem de corresponder ao seu nome completo. O seu utilizador e a sua palavra-passe são guardados na base de dados do AnsibleForms, cifrados com `ENCRYPTION_SECRET`, ou lidos de um [cofre de segredos](secret-stores/) cada vez que a credencial é usada.
+Uma **credencial** é um acesso com nome, adicionado em **Acesso > Credenciais**. Os formulários e os outros objetos de administração referem-se a ela pelo seu nome, por isso a palavra-passe propriamente dita nunca aparece num formulário. A partir da 7.11.0, uma expressão regular que a nomeia num formulário tem de corresponder ao seu nome completo. O seu utilizador e a sua palavra-passe são guardados na base de dados do AnsibleForms, cifrados com `ENCRYPTION_SECRET`, ou lidos de um [cofre de segredos](secret-stores/) cada vez que a credencial é usada.
 
 A partir da 7.5.0, os formulários consultam uma [base de dados](databases.html) de **Ligações > Bases de dados**, que nomeia a credencial do tipo **Base de dados** com que se liga; um formulário que nomeia a própria credencial no `dbConfig` continua a funcionar, como antes.
 

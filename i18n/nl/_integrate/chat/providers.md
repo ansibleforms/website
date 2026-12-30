@@ -3,7 +3,7 @@ layout: default
 title: "Providers"
 parent: "Chat-assistent"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Providers
@@ -43,7 +43,7 @@ Voor lokale servers en proxy's die geen sleutel nodig hebben, is alleen een base
 
 De sleutel komt uit een referentie, dus hij wordt opgeslagen en geroteerd zoals elk ander secret:
 
-* Maak een referentie van het type **api** onder **Instellingen > Verbindingen > Referenties** (zie [Referenties](../credentials.html)), met de sleutel als wachtwoord. Hij kan de sleutel ook uit een [secret store](../secret-stores/) lezen.
+* Maak een referentie van het type **api** onder **Instellingen > Toegang > Referenties** (zie [Referenties](../credentials.html)), met de sleutel als wachtwoord. Hij kan de sleutel ook uit een [secret store](../secret-stores/) lezen.
 * Kies hem in het veld **Referentie**, op het tabblad **Referenties** van de chatinstellingen. De sleutel wordt bij elk bericht gelezen, dus een gewijzigd wachtwoord geldt vanaf het volgende bericht.
 
 Een sleutel die op de instellingenpagina is opgeslagen voordat er referenties bestonden, blijft werken zolang er geen referentie is gekozen. De [config seed](../seed/) stelt de sleutel zelf in, als `api_key`, of noemt vanaf 7.8.0 een `credential`.

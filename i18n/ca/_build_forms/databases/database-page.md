@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina d'una base de dades"
 parent: "Bases de dades"
 nav_order: 2
-translated_from: 86093dbda27cb66ea03bd3775e2d71a28baa923f
+translated_from: f8d4029f371bffa9bac6003e6a4268aa6785f189
 ---
 
 # La pàgina d'una base de dades
@@ -24,7 +24,7 @@ La pàgina d'una base de dades mostra els passos del seu diàleg com a pestanyes
 | Pestanya | Què conté |
 |---|---|
 | Detalls | El **Nom**, el que dona el `dbConfig` d'un camp, la **Descripció**, i des de la 7.9.0 **Activat**, escrit amb **Desa** |
-| Credencials | La **Credencial** amb què es connecta, una credencial de Connexions > Credencials de tipus **Base de dades**, que conté el seu tipus de base de dades, host, port, base de dades, TLS i accés |
+| Credencials | La **Credencial** amb què es connecta, una credencial d'Accés > Credencials de tipus **Base de dades**, que conté el seu tipus de base de dades, host, port, base de dades, TLS i accés |
 | Usat per | Els formularis que la consulten, amb el recompte a la pestanya, vegeu [Usat per](#used-by) |
 
 Cada pestanya té la seva pròpia adreça, com ara `/settings/databases/<id>/used-by`, de manera que un enllaç o una adreça d'interès l'obre. La cerca de la línia del títol filtra totes les pestanyes alhora.
@@ -53,4 +53,4 @@ Els botons de dalt a la dreta actuen sobre la base de dades tal com està desada
 
 **Prova la connexió** es connecta amb la seva credencial i executa la consulta mínima del seu tipus de base de dades, i després ho indica en un missatge, **Connexió &lt;name&gt; correcta**, o per què ha fallat. És la mateixa prova que la **Prova la connexió** de la credencial mateixa. Una base de dades desactivada no es prova: el missatge diu que és desactivada.
 
-**Suprimeix** demana confirmació, després suprimeix la base de dades i torna a la llista. La seva credencial es queda a **Connexions > Credencials**. Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.
+**Suprimeix** demana confirmació, després suprimeix la base de dades i torna a la llista. La seva credencial es queda a **Accés > Credencials**. Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.

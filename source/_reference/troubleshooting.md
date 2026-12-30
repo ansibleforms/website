@@ -335,11 +335,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Why this happens**
 
-The bind user or its password is wrong, the server or port cannot be reached, or, with TLS, the server's certificate cannot be verified against the CA bundle. Since 7.3.0 these are on the directory's ldap credential, under **Connections > Credentials**. A test user that does not exist still counts as a successful test, because the connection and the bind worked.
+The bind user or its password is wrong, the server or port cannot be reached, or, with TLS, the server's certificate cannot be verified against the CA bundle. Since 7.3.0 these are on the directory's ldap credential, under **Access > Credentials**. A test user that does not exist still counts as a successful test, because the connection and the bind worked.
 
 **How to fix it**
 
-Open the credential the directory names (the default directory is `main`) under **Connections > Credentials**, and correct the bind DN and its password, the servers and the port (usually 389, or 636 for LDAPS). For TLS problems, paste the CA bundle that signed the LDAP server's certificate; skipping the certificate check is not for production. See [LDAP](authentication/ldap.html).
+Open the credential the directory names (the default directory is `main`) under **Access > Credentials**, and correct the bind DN and its password, the servers and the port (usually 389, or 636 for LDAPS). For TLS problems, paste the CA bundle that signed the LDAP server's certificate; skipping the certificate check is not for production. See [LDAP](authentication/ldap.html).
 
 ---
 
@@ -469,7 +469,7 @@ The next line gives the reason. `Request failed with status code 401` means the 
 
 **How to fix it**
 
-Use **Test connection** on the runner (**Connections > Runners**), which answers `Runner connection is OK` when it works. Since 7.3.0 the token or user and password, the address and the **CA bundle** are on the runner's credential, under **Connections > Credentials**: renew the token or password there, and for certificate errors paste the CA into its **CA bundle**. Check the template's name and permissions. An address without an API path gets [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) added, `/api/v2` by default; AAP 2.5 and later need theirs in the address, such as `https://aap.example.com/api/controller/v2`. See [AWX forms](forms/awx.html).
+Use **Test connection** on the runner (**Connections > Runners**), which answers `Runner connection is OK` when it works. Since 7.3.0 the token or user and password, the address and the **CA bundle** are on the runner's credential, under **Access > Credentials**: renew the token or password there, and for certificate errors paste the CA into its **CA bundle**. Check the template's name and permissions. An address without an API path gets [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX) added, `/api/v2` by default; AAP 2.5 and later need theirs in the address, such as `https://aap.example.com/api/controller/v2`. See [AWX forms](forms/awx.html).
 
 ---
 
@@ -533,7 +533,7 @@ A runner in a socket mode talks to the controller over one WebSocket: outbound i
 
 **How to fix it**
 
-* **A token refused** : give the runner the token of its runner's credential (**Connections > Credentials**), or the other way round
+* **A token refused** : give the runner the token of its runner's credential (**Access > Credentials**), or the other way round
 * **Waiting for approval** : approve it under **Connections > Runners**, after checking that the fingerprint shown there is the one in its log (see [Approving a runner](runners/list.html#approving-a-runner))
 * **Managed by the config seed in database mode** : set `rte_mode` on the runner in the seed, with its credential (for inbound, its address), then restart the runner
 * **Inbound without `RTE_URL`** : set `RTE_URL` to the address the controller reaches the runner on, or leave `CONTROLLER_URL` out and declare the runner in the seed or under **Connections > Runners**

@@ -3,7 +3,7 @@ layout: default
 title: "Een ander datacenter"
 parent: "AnsibleForms-runner"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Een runner in een ander datacenter
@@ -57,7 +57,7 @@ Verzamel het volgende:
 | Een proxy | De `HTTPS_PROXY` die dit datacenter gebruikt om datacenter 1 te bereiken, als die er is |
 | De naam van de runner | Zijn naam onder **Verbindingen > Runners**, die formulieren noemen met `runner:`, zoals `rte-dc2`: letters, cijfers en `_ . : @ -` |
 | Een jointoken | Optioneel: een [jointoken](../runners/list.html#join-tokens) (`afj_...`) keurt de runner meteen goed. Zonder jointoken keurt een admin hem goed (stap 8) |
-| De ssh-aanmelding | Een SSH-referentie onder **Verbindingen > Referenties** met de sleutel waarmee de playbooks zich aanmelden (stap 3) |
+| De ssh-aanmelding | Een SSH-referentie onder **Toegang > Referenties** met de sleutel waarmee de playbooks zich aanmelden (stap 3) |
 | De images | Waar deze host ze vandaan haalt: `ghcr.io`, een eigen registry, of meegebrachte bestanden (stap 4) |
 
 Gebruik een controller op 7.9.0 of later: vanaf die release kiest hij het image van elke job (zie [Een image per job](job-image.html)). Om een jointoken voor deze ene runner te maken, roept een admin de API één keer aan (zie [Jointokens](../runners/list.html#join-tokens)):
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-De socket sluit, en de runner toont meteen **Niet verbonden**: geen enkele controller-node houdt zijn socket nog vast (`runner_leases`). Een host die verdwijnt zonder hem te sluiten, toont binnen ongeveer een minuut **Niet verbonden**, zodra de controller-node niets meer op de socket hoort. De runner blijft: een runner die via een socket lid is geworden, wordt nooit vanzelf verwijderd. Verwijder hem onder **Verbindingen > Runners**, en zijn referentie `rte-dc2-rte` onder **Verbindingen > Referenties**. Verwijder eerst de regel `runner:` uit de formulieren die hem noemden: tot dan wachten hun jobs op de runner, tot `RTE_QUEUE_MINUTES`, en mislukken ze.
+De socket sluit, en de runner toont meteen **Niet verbonden**: geen enkele controller-node houdt zijn socket nog vast (`runner_leases`). Een host die verdwijnt zonder hem te sluiten, toont binnen ongeveer een minuut **Niet verbonden**, zodra de controller-node niets meer op de socket hoort. De runner blijft: een runner die via een socket lid is geworden, wordt nooit vanzelf verwijderd. Verwijder hem onder **Verbindingen > Runners**, en zijn referentie `rte-dc2-rte` onder **Toegang > Referenties**. Verwijder eerst de regel `runner:` uit de formulieren die hem noemden: tot dan wachten hun jobs op de runner, tot `RTE_QUEUE_MINUTES`, en mislukken ze.
 
 ---
 

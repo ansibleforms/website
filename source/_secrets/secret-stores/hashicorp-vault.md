@@ -22,7 +22,7 @@ In addition to the [fields every store has](./#adding-a-store), a HashiCorp Vaul
 
 | Field | Meaning |
 |---|---|
-| Credential | A **HashiCorp Vault** credential of [Connections > Credentials](../credentials.html): the Vault's address, its TLS settings, and the token as its password, with read access to the paths your credentials use. **Add credential** makes one of that type. AnsibleForms does not renew the token. |
+| Credential | A **HashiCorp Vault** credential of [Access > Credentials](../credentials.html): the Vault's address, its TLS settings, and the token as its password, with read access to the paths your credentials use. **Add credential** makes one of that type. AnsibleForms does not renew the token. |
 | Namespace | The Vault Enterprise namespace, sent as `X-Vault-Namespace`. Shown once **Vault Enterprise** is switched on, on the **Type** step, which cannot be changed once the store is made. |
 | KV version | `2` (default) or `1`. |
 | Default mount | Used for a reference without a slash, e.g. `myapp` becomes `secret/data/myapp`. |

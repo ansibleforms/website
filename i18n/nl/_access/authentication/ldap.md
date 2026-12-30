@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Aanmelding"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Het toevoegen van een directory vraagt de velden in vier stappen, de tabbladen v
 
 | Tabblad | Instelling | Betekenis |
 |---|---|---|
-| Referenties | Referentie | Verplicht. Een `ldap`-referentie uit [Verbindingen > Referenties](../credentials.html), die de verbinding bevat, zie hieronder |
+| Referenties | Referentie | Verplicht. Een `ldap`-referentie uit [Toegang > Referenties](../credentials.html), die de verbinding bevat, zie hieronder |
 | Gebruikers | Zoekbasis | DN waar het zoeken naar gebruikers begint, bijv. `OU=Users,DC=example,DC=com`. Subbomen worden ook doorzocht |
 | Gebruikers | Gebruikersnaam attribuut | Attribuut dat met de aanmeldnaam wordt vergeleken: `sAMAccountName` in AD (de standaard), `uid` in OpenLDAP |
 | Gebruikers | Mail attribuut | Attribuut met het e-mailadres, meestal `mail` |

@@ -3,7 +3,7 @@ layout: default
 title: "ソースから"
 parent: "インストール"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # ソースから
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-シードを使わない場合は、 **接続 > 認証情報** （そのアドレスとトークンを持つ AnsibleForms の認証情報）と **接続 > ランナー** （種類 AnsibleForms、 **モード** は **インバウンド** ）で追加します。その後、 `127.0.0.1` だけで Node ランナーを起動します。
+シードを使わない場合は、 **アクセス > 認証情報** （そのアドレスとトークンを持つ AnsibleForms の認証情報）と **接続 > ランナー** （種類 AnsibleForms、 **モード** は **インバウンド** ）で追加します。その後、 `127.0.0.1` だけで Node ランナーを起動します。
 
 ```bash
 cd /srv/apps/ansibleforms/server

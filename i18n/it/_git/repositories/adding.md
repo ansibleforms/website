@@ -3,7 +3,7 @@ layout: default
 title: "Aggiungere un repository"
 parent: "Repository Git"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Aggiungere un repository
@@ -72,7 +72,7 @@ Fai clic su **Aggiungi repository**: un wizard chiede i campi in quattro passi (
 | Repository | **Branch** | sì | Il branch da clonare, da cui fare il pull e su cui fare il push, per esempio `main`; obbligatorio dalla 7.3.0. Solo un repository del config seed può ometterlo, per clonare il branch predefinito del remoto |
 | Repository | **Cartella** | no | Dalla 7.10.0, per esempio `prod`. Tutto viene letto da questa cartella in giù. Vuota: tutto il repository. Vedi [Una cartella come radice](#one-folder-as-the-root) |
 | Repository | **URI** | sì | Il remoto, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Credenziali | **Credenziale** | no | Una credenziale di [Connessioni > Credenziali](../credentials.html) con la password o il token che usa git, l'utente facoltativo; **Aggiungi credenziale** ne crea una |
+| Credenziali | **Credenziale** | no | Una credenziale di [Accesso > Credenziali](../credentials.html) con la password o il token che usa git, l'utente facoltativo; **Aggiungi credenziale** ne crea una |
 | Utilizzo | **Utilizzo** | no | I tipi di utilizzo, cosa contiene il repository: una casella ciascuno, sotto sei intestazioni, vedi [Configurazione in git](config-as-code.html#the-usage-types) |
 | Pianificazione del pull | **Attiva il pull pianificato** | no | Fa il pull del repository secondo una pianificazione |
 | Pianificazione del pull | **Pianificazione del pull** | no | Quando fare il pull, come espressione cron; compare, ed è obbligatoria, quando il pull pianificato è attivo |

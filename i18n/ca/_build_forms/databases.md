@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Bases de dades
@@ -41,7 +41,7 @@ Des de la 7.5.0 una **base de dades** és una connexió pròpia, que s'afegeix a
 |---|---|
 | Nom | El nom que dona el `dbConfig` d'un camp per consultar-la, com ara `cmdb` |
 | Descripció | Per a què serveix |
-| Credencial | La credencial de [Connexions > Credencials](credentials.html), de tipus **Base de dades**, amb què es connecta |
+| Credencial | La credencial d'[Accés > Credencials](credentials.html), de tipus **Base de dades**, amb què es connecta |
 
 La credencial conserva tot el que fa referència a la connexió, com abans: el tipus de base de dades (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB), el host i el port, el nom de la base de dades, el TLS, i l'usuari i la contrasenya, desats xifrats o llegits d'un [magatzem de secrets](secret-stores/). Una base de dades no té cap adreça ni cap secret propis, així que una base de dades i un runner trien la seva credencial de la mateixa manera.
 

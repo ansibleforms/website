@@ -3,7 +3,7 @@ layout: default
 title: "A partir do código-fonte"
 parent: "Instalação"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # A partir do código-fonte
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-Sem um seed, adicione-os em **Ligações > Credenciais** (uma credencial AnsibleForms com esse endereço e o token) e **Ligações > Runners** (tipo AnsibleForms, **Modo** **Entrada**). Depois inicie o runner Node, apenas em `127.0.0.1`:
+Sem um seed, adicione-os em **Acesso > Credenciais** (uma credencial AnsibleForms com esse endereço e o token) e **Ligações > Runners** (tipo AnsibleForms, **Modo** **Entrada**). Depois inicie o runner Node, apenas em `127.0.0.1`:
 
 ```bash
 cd /srv/apps/ansibleforms/server

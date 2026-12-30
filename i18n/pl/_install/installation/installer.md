@@ -3,7 +3,7 @@ layout: default
 title: "Instalator"
 parent: "Instalacja"
 nav_order: 1
-translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
+translated_from: 240431c52e197401f82b818e5e26b93dda0950b4
 ---
 
 # Instalator
@@ -465,7 +465,7 @@ Gdy instalator nie może odczytać tokenu ze starego kontenera, wybierasz, jak n
 
 | Wybór | Co dalej |
 |---|---|
-| Wpisz token runnera | Hasło poświadczenia runnera w **Połączenia > Poświadczenia**. Runner zachowuje nazwę i zadania |
+| Wpisz token runnera | Hasło poświadczenia runnera w **Dostęp > Poświadczenia**. Runner zachowuje nazwę i zadania |
 | Dołącz jako nowy runner z tokenem dołączenia | [Token dołączenia](../runners/list.html#join-tokens) dodaje nowy runner pod inną nazwą. Stary runner wycofaj ręcznie |
 
 Gdy nowy runner się nie łączy, instalator proponuje przywrócenie starych plików i ponowne uruchomienie starego kontenera; jeśli AnsibleForms zdążyło już przenieść runner, ustaw z powrotem jego `rte_mode` na `database` przez API (`PUT /api/v2/runner/<id>`), ponieważ jego strona pokazuje tryb, ale nie może go zmienić. Gdy nowy runner jest połączony, nie ma odwrotu: stare pliki pozostają w `installer-backups`.

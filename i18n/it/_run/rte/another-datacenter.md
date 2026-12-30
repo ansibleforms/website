@@ -3,7 +3,7 @@ layout: default
 title: "Un altro datacenter"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Un runner in un altro datacenter
@@ -57,7 +57,7 @@ Raccogli queste informazioni:
 | Un proxy | L'`HTTPS_PROXY` che questo datacenter usa per raggiungere il datacenter 1, se c'è |
 | Il nome del runner | Il suo nome in **Connessioni > Runner**, che i moduli indicano con `runner:`, come `rte-dc2`: lettere, cifre e `_ . : @ -` |
 | Un token di adesione | Facoltativo: un [token di adesione](../runners/list.html#join-tokens) (`afj_...`) approva subito il runner. Senza, lo approva un admin (passaggio 8) |
-| L'accesso ssh | Una credenziale SSH in **Connessioni > Credenziali** con la chiave con cui i playbook accedono (passaggio 3) |
+| L'accesso ssh | Una credenziale SSH in **Accesso > Credenziali** con la chiave con cui i playbook accedono (passaggio 3) |
 | Le immagini | Da dove le prende questo host: `ghcr.io`, un tuo registro, o file portati qui (passaggio 4) |
 
 Usa un controller alla 7.9.0 o successiva: da quella versione sceglie l'immagine di ogni job (vedi [Un'immagine per job](job-image.html)). Per creare un token di adesione per questo solo runner, un admin chiama l'API una volta (vedi [Token di adesione](../runners/list.html#join-tokens)):
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-Il socket si chiude, e il runner mostra subito **Non connesso**: nessun nodo del controller detiene più il suo socket (`runner_leases`). Un host che se ne va senza chiuderlo mostra **Non connesso** entro circa un minuto, quando il nodo del controller non sente più nulla sul socket. Il runner resta: un runner che si è unito tramite un socket non viene mai rimosso da solo. Eliminalo in **Connessioni > Runner**, e la sua credenziale `rte-dc2-rte` in **Connessioni > Credenziali**. Rimuovi prima la riga `runner:` dai moduli che lo indicavano: fino ad allora i loro job attendono il runner, fino a `RTE_QUEUE_MINUTES`, e falliscono.
+Il socket si chiude, e il runner mostra subito **Non connesso**: nessun nodo del controller detiene più il suo socket (`runner_leases`). Un host che se ne va senza chiuderlo mostra **Non connesso** entro circa un minuto, quando il nodo del controller non sente più nulla sul socket. Il runner resta: un runner che si è unito tramite un socket non viene mai rimosso da solo. Eliminalo in **Connessioni > Runner**, e la sua credenziale `rte-dc2-rte` in **Accesso > Credenziali**. Rimuovi prima la riga `runner:` dai moduli che lo indicavano: fino ad allora i loro job attendono il runner, fino a `RTE_QUEUE_MINUTES`, e falliscono.
 
 ---
 

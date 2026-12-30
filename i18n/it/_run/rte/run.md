@@ -3,7 +3,7 @@ layout: default
 title: "Il runner Node"
 parent: "Runner AnsibleForms"
 nav_order: 7
-translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
+translated_from: 077b9a8152b49c5762738a17c6ede9ab3053d527
 ---
 
 # Il runner Node
@@ -266,7 +266,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Oppure aggiungi gli stessi due a mano: la credenziale in **Connessioni > Credenziali**, tipo AnsibleForms, e il runner in **Connessioni > Runner**, tipo AnsibleForms, modalità **In entrata**, con quella credenziale. Per lasciare invece che il runner chieda di unirsi, avvialo con `CONTROLLER_URL` e `RTE_URL`, e approvalo in **Connessioni > Runner** (vedi [In entrata](modes.html#inbound)).
+Oppure aggiungi gli stessi due a mano: la credenziale in **Accesso > Credenziali**, tipo AnsibleForms, e il runner in **Connessioni > Runner**, tipo AnsibleForms, modalità **In entrata**, con quella credenziale. Per lasciare invece che il runner chieda di unirsi, avvialo con `CONTROLLER_URL` e `RTE_URL`, e approvalo in **Connessioni > Runner** (vedi [In entrata](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

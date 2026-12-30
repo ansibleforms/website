@@ -3,7 +3,7 @@ layout: default
 title: "Databases in formulieren"
 parent: "Databases"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # Databases in formulieren
@@ -33,7 +33,7 @@ Vanaf 7.5.0 wordt de naam in deze volgorde opgezocht:
 | Volgorde | De naam is | De query maakt verbinding met |
 |---|---|---|
 | 1 | Een database uit **Verbindingen > Databases** | De referentie die die database noemt |
-| 2 | Anders een referentie van het type **Database** uit **Verbindingen > Referenties** | Die referentie, zoals vóór 7.5.0 |
+| 2 | Anders een referentie van het type **Database** uit **Toegang > Referenties** | Die referentie, zoals vóór 7.5.0 |
 
 Het databasetype (MySQL, MSSQL, PostgreSQL, Oracle of MongoDB) komt uit de referentie, dus het formulier geeft het nooit op. Een referentie zonder type wordt als MySQL gelezen.
 

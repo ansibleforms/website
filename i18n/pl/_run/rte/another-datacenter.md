@@ -3,7 +3,7 @@ layout: default
 title: "Inne centrum danych"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Runner w innym centrum danych
@@ -57,7 +57,7 @@ Zbierz te informacje:
 | Proxy | `HTTPS_PROXY`, którego to centrum danych używa, żeby dotrzeć do centrum danych 1, jeśli jest |
 | Nazwa runnera | Jego nazwa w **Połączenia > Runnery**, którą formularze wskazują przez `runner:`, np. `rte-dc2`: litery, cyfry i `_ . : @ -` |
 | Token dołączenia | Opcjonalnie: [token dołączenia](../runners/list.html#join-tokens) (`afj_...`) zatwierdza runner od razu. Bez niego zatwierdza go admin (krok 8) |
-| Logowanie ssh | Poświadczenie SSH w **Połączenia > Poświadczenia** z kluczem, którym logują się playbooki (krok 3) |
+| Logowanie ssh | Poświadczenie SSH w **Dostęp > Poświadczenia** z kluczem, którym logują się playbooki (krok 3) |
 | Obrazy | Skąd ten host je bierze: `ghcr.io`, własny rejestr albo przeniesione pliki (krok 4) |
 
 Użyj kontrolera w wersji 7.9.0 lub nowszej: od tego wydania wybiera on obraz każdego zadania (zobacz [Obraz dla zadania](job-image.html)). Aby utworzyć token dołączenia dla tego jednego runnera, admin raz wywołuje API (zobacz [Tokeny dołączenia](../runners/list.html#join-tokens)):
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-Gniazdo się zamyka, a runner od razu pokazuje **Niepołączony**: żaden węzeł kontrolera nie trzyma już jego gniazda (`runner_leases`). Host, który znika, nie zamykając go, pokazuje **Niepołączony** w ciągu około minuty, gdy węzeł kontrolera przestanie cokolwiek słyszeć na gnieździe. Runner zostaje: runner, który dołączył przez gniazdo, nigdy nie jest usuwany samoczynnie. Usuń go w **Połączenia > Runnery**, a jego poświadczenie `rte-dc2-rte` w **Połączenia > Poświadczenia**. Najpierw usuń wiersz `runner:` z formularzy, które go wskazywały: do tego czasu ich zadania czekają na runner, do `RTE_QUEUE_MINUTES`, i kończą się błędem.
+Gniazdo się zamyka, a runner od razu pokazuje **Niepołączony**: żaden węzeł kontrolera nie trzyma już jego gniazda (`runner_leases`). Host, który znika, nie zamykając go, pokazuje **Niepołączony** w ciągu około minuty, gdy węzeł kontrolera przestanie cokolwiek słyszeć na gnieździe. Runner zostaje: runner, który dołączył przez gniazdo, nigdy nie jest usuwany samoczynnie. Usuń go w **Połączenia > Runnery**, a jego poświadczenie `rte-dc2-rte` w **Dostęp > Poświadczenia**. Najpierw usuń wiersz `runner:` z formularzy, które go wskazywały: do tego czasu ich zadania czekają na runner, do `RTE_QUEUE_MINUTES`, i kończą się błędem.
 
 ---
 

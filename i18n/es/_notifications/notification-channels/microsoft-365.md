@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "Canales"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Ambas formas empiezan con un registro de aplicación en el Microsoft Entra admin
 
 1. **App registrations > New registration**, de un solo inquilino. Anota su **Application (client) ID** y su **Directory (tenant) ID**.
 2. **Certificates & secrets**: un nuevo secreto de cliente (copia su *Value*, no su ID), o un certificado, consulta [Un certificado en lugar de un secreto](#a-certificate-instead-of-a-secret).
-3. En AnsibleForms, en **Conexiones > Credenciales**, una credencial de tipo **Microsoft Entra ID** con el **ID de inquilino** y el **ID de cliente**, e **Iniciar sesión con** en **Secreto** (y después el valor del secreto como **Secreto de cliente**) o en **Certificado**.
+3. En AnsibleForms, en **Acceso > Credenciales**, una credencial de tipo **Microsoft Entra ID** con el **ID de inquilino** y el **ID de cliente**, e **Iniciar sesión con** en **Secreto** (y después el valor del secreto como **Secreto de cliente**) o en **Certificado**.
 4. En el canal de correo, elige esa credencial y el **Enviar a través de**.
 
 El token se conserva hasta cinco minutos antes de que caduque; un secreto o un certificado cambiado obtiene uno nuevo. Una nube nacional define [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) para el token y [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) para Graph.

@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "通道"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Microsoft 将于 2026 年 12 月底默认在 Exchange Online 中关闭使用用�
 
 1. **App registrations > New registration**，单租户。记下其 **Application (client) ID** 和 **Directory (tenant) ID**。
 2. **Certificates & secrets**：新建一个客户端密钥（复制其 *Value*，而不是其 ID），或者一个证书，见[用证书代替密钥](#a-certificate-instead-of-a-secret)。
-3. 在 AnsibleForms 的 **连接 > 凭据** 下，创建一个类型为 **Microsoft Entra ID** 的凭据，填写 **租户 ID** 和 **客户端 ID**，并将 **登录方式** 设为 **密钥**（然后将密钥的值填入 **客户端密钥**）或 **证书**。
+3. 在 AnsibleForms 的 **访问 > 凭据** 下，创建一个类型为 **Microsoft Entra ID** 的凭据，填写 **租户 ID** 和 **客户端 ID**，并将 **登录方式** 设为 **密钥**（然后将密钥的值填入 **客户端密钥**）或 **证书**。
 4. 在邮件通道上，选择该凭据和 **发送方式**。
 
 令牌会一直保留到过期前五分钟；更改了密钥或证书时会获取新的令牌。国家云需要为令牌设置 [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI)，为 Graph 设置 [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI)。

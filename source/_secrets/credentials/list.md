@@ -11,7 +11,7 @@ nav_order: 2
 The list of credentials, and the dialog that adds one
 {: .fs-6 .fw-300 }
 
-The page under **Connections > Credentials** lists every credential with its **Enabled**, **Name**, **Type**, **Description** and **Used by**, the number of records, forms and workflows that name it (see [Credentials in use](../credentials.html#credentials-in-use)).
+The page under **Access > Credentials** lists every credential with its **Enabled**, **Name**, **Type**, **Description** and **Used by**, the number of records, forms and workflows that name it (see [Credentials in use](../credentials.html#credentials-in-use)).
 
 **Add credential** opens a dialog in steps:
 

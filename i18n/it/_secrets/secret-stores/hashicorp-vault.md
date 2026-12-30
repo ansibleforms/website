@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Archivi di segreti"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ Oltre ai [campi che ha ogni archivio](./#adding-a-store), un archivio HashiCorp 
 
 | Campo | Significato |
 |---|---|
-| Credenziale | Una credenziale **HashiCorp Vault** di [Connessioni > Credenziali](../credentials.html): l'indirizzo del Vault, le sue impostazioni TLS, e il token come password, con accesso in lettura ai percorsi usati dalle tue credenziali. **Aggiungi credenziale** ne crea una di quel tipo. AnsibleForms non rinnova il token. |
+| Credenziale | Una credenziale **HashiCorp Vault** di [Accesso > Credenziali](../credentials.html): l'indirizzo del Vault, le sue impostazioni TLS, e il token come password, con accesso in lettura ai percorsi usati dalle tue credenziali. **Aggiungi credenziale** ne crea una di quel tipo. AnsibleForms non rinnova il token. |
 | Namespace | Il namespace di Vault Enterprise, inviato come `X-Vault-Namespace`. Mostrato quando **Vault Enterprise** è attivato, nel passaggio **Tipo**, che non si può cambiare una volta creato l'archivio. |
 | Versione KV | `2` (predefinito) o `1`. |
 | Mount predefinito | Usato per un riferimento senza slash, es. `myapp` diventa `secret/data/myapp`. |

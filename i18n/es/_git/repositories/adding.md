@@ -3,7 +3,7 @@ layout: default
 title: "Añadir un repositorio"
 parent: "Repositorios git"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Añadir un repositorio
@@ -72,7 +72,7 @@ Haz clic en **Añadir repositorio**: un asistente pide los campos en cuatro paso
 | Repositorio | **Rama** | sí | La rama que se clona, de la que se hace pull y a la que se hace push, por ejemplo `main`; obligatoria desde la 7.3.0. Solo un repositorio de la semilla de configuración puede omitirla, para clonar la rama predeterminada del remoto |
 | Repositorio | **Carpeta** | no | Desde la 7.10.0, por ejemplo `prod`. Todo se lee desde esta carpeta hacia abajo. Vacía: todo el repositorio. Ver [Una carpeta como raíz](#one-folder-as-the-root) |
 | Repositorio | **Uri** | sí | El remoto, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Credenciales | **Credencial** | no | Una credencial de [Conexiones > Credenciales](../credentials.html) con la contraseña o el token que usa git, con el usuario opcional; **Añadir credencial** crea una |
+| Credenciales | **Credencial** | no | Una credencial de [Acceso > Credenciales](../credentials.html) con la contraseña o el token que usa git, con el usuario opcional; **Añadir credencial** crea una |
 | Uso | **Uso** | no | Los tipos de uso, lo que contiene el repositorio: una casilla cada uno, bajo seis encabezados, consulta [Configuración en git](config-as-code.html#the-usage-types) |
 | Programación del pull | **Activar el pull programado** | no | Hacer pull del repositorio según una programación |
 | Programación del pull | **Programación del pull** | no | Cuándo hacer pull, como expresión cron; se muestra, y es obligatoria, una vez activado el pull programado |

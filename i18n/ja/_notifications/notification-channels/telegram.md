@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "チャネル"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Telegram チャネルは、あなたのボットに Telegram のチャット、�
 2. 投稿先のグループやチャネルにボットを追加します。チャネルでは、メッセージを投稿できる管理者にします。
 3. チャットの ID を調べます。グループでメッセージを送り、ブラウザーで `https://api.telegram.org/bot<token>/getUpdates` を開いて、応答の `chat.id` を読みます。グループやチャネルの ID は `-1001234567890` のような負の数です。
 
-AnsibleForms では、トークンを認証情報に保存します。[接続 > 認証情報](../credentials.html) で、パスワードがボットトークンである **api** 認証情報を作成します。
+AnsibleForms では、トークンを認証情報に保存します。[アクセス > 認証情報](../credentials.html) で、パスワードがボットトークンである **api** 認証情報を作成します。
 
 ---
 

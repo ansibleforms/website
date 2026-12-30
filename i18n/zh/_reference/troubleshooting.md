@@ -2,7 +2,7 @@
 layout: default
 title: "故障排查"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # 故障排查
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **原因**
 
-绑定用户或其密码错误、服务器或端口无法访问，或者在使用 TLS 时无法根据 CA 证书包验证服务器的证书。从 7.3.0 起，这些设置位于目录的 ldap 凭据中，在 **连接 > 凭据** 下。不存在的测试用户仍算作测试成功，因为连接和绑定都成功了。
+绑定用户或其密码错误、服务器或端口无法访问，或者在使用 TLS 时无法根据 CA 证书包验证服务器的证书。从 7.3.0 起，这些设置位于目录的 ldap 凭据中，在 **访问 > 凭据** 下。不存在的测试用户仍算作测试成功，因为连接和绑定都成功了。
 
 **解决方法**
 
-在 **连接 > 凭据** 下打开目录所引用的凭据（默认目录为 `main`），修正绑定 DN 及其密码、服务器和端口（通常为 389，LDAPS 为 636）。对于 TLS 问题，请粘贴签发 LDAP 服务器证书的 CA 证书包；跳过证书检查不适用于生产环境。参见 [LDAP](authentication/ldap.html)。
+在 **访问 > 凭据** 下打开目录所引用的凭据（默认目录为 `main`），修正绑定 DN 及其密码、服务器和端口（通常为 389，LDAPS 为 636）。对于 TLS 问题，请粘贴签发 LDAP 服务器证书的 CA 证书包；跳过证书检查不适用于生产环境。参见 [LDAP](authentication/ldap.html)。
 
 ---
 
@@ -470,7 +470,7 @@ failed to launch awx template <name>
 
 **解决方法**
 
-在运行器上（**连接 > 运行器**）使用 **测试连接**，成功时会返回 `Runner connection is OK`。从 7.3.0 起，令牌或用户名和密码、地址以及 **CA 证书包** 都位于运行器的凭据中，在 **连接 > 凭据** 下：请在那里更新令牌或密码；对于证书错误，请把 CA 粘贴到其 **CA 证书包** 中。检查模板的名称和权限。不带 API 路径的地址会自动加上 [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX)，默认为 `/api/v2`；AAP 2.5 及更高版本需要在地址中写明自己的路径，例如 `https://aap.example.com/api/controller/v2`。参见 [AWX 表单](forms/awx.html)。
+在运行器上（**连接 > 运行器**）使用 **测试连接**，成功时会返回 `Runner connection is OK`。从 7.3.0 起，令牌或用户名和密码、地址以及 **CA 证书包** 都位于运行器的凭据中，在 **访问 > 凭据** 下：请在那里更新令牌或密码；对于证书错误，请把 CA 粘贴到其 **CA 证书包** 中。检查模板的名称和权限。不带 API 路径的地址会自动加上 [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX)，默认为 `/api/v2`；AAP 2.5 及更高版本需要在地址中写明自己的路径，例如 `https://aap.example.com/api/controller/v2`。参见 [AWX 表单](forms/awx.html)。
 
 ---
 
@@ -534,7 +534,7 @@ the runner '<name>' (inbound) is not connected: no controller node could dial it
 
 **解决方法**
 
-* **令牌被拒绝**：把运行器凭据（**连接 > 凭据**）中的令牌交给运行器，或者反过来
+* **令牌被拒绝**：把运行器凭据（**访问 > 凭据**）中的令牌交给运行器，或者反过来
 * **等待批准**：在 **连接 > 运行器** 下批准它，批准前先确认那里显示的指纹与其日志中的一致（参见 [批准运行器](runners/list.html#approving-a-runner)）
 * **由数据库模式的配置种子管理**：在种子中为该运行器设置 `rte_mode`，并配上它的凭据（入站时还要有其地址），然后重启运行器
 * **入站但没有 `RTE_URL`**：把 `RTE_URL` 设为控制器访问运行器所用的地址，或者去掉 `CONTROLLER_URL`，在种子中或在 **连接 > 运行器** 下声明该运行器

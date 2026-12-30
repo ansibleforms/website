@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "Kanalen"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Een bot en de id van de chat waarin hij post:
 2. Voeg de bot toe aan de groep of het kanaal waarin hij moet posten. Maak hem in een kanaal admin met het recht om berichten te posten.
 3. Zoek de id van de chat: stuur een bericht in de groep, open dan `https://api.telegram.org/bot<token>/getUpdates` in een browser en lees `chat.id` in het antwoord. De id van een groep of een kanaal is een negatief getal, zoals `-1001234567890`.
 
-Bewaar in AnsibleForms het token in een referentie: onder [Verbindingen > Referenties](../credentials.html) maak je een **api**-referentie waarvan het wachtwoord het bottoken is.
+Bewaar in AnsibleForms het token in een referentie: onder [Toegang > Referenties](../credentials.html) maak je een **api**-referentie waarvan het wachtwoord het bottoken is.
 
 ---
 

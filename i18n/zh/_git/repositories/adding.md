@@ -3,7 +3,7 @@ layout: default
 title: "添加仓库"
 parent: "Git 仓库"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # 添加仓库
@@ -72,7 +72,7 @@ translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
 | 仓库 | **分支** | 是 | 要克隆、拉取和推送的分支，例如 `main` ；从 7.3.0 起为必填。只有配置种子中的仓库可以省略它，以克隆远程仓库的默认分支 |
 | 仓库 | **文件夹** | 否 | 从 7.10.0 起，例如 `prod` 。从此文件夹往下读取所有内容。留空则读取整个仓库。参见[一个文件夹作为根目录](#one-folder-as-the-root) |
 | 仓库 | **URI** | 是 | 远程仓库， `https://...` 或 SSH（ `git@git.example.com:team/forms.git` 、 `ssh://...` ） |
-| 凭据 | **凭据** | 否 | [连接 > 凭据](../credentials.html)中的某个凭据，包含 git 使用的密码或令牌，用户名可选；**添加凭据**可创建一个 |
+| 凭据 | **凭据** | 否 | [访问 > 凭据](../credentials.html)中的某个凭据，包含 git 使用的密码或令牌，用户名可选；**添加凭据**可创建一个 |
 | 用途 | **用途** | 否 | 用途类型，即仓库包含的内容：每种一个复选框，分布在六个标题下，参见 [git 中的配置](config-as-code.html#the-usage-types) |
 | 拉取计划 | **启用定时拉取** | 否 | 按计划拉取仓库 |
 | 拉取计划 | **拉取计划** | 否 | 何时拉取，以 cron 表达式表示；启用定时拉取后才会显示，且为必填 |

@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # 数据库
@@ -41,7 +41,7 @@ translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
 |---|---|
 | 名称 | 字段的 `dbConfig` 用来查询它的名称，例如 `cmdb` |
 | 描述 | 它的用途 |
-| 凭据 | 它用于连接的 [连接 > 凭据](credentials.html) 中类型为 **数据库** 的凭据 |
+| 凭据 | 它用于连接的 [访问 > 凭据](credentials.html) 中类型为 **数据库** 的凭据 |
 
 与连接有关的一切仍和以前一样保存在凭据中：数据库类型（MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB）、主机和端口、数据库名称、TLS，以及用户和密码，它们以加密形式保存，或从 [密钥库](secret-stores/) 读取。数据库本身不保存地址，也不保存密钥，因此数据库和运行器以同样的方式选择凭据。
 

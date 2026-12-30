@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Accesso"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Aggiungi il provider in **Accesso > SSO**: una procedura guidata chiede i suoi c
 |---|---|---|
 | Dettagli | Nome, Descrizione | Un nome unico per il provider, e una descrizione facoltativa |
 | Tipo | Provider | **Open ID**; si imposta quando viene creato, e resta |
-| Credenziali | Credenziale | Una credenziale **Open ID** di [Connessioni > Credenziali](../credentials.html), vedi sotto |
+| Credenziali | Credenziale | Una credenziale **Open ID** di [Accesso > Credenziali](../credentials.html), vedi sotto |
 | Gruppi | Filtro gruppi | Espressione regolare; si tengono solo i valori della claim `groups` che corrispondono. Vuoto tiene tutti i gruppi |
 
 La credenziale contiene il client, quindi solo un admin può aggiungerla o modificarla:

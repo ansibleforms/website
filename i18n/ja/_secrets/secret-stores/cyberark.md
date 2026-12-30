@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "シークレットストア"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ CCP は、CyberArk の Application Access Manager の REST インターフェー
 
 | フィールド | 意味 |
 |---|---|
-| 認証情報 | [接続 > 認証情報](../credentials.html) の **CyberArk** 認証情報。CCP のベース URL（例： `https://ccp.example.com` 。 `/AIMWebService/api/Accounts` が付加されます）、その TLS の設定、AppID（CyberArk で AnsibleForms 用に定義したアプリケーション）、そして AppID が必要とする場合に限り PEM のクライアント証明書とキーを保持します。 |
+| 認証情報 | [アクセス > 認証情報](../credentials.html) の **CyberArk** 認証情報。CCP のベース URL（例： `https://ccp.example.com` 。 `/AIMWebService/api/Accounts` が付加されます）、その TLS の設定、AppID（CyberArk で AnsibleForms 用に定義したアプリケーション）、そして AppID が必要とする場合に限り PEM のクライアント証明書とキーを保持します。 |
 
 ---
 

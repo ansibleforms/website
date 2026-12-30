@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Connexion"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Ajoutez le fournisseur dans **Accès > SSO** : un assistant demande ses champs e
 |---|---|---|
 | Détails | Nom, Description | Un nom unique pour le fournisseur, et une description facultative |
 | Type | Fournisseur | **Microsoft Entra ID** ; défini à la création, il ne change plus |
-| Identifiants | Identifiant | Un identifiant **Microsoft Entra ID** de [Connexions > Identifiants](../credentials.html), voir plus bas |
+| Identifiants | Identifiant | Un identifiant **Microsoft Entra ID** d'[Accès > Identifiants](../credentials.html), voir plus bas |
 | Groupes | Filtre de groupe | Expression régulière ; seuls les groupes dont le nom d'affichage correspond sont conservés. Vide, tous les groupes sont conservés |
 
 L'identifiant contient l'inscription d'application, donc seul un admin peut l'ajouter ou le modifier :

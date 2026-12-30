@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Cofres de segredos"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ Além dos [campos que todos os cofres têm](./#adding-a-store), um cofre CyberAr
 
 | Campo | Significado |
 |---|---|
-| Credencial | Uma credencial **CyberArk** de [Ligações > Credenciais](../credentials.html): o URL base do CCP, ex. `https://ccp.example.com` (é acrescentado `/AIMWebService/api/Accounts`), as suas definições de TLS, o seu AppID (a aplicação definida para o AnsibleForms na CyberArk), e um certificado e uma chave de cliente em PEM, só quando o AppID os exige. |
+| Credencial | Uma credencial **CyberArk** de [Acesso > Credenciais](../credentials.html): o URL base do CCP, ex. `https://ccp.example.com` (é acrescentado `/AIMWebService/api/Accounts`), as suas definições de TLS, o seu AppID (a aplicação definida para o AnsibleForms na CyberArk), e um certificado e uma chave de cliente em PEM, só quando o AppID os exige. |
 
 ---
 

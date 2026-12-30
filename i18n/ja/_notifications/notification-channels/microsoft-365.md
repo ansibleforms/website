@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "チャネル"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Microsoft は 2026 年 12 月末に、Exchange Online でユーザーとパス�
 
 1. **App registrations > New registration** で、シングルテナントの登録を作成します。その **Application (client) ID** と **Directory (tenant) ID** を控えます。
 2. **Certificates & secrets** で、新しいクライアントシークレット（ID ではなく *Value* をコピー）または証明書を作成します。[シークレットの代わりの証明書](#a-certificate-instead-of-a-secret) を参照してください。
-3. AnsibleForms の **接続 > 認証情報** で、種類 **Microsoft Entra ID** の認証情報を作成し、 **テナント ID** と **クライアント ID** を入力して、 **サインイン方法** を **シークレット**（その後シークレットの値を **クライアントシークレット** に入力）または **証明書** にします。
+3. AnsibleForms の **アクセス > 認証情報** で、種類 **Microsoft Entra ID** の認証情報を作成し、 **テナント ID** と **クライアント ID** を入力して、 **サインイン方法** を **シークレット**（その後シークレットの値を **クライアントシークレット** に入力）または **証明書** にします。
 4. メールチャネルで、その認証情報と **送信方法** を選びます。
 
 トークンは有効期限の 5 分前まで保持され、シークレットや証明書を変更すると新しいトークンが取得されます。国内クラウドでは、トークン用に [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) を、Graph 用に [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) を設定します。

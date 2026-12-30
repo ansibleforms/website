@@ -3,7 +3,7 @@ layout: default
 title: "Bases de dados nos formulários"
 parent: "Bases de dados"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # Bases de dados nos formulários
@@ -33,7 +33,7 @@ A partir da 7.5.0, o nome é procurado por esta ordem:
 | Ordem | O nome é | A consulta liga-se com |
 |---|---|---|
 | 1 | Uma base de dados de **Ligações > Bases de dados** | A credencial que essa base de dados nomeia |
-| 2 | Senão, uma credencial do tipo **Base de dados** de **Ligações > Credenciais** | Essa credencial, como antes da 7.5.0 |
+| 2 | Senão, uma credencial do tipo **Base de dados** de **Acesso > Credenciais** | Essa credencial, como antes da 7.5.0 |
 
 O tipo de base de dados (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB) vem da credencial, por isso o formulário nunca o indica. Uma credencial sem tipo é lida como MySQL.
 

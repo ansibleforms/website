@@ -2,7 +2,7 @@
 layout: default
 title: "Dépannage"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Dépannage
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Pourquoi cela se produit**
 
-L'utilisateur de bind ou son mot de passe est erroné, le serveur ou le port est injoignable, ou, avec TLS, le certificat du serveur ne peut pas être vérifié avec le bundle CA. Depuis la 7.3.0, ces éléments se trouvent sur l'identifiant ldap de l'annuaire, sous **Connexions > Identifiants**. Un utilisateur de test qui n'existe pas compte quand même comme un test réussi, car la connexion et le bind ont fonctionné.
+L'utilisateur de bind ou son mot de passe est erroné, le serveur ou le port est injoignable, ou, avec TLS, le certificat du serveur ne peut pas être vérifié avec le bundle CA. Depuis la 7.3.0, ces éléments se trouvent sur l'identifiant ldap de l'annuaire, sous **Accès > Identifiants**. Un utilisateur de test qui n'existe pas compte quand même comme un test réussi, car la connexion et le bind ont fonctionné.
 
 **Comment le corriger**
 
-Ouvrez l'identifiant que nomme l'annuaire (l'annuaire par défaut est `main`) sous **Connexions > Identifiants**, et corrigez le DN de bind et son mot de passe, les serveurs et le port (généralement 389, ou 636 pour LDAPS). Pour les problèmes TLS, collez le bundle CA qui a signé le certificat du serveur LDAP ; ignorer la vérification du certificat n'est pas fait pour la production. Voir [LDAP](authentication/ldap.html).
+Ouvrez l'identifiant que nomme l'annuaire (l'annuaire par défaut est `main`) sous **Accès > Identifiants**, et corrigez le DN de bind et son mot de passe, les serveurs et le port (généralement 389, ou 636 pour LDAPS). Pour les problèmes TLS, collez le bundle CA qui a signé le certificat du serveur LDAP ; ignorer la vérification du certificat n'est pas fait pour la production. Voir [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ La ligne suivante donne la raison. `Request failed with status code 401` signifi
 
 **Comment le corriger**
 
-Utilisez **Tester la connexion** sur le runner (**Connexions > Runners**), qui répond `Runner connection is OK` quand tout fonctionne. Depuis la 7.3.0, le jeton ou l'utilisateur et le mot de passe, l'adresse et le **Bundle CA** se trouvent sur l'identifiant du runner, sous **Connexions > Identifiants** : renouvelez-y le jeton ou le mot de passe, et pour les erreurs de certificat collez la CA dans son **Bundle CA**. Vérifiez le nom et les permissions du modèle. Une adresse sans chemin d'API reçoit en plus [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` par défaut ; AAP 2.5 et les versions suivantes ont besoin du leur dans l'adresse, comme `https://aap.example.com/api/controller/v2`. Voir [Formulaires AWX](forms/awx.html).
+Utilisez **Tester la connexion** sur le runner (**Connexions > Runners**), qui répond `Runner connection is OK` quand tout fonctionne. Depuis la 7.3.0, le jeton ou l'utilisateur et le mot de passe, l'adresse et le **Bundle CA** se trouvent sur l'identifiant du runner, sous **Accès > Identifiants** : renouvelez-y le jeton ou le mot de passe, et pour les erreurs de certificat collez la CA dans son **Bundle CA**. Vérifiez le nom et les permissions du modèle. Une adresse sans chemin d'API reçoit en plus [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` par défaut ; AAP 2.5 et les versions suivantes ont besoin du leur dans l'adresse, comme `https://aap.example.com/api/controller/v2`. Voir [Formulaires AWX](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Un runner en mode socket communique avec le contrôleur via un WebSocket : en so
 
 **Comment le corriger**
 
-* **Un jeton refusé** : donnez au runner le jeton de l'identifiant de son runner (**Connexions > Identifiants**), ou l'inverse
+* **Un jeton refusé** : donnez au runner le jeton de l'identifiant de son runner (**Accès > Identifiants**), ou l'inverse
 * **En attente d'approbation** : approuvez-le sous **Connexions > Runners**, après avoir vérifié que l'empreinte qui y est affichée est celle de son journal (voir [Approuver un runner](runners/list.html#approving-a-runner))
 * **Géré par le seed de configuration en mode base de données** : définissez `rte_mode` sur le runner dans le seed, avec son identifiant (en entrant, son adresse), puis redémarrez le runner
 * **Entrant sans `RTE_URL`** : mettez dans `RTE_URL` l'adresse par laquelle le contrôleur atteint le runner, ou omettez `CONTROLLER_URL` et déclarez le runner dans le seed ou sous **Connexions > Runners**

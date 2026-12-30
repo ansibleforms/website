@@ -3,7 +3,7 @@ layout: default
 title: "Impostazioni di un runner"
 parent: "Collegare un runner"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Impostazioni di un runner
@@ -25,7 +25,7 @@ La pagina di un runner mostra i suoi campi in schede, più ciò che gira su di e
 |---|---|
 | Dettagli | Il nome, la descrizione, il **Tipo** e la **Versione**, poi gli interruttori **Predefinito** e **Abilitato**. Per un runner AnsibleForms anche la sua **Modalità**, l'`RTE_MODE` con cui gira (vedi [Modalità](../rte/modes.html)), e in una modalità socket la sua **Connessione** |
 | Impostazioni | Solo di un runner AnsibleForms: la sua **Immagine predefinita**, la sua **Immagine** e le sue impostazioni (vedi [La scheda Impostazioni](#the-settings-tab)) |
-| Credenziali | La **Credenziale** con cui accede, una credenziale di Connessioni > Credenziali del tipo del runner, che contiene il suo token o accesso e l'indirizzo del suo server. Quella di un runner AnsibleForms contiene il suo `RTE_TOKEN`, e il suo indirizzo a meno che non sia in uscita. **Progetto** per Semaphore, Rundeck e Jenkins |
+| Credenziali | La **Credenziale** con cui accede, una credenziale di Accesso > Credenziali del tipo del runner, che contiene il suo token o accesso e l'indirizzo del suo server. Quella di un runner AnsibleForms contiene il suo `RTE_TOKEN`, e il suo indirizzo a meno che non sia in uscita. **Progetto** per Semaphore, Rundeck e Jenkins |
 | Moduli | I moduli che girano su di esso, e come: **Lo nomina** o **Come runner predefinito**. Una riga apre il modulo |
 | Job | Gli ultimi 100 job che sono girati su di esso, con il loro stato, inizio, fine e durata. Una riga apre il job |
 

@@ -3,7 +3,7 @@ layout: default
 title: "运行器的设置"
 parent: "连接运行器"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # 运行器的设置
@@ -25,7 +25,7 @@ translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 |---|---|
 | 详情 | 名称、描述、**类型** 和 **版本**，然后是 **默认** 和 **已启用** 开关。对于 AnsibleForms 运行器，还有其 **模式**，即它运行时的 `RTE_MODE`（参见 [模式](../rte/modes.html)），在套接字模式下还有其 **连接** |
 | 设置 | 仅限 AnsibleForms 运行器：其 **默认镜像**、**镜像** 和设置（参见 [设置选项卡](#the-settings-tab)） |
-| 凭据 | 它登录所用的 **凭据**，即连接 > 凭据 中与运行器类型相同的凭据，保存其令牌或登录信息以及其服务器的地址。AnsibleForms 运行器的凭据保存其 `RTE_TOKEN`，以及它的地址（出站模式除外）。Semaphore、Rundeck 和 Jenkins 还有 **项目** |
+| 凭据 | 它登录所用的 **凭据**，即访问 > 凭据 中与运行器类型相同的凭据，保存其令牌或登录信息以及其服务器的地址。AnsibleForms 运行器的凭据保存其 `RTE_TOKEN`，以及它的地址（出站模式除外）。Semaphore、Rundeck 和 Jenkins 还有 **项目** |
 | 表单 | 在其上运行的表单及方式：**指定** 或 **作为默认运行器**。点击某一行会打开该表单 |
 | 作业 | 最近在其上运行的 100 个作业，包括其状态、开始、结束和持续时间。点击某一行会打开该作业 |
 

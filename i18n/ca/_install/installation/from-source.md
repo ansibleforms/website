@@ -3,7 +3,7 @@ layout: default
 title: "Des del codi font"
 parent: "Instal·lació"
 nav_order: 6
-translated_from: 3f32c7ea2f7d966fb889fd29a4e7ddc75d5b4791
+translated_from: 4c4d2d8f09d32e9ba189bced68323e5c6436f3dc
 ---
 
 # Des del codi font
@@ -194,7 +194,7 @@ runners:
       is_default: true
 ```
 
-Sense seed, afegeix-los a **Connexions > Credencials** (una credencial AnsibleForms amb aquesta adreça i el token) i a **Connexions > Runners** (tipus AnsibleForms, **Mode** **Entrant**). Després inicia el runner de Node, només a `127.0.0.1`:
+Sense seed, afegeix-los a **Accés > Credencials** (una credencial AnsibleForms amb aquesta adreça i el token) i a **Connexions > Runners** (tipus AnsibleForms, **Mode** **Entrant**). Després inicia el runner de Node, només a `127.0.0.1`:
 
 ```bash
 cd /srv/apps/ansibleforms/server

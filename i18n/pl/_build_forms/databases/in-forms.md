@@ -3,7 +3,7 @@ layout: default
 title: "Bazy danych w formularzach"
 parent: "Bazy danych"
 nav_order: 3
-translated_from: 2e45441dd1d9c2d8d064b5ef04e9113939558538
+translated_from: 2477bbf1f53725bd395d29ce2a4d8786a0b04aac
 ---
 
 # Bazy danych w formularzach
@@ -33,7 +33,7 @@ Od wersji 7.5.0 nazwa jest wyszukiwana w tej kolejności:
 | Kolejność | Nazwa to | Zapytanie łączy się |
 |---|---|---|
 | 1 | Baza danych z **Połączenia > Bazy danych** | Poświadczeniem, które wskazuje ta baza danych |
-| 2 | W przeciwnym razie poświadczenie typu **Baza danych** z **Połączenia > Poświadczenia** | Tym poświadczeniem, jak przed 7.5.0 |
+| 2 | W przeciwnym razie poświadczenie typu **Baza danych** z **Dostęp > Poświadczenia** | Tym poświadczeniem, jak przed 7.5.0 |
 
 Typ bazy danych (MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB) pochodzi z poświadczenia, więc formularz nigdy go nie podaje. Poświadczenie bez niego jest odczytywane jako MySQL.
 

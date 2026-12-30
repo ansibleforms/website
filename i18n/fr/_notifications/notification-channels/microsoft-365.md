@@ -3,7 +3,7 @@ layout: default
 title: "Microsoft 365"
 parent: "Canaux"
 nav_order: 2
-translated_from: fa00f0b93e52e367572f96a59fcdae29ac614eaf
+translated_from: c8c55150ced7547a5027d28b1fb92ac536a2fc5e
 ---
 
 # Microsoft 365
@@ -36,7 +36,7 @@ Les deux façons commencent par une inscription d'application dans le Microsoft 
 
 1. **App registrations > New registration**, single tenant. Notez son **Application (client) ID** et son **Directory (tenant) ID**.
 2. **Certificates & secrets** : un nouveau secret client (copiez sa *Value*, pas son ID), ou un certificat, voir [Un certificat au lieu d'un secret](#a-certificate-instead-of-a-secret).
-3. Dans AnsibleForms, sous **Connexions > Identifiants**, un identifiant de type **Microsoft Entra ID** avec l'**ID du tenant** et l'**ID client**, et **Se connecter avec** réglé sur **Secret** (puis la valeur du secret comme **Secret client**) ou **Certificat**.
+3. Dans AnsibleForms, sous **Accès > Identifiants**, un identifiant de type **Microsoft Entra ID** avec l'**ID du tenant** et l'**ID client**, et **Se connecter avec** réglé sur **Secret** (puis la valeur du secret comme **Secret client**) ou **Certificat**.
 4. Sur le canal mail, choisissez cet identifiant et l'option **Envoyer par**.
 
 Le jeton est conservé jusqu'à cinq minutes avant son expiration ; un secret ou un certificat modifié en obtient un nouveau. Un cloud national définit [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) pour le jeton et [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) pour Graph.

@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Magatzems de secrets"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ A més dels [camps que té tot magatzem](./#adding-a-store), un magatzem CyberAr
 
 | Camp | Significat |
 |---|---|
-| Credencial | Una credencial **CyberArk** de [Connexions > Credencials](../credentials.html): la URL base del CCP, p. ex. `https://ccp.example.com` (s'hi afegeix `/AIMWebService/api/Accounts`), els seus ajustos de TLS, el seu AppID (l'aplicació definida per a AnsibleForms a CyberArk), i un certificat i una clau de client en PEM, només quan l'AppID ho requereix. |
+| Credencial | Una credencial **CyberArk** d'[Accés > Credencials](../credentials.html): la URL base del CCP, p. ex. `https://ccp.example.com` (s'hi afegeix `/AIMWebService/api/Accounts`), els seus ajustos de TLS, el seu AppID (l'aplicació definida per a AnsibleForms a CyberArk), i un certificat i una clau de client en PEM, només quan l'AppID ho requereix. |
 
 ---
 

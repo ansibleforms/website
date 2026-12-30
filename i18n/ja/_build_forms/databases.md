@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # データベース
@@ -41,7 +41,7 @@ translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
 |---|---|
 | 名前 | フィールドの `dbConfig` がそれを照会するために指定する名前。たとえば `cmdb` |
 | 説明 | 用途 |
-| 認証情報 | 接続に使う、 [接続 > 認証情報](credentials.html) にある種類が **データベース** の認証情報 |
+| 認証情報 | 接続に使う、 [アクセス > 認証情報](credentials.html) にある種類が **データベース** の認証情報 |
 
 接続に関するすべては、これまでどおり認証情報が保持します。データベースの種類（MySQL、MSSQL、PostgreSQL、Oracle、MongoDB）、ホストとポート、データベース名、TLS、ユーザーとパスワードで、これらは暗号化して保存するか、 [シークレットストア](secret-stores/) から読み込みます。データベース自体はアドレスもシークレットも持たないので、データベースとランナーは同じ方法で認証情報を選びます。
 

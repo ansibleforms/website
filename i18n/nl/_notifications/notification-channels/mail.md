@@ -3,7 +3,7 @@ layout: default
 title: "Mail"
 parent: "Kanalen"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Mail
@@ -25,7 +25,7 @@ Een mailkanaal is een mailserver waarlangs AnsibleForms verstuurt: de goedkeurin
 
 ## Wat je eerst nodig hebt
 
-Het adres en de poort van de mailserver, of die TLS gebruikt, en het account waarmee hij zich aanmeldt, als dat nodig is. In AnsibleForms komt dat in een referentie: onder [Verbindingen > Referenties](../credentials.html) maak je een **smtp**-referentie met de **Mail server**, de **Mail poort**, **TLS gebruiken** en de aanmelding. Een relay die mail zonder aanmelding aanneemt, krijgt een smtp-referentie met **Geen aanmelding**: alleen de server, de poort en TLS, geen gebruiker of wachtwoord.
+Het adres en de poort van de mailserver, of die TLS gebruikt, en het account waarmee hij zich aanmeldt, als dat nodig is. In AnsibleForms komt dat in een referentie: onder [Toegang > Referenties](../credentials.html) maak je een **smtp**-referentie met de **Mail server**, de **Mail poort**, **TLS gebruiken** en de aanmelding. Een relay die mail zonder aanmelding aanneemt, krijgt een smtp-referentie met **Geen aanmelding**: alleen de server, de poort en TLS, geen gebruiker of wachtwoord.
 
 ---
 

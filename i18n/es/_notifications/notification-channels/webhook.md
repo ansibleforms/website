@@ -3,7 +3,7 @@ layout: default
 title: "Webhook"
 parent: "Canales"
 nav_order: 6
-translated_from: f2cd59a946033af4dd8221a4979b930cf45fd83e
+translated_from: d38d9082a800f60f83acc8d8d462d7e9c305811c
 ---
 
 # Webhook
@@ -27,7 +27,7 @@ Un canal webhook envía una petición JSON a cualquier dirección web: una herra
 
 En **Conexiones > Notificaciones**, **Añadir canal de notificación**, ponle un nombre como `servicedesk` y elige el tipo **Webhook**. Siguen tres pasos:
 
-- **Credenciales**: el **Token bearer**, una credencial **api** de [Conexiones > Credenciales](../credentials.html) cuya contraseña se envía como `Authorization: Bearer <password>`. Déjalo vacío cuando el endpoint no necesita token.
+- **Credenciales**: el **Token bearer**, una credencial **api** de [Acceso > Credenciales](../credentials.html) cuya contraseña se envía como `Authorization: Bearer <password>`. Déjalo vacío cuando el endpoint no necesita token.
 - **Endpoint**: la **Url** a la que va la petición, el **Método**, `POST` por defecto o `PUT`, y **Comprobar el certificado TLS**, activado por defecto. Desactiva la comprobación solo para un endpoint con un certificado autofirmado.
 - **Contenido**: **Cabeceras** adicionales como un objeto JSON, como `{ "X-Source": "ansibleforms" }`, y el **Contenido**, la plantilla JSON del cuerpo. Deja el contenido vacío para enviar el predeterminado que se muestra abajo.
 

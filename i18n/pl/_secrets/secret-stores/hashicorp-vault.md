@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Magazyny sekretów"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ Oprócz [pól, które ma każdy magazyn](./#adding-a-store), magazyn HashiCorp V
 
 | Pole | Znaczenie |
 |---|---|
-| Poświadczenie | Poświadczenie **HashiCorp Vault** z [Połączenia > Poświadczenia](../credentials.html): adres Vault, jego ustawienia TLS i token jako hasło, z prawem odczytu ścieżek, których używają twoje poświadczenia. **Dodaj poświadczenie** tworzy poświadczenie tego typu. AnsibleForms nie odnawia tokenu. |
+| Poświadczenie | Poświadczenie **HashiCorp Vault** z [Dostęp > Poświadczenia](../credentials.html): adres Vault, jego ustawienia TLS i token jako hasło, z prawem odczytu ścieżek, których używają twoje poświadczenia. **Dodaj poświadczenie** tworzy poświadczenie tego typu. AnsibleForms nie odnawia tokenu. |
 | Przestrzeń nazw | Przestrzeń nazw Vault Enterprise, wysyłana jako `X-Vault-Namespace`. Widoczna po włączeniu **Vault Enterprise** w kroku **Typ**, czego nie można zmienić po utworzeniu magazynu. |
 | Wersja KV | `2` (domyślnie) lub `1`. |
 | Domyślny punkt montowania | Używany dla odwołania bez ukośnika, np. `myapp` staje się `secret/data/myapp`. |

@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registries
@@ -35,7 +35,7 @@ Vanaf 7.9.0 is een **registry** een eigen verbinding, toegevoegd onder **Verbind
 | Beschrijving | Waarvoor ze dient, optioneel |
 | Adres | De host van de registry, met haar poort en pad als die er zijn: `ghcr.io/myorg`, `registry.example.com:5000` |
 | TLS-controle | Standaard aan: het certificaat van de registry wordt gecontroleerd. Uit voor een registry met een zelfondertekend certificaat |
-| Inloggegevens | Optioneel: een referentie uit [Verbindingen > Referenties](credentials.html), van het type **Container-registry**. Geen voor een openbare registry |
+| Inloggegevens | Optioneel: een referentie uit [Toegang > Referenties](credentials.html), van het type **Container-registry**. Geen voor een openbare registry |
 | Ingeschakeld | Standaard aan. Uitgeschakeld wordt er niets naartoe gebouwd en niets vandaan gepulld, zie [Een registry uitschakelen](#turning-a-registry-off) |
 
 Een registry wordt altijd via https bereikt. Een adres dat met `https://` is ingetypt, wordt zonder bewaard, en elk ander schema, ook `http://`, wordt geweigerd. Met **TLS-controle** uit pusht een [builder](rte/builder.html) het image en ondertekent het zonder het certificaat van de registry te controleren, en ook **Verbinding testen** controleert het niet. De runners krijgen deze instelling niet: de container-engine die het image pullt, controleert het certificaat zoals zijn host is ingesteld.
@@ -68,7 +68,7 @@ De pagina onder **Verbindingen > Registries** toont elke registry met deze kolom
 | Adres | Haar host, met haar poort en pad als die er zijn |
 | Beschrijving | Waarvoor hij dient |
 
-**Kolommen** voegt **Gebruikt door** toe, standaard uit: hoeveel uitvoeringsomgevingen haar noemen (zie [Gebruikt door](#used-by)). Geen enkele kolom toont een gebruiker of een wachtwoord: de aanmelding is die van haar referentie, onder **Verbindingen > Referenties**.
+**Kolommen** voegt **Gebruikt door** toe, standaard uit: hoeveel uitvoeringsomgevingen haar noemen (zie [Gebruikt door](#used-by)). Geen enkele kolom toont een gebruiker of een wachtwoord: de aanmelding is die van haar referentie, onder **Toegang > Referenties**.
 
 ---
 
@@ -106,7 +106,7 @@ De pagina van een registry toont de stappen van haar dialoogvenster als tabblade
 | Tabblad | Wat het bevat |
 |---|---|
 | Details | De **Naam**, die de `registry` van een uitvoeringsomgeving opgeeft, de **Beschrijving**, het **Adres** en **TLS-controle**, dan **Ingeschakeld** |
-| Referenties | De **Inloggegevens** waarmee ze zich aanmeldt, een referentie uit Verbindingen > Referenties van het type **Container-registry**, of geen voor een openbare registry |
+| Referenties | De **Inloggegevens** waarmee ze zich aanmeldt, een referentie uit Toegang > Referenties van het type **Container-registry**, of geen voor een openbare registry |
 | Gebruikt door | De uitvoeringsomgevingen die ernaartoe gepusht worden, met het aantal op het tabblad, zie [Gebruikt door](#used-by) |
 
 Elk tabblad heeft een eigen adres, zoals `/settings/registries/<id>/used-by`, zodat een link of een bladwijzer het opent. De zoekfunctie van de titelregel filtert alle tabbladen tegelijk.
@@ -125,7 +125,7 @@ Het tabblad **Gebruikt door** toont de uitvoeringsomgevingen van de Designer waa
 
 De knoppen rechtsboven werken op de registry zoals ze is opgeslagen. **Verbinding testen** stuurt een verzoek naar de v2 API van de registry, `https://<host>/v2/`, met de gebruiker en het wachtwoord of token van haar referentie. Aan een registry die om een token vraagt, wordt dat eerst met die aanmelding gevraagd. Zonder referentie volstaat een registry die op haar API antwoordt. Het bericht zegt **&lt;name&gt; verbinding ok**, of waarom het mislukte: `the registry refused the login`, of `the registry needs a login: choose its credential`. Met **TLS-controle** uit wordt het certificaat niet gecontroleerd.
 
-**Verwijderen** vraagt eerst, verwijdert dan de registry en gaat terug naar de lijst. Het wordt geweigerd zolang een uitvoeringsomgeving haar noemt, en noemt elk ervan. Haar referentie blijft onder **Verbindingen > Referenties**. Ernaast slaat **Opslaan** de tabbladen Details en Referenties op.
+**Verwijderen** vraagt eerst, verwijdert dan de registry en gaat terug naar de lijst. Het wordt geweigerd zolang een uitvoeringsomgeving haar noemt, en noemt elk ervan. Haar referentie blijft onder **Toegang > Referenties**. Ernaast slaat **Opslaan** de tabbladen Details en Referenties op.
 
 ---
 

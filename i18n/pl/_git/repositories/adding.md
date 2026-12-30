@@ -3,7 +3,7 @@ layout: default
 title: "Dodawanie repozytorium"
 parent: "Repozytoria git"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Dodawanie repozytorium
@@ -72,7 +72,7 @@ Kliknij **Dodaj repozytorium**: kreator prosi o pola w czterech krokach (**Repoz
 | Repozytorium | **Gałąź** | tak | Gałąź do klonowania, pull i push, na przykład `main`; wymagana od wersji 7.3.0. Tylko repozytorium z config seed może ją pominąć, aby sklonować domyślną gałąź repozytorium zdalnego |
 | Repozytorium | **Folder** | nie | Od wersji 7.10.0, np. `prod`. Wszystko jest czytane od tego folderu w dół. Pusty: całe repozytorium. Zobacz [Jeden folder jako katalog główny](#one-folder-as-the-root) |
 | Repozytorium | **Uri** | tak | Repozytorium zdalne, `https://...` lub SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Poświadczenia | **Poświadczenie** | nie | Poświadczenie z [Połączenia > Poświadczenia](../credentials.html) z hasłem lub tokenem, którego używa git, użytkownik opcjonalny; **Dodaj poświadczenie** tworzy nowe |
+| Poświadczenia | **Poświadczenie** | nie | Poświadczenie z [Dostęp > Poświadczenia](../credentials.html) z hasłem lub tokenem, którego używa git, użytkownik opcjonalny; **Dodaj poświadczenie** tworzy nowe |
 | Zastosowanie | **Zastosowanie** | nie | Typy zastosowania, czyli co zawiera repozytorium: po jednym polu wyboru, pod sześcioma nagłówkami, zobacz [Konfiguracja w git](config-as-code.html#the-usage-types) |
 | Harmonogram pull | **Włącz zaplanowany pull** | nie | Wykonuje pull repozytorium według harmonogramu |
 | Harmonogram pull | **Harmonogram pull** | nie | Kiedy wykonywać pull, jako wyrażenie cron; widoczne i wymagane po włączeniu zaplanowanego pull |

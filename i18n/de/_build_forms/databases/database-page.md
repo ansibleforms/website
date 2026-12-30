@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite einer Datenbank"
 parent: "Datenbanken"
 nav_order: 2
-translated_from: 86093dbda27cb66ea03bd3775e2d71a28baa923f
+translated_from: f8d4029f371bffa9bac6003e6a4268aa6785f189
 ---
 
 # Die Seite einer Datenbank
@@ -24,7 +24,7 @@ Die Seite einer Datenbank zeigt die Schritte ihres Dialogs als Tabs, dazu die Fo
 | Tab | Was er enthält |
 |---|---|
 | Details | Den **Namen**, den die `dbConfig` eines Feldes angibt, die **Beschreibung** und ab 7.9.0 **Aktiviert**, geschrieben mit **Speichern** |
-| Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich verbindet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ **Datenbank**, die ihren Datenbanktyp, Host, Port, Datenbank, TLS und Anmeldung enthalten |
+| Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich verbindet, Anmeldedaten aus Zugriff > Anmeldedaten vom Typ **Datenbank**, die ihren Datenbanktyp, Host, Port, Datenbank, TLS und Anmeldung enthalten |
 | Verwendet von | Die Formulare, die sie abfragen, mit der Anzahl auf dem Tab, siehe [Verwendet von](#used-by) |
 
 Jeder Tab hat eine eigene Adresse, etwa `/settings/databases/<id>/used-by`, sodass ein Link oder ein Lesezeichen ihn öffnet. Die Suche in der Titelzeile filtert alle Tabs gleichzeitig.
@@ -53,4 +53,4 @@ Die Schaltflächen oben rechts wirken auf die Datenbank, wie sie gespeichert ist
 
 **Verbindung testen** verbindet sich mit ihren Anmeldedaten, führt die kleinste Abfrage ihres Datenbanktyps aus und sagt das dann in einer Meldung, **&lt;name&gt;-Verbindung OK**, oder warum es fehlschlug. Es ist derselbe Test wie **Verbindung testen** der Anmeldedaten selbst. Eine ausgeschaltete Datenbank wird nicht getestet: Die Meldung sagt, dass sie deaktiviert ist.
 
-**Löschen** fragt zuerst nach, löscht dann die Datenbank und kehrt zur Liste zurück. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.
+**Löschen** fragt zuerst nach, löscht dann die Datenbank und kehrt zur Liste zurück. Ihre Anmeldedaten bleiben unter **Zugriff > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.

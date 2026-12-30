@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Anmeldung"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Fügen Sie den Anbieter unter **Zugriff > SSO** hinzu: Ein Assistent fragt seine
 |---|---|---|
 | Details | Name, Beschreibung | Ein eindeutiger Name für den Anbieter und eine optionale Beschreibung |
 | Typ | Anbieter | **Microsoft Entra ID**; beim Anlegen festgelegt, bleibt er so |
-| Anmeldedaten | Anmeldedaten-Eintrag | Ein **Microsoft Entra ID**-Eintrag aus [Verbindungen > Anmeldedaten](../credentials.html), siehe unten |
+| Anmeldedaten | Anmeldedaten-Eintrag | Ein **Microsoft Entra ID**-Eintrag aus [Zugriff > Anmeldedaten](../credentials.html), siehe unten |
 | Gruppen | Gruppenfilter | Regulärer Ausdruck; nur die Gruppen, deren Anzeigename passt, bleiben erhalten. Leer behält jede Gruppe |
 
 Die Anmeldedaten enthalten die App-Registrierung, daher kann nur ein Admin sie hinzufügen oder ändern:

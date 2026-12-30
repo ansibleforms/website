@@ -46,7 +46,7 @@ From 7.3.0 the runners waiting for approval are not in the list but in a notice 
 | Test connection | Checks that it answers and accepts its credential, see [Test connection](runner-page.html#test-connection) |
 | Enable, Disable | Turns it on or off, whichever it is not |
 | Change credentials | Opens the Credentials tab of its page |
-| Delete | Removes it. Its credential stays, under **Connections > Credentials** |
+| Delete | Removes it. Its credential stays, under **Access > Credentials** |
 
 ---
 
@@ -140,7 +140,7 @@ A join token never gives an approved runner a new token. When an AnsibleForms ru
 | Is approved | Refused with `409`: *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections*. The join token is not used up |
 | Comes from the [config seed](../seed/) | Refused: *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-A runner installed again with a new token therefore signs in with the token of its credential, or an admin changes that token under **Connections > Credentials**, or deletes the runner so that it joins as new.
+A runner installed again with a new token therefore signs in with the token of its credential, or an admin changes that token under **Access > Credentials**, or deletes the runner so that it joins as new.
 
 ---
 

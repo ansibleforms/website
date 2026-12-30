@@ -6,7 +6,7 @@ nav_order: 2
 redirect_from:
   - /runners/registration.html
   - /runners/permissions.html
-translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
+translated_from: 4f079eaa2a84f8530c5f36560d6303873223b1d3
 ---
 
 # ランナーの追加
@@ -47,7 +47,7 @@ translated_from: 2002a3e9a1d909642b3b4b7295ca77c07e2be51c
 | 接続テスト | 応答し、認証情報を受け入れるかを確認します。 [接続テスト](runner-page.html#test-connection) を参照 |
 | 有効にする、無効にする | 現在の状態の逆にオン／オフします |
 | 資格情報を変更 | そのページの認証情報タブを開きます |
-| 削除 | 削除します。その認証情報は **接続 > 認証情報** に残ります |
+| 削除 | 削除します。その認証情報は **アクセス > 認証情報** に残ります |
 
 ---
 
@@ -141,7 +141,7 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
 | 承認済み | `409` で拒否されます： *runner '&lt;name&gt;' exists and is approved: a join token cannot give it a new token. Use its current RTE_TOKEN, or have an admin change the token in its credential (or remove the runner) under Connections* 。参加トークンは消費されません |
 | [構成シード](../seed/) から来ている | 拒否されます： *runner '&lt;name&gt;' is managed by the config seed: its token is set there* |
 
-そのため、新しいトークンで再インストールしたランナーは、認証情報のトークンでサインインするか、管理者が **接続 > 認証情報** でそのトークンを変更するか、ランナーを削除して新規として参加させます。
+そのため、新しいトークンで再インストールしたランナーは、認証情報のトークンでサインインするか、管理者が **アクセス > 認証情報** でそのトークンを変更するか、ランナーを削除して新規として参加させます。
 
 ---
 

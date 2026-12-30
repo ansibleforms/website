@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Archivi di segreti"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ Oltre ai [campi che ha ogni archivio](./#adding-a-store), un archivio CyberArk h
 
 | Campo | Significato |
 |---|---|
-| Credenziale | Una credenziale **CyberArk** di [Connessioni > Credenziali](../credentials.html): l'URL di base del CCP, es. `https://ccp.example.com` (viene aggiunto `/AIMWebService/api/Accounts`), le sue impostazioni TLS, il suo AppID (l'applicazione definita per AnsibleForms in CyberArk), e un certificato client e una chiave in PEM, solo quando l'AppID li richiede. |
+| Credenziale | Una credenziale **CyberArk** di [Accesso > Credenziali](../credentials.html): l'URL di base del CCP, es. `https://ccp.example.com` (viene aggiunto `/AIMWebService/api/Accounts`), le sue impostazioni TLS, il suo AppID (l'applicazione definita per AnsibleForms in CyberArk), e un certificato client e una chiave in PEM, solo quando l'AppID li richiede. |
 
 ---
 

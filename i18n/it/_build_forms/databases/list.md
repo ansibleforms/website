@@ -3,7 +3,7 @@ layout: default
 title: "La pagina dei database"
 parent: "Database"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # La pagina dei database
@@ -31,7 +31,7 @@ La pagina in **Connessioni > Database** elenca ogni database con queste colonne:
 
 **Colonne** ne aggiunge altre due, disattivate per impostazione predefinita: **Host**, dove si connette la sua credenziale, con la porta quando ne ha una, e **Usato da**, quanti moduli lo interrogano, con il suo nome o con quello della sua credenziale (vedi [Usato da](database-page.html#used-by)).
 
-Il tipo di database, il database e l'host vengono letti dalla credenziale: modificali sulla credenziale, in **Connessioni > Credenziali**. Nessuna colonna mostra un utente o una password.
+Il tipo di database, il database e l'host vengono letti dalla credenziale: modificali sulla credenziale, in **Accesso > Credenziali**. Nessuna colonna mostra un utente o una password.
 
 ---
 

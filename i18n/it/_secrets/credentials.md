@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Credenziali
@@ -35,7 +35,7 @@ Per gli amministratori: aggiungi gli utenti, le password e i token con cui si co
 
 ## Come funziona
 
-Una **credenziale** è un accesso con un nome, aggiunto in **Connessioni > Credenziali**. I moduli e gli altri oggetti di amministrazione la indicano con il suo nome, così la password stessa non compare mai in un modulo. Dalla 7.11.0 un'espressione regolare che la nomina in un modulo deve corrispondere al suo nome intero. Il suo utente e la sua password sono conservati nel database di AnsibleForms, cifrati con `ENCRYPTION_SECRET`, oppure letti da un [archivio di segreti](secret-stores/) ogni volta che la credenziale viene usata.
+Una **credenziale** è un accesso con un nome, aggiunto in **Accesso > Credenziali**. I moduli e gli altri oggetti di amministrazione la indicano con il suo nome, così la password stessa non compare mai in un modulo. Dalla 7.11.0 un'espressione regolare che la nomina in un modulo deve corrispondere al suo nome intero. Il suo utente e la sua password sono conservati nel database di AnsibleForms, cifrati con `ENCRYPTION_SECRET`, oppure letti da un [archivio di segreti](secret-stores/) ogni volta che la credenziale viene usata.
 
 Dalla 7.5.0 i moduli interrogano un [database](databases.html) di **Connessioni > Database**, che indica la credenziale di tipo **Database** con cui si connette; un modulo che indica la credenziale stessa nel `dbConfig` funziona ancora, come prima.
 

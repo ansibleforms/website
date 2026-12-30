@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "Kanały"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Bota i id czatu, na którym publikuje:
 2. Dodaj bota do grupy lub kanału, w którym ma publikować. Na kanale zrób go administratorem, który może publikować wiadomości.
 3. Znajdź id czatu: wyślij wiadomość w grupie, potem otwórz w przeglądarce `https://api.telegram.org/bot<token>/getUpdates` i odczytaj `chat.id` z odpowiedzi. Id grupy lub kanału jest liczbą ujemną, na przykład `-1001234567890`.
 
-W AnsibleForms zapisz token w poświadczeniu: w [Połączenia > Poświadczenia](../credentials.html) utwórz poświadczenie **api**, którego hasłem jest token bota.
+W AnsibleForms zapisz token w poświadczeniu: w [Dostęp > Poświadczenia](../credentials.html) utwórz poświadczenie **api**, którego hasłem jest token bota.
 
 ---
 

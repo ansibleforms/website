@@ -3,7 +3,7 @@ layout: default
 title: "Strona baz danych"
 parent: "Bazy danych"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # Strona baz danych
@@ -31,7 +31,7 @@ Strona w **Połączenia > Bazy danych** wyświetla każdą bazę danych z tymi k
 
 **Kolumny** dodaje dwie kolejne, domyślnie wyłączone: **Host**, gdzie łączy się jej poświadczenie, z portem, jeśli go ma, oraz **Używane przez**, czyli ile formularzy ją odpytuje, po jej nazwie lub po nazwie jej poświadczenia (zobacz [Używane przez](database-page.html#used-by)).
 
-Typ bazy danych, baza danych i host są odczytywane z poświadczenia: zmień je na poświadczeniu, w **Połączenia > Poświadczenia**. Żadna kolumna nie pokazuje użytkownika ani hasła.
+Typ bazy danych, baza danych i host są odczytywane z poświadczenia: zmień je na poświadczeniu, w **Dostęp > Poświadczenia**. Żadna kolumna nie pokazuje użytkownika ani hasła.
 
 ---
 

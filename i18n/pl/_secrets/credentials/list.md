@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczeń"
 parent: "Poświadczenia"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # Strona poświadczeń
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 Lista poświadczeń i okno, które dodaje nowe
 {: .fs-6 .fw-300 }
 
-Strona w **Połączenia > Poświadczenia** wyświetla każde poświadczenie z jego **Włączone**, **Nazwą**, **Typem**, **Opisem** i **Używane przez**, czyli liczbą rekordów, formularzy i workflowów, które je wskazują (zobacz [Poświadczenia w użyciu](../credentials.html#credentials-in-use)).
+Strona w **Dostęp > Poświadczenia** wyświetla każde poświadczenie z jego **Włączone**, **Nazwą**, **Typem**, **Opisem** i **Używane przez**, czyli liczbą rekordów, formularzy i workflowów, które je wskazują (zobacz [Poświadczenia w użyciu](../credentials.html#credentials-in-use)).
 
 **Dodaj poświadczenie** otwiera okno w krokach:
 

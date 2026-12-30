@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "Início de sessão"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ Adicione o fornecedor em **Acesso > SSO**: um assistente pede os seus campos em 
 |---|---|---|
 | Detalhes | Nome, Descrição | Um nome único para o fornecedor, e uma descrição opcional |
 | Tipo | Fornecedor | **Open ID**; definido na criação, não muda |
-| Credenciais | Credencial | Uma credencial **Open ID** de [Ligações > Credenciais](../credentials.html), ver abaixo |
+| Credenciais | Credencial | Uma credencial **Open ID** de [Acesso > Credenciais](../credentials.html), ver abaixo |
 | Grupos | Filtro de grupos | Expressão regular; só ficam os valores da claim `groups` que correspondem. Vazio mantém todos os grupos |
 
 A credencial contém o cliente, por isso só um administrador a pode adicionar ou alterar:

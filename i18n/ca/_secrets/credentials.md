@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 6926009565c697a40fdc9471150cf9a5b1bdcd79
 ---
 
 # Credencials
@@ -35,7 +35,7 @@ Per a administradors: afegeix els usuaris, les contrasenyes i els tokens amb qu�
 
 ## Com funciona
 
-Una **credencial** és un accés amb nom, que s'afegeix a **Connexions > Credencials**. Els formularis i els altres objectes d'administració s'hi refereixen pel seu nom, de manera que la contrasenya mai no apareix en un formulari. Des de la 7.11.0, una expressió regular que l'anomeni en un formulari ha de coincidir amb el seu nom sencer. El seu usuari i la seva contrasenya o bé es desen a la base de dades d'AnsibleForms, xifrats amb `ENCRYPTION_SECRET`, o bé es llegeixen d'un [magatzem de secrets](secret-stores/) cada vegada que s'utilitza la credencial.
+Una **credencial** és un accés amb nom, que s'afegeix a **Accés > Credencials**. Els formularis i els altres objectes d'administració s'hi refereixen pel seu nom, de manera que la contrasenya mai no apareix en un formulari. Des de la 7.11.0, una expressió regular que l'anomeni en un formulari ha de coincidir amb el seu nom sencer. El seu usuari i la seva contrasenya o bé es desen a la base de dades d'AnsibleForms, xifrats amb `ENCRYPTION_SECRET`, o bé es llegeixen d'un [magatzem de secrets](secret-stores/) cada vegada que s'utilitza la credencial.
 
 Des de la 7.5.0 els formularis consulten una [base de dades](databases.html) de **Connexions > Bases de dades**, que nomena la credencial de tipus **Base de dades** amb què es connecta; un formulari que nomena la mateixa credencial al `dbConfig` encara funciona, com abans.
 

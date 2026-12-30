@@ -3,7 +3,7 @@ layout: default
 title: "La page des bases de données"
 parent: "Bases de données"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # La page des bases de données
@@ -31,7 +31,7 @@ La page **Connexions > Bases de données** liste chaque base de données avec ce
 
 **Colonnes** en ajoute deux autres, masquées par défaut : **Hôte**, où son identifiant se connecte, avec son port quand il en a un, et **Utilisé par**, le nombre de formulaires qui l'interrogent, par son nom ou par celui de son identifiant (voir [Utilisé par](database-page.html#used-by)).
 
-Le type de base de données, la base et l'hôte sont lus depuis l'identifiant : modifiez-les sur l'identifiant, dans **Connexions > Identifiants**. Aucune colonne n'affiche un utilisateur ni un mot de passe.
+Le type de base de données, la base et l'hôte sont lus depuis l'identifiant : modifiez-les sur l'identifiant, dans **Accès > Identifiants**. Aucune colonne n'affiche un utilisateur ni un mot de passe.
 
 ---
 

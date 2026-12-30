@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "シークレットストア"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ HashiCorp Vault KV で認証情報を読み書きし、動的シークレット�
 
 | フィールド | 意味 |
 |---|---|
-| 認証情報 | [接続 > 認証情報](../credentials.html) の **HashiCorp Vault** 認証情報。Vault のアドレス、その TLS の設定、そして認証情報が使うパスへの読み取りアクセスを持つトークンをパスワードとして保持します。 **認証情報を追加** でその種類の認証情報を作成できます。AnsibleForms はトークンを更新しません。 |
+| 認証情報 | [アクセス > 認証情報](../credentials.html) の **HashiCorp Vault** 認証情報。Vault のアドレス、その TLS の設定、そして認証情報が使うパスへの読み取りアクセスを持つトークンをパスワードとして保持します。 **認証情報を追加** でその種類の認証情報を作成できます。AnsibleForms はトークンを更新しません。 |
 | ネームスペース | Vault Enterprise のネームスペース。 `X-Vault-Namespace` として送られます。 **種類** ステップで **Vault Enterprise** をオンにすると表示されます。このステップは、ストアの作成後は変更できません。 |
 | KV バージョン | `2` （既定）または `1` 。 |
 | 既定のマウント | スラッシュのない参照に使われます。たとえば `myapp` は `secret/data/myapp` になります。 |

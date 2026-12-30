@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina de credencials"
 parent: "Credencials"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # La pàgina de credencials
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 La llista de credencials i el diàleg que n'afegeix una
 {: .fs-6 .fw-300 }
 
-La pàgina de **Connexions > Credencials** llista totes les credencials amb el seu **Activat**, **Nom**, **Tipus**, **Descripció** i **Usat per**, el nombre de registres, formularis i workflows que la nomenen (vegeu [Credencials en ús](../credentials.html#credentials-in-use)).
+La pàgina d'**Accés > Credencials** llista totes les credencials amb el seu **Activat**, **Nom**, **Tipus**, **Descripció** i **Usat per**, el nombre de registres, formularis i workflows que la nomenen (vegeu [Credencials en ús](../credentials.html#credentials-in-use)).
 
 **Afegeix una credencial** obre un diàleg per passos:
 

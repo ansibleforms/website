@@ -56,7 +56,7 @@ Collect these:
 | A proxy | The `HTTPS_PROXY` this datacenter uses to reach datacenter 1, if any |
 | The runner's name | Its name under **Connections > Runners**, which forms name with `runner:`, such as `rte-dc2`: letters, digits and `_ . : @ -` |
 | A join token | Optional: a [join token](../runners/list.html#join-tokens) (`afj_...`) approves the runner at once. Without one, an admin approves it (step 8) |
-| The ssh login | An SSH credential under **Connections > Credentials** with the key the playbooks log in with (step 3) |
+| The ssh login | An SSH credential under **Access > Credentials** with the key the playbooks log in with (step 3) |
 | The images | Where this host gets them from: `ghcr.io`, a registry of your own, or files carried over (step 4) |
 
 Use a controller on 7.9.0 or later: from that release it chooses the image of each job (see [An image per job](job-image.html)). To make a join token for this one runner, an admin calls the API once (see [Join tokens](../runners/list.html#join-tokens)):
@@ -478,7 +478,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-The socket closes, and the runner shows **Not connected** at once: no controller node holds its socket any more (`runner_leases`). A host that goes away without closing it shows **Not connected** within about a minute, once the controller node hears nothing on the socket. The runner stays: a runner that joined over a socket is never removed by itself. Delete it under **Connections > Runners**, and its credential `rte-dc2-rte` under **Connections > Credentials**. Remove the `runner:` line from the forms that named it first: until then their jobs wait for the runner, up to `RTE_QUEUE_MINUTES`, and fail.
+The socket closes, and the runner shows **Not connected** at once: no controller node holds its socket any more (`runner_leases`). A host that goes away without closing it shows **Not connected** within about a minute, once the controller node hears nothing on the socket. The runner stays: a runner that joined over a socket is never removed by itself. Delete it under **Connections > Runners**, and its credential `rte-dc2-rte` under **Access > Credentials**. Remove the `runner:` line from the forms that named it first: until then their jobs wait for the runner, up to `RTE_QUEUE_MINUTES`, and fail.
 
 ---
 

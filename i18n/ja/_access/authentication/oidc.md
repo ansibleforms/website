@@ -3,7 +3,7 @@ layout: default
 title: "OIDC"
 parent: "サインイン"
 nav_order: 4
-translated_from: 9bb8f24222990fb78fdc6c55564a263edc922d0f
+translated_from: a4ffd8c1415f631c4b335d08f28ec46befbe3097
 ---
 
 # OIDC
@@ -65,7 +65,7 @@ AnsibleForms はスコープ `openid profile email` を要求します。スコ�
 |---|---|---|
 | 詳細 | 名前、説明 | プロバイダーの一意の名前と、任意の説明 |
 | 種類 | プロバイダー | **Open ID** 。作成時に設定し、変更できません |
-| 認証情報 | 認証情報 | [接続 > 認証情報](../credentials.html) の **Open ID** 認証情報。下記を参照 |
+| 認証情報 | 認証情報 | [アクセス > 認証情報](../credentials.html) の **Open ID** 認証情報。下記を参照 |
 | グループ | グループフィルター | 正規表現。 `groups` クレームの値のうち一致するものだけが残ります。空の場合はすべてのグループが残ります |
 
 認証情報はクライアントを保持するので、追加、変更できるのは管理者だけです。

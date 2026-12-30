@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Inicio de sesión"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Añadir un directorio pide sus campos en cuatro pasos, las pestañas de su pági
 
 | Pestaña | Ajuste | Significado |
 |---|---|---|
-| Credenciales | Credencial | Obligatorio. Una credencial `ldap` de [Conexiones > Credenciales](../credentials.html), que contiene la conexión, ver más abajo |
+| Credenciales | Credencial | Obligatorio. Una credencial `ldap` de [Acceso > Credenciales](../credentials.html), que contiene la conexión, ver más abajo |
 | Usuarios | Base de búsqueda | DN donde empieza la búsqueda de usuarios, p. ej. `OU=Users,DC=example,DC=com`. También se buscan los subárboles |
 | Usuarios | Atributo de nombre de usuario | Atributo que se compara con el nombre de inicio de sesión: `sAMAccountName` en AD (el predeterminado), `uid` en OpenLDAP |
 | Usuarios | Atributo de correo | Atributo que contiene la dirección de correo, normalmente `mail` |

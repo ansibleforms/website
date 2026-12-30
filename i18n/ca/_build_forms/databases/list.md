@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina de bases de dades"
 parent: "Bases de dades"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # La pàgina de bases de dades
@@ -31,7 +31,7 @@ La pàgina de **Connexions > Bases de dades** llista totes les bases de dades am
 
 **Columnes** n'afegeix dues més, desactivades per defecte: **Amfitrió**, on es connecta la seva credencial, amb el port quan en té, i **Usat per**, quants formularis la consulten, pel seu nom o pel de la seva credencial (vegeu [Usat per](database-page.html#used-by)).
 
-El tipus de base de dades, la base de dades i l'amfitrió es llegeixen de la credencial: canvia'ls a la credencial, a **Connexions > Credencials**. Cap columna no mostra un usuari ni una contrasenya.
+El tipus de base de dades, la base de dades i l'amfitrió es llegeixen de la credencial: canvia'ls a la credencial, a **Accés > Credencials**. Cap columna no mostra un usuari ni una contrasenya.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "提供商"
 parent: "聊天助手"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # 提供商
@@ -43,7 +43,7 @@ translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
 
 密钥来自一个凭据，因此它像其他所有密钥一样存储和轮换：
 
-* 在 **设置 > 连接 > 凭据** 下创建一个 **api** 类型的凭据（参见 [凭据](../credentials.html)），以密钥作为其密码。它也可以从 [密钥库](../secret-stores/) 读取密钥。
+* 在 **设置 > 访问 > 凭据** 下创建一个 **api** 类型的凭据（参见 [凭据](../credentials.html)），以密钥作为其密码。它也可以从 [密钥库](../secret-stores/) 读取密钥。
 * 在聊天设置的 **凭据** 选项卡上的 **凭据** 字段中选择它。每条消息都会重新读取密钥，因此修改后的密码会在下一条消息时生效。
 
 在凭据功能出现之前保存在设置页面上的密钥，在未选择凭据时仍然有效。[配置种子](../seed/) 直接以 `api_key` 设置密钥本身，或从 7.8.0 起指定一个 `credential`。

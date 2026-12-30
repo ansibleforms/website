@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Bases de données
@@ -41,7 +41,7 @@ Depuis la 7.5.0, une **base de données** est une connexion à part entière, aj
 |---|---|
 | Nom | Le nom que donne le `dbConfig` d'un champ pour l'interroger, comme `cmdb` |
 | Description | À quoi elle sert |
-| Identifiant | L'identifiant de [Connexions > Identifiants](credentials.html), de type **Base de données**, avec lequel elle se connecte |
+| Identifiant | L'identifiant d'[Accès > Identifiants](credentials.html), de type **Base de données**, avec lequel elle se connecte |
 
 L'identifiant conserve tout ce qui concerne la connexion, comme avant : le type de base de données (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB), l'hôte et le port, le nom de la base, TLS, et l'utilisateur et le mot de passe, conservés chiffrés ou lus depuis un [coffre de secrets](secret-stores/). Une base de données n'a ni adresse ni secret propres, si bien qu'une base de données et un runner choisissent leur identifiant de la même façon.
 

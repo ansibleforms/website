@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # 密钥库
@@ -50,7 +50,7 @@ translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 |---|---|
 | 名称 | 凭据引用该密钥库时使用的名称。 |
 | 类型 | 密钥管理器。存储创建后无法更改。 |
-| 凭据 | 密钥库如何以及在哪里登录：[连接 > 凭据](../credentials.html) 中的一个凭据，在 **凭据** 步骤中选择，类型为 **HashiCorp Vault**（其令牌和地址）或 **CyberArk**。它保存基础 URL，例如 `https://vault.example.com:8200`，以及 TLS 设置：跳过证书验证，或用于私有 CA 的 PEM 格式 CA 证书包。它本身不能从密钥库读取。 |
+| 凭据 | 密钥库如何以及在哪里登录：[访问 > 凭据](../credentials.html) 中的一个凭据，在 **凭据** 步骤中选择，类型为 **HashiCorp Vault**（其令牌和地址）或 **CyberArk**。它保存基础 URL，例如 `https://vault.example.com:8200`，以及 TLS 设置：跳过证书验证，或用于私有 CA 的 PEM 格式 CA 证书包。它本身不能从密钥库读取。 |
 | 缓存（秒） | 已读取的密钥被复用的时长。`0` 表示每次使用时都读取。默认为 60。 |
 | 附加选项（JSON） | 特定于类型的选项，以 JSON 对象形式提供：参见 [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) 和 [CyberArk](cyberark.html#extra-options)。 |
 | 已启用 | 自 7.9.0 起，默认开启：关闭后，不会向该密钥库请求任何内容，参见[停用密钥库](#turning-a-store-off)。 |
@@ -80,7 +80,7 @@ translated_from: 847df869b61bc8e68d8d7573e752889c96216751
 
 ### 在凭据中
 
-在 **连接 > 凭据** 中，在凭据的 **存储** 步骤选择 **密钥库** 和 **指向键**，然后选择 **密钥库** 并填写 **引用**。用户和密码随后从存储中读取，而不是手动输入。
+在 **访问 > 凭据** 中，在凭据的 **存储** 步骤选择 **密钥库** 和 **指向键**，然后选择 **密钥库** 并填写 **引用**。用户和密码随后从存储中读取，而不是手动输入。
 
 ### 内联方式，无需凭据行
 

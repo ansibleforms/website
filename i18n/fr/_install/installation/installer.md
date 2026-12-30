@@ -3,7 +3,7 @@ layout: default
 title: "Installateur"
 parent: "Installation"
 nav_order: 1
-translated_from: 7cb62f8ade8be980df7fe5830b174db5c70f3345
+translated_from: 240431c52e197401f82b818e5e26b93dda0950b4
 ---
 
 # L'installateur
@@ -465,7 +465,7 @@ Quand l'installateur ne parvient pas à lire un jeton dans l'ancien conteneur, v
 
 | Choix | Ce qui suit |
 |---|---|
-| Saisir le jeton du runner | Le mot de passe de l'identifiant du runner sous **Connexions > Identifiants**. Le runner garde son nom et ses jobs |
+| Saisir le jeton du runner | Le mot de passe de l'identifiant du runner sous **Accès > Identifiants**. Le runner garde son nom et ses jobs |
 | Rejoindre comme nouveau runner avec un jeton d'adhésion | Un [jeton d'adhésion](../runners/list.html#join-tokens) ajoute un nouveau runner sous un autre nom. Retirez l'ancien runner à la main |
 
 Quand le nouveau runner ne se connecte pas, l'installateur propose de remettre les anciens fichiers et de redémarrer l'ancien conteneur ; si AnsibleForms avait déjà fait passer le runner au nouveau mode, remettez son `rte_mode` à `database` par l'API (`PUT /api/v2/runner/<id>`), car sa page affiche le mode mais ne permet pas de le changer. Une fois le nouveau runner connecté, il n'y a plus de retour possible : les anciens fichiers restent dans `installer-backups`.

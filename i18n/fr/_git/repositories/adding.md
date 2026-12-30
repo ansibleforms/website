@@ -3,7 +3,7 @@ layout: default
 title: "Ajouter un dépôt"
 parent: "Dépôts git"
 nav_order: 1
-translated_from: e46ae30b5c66118bd1ccd0be83cff68380185c39
+translated_from: 9a3c3fb398677390aa2a63c3c4917497f6865dca
 ---
 
 # Ajouter un dépôt
@@ -72,7 +72,7 @@ Cliquez sur **Ajouter un dépôt** : un assistant demande les champs en quatre �
 | Dépôt | **Branche** | oui | La branche à cloner, à puller et à pousser, par exemple `main` ; obligatoire depuis la 7.3.0. Seul un dépôt du seed de configuration peut l'omettre, pour cloner la branche par défaut du dépôt distant |
 | Dépôt | **Dossier** | non | Depuis la 7.10.0, par exemple `prod`. Tout est lu à partir de ce dossier. Vide : tout le dépôt. Voir [Un dossier comme racine](#one-folder-as-the-root) |
 | Dépôt | **URI** | oui | Le dépôt distant, `https://...` ou SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
-| Identifiants | **Identifiant** | non | Un identifiant de [Connexions > Identifiants](../credentials.html) avec le mot de passe ou le jeton qu'utilise git, l'utilisateur étant facultatif ; **Ajouter un identifiant** en crée un |
+| Identifiants | **Identifiant** | non | Un identifiant d'[Accès > Identifiants](../credentials.html) avec le mot de passe ou le jeton qu'utilise git, l'utilisateur étant facultatif ; **Ajouter un identifiant** en crée un |
 | Utilisation | **Utilisation** | non | Les types d'usage, ce que contient le dépôt : une case chacun, sous six rubriques, voir [Configuration dans git](config-as-code.html#the-usage-types) |
 | Planification du pull | **Activer le pull planifié** | non | Faire un pull du dépôt selon une planification |
 | Planification du pull | **Planification du pull** | non | Quand faire le pull, sous forme d'expression cron ; affiché, et obligatoire, une fois le pull planifié activé |

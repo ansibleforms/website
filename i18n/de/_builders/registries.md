@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registries
@@ -35,7 +35,7 @@ Ab 7.9.0 ist eine **Registry** eine eigene Verbindung, angelegt unter **Verbindu
 | Beschreibung | Wofür sie ist, optional |
 | Adresse | Der Host der Registry, mit Port und Pfad, falls vorhanden: `ghcr.io/myorg`, `registry.example.com:5000` |
 | TLS-Prüfung | Standardmäßig an: Das Zertifikat der Registry wird geprüft. Aus für eine Registry mit selbstsigniertem Zertifikat |
-| Anmeldedaten | Optional: Anmeldedaten aus [Verbindungen > Anmeldedaten](credentials.html) vom Typ **Container-Registry**. Keine für eine öffentliche Registry |
+| Anmeldedaten | Optional: Anmeldedaten aus [Zugriff > Anmeldedaten](credentials.html) vom Typ **Container-Registry**. Keine für eine öffentliche Registry |
 | Aktiviert | Standardmäßig an. Ausgeschaltet wird nichts in sie gebaut und nichts aus ihr gezogen, siehe [Eine Registry ausschalten](#turning-a-registry-off) |
 
 Eine Registry wird immer über https erreicht. Eine mit `https://` eingegebene Adresse wird ohne es gespeichert, jedes andere Schema, auch `http://`, wird abgewiesen. Mit ausgeschalteter **TLS-Prüfung** pusht und signiert ein [Builder](rte/builder.html) das Image, ohne das Zertifikat der Registry zu prüfen, und auch **Verbindung testen** prüft es nicht. Die Runner erhalten diese Einstellung nicht: Die Container-Engine, die das Image lädt, prüft das Zertifikat so, wie ihr Host eingerichtet ist.
@@ -68,7 +68,7 @@ Die Seite unter **Verbindungen > Registries** listet jede Registry mit diesen Sp
 | Adresse | Ihr Host, mit Port und Pfad, falls vorhanden |
 | Beschreibung | Wofür sie ist |
 
-**Spalten** fügt **Verwendet von** hinzu, standardmäßig aus: wie viele Ausführungsumgebungen sie nennen (siehe [Verwendet von](#used-by)). Keine Spalte zeigt einen Benutzer oder ein Passwort: Der Login gehört zu ihren Anmeldedaten, unter **Verbindungen > Anmeldedaten**.
+**Spalten** fügt **Verwendet von** hinzu, standardmäßig aus: wie viele Ausführungsumgebungen sie nennen (siehe [Verwendet von](#used-by)). Keine Spalte zeigt einen Benutzer oder ein Passwort: Der Login gehört zu ihren Anmeldedaten, unter **Zugriff > Anmeldedaten**.
 
 ---
 
@@ -106,7 +106,7 @@ Die Seite einer Registry zeigt die Schritte ihres Dialogs als Tabs, dazu die Aus
 | Tab | Was er enthält |
 |---|---|
 | Details | Den **Namen**, den die `registry` einer Ausführungsumgebung angibt, die **Beschreibung**, die **Adresse** und die **TLS-Prüfung**, dann **Aktiviert** |
-| Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich anmeldet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ **Container-Registry**, oder keine für eine öffentliche Registry |
+| Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich anmeldet, Anmeldedaten aus Zugriff > Anmeldedaten vom Typ **Container-Registry**, oder keine für eine öffentliche Registry |
 | Verwendet von | Die Ausführungsumgebungen, die in sie gepusht werden, mit der Anzahl auf dem Tab, siehe [Verwendet von](#used-by) |
 
 Jeder Tab hat eine eigene Adresse, etwa `/settings/registries/<id>/used-by`, sodass ein Link oder ein Lesezeichen ihn öffnet. Die Suche in der Titelzeile filtert alle Tabs gleichzeitig.
@@ -125,7 +125,7 @@ Der Tab **Verwendet von** listet die Ausführungsumgebungen des Designers auf, d
 
 Die Schaltflächen oben rechts wirken auf die Registry, wie sie gespeichert ist. **Verbindung testen** sendet eine Anfrage an die v2-API der Registry, `https://<host>/v2/`, mit Benutzer und Passwort oder Token ihrer Anmeldedaten. Eine Registry, die ein Token verlangt, wird zuerst mit diesem Login nach einem gefragt. Ohne Anmeldedaten genügt eine Registry, die auf ihrer API antwortet. Die Meldung sagt **&lt;name&gt;-Verbindung OK** oder warum es fehlschlug: `the registry refused the login` oder `the registry needs a login: choose its credential`. Mit ausgeschalteter **TLS-Prüfung** wird das Zertifikat nicht geprüft.
 
-**Löschen** fragt zuerst nach, löscht dann die Registry und kehrt zur Liste zurück. Es wird abgewiesen, solange eine Ausführungsumgebung sie nennt, und nennt jede. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.
+**Löschen** fragt zuerst nach, löscht dann die Registry und kehrt zur Liste zurück. Es wird abgewiesen, solange eine Ausführungsumgebung sie nennt, und nennt jede. Ihre Anmeldedaten bleiben unter **Zugriff > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Un altre centre de dades"
 parent: "Runner d'AnsibleForms"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # Un runner en un altre centre de dades
@@ -57,7 +57,7 @@ Recull això:
 | Un proxy | L'`HTTPS_PROXY` que fa servir aquest centre de dades per arribar al centre de dades 1, si n'hi ha |
 | El nom del runner | El seu nom a **Connexions > Runners**, el que els formularis nomenen amb `runner:`, com ara `rte-dc2`: lletres, xifres i `_ . : @ -` |
 | Un token d'unió | Opcional: un [token d'unió](../runners/list.html#join-tokens) (`afj_...`) aprova el runner a l'instant. Sense, l'aprova un admin (pas 8) |
-| L'accés ssh | Una credencial SSH a **Connexions > Credencials** amb la clau amb què inicien sessió els playbooks (pas 3) |
+| L'accés ssh | Una credencial SSH a **Accés > Credencials** amb la clau amb què inicien sessió els playbooks (pas 3) |
 | Les imatges | D'on les obté aquest host: `ghcr.io`, un registre propi o fitxers portats d'un altre host (pas 4) |
 
 Fes servir un controlador amb la 7.9.0 o posterior: des d'aquesta versió tria la imatge de cada tasca (vegeu [Una imatge per tasca](job-image.html)). Per crear un token d'unió només per a aquest runner, un admin crida l'API una vegada (vegeu [Tokens d'unió](../runners/list.html#join-tokens)):
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-El socket es tanca, i el runner mostra **No connectat** a l'instant: cap node del controlador no té ja el seu socket (`runner_leases`). Un host que desapareix sense tancar-lo mostra **No connectat** en un minut aproximadament, quan el node del controlador no sent res pel socket. El runner es queda: un runner que s'ha unit per un socket no s'elimina mai tot sol. Suprimeix-lo a **Connexions > Runners**, i la seva credencial `rte-dc2-rte` a **Connexions > Credencials**. Primer treu la línia `runner:` dels formularis que el nomenaven: fins aleshores les seves tasques esperen el runner, fins a `RTE_QUEUE_MINUTES`, i fallen.
+El socket es tanca, i el runner mostra **No connectat** a l'instant: cap node del controlador no té ja el seu socket (`runner_leases`). Un host que desapareix sense tancar-lo mostra **No connectat** en un minut aproximadament, quan el node del controlador no sent res pel socket. El runner es queda: un runner que s'ha unit per un socket no s'elimina mai tot sol. Suprimeix-lo a **Connexions > Runners**, i la seva credencial `rte-dc2-rte` a **Accés > Credencials**. Primer treu la línia `runner:` dels formularis que el nomenaven: fins aleshores les seves tasques esperen el runner, fins a `RTE_QUEUE_MINUTES`, i fallen.
 
 ---
 

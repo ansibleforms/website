@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # 管理
@@ -32,8 +32,8 @@ translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 | ロールオプション | 開くもの |
 |---|---|
 | `showAppearanceSettings` | **外観** のページ |
-| `showAccessSettings` | **LDAP** と **SSO** を除く **アクセス** のページ（7.13.0 から）。変更できるのは、自分より多くの権限を持たないものだけです |
-| `showConnectionsSettings` | **Syslog** と **トレース** を除く **接続** のページと、 **SSH** 、 **チャットアシスタント** 、 **MCP** （7.14.0 からは **システム** の下）。リポジトリ、シークレットストア、保護された認証情報の変更は引き続き管理者だけが行えます |
+| `showAccessSettings` | **LDAP** 、 **SSO** と **認証情報** を除く **アクセス** のページ（7.13.0 から）。変更できるのは、自分より多くの権限を持たないものだけです |
+| `showConnectionsSettings` | **Syslog** と **トレース** を除く **接続** のページと、 **認証情報** （7.15.0 からは **アクセス** の下）、 **SSH** 、 **チャットアシスタント** 、 **MCP** （7.14.0 からは **システム** の下）。リポジトリ、シークレットストア、保護された認証情報の変更は引き続き管理者だけが行えます |
 
 ロールオプションについては [ロール](../repositories/role-options.html) を参照してください。
 
@@ -108,6 +108,7 @@ translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 | ページ | 用途 |
 |---|---|
 | **免責事項** | すべてのユーザーが一度同意する条項と、誰がどのバージョンに同意したか。 [免責事項](../disclaimer.html) を参照してください。 |
+| **認証情報** | フォーム、プレイブック、接続が使うアカウントとシークレット。 7.14 までは **接続** の下にありました。 [認証情報](../credentials.html) を参照してください。 |
 | **ユーザー** | ローカルユーザー、LDAP とシングルサインオンのユーザー。 [ユーザーとグループ](../users-and-groups.html) を参照してください。 |
 | **グループ** | ローカルグループ、LDAP とシングルサインオンのグループ。 [ユーザーとグループ](../users-and-groups/local-group.html) を参照してください。 |
 | **ロール** | ロール。誰が持っていて、何を許可するか。 [ロール](../repositories/roles.html) を参照してください。 |
@@ -116,6 +117,8 @@ translated_from: 1636960e689c96311acf0c1c09692b197c629e65
 | **SSO** | Entra ID または OpenID Connect プロバイダーでのシングルサインオン。 [認証](../authentication/) を参照してください。 |
 
 ![アクセス > LDAP、メインのディレクトリ](../assets/screenshots/ldap.jpg)
+
+![アクセス > 認証情報、認証情報の「ログイン」タブ](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ AnsibleForms が接続するシステムと、それらにログインするた�
 |---|---|
 | **リポジトリ** | フォームとプレイブックの取得元となる Git リポジトリ。 [Git リポジトリ](../repositories/) を参照してください。 |
 | **レジストリ** | 実行環境がプッシュされるコンテナーレジストリ (7.9.0 以降)。 [レジストリ](../registries.html) を参照してください。 |
-| **認証情報** | フォーム、プレイブック、接続が使うアカウントとシークレット。 [認証情報](../credentials.html) を参照してください。 |
 | **シークレットストア** | 認証情報を読み取れる HashiCorp Vault と CyberArk。 [シークレットストア](../secret-stores/) を参照してください。 |
 | **データベース** | フォームが照会するデータベースと、それぞれの認証情報。 [データベース](../databases.html) を参照してください。 |
 | **ランナー** | ジョブの実行場所。プレイブック用の AnsibleForms ランナーと、テンプレート用の AWX などです。 [ランナー](../runners.html) を参照してください。 |
@@ -135,8 +137,6 @@ AnsibleForms が接続するシステムと、それらにログインするた�
 | **通知** | SMTP サーバー、Slack、Microsoft Teams、Telegram、Webhook。 [通知チャネル](../notification-channels.html) を参照してください。 |
 | **Syslog** | サーバーログ、監査ログ、またはその両方を受け取る Syslog サーバー。 [Syslog](../production/logs.html#syslog) を参照してください。 |
 | **トレース** | 各ジョブの OpenTelemetry トレースを送るコレクター。7.13.0 から。参照: [トレース](../production/tracing.html)。 |
-
-![接続 > 認証情報、認証情報の「ログイン」タブ](../assets/screenshots/credentials.jpg)
 
 ---
 

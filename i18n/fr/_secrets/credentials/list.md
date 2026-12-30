@@ -3,7 +3,7 @@ layout: default
 title: "La page des identifiants"
 parent: "Identifiants"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: f4cb6348aa698f87377188dcc7b02f559049657f
 ---
 
 # La page des identifiants
@@ -12,7 +12,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 La liste des identifiants, et la boîte de dialogue qui en ajoute un
 {: .fs-6 .fw-300 }
 
-La page **Connexions > Identifiants** liste chaque identifiant avec son **Activé**, son **Nom**, son **Type**, sa **Description** et **Utilisé par**, le nombre d'enregistrements, de formulaires et de workflows qui le nomment (voir [Identifiants utilisés](../credentials.html#credentials-in-use)).
+La page **Accès > Identifiants** liste chaque identifiant avec son **Activé**, son **Nom**, son **Type**, sa **Description** et **Utilisé par**, le nombre d'enregistrements, de formulaires et de workflows qui le nomment (voir [Identifiants utilisés](../credentials.html#credentials-in-use)).
 
 **Ajouter un identifiant** ouvre une boîte de dialogue en étapes :
 

@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Logowanie"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Dodaj dostawcę w **Dostęp > SSO**: kreator pyta o pola w czterech krokach, z *
 |---|---|---|
 | Szczegóły | Nazwa, Opis | Unikalna nazwa dostawcy i opcjonalny opis |
 | Typ | Dostawca | **Microsoft Entra ID**; ustawiany przy tworzeniu, potem się nie zmienia |
-| Poświadczenia | Poświadczenie | Poświadczenie **Microsoft Entra ID** z [Połączenia > Poświadczenia](../credentials.html), zobacz niżej |
+| Poświadczenia | Poświadczenie | Poświadczenie **Microsoft Entra ID** z [Dostęp > Poświadczenia](../credentials.html), zobacz niżej |
 | Grupy | Filtr grup | Wyrażenie regularne; zachowywane są tylko grupy, których nazwa wyświetlana pasuje. Puste zachowuje wszystkie grupy |
 
 Poświadczenie przechowuje rejestrację aplikacji, więc tylko admin może je dodać lub zmienić:

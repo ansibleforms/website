@@ -3,7 +3,7 @@ layout: default
 title: "Mail"
 parent: "Canaux"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Mail
@@ -25,7 +25,7 @@ Un canal mail est un serveur mail par lequel AnsibleForms envoie : les demandes 
 
 ## Ce qu'il faut d'abord
 
-L'adresse et le port du serveur mail, s'il utilise TLS, et le compte avec lequel il se connecte, s'il y en a un. Dans AnsibleForms, tout cela va dans un identifiant : sous [Connexions > Identifiants](../credentials.html), créez un identifiant **smtp** contenant le **Serveur mail**, le **Port mail**, **Utiliser TLS** et l'accès. Un relais qui accepte du mail sans accès reçoit un identifiant smtp avec **Sans connexion** : seulement le serveur, le port et TLS, sans utilisateur ni mot de passe.
+L'adresse et le port du serveur mail, s'il utilise TLS, et le compte avec lequel il se connecte, s'il y en a un. Dans AnsibleForms, tout cela va dans un identifiant : sous [Accès > Identifiants](../credentials.html), créez un identifiant **smtp** contenant le **Serveur mail**, le **Port mail**, **Utiliser TLS** et l'accès. Un relais qui accepte du mail sans accès reçoit un identifiant smtp avec **Sans connexion** : seulement le serveur, le port et TLS, sans utilisateur ni mot de passe.
 
 ---
 

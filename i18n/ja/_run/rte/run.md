@@ -3,7 +3,7 @@ layout: default
 title: "Node ランナー"
 parent: "AnsibleForms ランナー"
 nav_order: 7
-translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
+translated_from: 077b9a8152b49c5762738a17c6ede9ab3053d527
 ---
 
 # Node ランナー
@@ -266,7 +266,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-または、同じ二つを手動で追加します。認証情報は **接続 > 認証情報** で種類 AnsibleForms として、ランナーは **接続 > ランナー** で種類 AnsibleForms、モード **インバウンド** として、その認証情報を指定します。代わりにランナーに参加を申請させるには、 `CONTROLLER_URL` と `RTE_URL` を指定して起動し、 **接続 > ランナー** で承認します（ [インバウンド](modes.html#inbound) を参照）。
+または、同じ二つを手動で追加します。認証情報は **アクセス > 認証情報** で種類 AnsibleForms として、ランナーは **接続 > ランナー** で種類 AnsibleForms、モード **インバウンド** として、その認証情報を指定します。代わりにランナーに参加を申請させるには、 `CONTROLLER_URL` と `RTE_URL` を指定して起動し、 **接続 > ランナー** で承認します（ [インバウンド](modes.html#inbound) を参照）。
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

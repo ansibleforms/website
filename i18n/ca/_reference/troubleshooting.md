@@ -2,7 +2,7 @@
 layout: default
 title: "Resolució de problemes"
 nav_order: 2
-translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
+translated_from: b12bba2efbfc13c3221b8bbd8cb49732188456c0
 ---
 
 # Resolució de problemes
@@ -336,11 +336,11 @@ LDAP check failed: Error: Certificate is not valid
 
 **Per què passa**
 
-L'usuari de bind o la seva contrasenya són incorrectes, el servidor o el port no són accessibles o, amb TLS, el certificat del servidor no es pot verificar amb el paquet de CA. Des de la 7.3.0 això és a la credencial ldap del directori, a **Connexions > Credencials**. Un usuari de prova que no existeix continua comptant com una prova correcta, perquè la connexió i el bind han funcionat.
+L'usuari de bind o la seva contrasenya són incorrectes, el servidor o el port no són accessibles o, amb TLS, el certificat del servidor no es pot verificar amb el paquet de CA. Des de la 7.3.0 això és a la credencial ldap del directori, a **Accés > Credencials**. Un usuari de prova que no existeix continua comptant com una prova correcta, perquè la connexió i el bind han funcionat.
 
 **Com corregir-ho**
 
-Obre la credencial que indica el directori (el directori predeterminat és `main`) a **Connexions > Credencials**, i corregeix el DN de bind i la seva contrasenya, els servidors i el port (normalment 389, o 636 per a LDAPS). Per a problemes de TLS, enganxa el paquet de CA que ha signat el certificat del servidor LDAP; ometre la comprovació del certificat no és per a producció. Consulta [LDAP](authentication/ldap.html).
+Obre la credencial que indica el directori (el directori predeterminat és `main`) a **Accés > Credencials**, i corregeix el DN de bind i la seva contrasenya, els servidors i el port (normalment 389, o 636 per a LDAPS). Per a problemes de TLS, enganxa el paquet de CA que ha signat el certificat del servidor LDAP; ometre la comprovació del certificat no és per a producció. Consulta [LDAP](authentication/ldap.html).
 
 ---
 
@@ -470,7 +470,7 @@ La línia següent dona el motiu. `Request failed with status code 401` vol dir 
 
 **Com corregir-ho**
 
-Fes servir **Prova la connexió** al runner (**Connexions > Runners**), que respon `Runner connection is OK` quan funciona. Des de la 7.3.0 el token o l'usuari i la contrasenya, l'adreça i el **Paquet de CA** són a la credencial del runner, a **Connexions > Credencials**: renova-hi el token o la contrasenya, i per als errors de certificat enganxa la CA al seu **Paquet de CA**. Comprova el nom i els permisos de la plantilla. A una adreça sense camí d'API s'hi afegeix [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` per defecte; AAP 2.5 i posteriors necessiten el seu a l'adreça, com ara `https://aap.example.com/api/controller/v2`. Consulta [Formularis d'AWX](forms/awx.html).
+Fes servir **Prova la connexió** al runner (**Connexions > Runners**), que respon `Runner connection is OK` quan funciona. Des de la 7.3.0 el token o l'usuari i la contrasenya, l'adreça i el **Paquet de CA** són a la credencial del runner, a **Accés > Credencials**: renova-hi el token o la contrasenya, i per als errors de certificat enganxa la CA al seu **Paquet de CA**. Comprova el nom i els permisos de la plantilla. A una adreça sense camí d'API s'hi afegeix [`AWX_API_PREFIX`](customization/features.html#env_AWX_API_PREFIX), `/api/v2` per defecte; AAP 2.5 i posteriors necessiten el seu a l'adreça, com ara `https://aap.example.com/api/controller/v2`. Consulta [Formularis d'AWX](forms/awx.html).
 
 ---
 
@@ -534,7 +534,7 @@ Un runner en un mode de socket parla amb el controlador a través d'un WebSocket
 
 **Com corregir-ho**
 
-* **Un token rebutjat** : dona al runner el token de la credencial del seu runner (**Connexions > Credencials**), o a l'inrevés
+* **Un token rebutjat** : dona al runner el token de la credencial del seu runner (**Accés > Credencials**), o a l'inrevés
 * **Esperant aprovació** : aprova'l a **Connexions > Runners**, després de comprovar que l'empremta que s'hi mostra és la del seu registre (consulta [Aprovar un runner](runners/list.html#approving-a-runner))
 * **Gestionat pel config seed en mode database** : defineix `rte_mode` al runner al seed, amb la seva credencial (per a inbound, la seva adreça), i després reinicia el runner
 * **Inbound sense `RTE_URL`** : defineix `RTE_URL` amb l'adreça per on el controlador arriba al runner, o deixa fora `CONTROLLER_URL` i declara el runner al seed o a **Connexions > Runners**

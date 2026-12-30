@@ -5,7 +5,7 @@ nav_order: 5
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 56f5ed61c33c20f65482ddb7e7385f79fa822e2b
+translated_from: 354644022987e241eaa71da86c00f6fe6669fcbf
 ---
 
 # Bazy danych
@@ -41,7 +41,7 @@ Od wersji 7.5.0 **baza danych** jest osobnym połączeniem, dodawanym w **Połą
 |---|---|
 | Nazwa | Nazwa, którą podaje `dbConfig` pola, aby ją odpytać, np. `cmdb` |
 | Opis | Do czego służy |
-| Poświadczenie | Poświadczenie z [Połączenia > Poświadczenia](credentials.html) typu **Baza danych**, którym się łączy |
+| Poświadczenie | Poświadczenie z [Dostęp > Poświadczenia](credentials.html) typu **Baza danych**, którym się łączy |
 
 Poświadczenie przechowuje wszystko o połączeniu, jak dotąd: typ bazy danych (MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB), host i port, nazwę bazy danych, TLS oraz użytkownika i hasło, zaszyfrowane lub odczytywane z [magazynu sekretów](secret-stores/). Baza danych nie ma własnego adresu ani sekretu, więc baza danych i runner wybierają swoje poświadczenie w ten sam sposób.
 

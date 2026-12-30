@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Amministrazione
@@ -32,8 +32,8 @@ Il menu Impostazioni: il sistema, il suo aspetto, l'accesso e le connessioni, e 
 | Opzione di ruolo | Apre |
 |---|---|
 | `showAppearanceSettings` | Le pagine di **Aspetto** |
-| `showAccessSettings` | Le pagine di **Accesso**, tranne **LDAP** e **SSO**, dalla 7.13.0; si può modificare solo ciò che non ha più diritti dell'utente stesso |
-| `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog** e **Tracciamento**, e **SSH**, **Assistente chat** e **MCP** (in **Sistema** dalla 7.14.0); repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
+| `showAccessSettings` | Le pagine di **Accesso**, tranne **LDAP**, **SSO** e **Credenziali**, dalla 7.13.0; si può modificare solo ciò che non ha più diritti dell'utente stesso |
+| `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog** e **Tracciamento**, e **Credenziali** (in **Accesso** dalla 7.15.0), **SSH**, **Assistente chat** e **MCP** (in **Sistema** dalla 7.14.0); repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
 
 Vedi [Ruoli](../repositories/role-options.html) per le opzioni di ruolo.
 
@@ -108,6 +108,7 @@ Chi può accedere, e cosa può fare una volta entrato.
 | Pagina | A cosa serve |
 |---|---|
 | **Disclaimer** | Termini che ogni utente accetta una volta, e chi ha accettato quale versione. Vedi [Disclaimer](../disclaimer.html). |
+| **Credenziali** | Gli account e i segreti usati da moduli, playbook e connessioni. In **Connessioni** fino alla 7.14. Vedi [Credenziali](../credentials.html). |
 | **Utenti** | Gli utenti locali, e quelli LDAP e single sign-on. Vedi [Utenti e gruppi](../users-and-groups.html). |
 | **Gruppi** | I gruppi locali, e quelli LDAP e single sign-on. Vedi [Utenti e gruppi](../users-and-groups/local-group.html). |
 | **Ruoli** | I ruoli: chi li ha e cosa consentono. Vedi [Ruoli](../repositories/roles.html). |
@@ -116,6 +117,8 @@ Chi può accedere, e cosa può fare una volta entrato.
 | **SSO** | Single sign-on con provider Entra ID o OpenID Connect. Vedi [Autenticazione](../authentication/). |
 
 ![Accesso > LDAP, la directory principale](../assets/screenshots/ldap.jpg)
+
+![Accesso > Credenziali, la scheda Accesso di una credenziale](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 |---|---|
 | **Repository** | I repository git da cui provengono i moduli e i playbook. Vedi [Repository Git](../repositories/). |
 | **Registri** | I registri di container in cui vengono inviati gli ambienti di esecuzione, dalla 7.9.0. Vedi [Registri](../registries.html). |
-| **Credenziali** | Gli account e i segreti usati da moduli, playbook e connessioni. Vedi [Credenziali](../credentials.html). |
 | **Archivi di segreti** | HashiCorp Vault e CyberArk, da cui si possono leggere le credenziali. Vedi [Archivi di segreti](../secret-stores/). |
 | **Database** | I database che i moduli interrogano, ognuno con la sua credenziale. Vedi [Database](../databases.html). |
 | **Runner** | Dove girano i job: runner AnsibleForms per i playbook, e AWX e simili per i template. Vedi [runner](../runners.html). |
@@ -135,8 +137,6 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 | **Notifiche** | Server SMTP, Slack, Microsoft Teams, Telegram e webhook. Vedi [Canali di notifica](../notification-channels.html). |
 | **Syslog** | Server syslog che ricevono il log del server, il registro di audit, o entrambi. Vedi [Syslog](../production/logs.html#syslog). |
 | **Tracciamento** | I collettori a cui viene inviata la traccia OpenTelemetry di ogni job, dalla 7.13.0. Vedi [Tracciamento](../production/tracing.html). |
-
-![Connessioni > Credenziali, la scheda Accesso di una credenziale](../assets/screenshots/credentials.jpg)
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Runner-Einstellungen"
 parent: "Einen Runner verbinden"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Die Einstellungen eines Runners
@@ -25,7 +25,7 @@ Die Seite eines Runners zeigt seine Felder in Tabs, dazu, was auf ihm läuft:
 |---|---|
 | Details | Der Name, die Beschreibung, der **Typ** und die **Version**, dann die Schalter **Standard** und **Aktiviert**. Bei einem AnsibleForms-Runner auch sein **Modus**, der `RTE_MODE`, mit dem er läuft (siehe [Modi](../rte/modes.html)), und in einem Socket-Modus seine **Verbindung** |
 | Einstellungen | Nur bei einem AnsibleForms-Runner: sein **Standard-Image**, sein **Image** und seine Einstellungen (siehe [Der Tab Einstellungen](#the-settings-tab)) |
-| Anmeldedaten | Den **Anmeldedaten-Eintrag**, mit dem er sich anmeldet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ des Runners, die sein Token oder seine Anmeldung und die Adresse seines Servers enthalten. Die eines AnsibleForms-Runners enthalten sein `RTE_TOKEN` und seine Adresse, sofern er nicht ausgehend ist. **Projekt** bei Semaphore, Rundeck und Jenkins |
+| Anmeldedaten | Den **Anmeldedaten-Eintrag**, mit dem er sich anmeldet, Anmeldedaten aus Zugriff > Anmeldedaten vom Typ des Runners, die sein Token oder seine Anmeldung und die Adresse seines Servers enthalten. Die eines AnsibleForms-Runners enthalten sein `RTE_TOKEN` und seine Adresse, sofern er nicht ausgehend ist. **Projekt** bei Semaphore, Rundeck und Jenkins |
 | Formulare | Die Formulare, die auf ihm laufen, und wie: **Nennt ihn** oder **Als Standard-Runner**. Eine Zeile öffnet das Formular |
 | Jobs | Die letzten 100 Jobs, die auf ihm liefen, mit Status, Start, Ende und Dauer. Eine Zeile öffnet den Job |
 

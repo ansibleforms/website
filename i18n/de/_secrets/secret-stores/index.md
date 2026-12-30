@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 847df869b61bc8e68d8d7573e752889c96216751
+translated_from: 4bfa436ec3c3a99c6b12f71b1d652be4bff07205
 ---
 
 # Secret Stores
@@ -50,7 +50,7 @@ Ab 7.3.0 kann nur ein Admin einen Store hinzufügen, ändern oder löschen, da s
 |---|---|
 | Name | Wie Anmeldedaten auf den Store verweisen. |
 | Typ | Der Secret-Manager. Er lässt sich nicht mehr ändern, sobald der Store angelegt ist. |
-| Anmeldeinformation | Wie und wo sich der Store anmeldet: Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html), im Schritt **Anmeldedaten**, vom Typ **HashiCorp Vault** (Token und Adresse) oder **CyberArk**. Sie enthalten die Basis-URL, z. B. `https://vault.example.com:8200`, und die TLS-Einstellungen: Zertifikatsprüfung überspringen oder ein CA-Bundle in PEM für eine private CA. Sie können selbst nicht aus einem Secret Store lesen. |
+| Anmeldeinformation | Wie und wo sich der Store anmeldet: Anmeldedaten aus [Zugriff > Anmeldedaten](../credentials.html), im Schritt **Anmeldedaten**, vom Typ **HashiCorp Vault** (Token und Adresse) oder **CyberArk**. Sie enthalten die Basis-URL, z. B. `https://vault.example.com:8200`, und die TLS-Einstellungen: Zertifikatsprüfung überspringen oder ein CA-Bundle in PEM für eine private CA. Sie können selbst nicht aus einem Secret Store lesen. |
 | Cache (Sekunden) | Wie lange ein gelesenes Secret wiederverwendet wird. `0` liest es bei jeder Verwendung. Standard 60. |
 | Zusätzliche Optionen (JSON) | Optionen, die nur für diesen Typ gelten, als JSON-Objekt: siehe [HashiCorp Vault](hashicorp-vault.html#dynamic-database-credentials) und [CyberArk](cyberark.html#extra-options). |
 | Aktiviert | Ab 7.9.0, standardmäßig an: Ausgeschaltet wird der Store nichts gefragt, siehe [Einen Store ausschalten](#turning-a-store-off). |
@@ -80,7 +80,7 @@ Schalten Sie ihn mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Sc
 
 ### In Anmeldedaten
 
-Wählen Sie unter **Verbindungen > Anmeldedaten** im Schritt **Speicher** der Anmeldedaten **Secret Store** und **Auf einen Schlüssel verweisen**, wählen Sie dann den **Secret Store** und füllen Sie die **Referenz** aus. Benutzer und Passwort werden dann aus dem Store gelesen, nicht eingegeben.
+Wählen Sie unter **Zugriff > Anmeldedaten** im Schritt **Speicher** der Anmeldedaten **Secret Store** und **Auf einen Schlüssel verweisen**, wählen Sie dann den **Secret Store** und füllen Sie die **Referenz** aus. Benutzer und Passwort werden dann aus dem Store gelesen, nicht eingegeben.
 
 ### Inline, ohne Anmeldedaten-Zeile
 

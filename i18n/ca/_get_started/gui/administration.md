@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 1636960e689c96311acf0c1c09692b197c629e65
+translated_from: 120b2a044c778930b1824d35300274ebde044579
 ---
 
 # Administració
@@ -32,8 +32,8 @@ El menú Configuració: el sistema, la seva aparença, l'accés i les connexions
 | Opció de rol | Obre |
 |---|---|
 | `showAppearanceSettings` | Les pàgines d'**Aparença** |
-| `showAccessSettings` | Les pàgines de **Accés**, excepte **LDAP** i **SSO**, des de la 7.13.0; només es pot canviar el que no té més permisos que el mateix usuari |
-| `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog** i **Traces**, i **SSH**, **Assistent de xat** i **MCP** (a **Sistema** des de la 7.14.0); els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
+| `showAccessSettings` | Les pàgines de **Accés**, excepte **LDAP**, **SSO** i **Credencials**, des de la 7.13.0; només es pot canviar el que no té més permisos que el mateix usuari |
+| `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog** i **Traces**, i **Credencials** (a **Accés** des de la 7.15.0), **SSH**, **Assistent de xat** i **MCP** (a **Sistema** des de la 7.14.0); els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
 
 Consulta [Rols](../repositories/role-options.html) per veure les opcions de rol.
 
@@ -108,6 +108,7 @@ Qui pot iniciar sessió, i què pot fer un cop dins.
 | Pàgina | Per a què serveix |
 |---|---|
 | **Avís legal** | Condicions que cada usuari accepta una vegada, i qui ha acceptat quina versió. Consulta [Avís legal](../disclaimer.html). |
+| **Credencials** | Els comptes i els secrets que fan servir els formularis, els playbooks i les connexions. A **Connexions** fins a la 7.14. Consulta [Credencials](../credentials.html). |
 | **Usuaris** | Els usuaris locals, i els de LDAP i d'inici de sessió únic. Consulta [Usuaris i grups](../users-and-groups.html). |
 | **Grups** | Els grups locals, i els de LDAP i d'inici de sessió únic. Consulta [Usuaris i grups](../users-and-groups/local-group.html). |
 | **Rols** | Els rols: qui els té i què permeten. Consulta [Rols](../repositories/roles.html). |
@@ -116,6 +117,8 @@ Qui pot iniciar sessió, i què pot fer un cop dins.
 | **SSO** | Inici de sessió únic amb proveïdors d'Entra ID o OpenID Connect. Consulta [Autenticació](../authentication/). |
 
 ![Accés > LDAP, el directori principal](../assets/screenshots/ldap.jpg)
+
+![Accés > Credencials, la pestanya Accés d'una credencial](../assets/screenshots/credentials.jpg)
 
 ---
 
@@ -127,7 +130,6 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 |---|---|
 | **Repositoris** | Els repositoris git d'on venen els formularis i els playbooks. Consulta [Repositoris git](../repositories/). |
 | **Registres** | Els registres de contenidors als quals es pugen els entorns d'execució, des de la 7.9.0. Consulta [Registres](../registries.html). |
-| **Credencials** | Els comptes i els secrets que fan servir els formularis, els playbooks i les connexions. Consulta [Credencials](../credentials.html). |
 | **Magatzems de secrets** | HashiCorp Vault i CyberArk, d'on es poden llegir les credencials. Consulta [Magatzems de secrets](../secret-stores/). |
 | **Bases de dades** | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial. Consulta [Bases de dades](../databases.html). |
 | **Runners** | On s'executen les tasques: runners d'AnsibleForms per als playbooks, i AWX i similars per a les plantilles. Consulta [runners](../runners.html). |
@@ -135,8 +137,6 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | **Notificacions** | Servidors SMTP, Slack, Microsoft Teams, Telegram i webhooks. Consulta [Canals de notificació](../notification-channels.html). |
 | **Syslog** | Servidors syslog que reben el registre del servidor, el registre d'auditoria o tots dos. Consulta [Syslog](../production/logs.html#syslog). |
 | **Traces** | Els col·lectors als quals s'envia la traça d'OpenTelemetry de cada job, des de la 7.13.0. Consulta [Traces](../production/tracing.html). |
-
-![Connexions > Credencials, la pestanya Accés d'una credencial](../assets/screenshots/credentials.jpg)
 
 ---
 

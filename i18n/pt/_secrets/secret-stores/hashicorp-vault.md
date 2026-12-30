@@ -3,7 +3,7 @@ layout: default
 title: "HashiCorp Vault"
 parent: "Cofres de segredos"
 nav_order: 1
-translated_from: 85824eff7861511d5f700d2f7ed6f1201bb6fa6b
+translated_from: 4c3acc669ea4cb7fccbde8b1ea6ef3a3b50e7e74
 ---
 
 # HashiCorp Vault
@@ -23,7 +23,7 @@ Além dos [campos que todos os cofres têm](./#adding-a-store), um cofre HashiCo
 
 | Campo | Significado |
 |---|---|
-| Credencial | Uma credencial **HashiCorp Vault** de [Ligações > Credenciais](../credentials.html): o endereço do Vault, as suas definições de TLS, e o token como palavra-passe, com acesso de leitura aos caminhos que as suas credenciais usam. **Adicionar credencial** cria uma desse tipo. O AnsibleForms não renova o token. |
+| Credencial | Uma credencial **HashiCorp Vault** de [Acesso > Credenciais](../credentials.html): o endereço do Vault, as suas definições de TLS, e o token como palavra-passe, com acesso de leitura aos caminhos que as suas credenciais usam. **Adicionar credencial** cria uma desse tipo. O AnsibleForms não renova o token. |
 | Namespace | O namespace do Vault Enterprise, enviado como `X-Vault-Namespace`. Aparece quando **Vault Enterprise** está ligado, no passo **Tipo**, que não pode ser alterado depois de o cofre ser criado. |
 | Versão KV | `2` (predefinição) ou `1`. |
 | Mount predefinido | Usado para uma referência sem barra, ex. `myapp` passa a `secret/data/myapp`. |

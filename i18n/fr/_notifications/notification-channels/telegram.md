@@ -3,7 +3,7 @@ layout: default
 title: "Telegram"
 parent: "Canaux"
 nav_order: 5
-translated_from: e89c713cb55a6ed8a869dd7283de08d53f42a9a5
+translated_from: f81ac51cbacbf800f5487c1c5dd87393c792ee3b
 ---
 
 # Telegram
@@ -31,7 +31,7 @@ Un bot et l'id du chat dans lequel il publie :
 2. Ajoutez le bot au groupe ou au canal dans lequel il doit publier. Dans un canal, faites-en un admin autorisé à publier des messages.
 3. Trouvez l'id du chat : envoyez un message dans le groupe, puis ouvrez `https://api.telegram.org/bot<token>/getUpdates` dans un navigateur et lisez `chat.id` dans la réponse. L'id d'un groupe ou d'un canal est un nombre négatif, comme `-1001234567890`.
 
-Dans AnsibleForms, gardez le jeton dans un identifiant : sous [Connexions > Identifiants](../credentials.html), créez un identifiant **api** dont le mot de passe est le jeton du bot.
+Dans AnsibleForms, gardez le jeton dans un identifiant : sous [Accès > Identifiants](../credentials.html), créez un identifiant **api** dont le mot de passe est le jeton du bot.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Secret stores"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ Naast de [velden die elke store heeft](./#adding-a-store) heeft een CyberArk-sto
 
 | Veld | Betekenis |
 |---|---|
-| Referentie | Een **CyberArk**-referentie uit [Verbindingen > Referenties](../credentials.html): de basis-URL van de CCP, bijv. `https://ccp.example.com` (`/AIMWebService/api/Accounts` wordt toegevoegd), de TLS-instellingen, de AppID (de applicatie die voor AnsibleForms in CyberArk is gedefinieerd), en een clientcertificaat en -sleutel in PEM, alleen als de AppID die vereist. |
+| Referentie | Een **CyberArk**-referentie uit [Toegang > Referenties](../credentials.html): de basis-URL van de CCP, bijv. `https://ccp.example.com` (`/AIMWebService/api/Accounts` wordt toegevoegd), de TLS-instellingen, de AppID (de applicatie die voor AnsibleForms in CyberArk is gedefinieerd), en een clientcertificaat en -sleutel in PEM, alleen als de AppID die vereist. |
 
 ---
 

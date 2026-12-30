@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: 267fbb4ecd7265b6f75652ab55a9058397efdb5f
+translated_from: 159c3c1965802c2981a39d429a959c514a09b3c8
 ---
 
 # Registres
@@ -35,7 +35,7 @@ Des de la 7.9.0 un **registre** és una connexió pròpia, que s'afegeix a **Con
 | Descripció | Per a què serveix, opcional |
 | Adreça | El host del registre, amb el port i el camí si en té: `ghcr.io/myorg`, `registry.example.com:5000` |
 | Comprovació TLS | Activada per defecte: es comprova el certificat del registre. Desactivada per a un registre amb un certificat autosignat |
-| Credencial | Opcional: una credencial de [Connexions > Credencials](credentials.html), de tipus **Registre de contenidors**. Cap per a un registre públic |
+| Credencial | Opcional: una credencial d'[Accés > Credencials](credentials.html), de tipus **Registre de contenidors**. Cap per a un registre públic |
 | Activat | Sí per defecte. Desactivat, no s'hi compila res ni se'n baixa res, vegeu [Desactivar un registre](#turning-a-registry-off) |
 
 A un registre sempre s'hi arriba per https. Una adreça escrita amb `https://` es desa sense, i qualsevol altre esquema, inclòs `http://`, es rebutja. Amb la **Comprovació TLS** desactivada, un [builder](rte/builder.html) puja la imatge i la signa sense comprovar el certificat del registre, i **Prova la connexió** tampoc no el comprova. Els runners no reben aquest ajust: el motor de contenidors que baixa la imatge comprova el certificat segons com estigui configurat el seu amfitrió.
@@ -68,7 +68,7 @@ La pàgina de **Connexions > Registres** llista tots els registres amb aquestes 
 | Adreça | El seu host, amb el port i el camí si en té |
 | Descripció | Per a què serveix |
 
-**Columnes** hi afegeix **Usat per**, desactivada per defecte: quants entorns d'execució el nomenen (vegeu [Usat per](#used-by)). Cap columna no mostra un usuari ni una contrasenya: l'accés és el de la seva credencial, a **Connexions > Credencials**.
+**Columnes** hi afegeix **Usat per**, desactivada per defecte: quants entorns d'execució el nomenen (vegeu [Usat per](#used-by)). Cap columna no mostra un usuari ni una contrasenya: l'accés és el de la seva credencial, a **Accés > Credencials**.
 
 ---
 
@@ -106,7 +106,7 @@ La pàgina d'un registre mostra els passos del seu diàleg com a pestanyes, més
 | Pestanya | Què conté |
 |---|---|
 | Detalls | El **Nom**, el que dona el `registry` d'un entorn d'execució, la **Descripció**, l'**Adreça** i la **Comprovació TLS**, després **Activat** |
-| Credencials | La **Credencial** amb què inicia sessió, una credencial de Connexions > Credencials de tipus **Registre de contenidors**, o cap per a un registre públic |
+| Credencials | La **Credencial** amb què inicia sessió, una credencial d'Accés > Credencials de tipus **Registre de contenidors**, o cap per a un registre públic |
 | Usat per | Els entorns d'execució que s'hi pugen, amb el recompte a la pestanya, vegeu [Usat per](#used-by) |
 
 Cada pestanya té la seva pròpia adreça, com ara `/settings/registries/<id>/used-by`, de manera que un enllaç o una adreça d'interès l'obre. La cerca de la línia del títol filtra totes les pestanyes alhora.
@@ -125,7 +125,7 @@ La pestanya **Usat per** llista els entorns d'execució del Dissenyador el `regi
 
 Els botons de dalt a la dreta actuen sobre el registre tal com està desat. **Prova la connexió** envia una petició a l'API v2 del registre, `https://<host>/v2/`, amb l'usuari i la contrasenya o el token de la seva credencial. A un registre que demana un token primer se li demana amb aquest accés. Sense credencial, n'hi ha prou que el registre respongui a la seva API. El missatge diu **Connexió &lt;name&gt; correcta**, o per què ha fallat: `the registry refused the login`, o `the registry needs a login: choose its credential`. Amb la **Comprovació TLS** desactivada, el certificat no es comprova.
 
-**Suprimeix** demana confirmació, després suprimeix el registre i torna a la llista. Es rebutja mentre un entorn d'execució el nomena, i els nomena cadascun. La seva credencial es queda a **Connexions > Credencials**. Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.
+**Suprimeix** demana confirmació, després suprimeix el registre i torna a la llista. Es rebutja mentre un entorn d'execució el nomena, i els nomena cadascun. La seva credencial es queda a **Accés > Credencials**. Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.
 
 ---
 

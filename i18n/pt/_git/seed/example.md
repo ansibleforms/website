@@ -3,7 +3,7 @@ layout: default
 title: "Exemplo"
 parent: "Config seed"
 nav_order: 1
-translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
+translated_from: f2c1e6b975405e8b44de2f28a1a07485f1c61c5d
 ---
 
 # Exemplo
@@ -404,8 +404,8 @@ Desde a 7.8.0, cada tipo de utilização tem a sua flag. `use_for_forms`, `use_f
 | Tarefas | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Aparência | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
-| Acesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (a partir da 7.12.0), `use_for_ldap`, `use_for_sso` |
-| Ligações | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (a partir da 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (a partir da 7.13.0) |
+| Acesso | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_delegations` (a partir da 7.12.0), `use_for_ldap`, `use_for_sso`, `use_for_credentials` |
+| Ligações | `use_for_repositories`, `use_for_secret_stores`, `use_for_registries` (a partir da 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog`, `use_for_tracing` (a partir da 7.13.0) |
 
 Vários repositórios podem conter formulários, playbooks, workflows, inventários e ambientes de execução. Qualquer outro tipo é contido por um repositório no máximo: um seed que define a mesma dessas flags em dois repositórios é recusado. O que cada tipo guarda no git está descrito em [Repositórios git](../repositories/).
 

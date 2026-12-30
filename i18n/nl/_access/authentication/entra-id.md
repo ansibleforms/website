@@ -3,7 +3,7 @@ layout: default
 title: "Entra ID"
 parent: "Aanmelding"
 nav_order: 3
-translated_from: 345d57fd782884edcb51252e694d4fa62ad3f518
+translated_from: 7c1d7f04e005f67e4c473c8d1e09cd5d20443ae4
 ---
 
 # Entra ID
@@ -55,7 +55,7 @@ Voeg de provider toe onder **Toegang > SSO**: een wizard vraagt de velden in vie
 |---|---|---|
 | Details | Naam, Beschrijving | Een unieke naam voor de provider, en een optionele beschrijving |
 | Type | Provider | **Microsoft Entra ID**; ingesteld bij het aanmaken, blijft zo |
-| Referenties | Referentie | Een referentie van het type **Microsoft Entra ID** uit [Verbindingen > Referenties](../credentials.html), zie hieronder |
+| Referenties | Referentie | Een referentie van het type **Microsoft Entra ID** uit [Toegang > Referenties](../credentials.html), zie hieronder |
 | Groepen | Groepfilter | Reguliere expressie; alleen de groepen waarvan de weergavenaam overeenkomt blijven over. Leeg houdt elke groep |
 
 De referentie bevat de app-registratie, dus alleen een admin kan haar toevoegen of wijzigen:

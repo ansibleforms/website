@@ -3,7 +3,7 @@ layout: default
 title: "CyberArk"
 parent: "Almacenes de secretos"
 nav_order: 2
-translated_from: 42ef05ff00170ecfa34ffa523f879f15c3de2356
+translated_from: 06c573419ef4b7822eabe8e1f60487c38beb3206
 ---
 
 # CyberArk
@@ -30,7 +30,7 @@ Además de los [campos que tiene todo almacén](./#adding-a-store), un almacén 
 
 | Campo | Significado |
 |---|---|
-| Credencial | Una credencial **CyberArk** de [Conexiones > Credenciales](../credentials.html): la URL base del CCP, p. ej. `https://ccp.example.com` (se añade `/AIMWebService/api/Accounts`), sus ajustes TLS, su AppID (la aplicación definida para AnsibleForms en CyberArk), y un certificado y una clave de cliente en PEM, solo cuando el AppID los exige. |
+| Credencial | Una credencial **CyberArk** de [Acceso > Credenciales](../credentials.html): la URL base del CCP, p. ej. `https://ccp.example.com` (se añade `/AIMWebService/api/Accounts`), sus ajustes TLS, su AppID (la aplicación definida para AnsibleForms en CyberArk), y un certificado y una clave de cliente en PEM, solo cuando el AppID los exige. |
 
 ---
 

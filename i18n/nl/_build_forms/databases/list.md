@@ -3,7 +3,7 @@ layout: default
 title: "De pagina Databases"
 parent: "Databases"
 nav_order: 1
-translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
+translated_from: c4c6e4aeb3e8e89aaebea3fa2b2406896af8450b
 ---
 
 # De pagina Databases
@@ -31,7 +31,7 @@ De pagina onder **Verbindingen > Databases** toont elke database met deze kolomm
 
 **Kolommen** voegt er nog twee toe, standaard uit: **Host**, waar zijn referentie verbinding maakt, met de poort als die er is, en **Gebruikt door**, hoeveel formulieren hem bevragen, met zijn naam of met die van zijn referentie (zie [Gebruikt door](database-page.html#used-by)).
 
-Het databasetype, de database en de host worden uit de referentie gelezen: wijzig ze op de referentie, onder **Verbindingen > Referenties**. Geen enkele kolom toont een gebruiker of een wachtwoord.
+Het databasetype, de database en de host worden uit de referentie gelezen: wijzig ze op de referentie, onder **Toegang > Referenties**. Geen enkele kolom toont een gebruiker of een wachtwoord.
 
 ---
 

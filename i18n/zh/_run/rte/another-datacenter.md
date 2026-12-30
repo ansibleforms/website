@@ -3,7 +3,7 @@ layout: default
 title: "另一个数据中心"
 parent: "AnsibleForms 运行器"
 nav_order: 6
-translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
+translated_from: ea1dc12f2a3bf36a45b2d6a86d5da956e77eb9cc
 ---
 
 # 位于另一个数据中心的运行器
@@ -57,7 +57,7 @@ translated_from: 948bdcd60b989840f079d5eb9b3f6dcbde37dd7f
 | 代理 | 此数据中心访问数据中心 1 所用的 `HTTPS_PROXY`（如果有） |
 | 运行器的名称 | 它在 **连接 > 运行器** 下的名称，表单用 `runner:` 引用它，例如 `rte-dc2`：字母、数字和 `_ . : @ -` |
 | 加入令牌 | 可选：[加入令牌](../runners/list.html#join-tokens)（`afj_...`）可以立即批准运行器。没有它时，由管理员批准（第 8 步） |
-| ssh 登录 | **连接 > 凭据** 下的一个 SSH 凭据，带有 playbook 登录所用的密钥（第 3 步） |
+| ssh 登录 | **访问 > 凭据** 下的一个 SSH 凭据，带有 playbook 登录所用的密钥（第 3 步） |
 | 镜像 | 这台主机从哪里获取镜像：`ghcr.io`、您自己的镜像仓库，或带过来的文件（第 4 步） |
 
 请使用 7.9.0 或更高版本的控制器：从该版本起，由它为每个作业选择镜像（参见 [每个作业的镜像](job-image.html)）。要为这一个运行器生成加入令牌，管理员需调用一次 API（参见 [加入令牌](../runners/list.html#join-tokens)）：
@@ -479,7 +479,7 @@ cd /opt/af-rte && docker compose down     # or: docker rm -f af-runner-dc2
 docker ps -aq --filter label=ansibleforms.job | xargs -r docker rm -f
 ```
 
-套接字关闭后，运行器会立即显示 **未连接**：不再有任何控制器节点持有其套接字（`runner_leases`）。没有关闭套接字就消失的主机，会在控制器节点在套接字上收不到任何消息后约一分钟内显示 **未连接**。运行器会保留：通过套接字加入的运行器永远不会被自动删除。请在 **连接 > 运行器** 下删除它，并在 **连接 > 凭据** 下删除其凭据 `rte-dc2-rte`。请先从引用它的表单中删除 `runner:` 行：在此之前，这些表单的作业会等待该运行器，最长为`RTE_QUEUE_MINUTES`，然后失败。
+套接字关闭后，运行器会立即显示 **未连接**：不再有任何控制器节点持有其套接字（`runner_leases`）。没有关闭套接字就消失的主机，会在控制器节点在套接字上收不到任何消息后约一分钟内显示 **未连接**。运行器会保留：通过套接字加入的运行器永远不会被自动删除。请在 **连接 > 运行器** 下删除它，并在 **访问 > 凭据** 下删除其凭据 `rte-dc2-rte`。请先从引用它的表单中删除 `runner:` 行：在此之前，这些表单的作业会等待该运行器，最长为`RTE_QUEUE_MINUTES`，然后失败。
 
 ---
 

@@ -265,7 +265,7 @@ runners:
       is_default: true              # playbook forms that name no runner run here
 ```
 
-Or add the same two by hand: the credential under **Connections > Credentials**, type AnsibleForms, and the runner under **Connections > Runners**, type AnsibleForms, mode **Inbound**, with that credential. To let the runner ask to join instead, start it with `CONTROLLER_URL` and `RTE_URL`, and approve it under **Connections > Runners** (see [Inbound](modes.html#inbound)).
+Or add the same two by hand: the credential under **Access > Credentials**, type AnsibleForms, and the runner under **Connections > Runners**, type AnsibleForms, mode **Inbound**, with that credential. To let the runner ask to join instead, start it with `CONTROLLER_URL` and `RTE_URL`, and approve it under **Connections > Runners** (see [Inbound](modes.html#inbound)).
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="database" markdown="1" hidden>

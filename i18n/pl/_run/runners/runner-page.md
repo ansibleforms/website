@@ -3,7 +3,7 @@ layout: default
 title: "Ustawienia runnera"
 parent: "Podłączanie runnera"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Ustawienia runnera
@@ -25,7 +25,7 @@ Strona runnera pokazuje jego pola na kartach, a do tego to, co na nim działa:
 |---|---|
 | Szczegóły | Nazwa, opis, **Typ** i **Wersja**, potem przełączniki **Domyślny** i **Włączony**. Dla runnera AnsibleForms także jego **Tryb**, czyli `RTE_MODE`, z którym działa (zobacz [Tryby](../rte/modes.html)), a w trybie gniazda jego **Połączenie** |
 | Ustawienia | Tylko dla runnera AnsibleForms: jego **Obraz domyślny**, jego **Obraz** i jego ustawienia (zobacz [Karta Ustawienia](#the-settings-tab)) |
-| Poświadczenia | **Poświadczenie**, którym się loguje, czyli poświadczenie z Połączenia > Poświadczenia typu runnera, które zawiera jego token lub login i adres jego serwera. Poświadczenie runnera AnsibleForms zawiera jego `RTE_TOKEN` i jego adres, chyba że jest w trybie wychodzącym. **Projekt** dla Semaphore, Rundeck i Jenkins |
+| Poświadczenia | **Poświadczenie**, którym się loguje, czyli poświadczenie z Dostęp > Poświadczenia typu runnera, które zawiera jego token lub login i adres jego serwera. Poświadczenie runnera AnsibleForms zawiera jego `RTE_TOKEN` i jego adres, chyba że jest w trybie wychodzącym. **Projekt** dla Semaphore, Rundeck i Jenkins |
 | Formularze | Formularze, które na nim działają, i w jaki sposób: **Wskazuje go** lub **Jako domyślny runner**. Wiersz otwiera formularz |
 | Zadania | Ostatnie 100 zadań, które na nim działały, z ich statusem, startem, końcem i czasem trwania. Wiersz otwiera zadanie |
 

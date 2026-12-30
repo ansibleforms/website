@@ -3,7 +3,7 @@ layout: default
 title: "Fornecedores"
 parent: "Assistente de chat"
 nav_order: 2
-translated_from: a346dc853acce463893a689ab65f5b28ceeec4ae
+translated_from: 045394c5547ec1ee02d4f3aee06a416423190bcb
 ---
 
 # Fornecedores
@@ -43,7 +43,7 @@ Para servidores locais e proxies que não precisam de chave, basta um URL base; 
 
 A chave vem de uma credencial, por isso é guardada e rodada como qualquer outro segredo:
 
-* Crie uma credencial do tipo **api** em **Definições > Ligações > Credenciais** (consulte [Credenciais](../credentials.html)), com a chave como palavra-passe. Também pode ler a chave a partir de um [cofre de segredos](../secret-stores/).
+* Crie uma credencial do tipo **api** em **Definições > Acesso > Credenciais** (consulte [Credenciais](../credentials.html)), com a chave como palavra-passe. Também pode ler a chave a partir de um [cofre de segredos](../secret-stores/).
 * Escolha-a no campo **Credencial**, no separador **Credenciais** das definições do chat. A chave é lida em cada mensagem, por isso uma palavra-passe alterada aplica-se à mensagem seguinte.
 
 Uma chave guardada na página de definições antes de existirem credenciais continua a funcionar enquanto não for escolhida nenhuma credencial. O [config seed](../seed/) define a própria chave, como `api_key`, ou, a partir da 7.8.0, indica uma `credential`.

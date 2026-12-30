@@ -3,7 +3,7 @@ layout: default
 title: "Definições de um runner"
 parent: "Ligar um runner"
 nav_order: 3
-translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
+translated_from: 5f7822dd5e63addf11b8835893f5cf3c6be4ecc6
 ---
 
 # Definições de um runner
@@ -25,7 +25,7 @@ A página de um runner mostra os seus campos em separadores, mais o que corre ne
 |---|---|
 | Detalhes | O nome, a descrição, o **Tipo** e a **Versão**, e depois os interruptores **É predefinido** e **Ativado**. Num runner AnsibleForms também o seu **Modo**, o `RTE_MODE` com que corre (consulte [Modos](../rte/modes.html)), e num modo socket a sua **Ligação** |
 | Definições | Só num runner AnsibleForms: a sua **Imagem predefinida**, a sua **Imagem** e as suas definições (consulte [O separador Definições](#the-settings-tab)) |
-| Credenciais | A **Credencial** com que inicia sessão, uma credencial de Ligações > Credenciais do tipo do runner, que contém o seu token ou acesso e o endereço do seu servidor. A de um runner AnsibleForms contém o seu `RTE_TOKEN`, e o seu endereço a menos que seja de saída. **Projeto** para Semaphore, Rundeck e Jenkins |
+| Credenciais | A **Credencial** com que inicia sessão, uma credencial de Acesso > Credenciais do tipo do runner, que contém o seu token ou acesso e o endereço do seu servidor. A de um runner AnsibleForms contém o seu `RTE_TOKEN`, e o seu endereço a menos que seja de saída. **Projeto** para Semaphore, Rundeck e Jenkins |
 | Formulários | Os formulários que correm nele, e como: **Nomeia-o** ou **Como runner predefinido**. Uma linha abre o formulário |
 | Trabalhos | As últimas 100 tarefas que correram nele, com o seu estado, início, fim e duração. Uma linha abre a tarefa |
 

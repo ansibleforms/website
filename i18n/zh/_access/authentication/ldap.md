@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "登录"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ UPN 形式的用户名（`jdoe@example.com`）如果找不到用户，会使用 
 
 | 选项卡 | 设置 | 含义 |
 |---|---|---|
-| 凭据 | 凭据 | 必填。[连接 > 凭据](../credentials.html) 中的一个 `ldap` 凭据，保存连接信息，见下文 |
+| 凭据 | 凭据 | 必填。[访问 > 凭据](../credentials.html) 中的一个 `ldap` 凭据，保存连接信息，见下文 |
 | 用户 | 搜索基准 | 用户搜索开始的 DN，例如 `OU=Users,DC=example,DC=com`。也会搜索其子树 |
 | 用户 | 用户名属性 | 与登录名进行匹配的属性：AD 中为 `sAMAccountName`（默认值），OpenLDAP 中为 `uid` |
 | 用户 | 邮件属性 | 保存电子邮件地址的属性，通常为 `mail` |

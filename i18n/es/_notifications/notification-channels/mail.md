@@ -3,7 +3,7 @@ layout: default
 title: "Correo"
 parent: "Canales"
 nav_order: 1
-translated_from: a49cc61a5d7bcb893b5236725a1d13ae0862dbd7
+translated_from: 5e5dbab9a0deb71c8ca41856bb72b2317dc9004b
 ---
 
 # Correo
@@ -25,7 +25,7 @@ Un canal de correo es un servidor de correo a través del cual envía AnsibleFor
 
 ## Qué necesitas antes
 
-La dirección y el puerto del servidor de correo, si usa TLS, y la cuenta con la que inicia sesión, si la hay. En AnsibleForms todo esto va en una credencial: en [Conexiones > Credenciales](../credentials.html), crea una credencial **smtp** con el **Servidor de correo**, el **Puerto de correo**, **Usar TLS** y el inicio de sesión. Un relay que acepta correo sin inicio de sesión recibe una credencial smtp con **Sin inicio de sesión**: solo el servidor, el puerto y TLS, sin usuario ni contraseña.
+La dirección y el puerto del servidor de correo, si usa TLS, y la cuenta con la que inicia sesión, si la hay. En AnsibleForms todo esto va en una credencial: en [Acceso > Credenciales](../credentials.html), crea una credencial **smtp** con el **Servidor de correo**, el **Puerto de correo**, **Usar TLS** y el inicio de sesión. Un relay que acepta correo sin inicio de sesión recibe una credencial smtp con **Sin inicio de sesión**: solo el servidor, el puerto y TLS, sin usuario ni contraseña.
 
 ---
 

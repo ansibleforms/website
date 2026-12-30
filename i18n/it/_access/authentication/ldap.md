@@ -3,7 +3,7 @@ layout: default
 title: "LDAP"
 parent: "Accesso"
 nav_order: 2
-translated_from: 13c0625a40f43f4e7e7d385b2379ff0f221cc950
+translated_from: 458717f0fe7003b2112ad18a8bc61cf1993dd4bf
 ---
 
 # LDAP
@@ -50,7 +50,7 @@ Aggiungere una directory chiede i suoi campi in quattro passaggi, le schede dell
 
 | Scheda | Impostazione | Significato |
 |---|---|---|
-| Credenziali | Credenziale | Obbligatoria. Una credenziale `ldap` di [Connessioni > Credenziali](../credentials.html), che contiene la connessione, vedi sotto |
+| Credenziali | Credenziale | Obbligatoria. Una credenziale `ldap` di [Accesso > Credenziali](../credentials.html), che contiene la connessione, vedi sotto |
 | Utenti | Base di ricerca | DN da cui parte la ricerca degli utenti, es. `OU=Users,DC=example,DC=com`. Si cerca anche nei sottoalberi |
 | Utenti | Attributo nome utente | Attributo confrontato con il nome di accesso: `sAMAccountName` in AD (il predefinito), `uid` in OpenLDAP |
 | Utenti | Attributo mail | Attributo che contiene l'indirizzo email, di solito `mail` |
