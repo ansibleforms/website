@@ -3,7 +3,7 @@ layout: default
 title: "Remote-Ausdrücke"
 parent: "Ausdrücke"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # Remote-Ausdrücke
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+Ab 7.15.0 wird eine Datei, die Geheimnisse des Servers selbst enthalten kann, abgelehnt, auch über einen Link: alles in `/proc` und `/sys`, `.env`-Dateien, der Ordner `.ssh`, der private Schlüssel des HTTPS-Zertifikats und das Kubernetes-Token. Dasselbe gilt für die `varsFiles` eines Formulars.
+
 ---
 
 ## YAML-Datei lesen
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+Ab 7.15.0 wird eine Datei, die Geheimnisse des Servers selbst enthalten kann, abgelehnt, auch über einen Link: alles in `/proc` und `/sys`, `.env`-Dateien, der Ordner `.ssh`, der private Schlüssel des HTTPS-Zertifikats und das Kubernetes-Token. Dasselbe gilt für die `varsFiles` eines Formulars.
 
 ---
 

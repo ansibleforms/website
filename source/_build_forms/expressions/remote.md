@@ -156,6 +156,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+From 7.15.0 a file that can hold the server's own secrets is refused, through a link too: anything in `/proc` and `/sys`, `.env` files, the `.ssh` folder, the private key of the https certificate and the Kubernetes token. The same applies to a form's `varsFiles`.
+
 ---
 
 ## Read YAML File
@@ -169,6 +171,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+From 7.15.0 a file that can hold the server's own secrets is refused, through a link too: anything in `/proc` and `/sys`, `.env` files, the `.ssh` folder, the private key of the https certificate and the Kubernetes token. The same applies to a form's `varsFiles`.
 
 ---
 

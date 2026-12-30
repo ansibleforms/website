@@ -3,7 +3,7 @@ layout: default
 title: "Expresiones remotas"
 parent: "Expresiones"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # Expresiones remotas
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+Desde la versión 7.15.0 se rechaza un archivo que pueda contener los secretos del propio servidor, también a través de un enlace: todo lo que hay en `/proc` y `/sys`, los archivos `.env`, la carpeta `.ssh`, la clave privada del certificado https y el token de Kubernetes. Lo mismo se aplica a los `varsFiles` de un formulario.
+
 ---
 
 ## Leer un archivo YAML
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+Desde la versión 7.15.0 se rechaza un archivo que pueda contener los secretos del propio servidor, también a través de un enlace: todo lo que hay en `/proc` y `/sys`, los archivos `.env`, la carpeta `.ssh`, la clave privada del certificado https y el token de Kubernetes. Lo mismo se aplica a los `varsFiles` de un formulario.
 
 ---
 

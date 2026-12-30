@@ -3,7 +3,7 @@ layout: default
 title: "log と enforce"
 parent: "起動時の検証"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # log と enforce
@@ -71,6 +71,8 @@ translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 - `validationErrors`: フィールドごとの、失敗したすべてのルールと、ブラウザーが表示するメッセージ
 - `rowErrors`: list フィールドごとの、失敗した行 ( [リストの行](list-rows-and-subforms.html) を参照)
 - `uploads`: アップロードを検証できなかった file フィールド
+
+7.15.0 以降、選択（`enum`、`query`、`radio`）はフォームが提示するものでなければなりません。`disabledColumn` によってグレー表示された選択肢は拒否されます。選択肢を読み込めなかった値も、フィールド自身のデフォルト値でない限り拒否されます。
 
 **`rawFormData` のない** 起動も拒否されます。その値をチェックできないためです。
 

@@ -3,7 +3,7 @@ layout: default
 title: "リモート式"
 parent: "式"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # リモート式
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+7.15.0 以降、サーバー自身のシークレットを含む可能性のあるファイルは、リンク経由でも拒否されます。対象は `/proc` と `/sys` の中のすべて、`.env` ファイル、`.ssh` フォルダー、https 証明書の秘密鍵、Kubernetes のトークンです。フォームの `varsFiles` にも同じことが当てはまります。
+
 ---
 
 ## YAML ファイルを読み取る
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+7.15.0 以降、サーバー自身のシークレットを含む可能性のあるファイルは、リンク経由でも拒否されます。対象は `/proc` と `/sys` の中のすべて、`.env` ファイル、`.ssh` フォルダー、https 証明書の秘密鍵、Kubernetes のトークンです。フォームの `varsFiles` にも同じことが当てはまります。
 
 ---
 

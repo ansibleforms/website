@@ -3,7 +3,7 @@ layout: default
 title: "记录与强制"
 parent: "运行验证"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # 记录与强制
@@ -71,6 +71,8 @@ translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
 - `validationErrors` ：按字段列出每条失败的规则，以及浏览器显示的消息；
 - `rowErrors` ：按 list 字段列出失败的行（参见[列表行](list-rows-and-subforms.html)）；
 - `uploads` ：无法核实其上传的文件字段。
+
+从 7.15.0 起，每个选择（`enum`、`query`、`radio`）都必须是表单提供的选项。被 `disabledColumn` 置灰的选项会被拒绝；选项未能加载的值也会被拒绝，除非它是该字段自身的默认值。
 
 **没有 `rawFormData`** 的运行同样会被拒绝：它的值无法检查。
 

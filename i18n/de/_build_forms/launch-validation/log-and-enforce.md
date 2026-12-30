@@ -3,7 +3,7 @@ layout: default
 title: "Log und Enforce"
 parent: "Start-Validierung"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Log und Enforce
@@ -71,6 +71,8 @@ Unter `enforce` wird ein ungültiger Start abgelehnt, und ein gültiger läuft m
 - `validationErrors`: pro Feld jede verletzte Regel mit der Meldung, die der Browser anzeigt;
 - `rowErrors`: pro list-Feld die fehlerhaften Zeilen (siehe [Listenzeilen](list-rows-and-subforms.html));
 - `uploads`: Dateifelder, deren Upload nicht verifiziert werden konnte.
+
+Ab 7.15.0 muss jede Auswahl (`enum`, `query`, `radio`) eine sein, die das Formular anbietet. Eine Option, die ihre `disabledColumn` ausgraut, wird abgelehnt, ebenso ein Wert, dessen Optionen nicht geladen werden konnten, es sei denn, er ist der eigene Standardwert des Feldes.
 
 Ein Start **ohne `rawFormData`** wird ebenfalls abgelehnt: Seine Werte lassen sich nicht prüfen.
 

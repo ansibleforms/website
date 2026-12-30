@@ -3,7 +3,7 @@ layout: default
 title: "Expressions remotes"
 parent: "Expressions"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # Expressions remotes
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+Des de la versió 7.15.0 es rebutja un fitxer que pugui contenir els secrets del mateix servidor, també a través d'un enllaç: tot el que hi ha a `/proc` i `/sys`, els fitxers `.env`, la carpeta `.ssh`, la clau privada del certificat https i el token de Kubernetes. El mateix s'aplica als `varsFiles` d'un formulari.
+
 ---
 
 ## Llegir un fitxer YAML
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+Des de la versió 7.15.0 es rebutja un fitxer que pugui contenir els secrets del mateix servidor, també a través d'un enllaç: tot el que hi ha a `/proc` i `/sys`, els fitxers `.env`, la carpeta `.ssh`, la clau privada del certificat https i el token de Kubernetes. El mateix s'aplica als `varsFiles` d'un formulari.
 
 ---
 

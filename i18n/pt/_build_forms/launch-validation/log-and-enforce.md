@@ -3,7 +3,7 @@ layout: default
 title: "Registar e impor"
 parent: "Validação no lançamento"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Registar e impor
@@ -71,6 +71,8 @@ Com `enforce`, um lançamento inválido é recusado, e um válido é executado c
 - `validationErrors` - por campo, cada regra que falha com a mensagem que o navegador mostra;
 - `rowErrors` - por campo list, as linhas que falham (consulte [Linhas de listas](list-rows-and-subforms.html));
 - `uploads` - campos de ficheiro cujo carregamento não pôde ser verificado.
+
+A partir da versão 7.15.0, cada escolha (`enum`, `query`, `radio`) tem de ser uma das que o formulário oferece. Uma opção que a sua `disabledColumn` mostra a cinzento é recusada, tal como um valor cujas opções não puderam ser carregadas, exceto se for o valor predefinido do próprio campo.
 
 Um lançamento **sem `rawFormData`** também é recusado: os seus valores não podem ser verificados.
 

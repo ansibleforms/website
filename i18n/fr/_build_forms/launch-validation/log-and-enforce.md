@@ -3,7 +3,7 @@ layout: default
 title: "Log et enforce"
 parent: "Validation au lancement"
 nav_order: 2
-translated_from: 6e8709eca2a53ad0e7c496168c9e8a6a4e0eb632
+translated_from: 84e174e5716eb648cf178801cf430252c22d15de
 ---
 
 # Log et enforce
@@ -71,6 +71,8 @@ Avec `enforce`, un lancement invalide est refusé, et un lancement valide s'exé
 - `validationErrors` : par champ, chaque règle en échec avec le message qu'affiche le navigateur ;
 - `rowErrors` : par champ list, les lignes en échec (voir [Lignes de liste](list-rows-and-subforms.html)) ;
 - `uploads` : les champs fichier dont l'envoi n'a pas pu être vérifié.
+
+À partir de la version 7.15.0, chaque choix (`enum`, `query`, `radio`) doit être proposé par le formulaire. Une option que sa `disabledColumn` grise est refusée, tout comme une valeur dont les options n'ont pas pu être chargées, sauf s'il s'agit de la valeur par défaut du champ.
 
 Un lancement **sans `rawFormData`** est refusé lui aussi : ses valeurs ne peuvent pas être vérifiées.
 

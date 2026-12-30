@@ -71,6 +71,8 @@ Under `enforce`, an invalid launch is refused, and a valid one runs the extravar
 - `rowErrors` - per list field, the failing rows (see [List rows](list-rows-and-subforms.html));
 - `uploads` - file fields whose upload could not be verified.
 
+From 7.15.0 every choice (`enum`, `query`, `radio`) must be one the form offers. An option that its `disabledColumn` greys out is refused, and so is a value whose options could not be loaded, unless it is the field's own default.
+
 A launch **without `rawFormData`** is refused too: its values cannot be checked.
 
 ### A valid launch runs the server's extravars

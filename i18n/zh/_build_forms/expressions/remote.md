@@ -3,7 +3,7 @@ layout: default
 title: "远程表达式"
 parent: "表达式"
 nav_order: 3
-translated_from: 71c7dfb006fcbc0901c8c4e66f99b566983519c4
+translated_from: bc38a474e84d66ca9c5299ff9dcda454bb6e2710
 ---
 
 # 远程表达式
@@ -157,6 +157,8 @@ fn.fnReadJsonFile('/tmp/file.json','[.[].name]')
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
 
+从 7.15.0 起，可能包含服务器自身机密的文件会被拒绝，通过链接访问也一样：`/proc` 和 `/sys` 中的所有内容、`.env` 文件、`.ssh` 文件夹、https 证书的私钥以及 Kubernetes 令牌。表单的 `varsFiles` 同样如此。
+
 ---
 
 ## 读取 YAML 文件
@@ -170,6 +172,8 @@ fn.fnReadYamlFile('/tmp/file.yaml','[.[].name]')
 // - path : path to yaml file
 // - jq-expression : an optional jq-expression (https://jqplay.org), that gives one value: wrap a list in [ ]
 ```
+
+从 7.15.0 起，可能包含服务器自身机密的文件会被拒绝，通过链接访问也一样：`/proc` 和 `/sys` 中的所有内容、`.env` 文件、`.ssh` 文件夹、https 证书的私钥以及 Kubernetes 令牌。表单的 `varsFiles` 同样如此。
 
 ---
 
