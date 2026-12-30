@@ -3,7 +3,7 @@ layout: default
 title: "Opciones de rol"
 parent: "Roles"
 nav_order: 4
-translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
+translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 ---
 
 # Opciones de rol
@@ -31,7 +31,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 | `showSettings` | Ver y cambiar todas las páginas de configuración; el registro del servidor y las copias de seguridad tienen sus propias opciones | Solo admins |
 | `showAppearanceSettings` | Cambiar la configuración de apariencia, sin el resto de la configuración (desde la 7.3.0) | Desactivado |
 | `showAccessSettings` | Gestionar los usuarios, los grupos, las delegaciones y el aviso legal, hasta sus propios permisos, sin el resto de la configuración (desde la 7.13.0) | Desactivado |
-| `showConnectionsSettings` | Gestionar la configuración de conexiones (credenciales, runners y más), sin el resto de la configuración (desde la 7.3.0) | Desactivado |
+| `showConnectionsSettings` | Gestionar la configuración de conexiones (credenciales, runners y más), y SSH, el asistente de chat y MCP, sin el resto de la configuración (desde la 7.3.0) | Desactivado |
 | `allowBackupOps` | Hacer copias de seguridad de la base de datos y restaurarla | Solo admins |
 | **Observabilidad** | | |
 | `showObservability` | Ver Resumen, Topología, Recursos y Estado, sin la configuración (desde la 7.13.0) | Solo admins |

@@ -3,7 +3,7 @@ layout: default
 title: "ジョブの一時停止"
 parent: "ジョブ"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # ジョブの一時停止
@@ -82,7 +82,7 @@ translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | ジョブが一時停止していられる時間。 `0` では中止しません |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | チェックを実行するタイミング |
 
-[システム処理](system-tasks.html) **期限切れの一時停止ジョブを中止** は 5 分ごとに一時停止中のジョブを確認し、制限を超えたものを中止して、その旨を出力に記録します。制限は **設定 > システム > 全般** の **ジョブ** タブで設定します。
+[システム処理](system-tasks.html) **期限切れの一時停止ジョブを中止** は 5 分ごとに一時停止中のジョブを確認し、制限を超えたものを中止して、その旨を出力に記録します。制限は **設定 > システム > ジョブ** の **制限** タブ（7.13 までは **全般** の **ジョブ** タブ）で設定します。
 
 ---
 

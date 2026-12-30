@@ -2,7 +2,7 @@
 layout: default
 title: "トラブルシューティング"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # トラブルシューティング
@@ -573,7 +573,7 @@ Git がリモートに到達できないか、認証できませんでした。S
 
 **解決方法**
 
-SSH の場合は、 **接続 > SSH** の **キー** タブから公開鍵をコピーし、デプロイキーとして、またはリポジトリにアクセスできるユーザーに追加します。AnsibleForms はクローン時にリモートホストを既知のホストに追加します。それ以外のホストには、同じページの **既知のホスト** タブを使います。HTTPS の場合は、トークンを更新します。 [Git リポジトリ](gui/designer-and-git.html#git-repositories) と [リポジトリについて](faq.html#about-repositories) を参照してください。
+SSH の場合は、 **設定 > システム > SSH** （7.13 までは **接続 > SSH** ）の **キー** タブから公開鍵をコピーし、デプロイキーとして、またはリポジトリにアクセスできるユーザーに追加します。AnsibleForms はクローン時にリモートホストを既知のホストに追加します。それ以外のホストには、同じページの **既知のホスト** タブを使います。HTTPS の場合は、トークンを更新します。 [Git リポジトリ](gui/designer-and-git.html#git-repositories) と [リポジトリについて](faq.html#about-repositories) を参照してください。
 
 ---
 

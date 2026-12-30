@@ -32,7 +32,7 @@ The Settings menu: the system, its appearance, access and connections, and the O
 |---|---|
 | `showAppearanceSettings` | The **Appearance** pages |
 | `showAccessSettings` | The **Access** pages, except **LDAP** and **SSO**, from 7.13.0; only what has no more rights than the user's own can be changed |
-| `showConnectionsSettings` | The **Connections** pages, except **Syslog** and **Tracing**; repositories, secret stores and guarded credentials stay an admin's to change |
+| `showConnectionsSettings` | The **Connections** pages, except **Syslog** and **Tracing**, and **SSH**, **Chat assistant** and **MCP** (under **System** from 7.14.0); repositories, secret stores and guarded credentials stay an admin's to change |
 
 See [Roles](../repositories/role-options.html) for the role options.
 
@@ -58,13 +58,17 @@ The lists with an **Enabled** column are the SSO providers, the LDAP directories
 
 ## System
 
-The instance itself: its settings, its health and its backups.
+The instance itself: its settings, its backups and, from 7.14.0, its SSH key, its chat assistant and its MCP server.
 
 | Page | What it is for |
 |---|---|
-| **General** | The server's environment variables, in tabs from Server to Logging, except those another page changes (**Security**, **MCP**, **Chat assistant**, the [system tasks](../jobs/system-tasks.html)) or that only the environment sets, such as `OTEL_*`. See [Environment Variables](../customization/). |
+| **General** | The server's environment variables, in tabs, from 7.14.0 **Server**, **Database**, **Folders**, **Retention**, **Backups**, **Git**, **YTT** and **Logging**. It leaves out those another page changes (**Jobs**, **Security**, **MCP**, **Chat assistant**, the [system tasks](../jobs/system-tasks.html)) and those only the environment sets, such as `OTEL_*`. See [Environment Variables](../customization/). |
+| **Jobs** | From 7.14.0, how the jobs run and what a launch may do, in tabs: **Launch**, **Output**, **Limits**, **Uploads** and **AWX / Ascender**. Up to 7.13 these settings were under **General**. See [Features](../customization/features.html). |
 | **Backups** | Take, restore and delete backups of the database and the Designer's local folders. See [Backups](../production/backups.html). |
-| **Security** | From 7.14.0, the rules that keep the instance safe, in tabs: **Sign-in**, **Sessions**, **Web**, **Expressions**, **Launches** and **Secrets**. Up to 7.13 these settings were under **General**. See [Security variables](../customization/security.html). |
+| **SSH** | The key pair the app connects to git with, and the known hosts. Under **Connections** up to 7.13. See [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Security** | From 7.14.0, the rules that keep the instance safe, in tabs: **Sign-in**, **Tokens**, **HTTPS**, **Headers** and **Expressions**. Up to 7.13 these settings were under **General**. See [Security variables](../customization/security.html). |
+| **Chat assistant** | The AI provider of the chat assistant. Under **Connections** up to 7.13. See [Chat assistant](../chat/). |
+| **MCP** | The MCP server for AI agents. Under **Connections** up to 7.13. See [MCP](../mcp/). |
 
 ![Settings > General](../assets/screenshots/settings.jpg)
 
@@ -90,7 +94,7 @@ How the instance looks for everyone, and the messages it shows.
 |---|---|
 | **Defaults** | The theme, language, forms view, time zone, date format and menu width of users who chose none. See [Defaults](../appearance.html#defaults). |
 | **Branding** | From 7.12.0 one page with three tabs: the application's [name](../appearance.html#name), the [logo](../appearance.html#logo) in the header and the [icon](../appearance.html#icon) in the browser tab. |
-| **Links** | The Designer link, and your own links and menus in the header. See [Links](../appearance.html#links). |
+| **Links** | The Designer link and, from 7.14.0, the Observability one, and your own links and menus in the header. See [Links](../appearance.html#links). |
 | **Labels** | Labels beside the logo, such as PRODUCTION and EU. See [Labels](../appearance.html#labels). |
 | **Announcements** | Messages under the header, each from its start to its end. See [Announcements](../announcements.html). |
 
@@ -127,10 +131,7 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 | **Databases** | The databases forms query, each with its credential. See [Databases](../databases.html). |
 | **Runners** | Where jobs run: AnsibleForms runners for playbooks, and AWX and the like for templates. See [runners](../runners.html). |
 | **Builders** | The builders that build the execution environments' images, from 7.9.0. See [AnsibleForms builder](../rte/builder.html). Each builder's **Settings** tab sets its **Max concurrent builds**. |
-| **SSH** | The key pair the app connects to git with, and the known hosts. See [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifications** | SMTP servers, Slack, Microsoft Teams, Telegram and webhooks. See [Notification channels](../notification-channels.html). |
-| **Chat assistant** | The AI provider of the chat assistant. See [Chat assistant](../chat/). |
-| **MCP** | The MCP server for AI agents. See [MCP](../mcp/). |
 | **Syslog** | Syslog servers that receive the server log, the audit log, or both. See [Syslog](../production/logs.html#syslog). |
 | **Tracing** | The collectors each job's OpenTelemetry trace is sent to, from 7.13.0. See [Tracing](../production/tracing.html). |
 

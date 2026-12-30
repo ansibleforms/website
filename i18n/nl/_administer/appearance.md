@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Uiterlijk
@@ -100,6 +100,13 @@ Kies een bestand, bekijk het voorbeeld onder **Nieuw pictogram** en klik dan op 
 
 **Ingebouwd** heeft de schakelaar **Designer**, bewaard in [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) en toegepast zonder herstart. Uitgeschakeld is de designer voor iedereen verdwenen: de link, de pagina en de API.
 
+Vanaf 7.14.0 heeft het ook de schakelaar **Observability**, bewaard in [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), standaard aan en ook toegepast zonder herstart. Uitgeschakeld:
+
+- De [observability-pagina's](observability/) zijn voor iedereen verdwenen, ook voor admins, en hun adressen worden niet gevonden.
+- Het [auditlogboek](observability/audit-log.html) en het [serverlog](production/logs.html) blijven voor wie ze mag lezen, en de link in de kopbalk heet dan **Logs**.
+- Er wordt niets toegevoegd aan de geschiedenis die deze pagina's bewaren. Wat eerder is bewaard, wordt na 90 dagen verwijderd.
+- De API blijft antwoorden aan wie de rolinstelling heeft.
+
 **Eigen** bevat je eigen links, zoals een wiki, een runbook of een supportportaal. **Link toevoegen** voegt een rij toe met deze velden:
 
 | Veld | Betekenis |
@@ -147,7 +154,7 @@ Een voorbeeld toont de kopbalk met alle ingeschakelde labels en het nieuwe terwi
 
 Tot en met 7.2 stelde **Instellingen > Uiterlijk > Omgeving** één label naast het logo in.
 
-Met één label lezen PRODUCTION EU en PRODUCTION US allebei PRODUCTION wanneer meerdere instanties naast elkaar open staan. Vanaf 7.3.0 maakt de upgrade van dat label het eerste van de lijst, met zijn tekst, zijn kleur en of het werd getoond, en het oude adres **Omgeving** opent de lijst.
+Met één label lezen PRODUCTION EU en PRODUCTION US allebei PRODUCTION wanneer meerdere instanties naast elkaar open staan. Vanaf 7.3.0 maakt de upgrade van dat label het eerste van de lijst, met zijn tekst, zijn kleur en of het werd getoond, en tot en met 7.13 opent het oude adres **Omgeving** de lijst.
 
 ### Labels in de config seed
 

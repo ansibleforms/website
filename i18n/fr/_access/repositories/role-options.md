@@ -3,7 +3,7 @@ layout: default
 title: "Options de rôle"
 parent: "Rôles"
 nav_order: 4
-translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
+translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 ---
 
 # Options de rôle
@@ -31,7 +31,7 @@ Les `options` d'un rôle activent ou désactivent des fonctionnalités pour ses 
 | `showSettings` | Voir et modifier toutes les pages de paramètres ; le journal du serveur et les sauvegardes ont leurs propres options | Admins uniquement |
 | `showAppearanceSettings` | Modifier les paramètres d'apparence, sans les autres paramètres (depuis la 7.3.0) | Désactivé |
 | `showAccessSettings` | Gérer les utilisateurs, les groupes, les délégations et l'avertissement, dans la limite de ses propres droits, sans les autres paramètres (depuis la 7.13.0) | Désactivé |
-| `showConnectionsSettings` | Gérer les paramètres de connexions (identifiants, runners et plus), sans les autres paramètres (depuis la 7.3.0) | Désactivé |
+| `showConnectionsSettings` | Gérer les paramètres de connexions (identifiants, runners et plus), ainsi que SSH, l'assistant de chat et MCP, sans les autres paramètres (depuis la 7.3.0) | Désactivé |
 | `allowBackupOps` | Sauvegarder et restaurer la base de données | Admins uniquement |
 | **Observabilité** | | |
 | `showObservability` | Voir Résumé, Topologie, Ressources et Statut, sans les paramètres (depuis la 7.13.0) | Admins uniquement |

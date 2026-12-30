@@ -3,7 +3,7 @@ layout: default
 title: "Seguir un trabajo"
 parent: "Trabajos"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Seguir un trabajo
@@ -55,7 +55,9 @@ A la izquierda de la barra de herramientas, el botón **Contraer todo** pliega c
 
 **Mostrar variables extra** requiere la opción de rol `showExtravars` y **Mostrar artefactos** la opción de rol `showArtifacts` (consulta las [opciones de rol](../repositories/role-options.html)). Los valores de los campos de contraseña y de las claves que coinciden con [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) se enmascaran.
 
-El filtro lo define [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` por defecto. Pon `[low]` en el nombre de una tarea ruidosa, y **Aplicar filtro** oculta esa tarea y sus líneas.
+Desde la 7.14.0 el filtro es una lista de palabras, definida en **Configuración > Sistema > Trabajos**, en la pestaña **Salida**. **Aplicar filtro** oculta cada tarea que tiene una de ellas en su nombre, y sus líneas. El valor predeterminado es la palabra `low`, en mayúsculas o minúsculas: pon `[low]` en el nombre de una tarea ruidosa para ocultarla, mientras que `Allow the port` se queda. Hasta la 7.13 el filtro era una expresión regular, en la pestaña **Trabajos** de **General**, y su valor predeterminado era el texto `[low]`, corchetes incluidos.
+
+El filtro se guarda en [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) como una expresión regular, como `\blow\b|\bdebug\b` para dos palabras. Un valor definido a mano sigue funcionando: el `\[low\]` de antes oculta las mismas tareas que ocultaba, y se muestra como `[low]` en la lista.
 
 La página de un trabajo de varios pasos muestra cada paso bajo el trabajo principal, uno debajo de otro, cada uno bajo una barra de título como **Paso 1 · Prepare the server (id de trabajo 98)** con su estado. Haz clic en un título (o pulsa Intro o Espacio sobre él) para plegar esa salida, y otra vez para desplegarla. Los workflows de AWX/AAP muestran también el estado de sus nodos.
 

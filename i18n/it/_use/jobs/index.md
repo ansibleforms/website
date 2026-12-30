@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Job
@@ -64,17 +64,17 @@ Il conteggio di una voce sotto **Presente** diventa arancione quando ha almeno u
 Sopra la tabella, sulla riga del titolo:
 
 * la **casella di ricerca** mantiene i job le cui colonne visibili contengono il testo (senza distinzione tra maiuscole e minuscole), o uno dei cui passi lo ha come id o come destinazione;
-* **Seleziona tutti** spunta tutti i job che puoi eliminare, e quelli in pausa che puoi riprendere o interrompere, su tutte le pagine, e **Annulla selezione** toglie la spunta;
+* **Seleziona tutti** spunta tutti i job dell'elenco che puoi eliminare, e quelli in pausa che puoi riprendere o interrompere, su tutte le pagine, con la ricerca e i filtri applicati, e **Annulla selezione** toglie la spunta;
 * **Elimina** (con il numero di job selezionati) elimina insieme i job selezionati nella prima colonna;
 * **Riprendi** e **Interrompi**, dalla 7.10.0, agiscono sui job in pausa tra quelli spuntati;
 * **Colonne** mostra o nasconde le colonne **ID**, **Modulo**, **Tipo job**, **Ora di inizio**, **Ora di fine**, **Durata**, **Stato** e **Avviato da**; la durata di un job in esecuzione avanza in diretta;
 * **Aggiorna** ricarica l'elenco.
 
-L'elenco carica i job più recenti, tanti quanti ne indica l'impostazione [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Impostazioni > Sistema > Generale**, scheda **Job**, `1000` per impostazione predefinita); le sue pagine, la ricerca e i conteggi del menu coprono quei job.
+Dalla 7.14.0 l'elenco ha tutti i job conservati, letti dal server una pagina alla volta: la ricerca, i filtri e l'ordinamento li coprono tutti, non solo la pagina mostrata. Il menu conta tutti i job che puoi vedere, qualunque sia la ricerca o il filtro. Fino alla 7.13 l'elenco, la sua ricerca e i conteggi del menu coprivano solo i job più recenti, `1000` salvo che `JOBS_LIST_SIZE` dicesse altro.
 
 Un clic sull'intestazione di una colonna ordina in base a essa. Dalla 7.14.0 apre invece un menu sotto l'intestazione, che ordina l'elenco nei due sensi e lo filtra in base a quella colonna:
 
-* **testo**: una casella di ricerca e una casella di spunta per ogni valore, con **Seleziona tutto**;
+* **testo**: una casella di ricerca e una casella di spunta per ogni valore che la ricerca e gli altri filtri lasciano, con **Seleziona tutto**;
 * **numeri**: da e a, una durata in minuti;
 * **date**: da e a, ciascuna scelta in un calendario.
 

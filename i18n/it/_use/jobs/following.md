@@ -3,7 +3,7 @@ layout: default
 title: "Seguire un job"
 parent: "Job"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Seguire un job
@@ -55,7 +55,9 @@ A sinistra della barra degli strumenti, il pulsante **Comprimi tutto** richiude 
 
 **Mostra variabili extra** richiede l'opzione di ruolo `showExtravars` e **Mostra artefatti** l'opzione di ruolo `showArtifacts` (vedi [opzioni dei ruoli](../repositories/role-options.html)). I valori dei campi password e delle chiavi che corrispondono a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) vengono mascherati.
 
-Il filtro si imposta con [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` per impostazione predefinita. Metti `[low]` nel nome di un task rumoroso, e **Applica filtro** nasconde quel task e le sue righe.
+Dalla 7.14.0 il filtro è un elenco di parole, impostato in **Impostazioni > Sistema > Job**, nella scheda **Output**. **Applica filtro** nasconde ogni task con una di esse nel nome, e le sue righe. Il valore predefinito è la parola `low`, in maiuscolo o in minuscolo: metti `[low]` nel nome di un task rumoroso per nasconderlo, mentre `Allow the port` resta. Fino alla 7.13 il filtro era un'espressione regolare, nella scheda **Job** di **Generale**, e il suo valore predefinito era il testo `[low]`, parentesi comprese.
+
+Il filtro è conservato in [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) come espressione regolare, per esempio `\blow\b|\bdebug\b` per due parole. Un valore impostato a mano funziona ancora: il `\[low\]` di prima nasconde gli stessi task di allora, e nell'elenco compare come `[low]`.
 
 La pagina di un job multistep mostra ogni passo sotto il job principale, uno sotto l'altro, ognuno sotto una barra del titolo come **Passo 1 · Prepare the server (id job 98)** con il suo stato. Fai clic su un titolo (o premi Invio o Spazio su di esso) per richiudere quell'output, e di nuovo per riaprirlo. Anche i workflow AWX/AAP mostrano lo stato dei loro nodi.
 

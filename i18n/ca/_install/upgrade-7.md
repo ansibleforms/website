@@ -3,7 +3,7 @@ layout: default
 title: "Actualitzar a la v7"
 parent: "Actualització"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # Actualitzar a la v7
@@ -81,7 +81,7 @@ La v2 respon amb codis d'estat HTTP (`400`, `403`, `404`, `422`) i un cos JSON s
 
 ## Què canvia a la 7
 
-La versió 7 canvia com s'executen els playbooks i fa més estrictes diversos valors predeterminats. Comprova cadascun dels punts següents quan passis de la 6.5.
+La versió 7 canvia com s'executen els playbooks i fa més estrictes diversos valors predeterminats. Comprova cadascun dels punts següents quan passis de la 6.5, i el que [la 7.14.0 canvia a la configuració](upgrading/index.html#from-713-to-714), com ara quatre variables que ja no es llegeixen.
 
 ### Els playbooks s'executen en un runner
 

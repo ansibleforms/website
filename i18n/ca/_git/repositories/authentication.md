@@ -3,7 +3,7 @@ layout: default
 title: "Autenticació"
 parent: "Repositoris Git"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # Autenticació
@@ -33,7 +33,7 @@ Fins a la 7.2.0, tots dos s'inserien a l'URL, com a `https://<user>:<token>@git.
 
 Per a un remot SSH, AnsibleForms s'autentica amb el seu propi parell de claus, que genera en la primera arrencada.
 
-1. Obre **Configuració > Connexions > SSH**, a la pestanya **Clau**, i copia la **Clau pública**.
+1. Obre **Configuració > Sistema > SSH** (**Configuració > Connexions > SSH** fins a la 7.13), a la pestanya **Clau**, i copia la **Clau pública**.
 2. Afegeix-la al servidor git, com a clau de desplegament del repositori (amb accés d'escriptura si fas push), o a un usuari que hi tingui accés.
 3. Afegeix el repositori amb una **URI** SSH, per exemple `git@git.example.com:team/forms.git`, i no triïs cap credencial.
 
@@ -41,7 +41,7 @@ El parell de claus és a `.ssh/id_rsa` dins de [`HOME_PATH`](../customization/pa
 
 Per fer servir una altra clau, enganxa-la a **Clau privada** de la mateixa pestanya i fes clic a **Desa**. Substitueix l'actual, que no es pot tornar a llegir, i se'n genera la clau pública: afegeix aquesta als servidors git.
 
-En un clon amb una URI `user@host:path`, AnsibleForms primer executa `ssh-keyscan` sobre l'amfitrió i n'afegeix la clau als amfitrions coneguts. Per a altres remots, afegeix l'amfitrió a la pestanya **Amfitrions coneguts** de **Configuració > Connexions > SSH** abans del primer clonatge.
+En un clon amb una URI `user@host:path`, AnsibleForms primer executa `ssh-keyscan` sobre l'amfitrió i n'afegeix la clau als amfitrions coneguts. Per a altres remots, afegeix l'amfitrió a la pestanya **Amfitrions coneguts** de la mateixa pàgina **SSH** abans del primer clonatge.
 
 ### Ordres git personalitzades
 

@@ -3,7 +3,7 @@ layout: default
 title: "Einrichtung"
 parent: "MCP-Server"
 nav_order: 1
-translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
+translated_from: 63288d66ba31c4a6df72fa829e7c4a6f00cb5086
 ---
 
 # Einrichtung
@@ -19,7 +19,7 @@ Den Server einschalten und den Client authentifizieren
 
 ## Aktivieren
 
-Setzen Sie [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) auf `1` oder schalten Sie es unter **Einstellungen > Verbindungen > MCP** ein (siehe [Die MCP-Seite](#the-mcp-page)). Auf der Einstellungsseite geändert, gilt der Schalter sofort, ohne Neustart. Solange er aus ist, antwortet der Endpunkt `404`. Der Endpunkt ist:
+Setzen Sie [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) auf `1` oder schalten Sie es unter **Einstellungen > System > MCP** ein, bis 7.13 unter **Einstellungen > Verbindungen > MCP** (siehe [Die MCP-Seite](#the-mcp-page)). Auf der Einstellungsseite geändert, gilt der Schalter sofort, ohne Neustart. Solange er aus ist, antwortet der Endpunkt `404`. Der Endpunkt ist:
 
 ```
 POST <your url>/api/v2/mcp
@@ -44,9 +44,9 @@ Beide sind standardmäßig aus: Agenten sehen jedes Formular, das die Rollen des
 
 ## Die MCP-Seite
 
-**Einstellungen > Verbindungen > MCP** enthält die Einstellungen des MCP-Servers in zwei Tabs.
+**Einstellungen > System > MCP** (bis 7.13 **Einstellungen > Verbindungen > MCP**) enthält die Einstellungen des MCP-Servers in zwei Tabs.
 
-- **Allgemein** hat die drei Schalter, `ENABLE_MCP`, `MCP_READ_ONLY` und `MCP_CHAT_FORMS_ONLY`, gespeichert mit **Speichern**. Die beiden anderen lassen sich nur ändern, solange der MCP-Server eingeschaltet ist. Ein Schalter, den der [Config-Seed](../seed/) setzt, ist hier schreibgeschützt.
+- **Allgemein** hat die drei Schalter, `ENABLE_MCP`, `MCP_READ_ONLY` und `MCP_CHAT_FORMS_ONLY`, gespeichert mit **Speichern**. Die beiden anderen lassen sich nur ändern, solange der MCP-Server eingeschaltet ist; ab 7.14.0 erscheinen sie nur dann. Ein Schalter, den der [Config-Seed](../seed/) setzt, ist hier schreibgeschützt.
 - **Client-Konfiguration** zeigt den **Endpunkt**, mit einer Schaltfläche zum Kopieren, und eine fertige Konfiguration für **Claude Code** (`.mcp.json` oder ein Befehl `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, das beim ersten Start des Servers nach dem Token fragt) und **Codex** (`~/.codex/config.toml`, mit dem Token in der Umgebungsvariable `ANSIBLEFORMS_TOKEN`). Jede hat ihre Kopierschaltfläche; ersetzen Sie `<your-token>` durch ein eigenes Token, erstellt über den Link **Token erstellen**.
 
 Der Endpunkt wird aus der **Öffentlichen Root-URL** (**Einstellungen > System > Allgemein**, Tab **Server**) gebildet, wenn sie gesetzt ist, sonst aus der Adresse des Browsers.

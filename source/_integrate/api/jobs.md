@@ -133,7 +133,7 @@ A record of the job list holds `paused_at`, `paused_seconds` and `ran_before_pau
 
 | Parameter | Meaning |
 |---|---|
-| `records` | How many jobs, at most. The default is [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), and 5000 the most unless `JOBS_LIST_SIZE` is higher. |
+| `records` | How many jobs, `1000` by default and `5000` at most. Up to 7.13 `JOBS_LIST_SIZE` set the default, and a higher one the most. |
 | `user`, `user_type` | Only the jobs of this user. `user_type` is `local` when left out (`ldap`, `azuread`, `oidc` for the others). |
 | `runner` | Only the jobs that ran on this runner |
 | `stored_job` | Only the jobs launched from the stored job with this ID (from 7.7.0) |
@@ -144,6 +144,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 A user sees their own jobs and the jobs that wait for an approval they may give. An admin, or a role with the `showAllJobLogs` or `manageAllJobs` option, sees every job. A record holds the job's summary (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); read the job itself for its extravars and output.
+
+From 7.14.0 `GET /api/v2/job/list` reads every job kept, a page at a time, as the Jobs page does: `limit` (20 by default, 500 at most) and `offset` choose the page, `status` keeps one status, and `sort` and `dir` order it. Its answer has the `total`, the page's `records` and the `steps` of its multistep jobs. `GET /api/v2/job/counts` counts the jobs of each status.
 
 `GET /api/v2/job/approvals` answers with a number: how many jobs wait for an approval the user may give and has not voted on yet. From 7.12.0 `GET /api/v2/job/paused` answers with a number too: how many paused jobs the user sees under **Jobs > Paused**.
 

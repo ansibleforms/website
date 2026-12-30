@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Atualizar
@@ -37,6 +37,37 @@ O procedimento de atualização depende da forma como instalou o AnsibleForms. C
 > **Primeiro a cópia de segurança** Faça uma cópia de segurança antes de atualizar (**Definições → Cópias de segurança**). O esquema da base de dados é atualizado no primeiro arranque da nova versão, por isso a cópia de segurança é o seu ponto de reversão se algo correr mal. A partir da 7.3.0 o worker também faz uma sozinho antes de atualizar a partir de uma versão mais antiga, com o nome da versão, a menos que [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) seja `0`.
 
 A versão que recebe depende da tag de imagem que executa: `latest` segue a versão principal mais recente, enquanto uma tag como `7` se mantém nessa versão principal. Todas as tags estão listadas em [Tags da imagem](../installation/#image-tags).
+
+---
+
+## Da 7.13 para a 7.14
+
+A 7.14.0 agrupa as definições por aquilo para que servem, e algumas desapareceram ou são lidas de outra forma. Verifique estes pontos depois da atualização, seja qual for o método:
+
+* **Definições que mudaram de lugar**: as definições das tarefas têm uma página própria, **Definições > Sistema > Tarefas**, e as do início de sessão, dos tokens, do HTTPS, dos cabeçalhos e das expressões estão em **Definições > Sistema > Segurança**. **SSH**, **Assistente de chat** e **MCP** passaram de **Ligações** para **Sistema**. Os seus valores ficam como estão
+* **O nível de registo da consola**: a consola segue [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Se `LOG_CONSOLE_LEVEL` (`notice` quando não definida) era diferente, `docker logs` e `kubectl logs` mostram mais ou menos linhas do que antes
+* **O filtro da saída das tarefas**: a sua predefinição é a palavra `low`, e já não o texto `[low]`. Um valor que tenha definido mantém-se (consulte [Acompanhar uma tarefa](../jobs/following.html#follow-a-job))
+* **A pesquisa do registo do servidor**: procura o texto que escreve, e já não uma expressão regular
+
+Quatro variáveis já não são lidas. Remova-as do ambiente: uma que ainda esteja definida é indicada no registo no arranque, e uma no `controller_general:` de um repositório é ignorada e indicada na saída do pull:
+
+| Variável | O que vale agora |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` é também o nível da consola |
+| `JOBS_LIST_SIZE` | A lista de tarefas mostra todas as tarefas, em páginas |
+| `LOG_VIEW_LINES` | O registo do servidor mostra todas as linhas, em páginas |
+| `RTE_FILES_MAX_MB` | As pastas enviadas a um runner não têm limite de tamanho |
+
+Os antigos endereços das páginas que mudaram de lugar não são encontrados, e não redirecionam. Altere os marcadores e as ligações que os usam:
+
+| Até à 7.13 | A partir da 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, ou `/settings/jobs` para a validação no lançamento, as extravars a mascarar e os campos do utilizador |
+| `/settings/general/jobs` | `/settings/jobs`, ou `/settings/general/folders` para as pastas |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` e `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

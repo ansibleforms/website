@@ -2,7 +2,7 @@
 layout: default
 title: "Wie es funktioniert"
 nav_order: 2
-translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
+translated_from: a6e5f98f580df3cff4f16e468d38a62cdee2af6a
 ---
 
 # Wie es funktioniert
@@ -199,7 +199,7 @@ Manches wird nur in Dateien aufbewahrt, manches nur in der MySQL-Datenbank. Die 
 | Formulare, Playbooks, Workflows, Inventare, Variablendateien, Rollen, Kategorien und Konstanten | Immer: in einem [Git-Repository](repositories/) oder im persistenten Ordner | Nein |
 | Im Designer definierte [Ausführungsumgebungen](rte/designer.html) | Immer: in einem Git-Repository | Nein |
 | Benutzer, Gruppen, Anmeldedaten, Secret Stores, Datenbanken, Runner, Zeitpläne, Benachrichtigungskanäle, Anmeldungen und Erscheinungsbild | Wenn ein Git-Repository [für sie verwendet wird](repositories/config-as-code.html), seit 7.8.0 | Immer: die Kopie, mit der der Controller arbeitet |
-| Die Einstellungen **Allgemein**, **Sicherheit** und **MCP**, der SSH-Schlüssel und die bekannten Hosts | Immer: in `.env` und im SSH-Ordner des Servers und in einem für sie verwendeten Git-Repository | Nur die **Öffentliche Root-URL** |
+| Die Einstellungen **Allgemein**, **Jobs**, **Sicherheit** und **MCP**, der SSH-Schlüssel und die bekannten Hosts | Immer: in `.env` und im SSH-Ordner des Servers und in einem für sie verwendeten Git-Repository | Nur die **Öffentliche Root-URL** |
 | Jobs, Ausgabe, Genehmigungen, gespeicherte Jobs, API-Token und das Audit-Protokoll | Nein | Immer |
 
 ### In Git

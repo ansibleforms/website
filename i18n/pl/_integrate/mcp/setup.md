@@ -3,7 +3,7 @@ layout: default
 title: "Konfiguracja"
 parent: "Serwer MCP"
 nav_order: 1
-translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
+translated_from: 63288d66ba31c4a6df72fa829e7c4a6f00cb5086
 ---
 
 # Konfiguracja
@@ -19,7 +19,7 @@ Włączenie serwera i uwierzytelnienie klienta
 
 ## Włączanie
 
-Ustaw [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) na `1` albo włącz go w **Ustawienia > Połączenia > MCP** (zobacz [Strona MCP](#the-mcp-page)). Przełącznik zmieniony na stronie ustawień obowiązuje od razu, bez restartu. Dopóki jest wyłączony, endpoint odpowiada `404`. Endpoint to:
+Ustaw [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) na `1` albo włącz go w **Ustawienia > System > MCP**, a do wersji 7.13 w **Ustawienia > Połączenia > MCP** (zobacz [Strona MCP](#the-mcp-page)). Przełącznik zmieniony na stronie ustawień obowiązuje od razu, bez restartu. Dopóki jest wyłączony, endpoint odpowiada `404`. Endpoint to:
 
 ```
 POST <your url>/api/v2/mcp
@@ -44,9 +44,9 @@ Oba są domyślnie wyłączone: agenci widzą każdy formularz, na który pozwal
 
 ## Strona MCP
 
-**Ustawienia > Połączenia > MCP** zawiera ustawienia serwera MCP w dwóch kartach.
+**Ustawienia > System > MCP** (**Ustawienia > Połączenia > MCP** do wersji 7.13) zawiera ustawienia serwera MCP w dwóch kartach.
 
-- **Ogólne** ma trzy przełączniki, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, zapisywane przyciskiem **Zapisz**. Dwa pozostałe można zmieniać tylko wtedy, gdy serwer MCP jest włączony. Przełącznik ustawiony przez [config seed](../seed/) jest tu tylko do odczytu.
+- **Ogólne** ma trzy przełączniki, `ENABLE_MCP`, `MCP_READ_ONLY` i `MCP_CHAT_FORMS_ONLY`, zapisywane przyciskiem **Zapisz**. Dwa pozostałe można zmieniać tylko wtedy, gdy serwer MCP jest włączony; od wersji 7.14.0 są widoczne tylko wtedy. Przełącznik ustawiony przez [config seed](../seed/) jest tu tylko do odczytu.
 - **Konfiguracja klienta** pokazuje **Punkt końcowy**, z przyciskiem do skopiowania, oraz gotową konfigurację dla **Claude Code** (`.mcp.json` lub polecenie `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, który pyta o token przy pierwszym uruchomieniu serwera) i **Codex** (`~/.codex/config.toml`, z tokenem w zmiennej środowiskowej `ANSIBLEFORMS_TOKEN`). Każda ma swój przycisk kopiowania; zastąp `<your-token>` własnym tokenem, utworzonym przez link **Utwórz token**.
 
 Punkt końcowy jest budowany z pola **Publiczny główny adres URL** (**Ustawienia > System > Ogólne**, karta **Serwer**), gdy jest ustawione, a w przeciwnym razie z adresu przeglądarki.

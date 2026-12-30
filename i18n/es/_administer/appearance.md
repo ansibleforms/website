@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Apariencia
@@ -100,6 +100,13 @@ Elige un archivo, mira su vista previa en **Icono nuevo** y luego pulsa **Subir*
 
 **Integrados** tiene el interruptor **Diseñador**, guardado en [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) y aplicado sin reiniciar. Desactivado, el diseñador desaparece para todos: su enlace, su página y su API.
 
+Desde la 7.14.0 tiene también el interruptor **Observabilidad**, guardado en [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), activado por defecto y aplicado también sin reiniciar. Desactivado:
+
+- Las [páginas de observabilidad](observability/) desaparecen para todos, también para los admins, y sus direcciones no se encuentran.
+- El [registro de auditoría](observability/audit-log.html) y el [registro del servidor](production/logs.html) siguen para quienes pueden leerlos, y el enlace de la cabecera se llama **Registros**.
+- No se añade nada al historial que guardan estas páginas. Lo que se guardó antes se elimina a los 90 días.
+- La API sigue respondiendo a quienes tienen la opción de rol.
+
 **Personalizados** contiene tus propios enlaces, como una wiki, un runbook o un portal de soporte. **Añadir enlace** añade una fila con estos campos:
 
 | Campo | Significado |
@@ -147,7 +154,7 @@ Una vista previa muestra la cabecera con todas las etiquetas habilitadas y la nu
 
 Hasta la 7.2, **Configuración > Apariencia > Entorno** definía una sola etiqueta junto al logotipo.
 
-Con una sola etiqueta, PRODUCTION EU y PRODUCTION US se leen ambas como PRODUCTION cuando hay varias instancias abiertas a la vez. Desde la 7.3.0 la actualización convierte esa etiqueta en la primera de la lista, con su texto, su color y si se mostraba, y la antigua dirección de **Entorno** abre la lista.
+Con una sola etiqueta, PRODUCTION EU y PRODUCTION US se leen ambas como PRODUCTION cuando hay varias instancias abiertas a la vez. Desde la 7.3.0 la actualización convierte esa etiqueta en la primera de la lista, con su texto, su color y si se mostraba, y hasta la 7.13 la antigua dirección de **Entorno** abre la lista.
 
 ### Etiquetas en la semilla de configuración
 

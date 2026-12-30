@@ -2,7 +2,7 @@
 layout: default
 title: "Jak to działa"
 nav_order: 2
-translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
+translated_from: a6e5f98f580df3cff4f16e468d38a62cdee2af6a
 ---
 
 # Jak to działa
@@ -199,7 +199,7 @@ Niektóre rzeczy są przechowywane tylko w plikach, inne tylko w bazie danych My
 | Formularze, playbooki, workflow, inwentarze, pliki zmiennych, role, kategorie i stałe | Zawsze: w [repozytorium git](repositories/) lub w folderze trwałym | Nie |
 | [Środowiska wykonawcze](rte/designer.html) zdefiniowane w Projektancie | Zawsze: w repozytorium git | Nie |
 | Użytkownicy, grupy, poświadczenia, magazyny sekretów, bazy danych, runnery, harmonogramy, kanały powiadomień, metody logowania i wygląd | Gdy [służy do nich](repositories/config-as-code.html) repozytorium git, od wersji 7.8.0 | Zawsze: kopia, na której działa kontroler |
-| Ustawienia **Ogólne**, **Bezpieczeństwo** i **MCP**, klucz SSH i znane hosty | Zawsze: w `.env` i folderze SSH serwera oraz w służącym do nich repozytorium git | Tylko **Publiczny główny adres URL** |
+| Ustawienia **Ogólne**, **Zadania**, **Bezpieczeństwo** i **MCP**, klucz SSH i znane hosty | Zawsze: w `.env` i folderze SSH serwera oraz w służącym do nich repozytorium git | Tylko **Publiczny główny adres URL** |
 | Zadania, wyniki, zatwierdzenia, zapisane zadania, tokeny API i dziennik audytu | Nie | Zawsze |
 
 ### W git

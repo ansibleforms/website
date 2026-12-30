@@ -2,7 +2,7 @@
 layout: default
 title: "工作原理"
 nav_order: 2
-translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
+translated_from: a6e5f98f580df3cff4f16e468d38a62cdee2af6a
 ---
 
 # 工作原理
@@ -199,7 +199,7 @@ translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
 | 表单、playbook、工作流、清单、变量文件、角色、类别和常量 | 始终：在 [git 仓库](repositories/) 或持久化文件夹中 | 否 |
 | 在设计器中定义的 [执行环境](rte/designer.html) | 始终：在 git 仓库中 | 否 |
 | 用户、组、凭据、密钥库、数据库、运行器、调度、通知通道、登录方式和外观 | 当 git 仓库 [用于它们](repositories/config-as-code.html) 时，自 7.8.0 起 | 始终：控制器运行所用的副本 |
-| **常规**、**安全** 和 **MCP** 设置、SSH 密钥以及已知主机 | 始终：在服务器的 `.env` 和 SSH 文件夹中，以及在用于它们的 git 仓库中 | 仅 **公共根 URL** |
+| **常规**、**作业**、**安全** 和 **MCP** 设置、SSH 密钥以及已知主机 | 始终：在服务器的 `.env` 和 SSH 文件夹中，以及在用于它们的 git 仓库中 | 仅 **公共根 URL** |
 | 作业、输出、审批、保存的作业、API 令牌和审计日志 | 否 | 始终 |
 
 ### 在 git 中

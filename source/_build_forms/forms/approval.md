@@ -107,13 +107,20 @@ approval:
   onTimeout: reject
 ```
 
-- Without a `timeout`, or with `0`, the job waits until someone decides.
+- Without a `timeout`, or with `0`, the job waits until someone decides or, from 7.14.0, until the time limit of the instance, when it has one.
 - With `required` above 1, `onTimeout` decides however many approved by then.
 - With `stages`, each stage has its own; one approved by its timeout starts the next stage.
 - The job's output says so, `expired after 86400 seconds` or `automatically approved after 86400 seconds`. It is not a vote.
 - A [notification](../notifications/jobs.html) with `onEvent: [timeout]` tells you about it.
 
-The **End expired approvals** [system task](../jobs/system-tasks.html) checks this every minute.
+From 7.14.0 an admin can set a time limit in hours for every approval without a `timeout` of its own: [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), under **Settings > System > Jobs**, on the **Limits** tab. It is `0` by default, which sets no limit.
+
+- A job that waits that long is rejected, and its output says `expired after 48 h (APPROVAL_MAX_HOURS)`. The `timeout` event is sent as well.
+- An approval with a `timeout` keeps it, shorter or longer, with its `onTimeout`.
+- With `stages`, each stage without a `timeout` counts from its own start.
+- A change applies without a restart, to the jobs already waiting too.
+
+The **End expired approvals** [system task](../jobs/system-tasks.html) checks both every minute.
 
 ---
 

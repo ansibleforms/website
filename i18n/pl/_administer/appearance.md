@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Wygląd
@@ -100,6 +100,13 @@ Wybierz plik, obejrzyj jego podgląd w **Nowa ikona**, a potem kliknij **Prześl
 
 **Wbudowane** ma przełącznik **Projektant**, zapisany w [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) i stosowany bez restartu. Po wyłączeniu projektant znika dla wszystkich: jego link, strona i API.
 
+Od wersji 7.14.0 ma też przełącznik **Obserwowalność**, zapisany w [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), domyślnie włączony i również działający bez restartu. Po wyłączeniu:
+
+- [Strony obserwowalności](observability/) znikają dla wszystkich, także dla adminów, a ich adresy nie są znajdowane.
+- [Dziennik audytu](observability/audit-log.html) i [dziennik serwera](production/logs.html) zostają dla tych, którzy mogą je czytać, a link w nagłówku nazywa się **Dzienniki**.
+- Do historii przechowywanej przez te strony nic nie jest dodawane. To, co zapisano wcześniej, jest usuwane po 90 dniach.
+- API nadal odpowiada tym, którzy mają opcję roli.
+
 **Własne** przechowuje twoje własne linki, np. do wiki, runbooka lub portalu wsparcia. **Dodaj link** dodaje wiersz z tymi polami:
 
 | Pole | Znaczenie |
@@ -147,7 +154,7 @@ Podgląd pokazuje nagłówek ze wszystkimi włączonymi etykietami i nową, w mi
 
 Do wersji 7.2 **Ustawienia > Wygląd > Środowisko** ustawiało jedną etykietę obok logo.
 
-Przy jednej etykiecie PRODUCTION EU i PRODUCTION US czyta się tak samo, jako PRODUCTION, gdy kilka instancji jest otwartych obok siebie. Od wersji 7.3.0 aktualizacja robi z tej etykiety pierwszą pozycję listy, z jej tekstem, kolorem i informacją, czy była widoczna, a stary adres **Środowisko** otwiera listę.
+Przy jednej etykiecie PRODUCTION EU i PRODUCTION US czyta się tak samo, jako PRODUCTION, gdy kilka instancji jest otwartych obok siebie. Od wersji 7.3.0 aktualizacja robi z tej etykiety pierwszą pozycję listy, z jej tekstem, kolorem i informacją, czy była widoczna, a do wersji 7.13 stary adres **Środowisko** otwiera listę.
 
 ### Etykiety w config seedzie
 

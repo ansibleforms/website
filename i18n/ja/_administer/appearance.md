@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # 外観
@@ -100,6 +100,13 @@ translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 
 **組み込み** には **デザイナー** スイッチがあります。 [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) に保存され、再起動なしで反映されます。オフにすると、デザイナーは全員に対してなくなります。リンクも、ページも、API もです。
 
+7.14.0 からは **可観測性** スイッチもあります。 [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY) に保存され、既定はオンで、こちらも再起動なしで反映されます。オフにすると、次のようになります。
+
+- [可観測性のページ](observability/) は管理者も含めて全員に対してなくなり、そのアドレスは見つからなくなります。
+- [監査ログ](observability/audit-log.html) と [サーバーログ](production/logs.html) は、読む権限のあるユーザーには残り、ヘッダーのリンクの名前は **ログ** になります。
+- これらのページが保持する履歴には何も追加されません。それまでに保持されていたものは 90 日後に削除されます。
+- API は、ロールオプションを持つユーザーには引き続き応答します。
+
 **カスタム** には、Wiki、Runbook、サポートポータルなどの独自のリンクを置きます。 **リンクを追加** を押すと、次のフィールドを持つ行が追加されます。
 
 | フィールド | 意味 |
@@ -147,7 +154,7 @@ translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
 
 7.2 までは、 **設定 > 外観 > 環境** でロゴの横にラベルを一つだけ設定していました。
 
-ラベルが一つだけだと、複数のインスタンスを並べて開いたときに PRODUCTION EU と PRODUCTION US がどちらも PRODUCTION と表示されます。7.3.0 からは、アップグレード時にそのラベルがテキスト、色、表示の有無とともにリストの先頭になり、以前の **環境** のアドレスを開くとリストが表示されます。
+ラベルが一つだけだと、複数のインスタンスを並べて開いたときに PRODUCTION EU と PRODUCTION US がどちらも PRODUCTION と表示されます。7.3.0 からは、アップグレード時にそのラベルがテキスト、色、表示の有無とともにリストの先頭になり、7.13 までは以前の **環境** のアドレスを開くとリストが表示されます。
 
 ### 構成シードのラベル
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Aktualizacja
@@ -37,6 +37,37 @@ Procedura aktualizacji zależy od sposobu instalacji AnsibleForms. Każda metoda
 > **Najpierw kopia zapasowa** Przed aktualizacją wykonaj kopię zapasową (**Ustawienia → Kopie zapasowe**). Schemat bazy danych jest aktualizowany przy pierwszym uruchomieniu nowego wydania, więc kopia zapasowa jest Twoim punktem powrotu, jeśli coś pójdzie nie tak. Od wersji 7.3.0 worker również sam wykonuje kopię przed aktualizacją ze starszego wydania, nazwaną od wydania, chyba że [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) ma wartość `0`.
 
 Wydanie, które otrzymujesz, zależy od tagu obrazu, którego używasz: `latest` podąża za najnowszą wersją główną, a tag taki jak `7` pozostaje na tej wersji głównej. Wszystkie tagi są wymienione w [Tagi obrazów](../installation/#image-tags).
+
+---
+
+## Z 7.13 do 7.14
+
+7.14.0 grupuje ustawienia według tego, do czego służą, a kilka z nich znika lub jest odczytywanych inaczej. Sprawdź to po aktualizacji, niezależnie od metody:
+
+* **Przeniesione ustawienia**: ustawienia zadań mają własną stronę, **Ustawienia > System > Zadania**, a ustawienia logowania, tokenów, HTTPS, nagłówków i wyrażeń są w **Ustawienia > System > Bezpieczeństwo**. **SSH**, **Asystent czatu** i **MCP** przeszły z **Połączenia** do **System**. Ich wartości się nie zmieniają
+* **Poziom dziennika na konsoli**: konsola stosuje [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Jeśli `LOG_CONSOLE_LEVEL` (`notice`, gdy nie jest ustawiony) różnił się od niego, `docker logs` i `kubectl logs` pokazują więcej lub mniej wierszy niż wcześniej
+* **Filtr wyniku zadania**: jego wartością domyślną jest słowo `low`, a nie już tekst `[low]`. Wartość ustawiona samodzielnie zostaje (zobacz [Śledzenie zadania](../jobs/following.html#follow-a-job))
+* **Wyszukiwanie w dzienniku serwera**: szuka wpisanego tekstu, a nie już wyrażenia regularnego
+
+Cztery zmienne nie są już odczytywane. Usuń je ze środowiska: zmienna nadal ustawiona jest wymieniana w dzienniku przy starcie, a zmienna w `controller_general:` repozytorium jest pomijana i wymieniana w wyniku pull:
+
+| Zmienna | Co obowiązuje teraz |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` jest też poziomem konsoli |
+| `JOBS_LIST_SIZE` | Lista zadań pokazuje każde zadanie, na stronach |
+| `LOG_VIEW_LINES` | Dziennik serwera pokazuje każdy wiersz, na stronach |
+| `RTE_FILES_MAX_MB` | Foldery wysyłane do runnera nie mają limitu rozmiaru |
+
+Stare adresy przeniesionych stron nie są znajdowane i nie przekierowują. Zmień zakładki i linki, które ich używają:
+
+| Do wersji 7.13 | Od wersji 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security` albo `/settings/jobs` dla walidacji uruchomień, maskowanych extravars i pól użytkownika |
+| `/settings/general/jobs` | `/settings/jobs` albo `/settings/general/folders` dla folderów |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` i `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

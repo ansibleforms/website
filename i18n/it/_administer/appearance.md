@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Aspetto
@@ -100,6 +100,13 @@ Scegli un file, guardane l'anteprima in **Nuova icona**, poi fai clic su **Caric
 
 **Integrati** ha l'interruttore **Designer**, salvato in [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) e applicato senza riavvio. Se è disattivato, il designer sparisce per tutti: il suo collegamento, la sua pagina e la sua API.
 
+Dalla 7.14.0 ha anche l'interruttore **Osservabilità**, salvato in [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), attivo per impostazione predefinita e applicato anch'esso senza riavvio. Se è disattivato:
+
+- Le [pagine di osservabilità](observability/) spariscono per tutti, admin compresi, e i loro indirizzi non vengono trovati.
+- Il [registro di audit](observability/audit-log.html) e il [log del server](production/logs.html) restano per chi può leggerli, e il collegamento nell'intestazione si chiama **Log**.
+- Non viene aggiunto nulla alla cronologia che queste pagine conservano. Ciò che era conservato prima viene rimosso dopo 90 giorni.
+- L'API continua a rispondere a chi ha l'opzione di ruolo.
+
 **Personalizzati** contiene i tuoi collegamenti, come una wiki, un runbook o un portale di supporto. **Aggiungi collegamento** aggiunge una riga con questi campi:
 
 | Campo | Significato |
@@ -147,7 +154,7 @@ Un'anteprima mostra l'intestazione con tutte le etichette abilitate e quella nuo
 
 Fino alla 7.2, **Impostazioni > Aspetto > Ambiente** impostava un'unica etichetta accanto al logo.
 
-Con una sola etichetta, PRODUCTION EU e PRODUCTION US diventano entrambe PRODUCTION quando più istanze sono aperte una accanto all'altra. Dalla 7.3.0 l'aggiornamento rende quell'etichetta la prima della lista, con il suo testo, il suo colore e il fatto che comparisse o no, e il vecchio indirizzo **Ambiente** apre la lista.
+Con una sola etichetta, PRODUCTION EU e PRODUCTION US diventano entrambe PRODUCTION quando più istanze sono aperte una accanto all'altra. Dalla 7.3.0 l'aggiornamento rende quell'etichetta la prima della lista, con il suo testo, il suo colore e il fatto che comparisse o no, e fino alla 7.13 il vecchio indirizzo **Ambiente** apre la lista.
 
 ### Le etichette nel config seed
 

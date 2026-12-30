@@ -2,7 +2,7 @@
 layout: default
 title: "Einen Workflow ausführen"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Einen Workflow ausführen
@@ -67,7 +67,7 @@ Der Job schlägt fehl, wenn ein Knoten fehlgeschlagen ist und nichts das behande
 Ein Genehmigungsknoten hält den Workflow-Job an, bis jemand darauf antwortet. Erreicht der Workflow einen Genehmigungsknoten, wechselt der Status des Jobs zu **Wartet auf Genehmigung**: Das erscheint in der Glocke und auf der Seite des Jobs, wie bei einem [Genehmigungspunkt](../forms/approval.html) eines Formulars. Der Name des Knotens ist der Titel der Genehmigung und seine Beschreibung die Nachricht; der Rest kommt aus dem `approval` des Formulars:
 
 - seine `roles` und ab 7.12.0 seine `groups` und `users` entscheiden, wer genehmigen oder ablehnen kann, und `allowSelf`, ob auch genehmigen darf, wer den Job gestartet hat;
-- sein `required`, sein `timeout` und sein `onTimeout` (ab 7.12.0) sagen, wie viele genehmigen müssen und wie lange er wartet, sofern der Knoten nicht seine eigenen `required_approvals`, `timeout` und `on_timeout` setzt (siehe [Knotentypen](file.html#node-types));
+- sein `required`, sein `timeout` und sein `onTimeout` (ab 7.12.0) sagen, wie viele genehmigen müssen und wie lange er wartet, sofern der Knoten nicht seine eigenen `required_approvals`, `timeout` und `on_timeout` setzt (siehe [Knotentypen](file.html#node-types)); ohne eine solche Angabe gilt ab 7.14.0 das [Zeitlimit](../forms/approval.html#a-time-limit) der Instanz;
 - seine `stages` (ab 7.12.0) laufen an jedem Genehmigungsknoten, und Quorum und Frist des Knotens selbst werden dann nicht verwendet;
 - an seine `notifications` und `channels` wird die Anfrage gesendet.
 

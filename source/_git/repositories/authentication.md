@@ -32,7 +32,7 @@ Up to 7.2.0 both were inserted into the URL, as `https://<user>:<token>@git.exam
 
 For an SSH remote, AnsibleForms authenticates with its own key pair, which it generates at the first start.
 
-1. Open **Settings > Connections > SSH**, on its **Key** tab, and copy the **Public key**.
+1. Open **Settings > System > SSH** (**Settings > Connections > SSH** up to 7.13), on its **Key** tab, and copy the **Public key**.
 2. Add it on the git server, as a deploy key of the repository (with write access if you push), or to a user with access.
 3. Add the repository with an SSH **Uri**, for example `git@git.example.com:team/forms.git`, and pick no credential.
 
@@ -40,7 +40,7 @@ The key pair lives in `.ssh/id_rsa` under [`HOME_PATH`](../customization/paths.h
 
 To use another key, paste it in **Private key** on the same tab and click **Save**. It replaces the current one, which cannot be read back, and its public key is made from it: add that one on the git servers.
 
-On a clone with a `user@host:path` Uri, AnsibleForms first runs `ssh-keyscan` on the host and adds its key to the known hosts. For other remotes, add the host on the **Known hosts** tab of **Settings > Connections > SSH** before the first clone.
+On a clone with a `user@host:path` Uri, AnsibleForms first runs `ssh-keyscan` on the host and adds its key to the known hosts. For other remotes, add the host on the **Known hosts** tab of the same **SSH** page before the first clone.
 
 ### Custom git commands
 

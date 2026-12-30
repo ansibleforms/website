@@ -3,7 +3,7 @@ layout: default
 title: "Passer à la v7"
 parent: "Mise à niveau"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # Passer à la v7
@@ -81,7 +81,7 @@ La v2 répond avec des codes de statut HTTP (`400`, `403`, `404`, `422`) et un c
 
 ## Ce qui change en 7
 
-La version 7 change la façon dont les playbooks s'exécutent et resserre plusieurs valeurs par défaut. Vérifiez chacun des points ci-dessous quand vous quittez la 6.5.
+La version 7 change la façon dont les playbooks s'exécutent et resserre plusieurs valeurs par défaut. Vérifiez chacun des points ci-dessous quand vous quittez la 6.5, ainsi que ce que [la 7.14.0 change dans les paramètres](upgrading/index.html#from-713-to-714), comme quatre variables qui ne sont plus lues.
 
 ### Les playbooks s'exécutent sur un runner
 

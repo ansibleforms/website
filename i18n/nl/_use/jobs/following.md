@@ -3,7 +3,7 @@ layout: default
 title: "Een job volgen"
 parent: "Jobs"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Een job volgen
@@ -55,7 +55,9 @@ Links in de werkbalk klapt de knop **Alles samenvouwen** elke sectie van de uitv
 
 **Toon extravars** vereist de rolinstelling `showExtravars` en **Toon artifacts** de rolinstelling `showArtifacts` (zie [rolinstellingen](../repositories/role-options.html)). Waarden van wachtwoordvelden en sleutels die overeenkomen met [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX), worden gemaskeerd.
 
-Het filter wordt ingesteld met [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), standaard `\[low\]`. Zet `[low]` in de naam van een taak die veel ruis geeft, en **Filter toepassen** verbergt die taak en haar regels.
+Vanaf 7.14.0 is het filter een lijst met woorden, ingesteld onder **Instellingen > Systeem > Jobs**, op het tabblad **Uitvoer**. **Filter toepassen** verbergt elke taak met een ervan in haar naam, en haar regels. De standaard is het woord `low`, in hoofdletters of kleine letters: zet `[low]` in de naam van een taak die veel ruis geeft om haar te verbergen, terwijl `Allow the port` blijft. Tot en met 7.13 was het filter een reguliere expressie, op het tabblad **Jobs** van **Algemeen**, en was de standaard de tekst `[low]`, met de haken erbij.
+
+Het filter wordt bewaard in [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) als een reguliere expressie, zoals `\blow\b|\bdebug\b` voor twee woorden. Een met de hand ingestelde waarde werkt nog: de `\[low\]` van vroeger verbergt dezelfde taken als voorheen, en staat als `[low]` in de lijst.
 
 De pagina van een multistep-job toont elke stap onder de hoofdjob, onder elkaar, elk onder een titelbalk zoals **Stap 1 · Prepare the server (job-id 98)** met de status. Klik op een titel (of druk er op Enter of Spatie) om die uitvoer in te klappen, en nog eens om hem uit te klappen. AWX/AAP-workflows tonen ook de status van hun knooppunten.
 

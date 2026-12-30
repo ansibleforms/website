@@ -3,7 +3,7 @@ layout: default
 title: "モード"
 parent: "AnsibleForms ランナー"
 nav_order: 1
-translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
+translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
 ---
 
 # ランナーとコントローラーの通信方法
@@ -90,7 +90,7 @@ Docker Compose プロジェクト、Helm チャート、インストーラーの
 | `transfer` （既定） | コントローラーがプレイブックのフォルダーとインベントリをジョブとともに送ります。それぞれパックされ、内容のハッシュで名前が付けられます。ランナーはそれらをパックしたまま [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) の下に、最近使ったものから [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) （既定は 1024 MB）まで保持し、持っていないハッシュだけを要求します。変更されていないフォルダーが二度送られることはありません。ランナーに共有ディスクもリポジトリへのアクセスも不要です |
 | `local` | データベースモードのランナーと同じく、ランナーは自分のフォルダーから実行します。プレイブック（ [`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH) ）、インベントリ（ [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) ）、リポジトリ（ [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) ）をマウントしてください |
 
-`transfer` では、各ジョブはファイルを専用のプライベートなフォルダーに展開し、ジョブが終わると削除されます。どのジョブもほかのジョブが書いたものを見ることはなく、インベントリや extravars のファイルがランナーのディスクに展開されたまま残ることもありません。ランナーは一つの `RTE_CACHE_PATH` を共有できます。それぞれが自分のジョブを専用のフォルダーに保持し、停止したランナー（ジョブの途中で強制終了された、または別のホスト名で再作成された）のフォルダーは、10 分後にほかのランナーが削除します。 [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) （既定は 512。コントローラーが読み込み、再起動なしで反映されます）より大きいフォルダーは送られません。ジョブは失敗し、代わりにランナーにフォルダーをマウントするよう示します。ssh フォルダーは決して送られません。Node ランナーは自分の秘密鍵と `known_hosts` を `/home/node/.ssh` に保持します。AnsibleForms ランナーのジョブは、 [SSH 認証情報](../credentials/types.html#an-ssh-credentials-private-key) 、または [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) で渡すランナーのフォルダーから鍵を得ます。
+`transfer` では、各ジョブはファイルを専用のプライベートなフォルダーに展開し、ジョブが終わると削除されます。どのジョブもほかのジョブが書いたものを見ることはなく、インベントリや extravars のファイルがランナーのディスクに展開されたまま残ることもありません。ランナーは一つの `RTE_CACHE_PATH` を共有できます。それぞれが自分のジョブを専用のフォルダーに保持し、停止したランナー（ジョブの途中で強制終了された、または別のホスト名で再作成された）のフォルダーは、10 分後にほかのランナーが削除します。 7.14.0 からは、どのサイズのフォルダーも送られます。7.13 までは、 `RTE_FILES_MAX_MB` （既定は 512。コントローラーが読み込みます）より大きいフォルダーは送られませんでした。ジョブは失敗し、代わりにランナーにフォルダーをマウントするよう示しました。ssh フォルダーは決して送られません。Node ランナーは自分の秘密鍵と `known_hosts` を `/home/node/.ssh` に保持します。AnsibleForms ランナーのジョブは、 [SSH 認証情報](../credentials/types.html#an-ssh-credentials-private-key) 、または [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) で渡すランナーのフォルダーから鍵を得ます。
 
 **記録されたイベント。** 7.3.0 からは、どのモードのランナーも、プレイブックの構造化されたイベントをテキスト出力と並べて記録します。各プレイ、タスク、ホストの結果、そしてリキャップで、 `af_events` コールバックプラグインが書き込みます。出力の結果をクリックすると、これらのイベントからその結果が開きます（ [ジョブの追跡](../jobs/following.html#task-results) を参照）。
 

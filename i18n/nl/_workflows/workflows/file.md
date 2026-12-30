@@ -2,7 +2,7 @@
 layout: default
 title: "Het workflowbestand"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # Het workflowbestand
@@ -156,7 +156,7 @@ Een goedkeuringsknooppunt heeft nog een paar sleutels, onder zijn `unified_job_t
 | Sleutel | Wat het is |
 |---|---|
 | `description` | Het bericht van de goedkeuring |
-| `timeout` | Hoelang het wacht, in seconden; `0` of geen: de `timeout` van de goedkeuring van het formulier, en zonder die wacht het zolang als nodig is |
+| `timeout` | Hoelang het wacht, in seconden; `0` of geen: de `timeout` van de goedkeuring van het formulier, en zonder die wacht het zolang als nodig is of, vanaf 7.14.0, tot de [tijdslimiet](../forms/approval.html#a-time-limit) van de instantie |
 | `required_approvals` | Hoeveel verschillende gebruikers moeten goedkeuren (vanaf 7.12.0); geen: de `required` van de goedkeuring van het formulier, anders één |
 | `on_timeout` | Wat een time-out doet (vanaf 7.12.0): `approve`, of `deny`, dat het knooppunt laat mislukken; geen: de `onTimeout` van de goedkeuring van het formulier |
 

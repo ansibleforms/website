@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Administracja
@@ -33,7 +33,7 @@ Menu Ustawienia: system, wygląd, dostęp i połączenia, oraz strony obserwowal
 |---|---|
 | `showAppearanceSettings` | Strony **Wygląd** |
 | `showAccessSettings` | Strony **Dostęp**, z wyjątkiem **LDAP** i **SSO**, od wersji 7.13.0; można zmieniać tylko to, co nie ma więcej uprawnień niż sam użytkownik |
-| `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog** i **Śledzenie**; repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
+| `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog** i **Śledzenie**, oraz **SSH**, **Asystent czatu** i **MCP** (od 7.14.0 w **System**); repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
 
 Opcje ról opisuje strona [Role](../repositories/role-options.html).
 
@@ -59,13 +59,17 @@ Listy z kolumną **Włączony** to dostawcy SSO, katalogi LDAP, runnery, harmono
 
 ## System
 
-Sama instancja: jej ustawienia, jej stan i jej kopie zapasowe.
+Sama instancja: jej ustawienia, jej kopie zapasowe oraz, od 7.14.0, jej klucz SSH, jej asystent czatu i jej serwer MCP.
 
 | Strona | Do czego służy |
 |---|---|
-| **Ogólne** | Zmienne środowiskowe serwera, w kartach od Serwer do Rejestrowanie, z wyjątkiem tych, które zmienia inna strona (**Bezpieczeństwo**, **MCP**, **Asystent czatu**, [zadania systemowe](../jobs/system-tasks.html)) lub które ustawia tylko środowisko, np. `OTEL_*`. Zobacz [Zmienne środowiskowe](../customization/). |
+| **Ogólne** | Zmienne środowiskowe serwera, w kartach, od 7.14.0 **Serwer**, **Baza danych**, **Foldery**, **Przechowywanie**, **Kopie zapasowe**, **Git**, **YTT** i **Rejestrowanie**. Pomija te, które zmienia inna strona (**Zadania**, **Bezpieczeństwo**, **MCP**, **Asystent czatu**, [zadania systemowe](../jobs/system-tasks.html)), i te, które ustawia tylko środowisko, np. `OTEL_*`. Zobacz [Zmienne środowiskowe](../customization/). |
+| **Zadania** | Od 7.14.0, jak działają zadania i co może uruchomienie, w kartach: **Uruchamianie**, **Wyjście**, **Limity**, **Przesyłanie** i **AWX / Ascender**. Do wersji 7.13 te ustawienia były w **Ogólne**. Zobacz [Funkcje](../customization/features.html). |
 | **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych i lokalnych folderów Projektanta. Zobacz [Kopie zapasowe](../production/backups.html). |
-| **Bezpieczeństwo** | Od 7.14.0 reguły chroniące instancję, w kartach: **Logowanie**, **Sesje**, **Web**, **Wyrażenia**, **Uruchomienia** i **Sekrety**. Do wersji 7.13 te ustawienia były w **Ogólne**. Zobacz [Zmienne bezpieczeństwa](../customization/security.html). |
+| **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Do wersji 7.13 w **Połączenia**. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Bezpieczeństwo** | Od 7.14.0 reguły chroniące instancję, w kartach: **Logowanie**, **Tokeny**, **HTTPS**, **Nagłówki** i **Wyrażenia**. Do wersji 7.13 te ustawienia były w **Ogólne**. Zobacz [Zmienne bezpieczeństwa](../customization/security.html). |
+| **Asystent czatu** | Dostawca AI asystenta czatu. Do wersji 7.13 w **Połączenia**. Zobacz [Asystent czatu](../chat/). |
+| **MCP** | Serwer MCP dla agentów AI. Do wersji 7.13 w **Połączenia**. Zobacz [MCP](../mcp/). |
 
 ![Ustawienia > Ogólne](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ Jak instancja wygląda dla wszystkich i jakie komunikaty wyświetla.
 |---|---|
 | **Wartości domyślne** | Motyw, język, widok formularzy, strefa czasowa, format daty i szerokość menu użytkowników, którzy niczego nie wybrali. Zobacz [Wartości domyślne](../appearance.html#defaults). |
 | **Branding** | Od wersji 7.12.0 jedna strona z trzema kartami: [nazwa](../appearance.html#name) aplikacji, [logo](../appearance.html#logo) w nagłówku i [ikona](../appearance.html#icon) na karcie przeglądarki. |
-| **Linki** | Link do Projektanta oraz twoje własne linki i menu w nagłówku. Zobacz [Linki](../appearance.html#links). |
+| **Linki** | Link do Projektanta i, od 7.14.0, do Obserwowalności oraz twoje własne linki i menu w nagłówku. Zobacz [Linki](../appearance.html#links). |
 | **Etykiety** | Etykiety obok logo, na przykład PRODUCTION i EU. Zobacz [Etykiety](../appearance.html#labels). |
 | **Ogłoszenia** | Komunikaty pod nagłówkiem, każdy od swojego początku do końca. Zobacz [Ogłoszenia](../announcements.html). |
 
@@ -128,10 +132,7 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
 | **Runnery** | Miejsca, w których działają zadania: runnery AnsibleForms dla playbooków oraz AWX i podobne dla szablonów. Zobacz [runnery](../runners.html). |
 | **Buildery** | Buildery, które budują obrazy środowisk wykonawczych, od 7.9.0. Zobacz [Builder AnsibleForms](../rte/builder.html). Karta **Ustawienia** każdego buildera ustawia jego **Maks. równoczesnych buildów**. |
-| **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
-| **Asystent czatu** | Dostawca AI asystenta czatu. Zobacz [Asystent czatu](../chat/). |
-| **MCP** | Serwer MCP dla agentów AI. Zobacz [MCP](../mcp/). |
 | **Syslog** | Serwery syslog, które odbierają dziennik serwera, dziennik audytu lub oba. Zobacz [Syslog](../production/logs.html#syslog). |
 | **Śledzenie** | Kolektory, do których trafia ślad OpenTelemetry każdego zadania, od 7.13.0. Zobacz [Śledzenie](../production/tracing.html). |
 

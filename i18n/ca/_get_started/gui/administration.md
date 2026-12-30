@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Administració
@@ -33,7 +33,7 @@ El menú Configuració: el sistema, la seva aparença, l'accés i les connexions
 |---|---|
 | `showAppearanceSettings` | Les pàgines d'**Aparença** |
 | `showAccessSettings` | Les pàgines de **Accés**, excepte **LDAP** i **SSO**, des de la 7.13.0; només es pot canviar el que no té més permisos que el mateix usuari |
-| `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog** i **Traces**; els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
+| `showConnectionsSettings` | Les pàgines de **Connexions**, excepte **Syslog** i **Traces**, i **SSH**, **Assistent de xat** i **MCP** (a **Sistema** des de la 7.14.0); els repositoris, els magatzems de secrets i les credencials protegides només els pot canviar un administrador |
 
 Consulta [Rols](../repositories/role-options.html) per veure les opcions de rol.
 
@@ -59,13 +59,17 @@ Les llistes amb una columna **Activat** són els proveïdors d'SSO, els director
 
 ## Sistema
 
-La mateixa instància: la seva configuració, el seu estat de salut i les seves còpies de seguretat.
+La mateixa instància: la seva configuració, les seves còpies de seguretat i, des de la 7.14.0, la seva clau SSH, el seu assistent de xat i el seu servidor MCP.
 
 | Pàgina | Per a què serveix |
 |---|---|
-| **General** | Les variables d'entorn del servidor, en pestanyes de Servidor a Registre, excepte les que canvia una altra pàgina (**Seguretat**, **MCP**, **Assistent de xat**, els [processos del sistema](../jobs/system-tasks.html)) o que només defineix l'entorn, com ara `OTEL_*`. Consulta [Variables d'entorn](../customization/). |
+| **General** | Les variables d'entorn del servidor, en pestanyes, des de la 7.14.0 **Servidor**, **Base de dades**, **Carpetes**, **Retenció**, **Còpies de seguretat**, **Git**, **YTT** i **Registre**. No inclou les que canvia una altra pàgina (**Tasques**, **Seguretat**, **MCP**, **Assistent de xat**, els [processos del sistema](../jobs/system-tasks.html)) ni les que només defineix l'entorn, com ara `OTEL_*`. Consulta [Variables d'entorn](../customization/). |
+| **Tasques** | Des de la 7.14.0, com s'executen les tasques i què pot fer un llançament, en pestanyes: **Llançament**, **Sortida**, **Límits**, **Pujades** i **AWX / Ascender**. Fins a la 7.13 aquests ajustos eren a **General**. Consulta [Funcions](../customization/features.html). |
 | **Còpies de seguretat** | Fer, restaurar i suprimir còpies de seguretat de la base de dades i les carpetes locals del Dissenyador. Consulta [Còpies de seguretat](../production/backups.html). |
-| **Seguretat** | Des de la 7.14.0, les regles que protegeixen la instància, en pestanyes: **Inici de sessió**, **Sessions**, **Web**, **Expressions**, **Llançaments** i **Secrets**. Fins a la 7.13 aquests ajustos eren a **General**. Consulta [Variables de seguretat](../customization/security.html). |
+| **SSH** | El parell de claus amb què l'aplicació es connecta a git, i els amfitrions coneguts. A **Connexions** fins a la 7.13. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Seguretat** | Des de la 7.14.0, les regles que protegeixen la instància, en pestanyes: **Inici de sessió**, **Tokens**, **HTTPS**, **Capçaleres** i **Expressions**. Fins a la 7.13 aquests ajustos eren a **General**. Consulta [Variables de seguretat](../customization/security.html). |
+| **Assistent de xat** | El proveïdor d'IA de l'assistent de xat. A **Connexions** fins a la 7.13. Consulta [Assistent de xat](../chat/). |
+| **MCP** | El servidor MCP per a agents d'IA. A **Connexions** fins a la 7.13. Consulta [MCP](../mcp/). |
 
 ![Configuració > General](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ Com es veu la instància per a tothom, i els missatges que mostra.
 |---|---|
 | **Valors predeterminats** | El tema, l'idioma, la vista de formularis, la zona horària, el format de data i l'amplada del menú dels usuaris que no n'han triat cap. Consulta [Valors predeterminats](../appearance.html#defaults). |
 | **Marca** | Des de la 7.12.0, una pàgina amb tres pestanyes: el [nom](../appearance.html#name) de l'aplicació, el [logotip](../appearance.html#logo) de la capçalera i la [icona](../appearance.html#icon) de la pestanya del navegador. |
-| **Enllaços** | L'enllaç al Dissenyador, i els teus propis enllaços i menús a la capçalera. Consulta [Enllaços](../appearance.html#links). |
+| **Enllaços** | L'enllaç al Dissenyador i, des de la 7.14.0, el d'Observabilitat, i els teus propis enllaços i menús a la capçalera. Consulta [Enllaços](../appearance.html#links). |
 | **Etiquetes** | Etiquetes al costat del logotip, com ara PRODUCTION i EU. Consulta [Etiquetes](../appearance.html#labels). |
 | **Anuncis** | Missatges sota la capçalera, cadascun des del seu inici fins al seu final. Consulta [Anuncis](../announcements.html). |
 
@@ -128,10 +132,7 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | **Bases de dades** | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial. Consulta [Bases de dades](../databases.html). |
 | **Runners** | On s'executen les tasques: runners d'AnsibleForms per als playbooks, i AWX i similars per a les plantilles. Consulta [runners](../runners.html). |
 | **Builders** | Els builders que compilen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [Builder d'AnsibleForms](../rte/builder.html). La pestanya **Configuració** de cada builder en defineix el **Màxim de compilacions simultànies**. |
-| **SSH** | El parell de claus amb què l'aplicació es connecta a git, i els amfitrions coneguts. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificacions** | Servidors SMTP, Slack, Microsoft Teams, Telegram i webhooks. Consulta [Canals de notificació](../notification-channels.html). |
-| **Assistent de xat** | El proveïdor d'IA de l'assistent de xat. Consulta [Assistent de xat](../chat/). |
-| **MCP** | El servidor MCP per a agents d'IA. Consulta [MCP](../mcp/). |
 | **Syslog** | Servidors syslog que reben el registre del servidor, el registre d'auditoria o tots dos. Consulta [Syslog](../production/logs.html#syslog). |
 | **Traces** | Els col·lectors als quals s'envia la traça d'OpenTelemetry de cada job, des de la 7.13.0. Consulta [Traces](../production/tracing.html). |
 

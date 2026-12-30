@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Aggiornamento
@@ -37,6 +37,37 @@ La procedura di aggiornamento dipende da come hai installato AnsibleForms. Ogni 
 > **Prima il backup** Fai un backup prima di aggiornare (**Impostazioni → Backup**). Lo schema del database viene aggiornato al primo avvio della nuova release, quindi il backup è il tuo punto di ritorno se qualcosa va storto. Dalla 7.3.0 anche il worker ne fa uno da sé prima di aggiornare da una release più vecchia, con il nome della release, a meno che [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) non sia `0`.
 
 La release che ricevi dipende dal tag dell'immagine che esegui: `latest` segue la major più recente, mentre un tag come `7` resta su quella major. Tutti i tag sono elencati in [Tag delle immagini](../installation/#image-tags).
+
+---
+
+## Dalla 7.13 alla 7.14
+
+La 7.14.0 raggruppa le impostazioni in base a ciò a cui servono, e alcune non ci sono più o vengono lette in modo diverso. Controlla questi punti dopo l'aggiornamento, qualunque sia il metodo:
+
+* **Impostazioni spostate**: le impostazioni dei job hanno una pagina propria, **Impostazioni > Sistema > Job**, e quelle di accesso, token, HTTPS, intestazioni ed espressioni sono in **Impostazioni > Sistema > Sicurezza**. **SSH**, **Assistente chat** e **MCP** sono passati da **Connessioni** a **Sistema**. I loro valori restano come sono
+* **Il livello di log della console**: la console segue [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Se `LOG_CONSOLE_LEVEL` (`notice` quando non impostata) era diverso, `docker logs` e `kubectl logs` mostrano più o meno righe di prima
+* **Il filtro dell'output dei job**: il suo valore predefinito è la parola `low`, non più il testo `[low]`. Un valore che hai impostato tu resta (vedi [Seguire un job](../jobs/following.html#follow-a-job))
+* **La ricerca del log del server**: cerca il testo che scrivi, non più un'espressione regolare
+
+Quattro variabili non vengono più lette. Rimuovile dall'ambiente: una ancora impostata viene indicata nel log all'avvio, e una nel `controller_general:` di un repository viene saltata e indicata nell'output del pull:
+
+| Variabile | Cosa vale ora |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` è anche il livello della console |
+| `JOBS_LIST_SIZE` | L'elenco dei job mostra tutti i job, in pagine |
+| `LOG_VIEW_LINES` | Il log del server mostra tutte le righe, in pagine |
+| `RTE_FILES_MAX_MB` | Le cartelle inviate a un runner non hanno un limite di dimensione |
+
+I vecchi indirizzi delle pagine spostate non vengono trovati, e non reindirizzano. Cambia i segnalibri e i link che li usano:
+
+| Fino alla 7.13 | Dalla 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, o `/settings/jobs` per la validazione all'avvio, le extravars da mascherare e i campi dell'utente |
+| `/settings/general/jobs` | `/settings/jobs`, o `/settings/general/folders` per le cartelle |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` e `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

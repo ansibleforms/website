@@ -3,7 +3,7 @@ layout: default
 title: "示例"
 parent: "配置种子"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # 示例
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ ssh:
 | `defaults` | **设置 > 外观 > 默认值** | `default_theme`、`default_theme_color`、`default_forms_view`、`default_timezone`、`default_date_format`、`default_language`、`default_menu_width` |
 | `logo`, `icon` | **设置 > 外观 > 品牌**，位于选项卡 **徽标** 和 **图标** | `logo` 或 `icon`：图像文件的路径，相对于种子文件；`""` 恢复内置的图像 |
 | `name` | **设置 > 外观 > 品牌**，位于选项卡 **名称** | `app_name` |
-| `links` | **设置 > 外观 > 链接** | `header_links`（每项含 `id`、`label`、`url`、`icon`、`newTab`、`parent`）和 `show_designer` |
-| `mcp` | **设置 > 连接 > MCP** | `enable_mcp`、`mcp_read_only`、`mcp_chat_forms_only` |
-| `ssh` | **设置 > 连接 > SSH** | `private_key` 和 `known_hosts` |
+| `links` | **设置 > 外观 > 链接** | `header_links`（每项含 `id`、`label`、`url`、`icon`、`newTab`、`parent`）、`show_designer`，以及从 7.14.0 起的 `show_observability` |
+| `mcp` | **设置 > 系统 > MCP**（7.13 及之前为 **连接**） | `enable_mcp`、`mcp_read_only`、`mcp_chat_forms_only` |
+| `ssh` | **设置 > 系统 > SSH**（7.13 及之前为 **连接**） | `private_key` 和 `known_hosts` |
 | `announcements` | **设置 > 外观 > 公告** | 含 `name`、`message`、`level`、`enabled`、`start_at`、`end_at` 的项 |
 | `disclaimer` | **设置 > 访问 > 免责声明** | 含 `version`、`title`、`text`、`checkbox_label`、`enabled`、`ask_again` 的项 |
 

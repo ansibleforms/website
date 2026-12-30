@@ -3,7 +3,7 @@ layout: default
 title: "Acompanhar uma tarefa"
 parent: "Tarefas"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Acompanhar uma tarefa
@@ -55,7 +55,9 @@ A barra de ferramentas da saída tem:
 
 **Mostrar extravars** exige a opção de função `showExtravars` e **Mostrar artefactos** a opção de função `showArtifacts` (consulte [opções de função](../repositories/role-options.html)). Os valores dos campos de palavra-passe e das chaves que correspondem a [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) são ocultados.
 
-O filtro é definido por [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` por predefinição. Ponha `[low]` no nome de uma tarefa ruidosa, e **Aplicar filtro** oculta essa tarefa e as suas linhas.
+A partir da 7.14.0 o filtro é uma lista de palavras, definida em **Definições > Sistema > Tarefas**, no separador **Saída**. **Aplicar filtro** oculta cada tarefa que tenha uma delas no nome, e as suas linhas. A predefinição é a palavra `low`, em maiúsculas ou minúsculas: ponha `[low]` no nome de uma tarefa ruidosa para a ocultar, enquanto `Allow the port` fica. Até à 7.13 o filtro era uma expressão regular, no separador **Tarefas** de **Geral**, e a sua predefinição era o texto `[low]`, com os parênteses retos.
+
+O filtro é guardado em [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) como uma expressão regular, como `\blow\b|\bdebug\b` para duas palavras. Um valor definido à mão continua a funcionar: o `\[low\]` de antes oculta as mesmas tarefas que ocultava, e aparece como `[low]` na lista.
 
 A página de uma tarefa multistep mostra todos os passos por baixo da tarefa principal, um por baixo do outro, cada um sob uma barra de título como **Passo 1 · Prepare the server (id da tarefa 98)** com o seu estado. Clique num título (ou carregue em Enter ou Espaço sobre ele) para recolher essa saída, e de novo para a expandir. Os workflows de AWX/AAP mostram também o estado dos seus nós.
 

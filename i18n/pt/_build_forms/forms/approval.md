@@ -3,7 +3,7 @@ layout: default
 title: "Pontos de aprovação"
 parent: "Ficheiros de formulário"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # Pontos de aprovação
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- Sem um `timeout`, ou com `0`, a tarefa espera até alguém decidir.
+- Sem um `timeout`, ou com `0`, a tarefa espera até alguém decidir ou, a partir da 7.14.0, até ao limite de tempo da instância, quando esta tem um.
 - Com `required` acima de 1, `onTimeout` decide, seja qual for o número dos que já aprovaram.
 - Com `stages`, cada etapa tem o seu; uma etapa aprovada pelo seu tempo limite inicia a seguinte.
 - A saída da tarefa di-lo, `expired after 86400 seconds` ou `automatically approved after 86400 seconds`. Não é um voto.
 - Uma [notificação](../notifications/jobs.html) com `onEvent: [timeout]` avisa-o disso.
 
-O [processo do sistema](../jobs/system-tasks.html) **Terminar aprovações expiradas** verifica isto a cada minuto.
+A partir da 7.14.0 um administrador pode definir um limite de tempo em horas para todas as aprovações sem um `timeout` próprio: [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), em **Definições > Sistema > Tarefas**, no separador **Limites**. É `0` por predefinição, o que não define nenhum limite.
+
+- Uma tarefa que espera esse tempo é rejeitada, e a sua saída diz `expired after 48 h (APPROVAL_MAX_HOURS)`. O evento `timeout` também é enviado.
+- Uma aprovação com um `timeout` mantém-no, mais curto ou mais longo, com o seu `onTimeout`.
+- Com `stages`, cada etapa sem um `timeout` conta a partir do seu próprio início.
+- Uma alteração aplica-se sem reiniciar, também às tarefas que já estão à espera.
+
+O [processo do sistema](../jobs/system-tasks.html) **Terminar aprovações expiradas** verifica ambos a cada minuto.
 
 ---
 

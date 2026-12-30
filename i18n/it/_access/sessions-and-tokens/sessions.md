@@ -3,7 +3,7 @@ layout: default
 title: "Sessioni del browser"
 parent: "Sessioni e token"
 nav_order: 1
-translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
+translated_from: c4da245cc6b923a1ba29a82bced988d6fd87ff32
 ---
 
 # Sessioni del browser
@@ -41,7 +41,7 @@ I token sono conservati nel local storage del browser: tutte le schede condivido
 
 ## Quanto dura
 
-Lo decidono due impostazioni. Una modifica salvata in **Impostazioni > Sistema > Sicurezza** (**Generale** fino alla 7.13), nella scheda **Sessioni**, si applica senza riavvio, ai token emessi da quel momento in poi:
+Lo decidono due impostazioni. Una modifica salvata in **Impostazioni > Sistema > Sicurezza**, nella scheda **Token** (**Generale**, nella scheda **Autenticazione**, fino alla 7.13), si applica senza riavvio, ai token emessi da quel momento in poi:
 
 | Impostazione | Predefinito | Cosa decide |
 |---|---|---|

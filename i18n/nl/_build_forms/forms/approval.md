@@ -3,7 +3,7 @@ layout: default
 title: "Goedkeuringspunten"
 parent: "Formulierbestanden"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # Goedkeuringspunten
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- Zonder `timeout`, of met `0`, wacht de job totdat iemand beslist.
+- Zonder `timeout`, of met `0`, wacht de job totdat iemand beslist of, vanaf 7.14.0, tot de tijdslimiet van de instantie, als die er een heeft.
 - Met een `required` boven 1 beslist `onTimeout`, hoeveel mensen er dan ook al goedkeurden.
 - Met `stages` heeft elke fase haar eigen tijdslimiet; een fase die door haar time-out wordt goedgekeurd, start de volgende fase.
 - De uitvoer van de job meldt het, `expired after 86400 seconds` of `automatically approved after 86400 seconds`. Het is geen stem.
 - Een [melding](../notifications/jobs.html) met `onEvent: [timeout]` laat het je weten.
 
-De [systeemtaak](../jobs/system-tasks.html) **Verlopen goedkeuringen beëindigen** controleert dit elke minuut.
+Vanaf 7.14.0 kan een admin een tijdslimiet in uren instellen voor elke goedkeuring zonder eigen `timeout`: [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), onder **Instellingen > Systeem > Jobs**, op het tabblad **Limieten**. Die is standaard `0`, wat geen limiet instelt.
+
+- Een job die zo lang wacht, wordt afgewezen, en zijn uitvoer meldt `expired after 48 h (APPROVAL_MAX_HOURS)`. De gebeurtenis `timeout` wordt ook verstuurd.
+- Een goedkeuring met een `timeout` houdt die, korter of langer, met haar `onTimeout`.
+- Met `stages` telt elke fase zonder `timeout` vanaf haar eigen start.
+- Een wijziging geldt zonder herstart, ook voor de jobs die al wachten.
+
+De [systeemtaak](../jobs/system-tasks.html) **Verlopen goedkeuringen beëindigen** controleert beide elke minuut.
 
 ---
 

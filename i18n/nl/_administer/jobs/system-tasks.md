@@ -3,7 +3,7 @@ layout: default
 title: "Systeemtaken"
 parent: "Onderhoud"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Systeemtaken
@@ -31,7 +31,7 @@ De server voert deze taken zelf uit, elk op een cron in de tijdzone van de serve
 | **Gestopte nodes vrijgeven** | Elke minuut | Geeft de jobs, claims en runners vrij van nodes die niet meer antwoorden (AnsibleForms-processen of runners), en verwijdert de runners die vroegen om aan te sluiten en niet binnen een dag zijn goedgekeurd |
 | **Verlopen gepauzeerde jobs afbreken** | Elke 5 minuten | Breekt de jobs af die langer dan `JOB_PAUSE_MAX_HOURS` [gepauzeerd](pausing.html#the-pause-time-limit) zijn, en verwijdert de checkpoints van beëindigde playbooks |
 | **Afgelopen planningen beëindigen** | Elke minuut | Schakelt de [planningen](schedules.html) die hun einde bereikten uit of verwijdert ze |
-| **Verlopen goedkeuringen beëindigen** | Elke minuut | Keurt vanaf 7.12.0 de jobs goed of af waarvan [de goedkeuring is verlopen](../forms/approval.html#a-time-limit) |
+| **Verlopen goedkeuringen beëindigen** | Elke minuut | Keurt vanaf 7.12.0 de jobs goed of af waarvan [de goedkeuring is verlopen](../forms/approval.html#a-time-limit). Wijst vanaf 7.14.0 ook de jobs af die langer dan `APPROVAL_MAX_HOURS` wachtten |
 | **Planningen synchroniseren** | Elke 5 minuten | Leest de planningen en de repository-pulls opnieuw uit de database, voor het geval een wijzigingsmelding werd gemist |
 | **Verlopen tokens verwijderen** | Elke dag om 03:00 | Verwijdert de verlopen aanmeldtokens, tokenintrekkingen en API-tokens |
 | **Oude auditregels verwijderen** | Elke dag om 03:30 | Verwijdert de auditregels die ouder zijn dan `AUDIT_RETENTION_DAYS` |
@@ -42,7 +42,7 @@ De server voert deze taken zelf uit, elk op een cron in de tijdzone van de serve
 
 De bewaarinstellingen staan in [Back-ups en bewaartermijn](../customization/retention.html), en de back-ups in [Back-ups](../production/backups.html). **Config seed opnieuw toepassen** staat uit zonder [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-De tijdslimiet van een pauze, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is standaard 24 uur; bij `0` breekt de taak geen job af.
+De tijdslimiet van een pauze, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is standaard 24 uur; bij `0` breekt de taak geen job af. De tijdslimiet van een goedkeuring, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), is standaard `0`: alleen een goedkeuring met een eigen time-out verloopt. Beide staan onder **Instellingen > Systeem > Jobs**, op het tabblad **Limieten**.
 
 Deze taken draaien op de node die het achtergrondwerk doet: het proces zonder `AF_ROLE`, of de `worker` die het worker-slot heeft wanneer de app over meerdere nodes is verdeeld (zie [Schalen](../production/scaling.html#roles)).
 

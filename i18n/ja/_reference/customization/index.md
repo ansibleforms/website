@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
+translated_from: e92526f5107b00b48ba461f57b2b303b5f498bdb
 ---
 
 # 環境変数
@@ -31,9 +31,9 @@ AnsibleForms は、Docker Compose、Kubernetes、ソースのいずれで実行�
 3. **`server/.env.<NODE_ENV>`** 。たとえば `.env.development` です。 `NODE_ENV` が `production` でない場合（または `FORCE_DOTENV=1` の場合）にだけ読み込まれます。実際には、開発モードで [ソースから](../installation/from-source.html) 実行する場合です。
 4. **組み込みの既定値** 。各グループの表に記載されています。
 
-**設定 > システム > 全般** と、7.14.0 以降の **設定 > システム > セキュリティ** の設定ページには現在有効な値が表示され、変更は `persistent/.env` に保存されます。多くの変数は保存するとすぐに反映されます。ほかの変数は保存されますが再起動が必要で、保存後にページに一覧が表示されます。プロセスの環境で設定された変数はそこでは変更できず、ページには *環境で設定されているため、ここでは変更できません。* と表示されます。 `ENCRYPTION_SECRET` や `ACCESS_TOKEN_SECRET` など、ページから決して変更できない変数もいくつかあります。
+**設定 > システム > 全般** と、7.14.0 以降の **ジョブ** と **セキュリティ** の設定ページには現在有効な値が表示され、変更は `persistent/.env` に保存されます。多くの変数は保存するとすぐに反映されます。ほかの変数は保存されますが再起動が必要で、保存後にページに一覧が表示されます。プロセスの環境で設定された変数はそこでは変更できず、ページには *環境で設定されているため、ここでは変更できません。* と表示されます。 `ENCRYPTION_SECRET` や `ACCESS_TOKEN_SECRET` など、ページから決して変更できない変数もいくつかあります。
 
-`RTE_MODE` 、 `CONTROLLER_URL` 、 `RTE_MAX_JOBS` など、 [ランナー](../rte/runner/settings.html) が読み込む変数と、Node ランナーの `AF_ROLE` は、設定ページにはまったくありません。コントローラーはそれらを使わないので、ランナーを実行する環境で設定してください。コントローラー自身が読み込む `RTE_*` 変数、 `RTE_QUEUE_MINUTES` と `RTE_FILES_MAX_MB` は例外で、ページに残っています。ランナーの四つの変数 `RTE_MAX_JOBS` 、 `RTE_CACHE_MB` 、 `RTE_FILES` 、 `RTE_DRAIN_SECONDS` は、代わりにランナーごとにそのページで設定することもでき、そこでの値が変数より優先されます（ [設定タブ](../runners/runner-page.html#the-settings-tab) を参照）。
+`RTE_MODE` 、 `CONTROLLER_URL` 、 `RTE_MAX_JOBS` など、 [ランナー](../rte/runner/settings.html) が読み込む変数と、Node ランナーの `AF_ROLE` は、設定ページにはまったくありません。コントローラーはそれらを使わないので、ランナーを実行する環境で設定してください。コントローラー自身が読み込む `RTE_QUEUE_MINUTES` は例外で、ページに残っています。ランナーの四つの変数 `RTE_MAX_JOBS` 、 `RTE_CACHE_MB` 、 `RTE_FILES` 、 `RTE_DRAIN_SECONDS` は、代わりにランナーごとにそのページで設定することもでき、そこでの値が変数より優先されます（ [設定タブ](../runners/runner-page.html#the-settings-tab) を参照）。
 
 [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` の場合、ページには値が表示されるだけで、保存は拒否されます。[編集と監査](../seed/environment-and-audit.html) で説明しているように、環境をマニフェストで宣言している場合に使います。
 

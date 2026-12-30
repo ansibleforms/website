@@ -3,7 +3,7 @@ layout: default
 title: "Browser-Sitzungen"
 parent: "Sitzungen und Tokens"
 nav_order: 1
-translated_from: 97ebc9baf4bb243f5b4509681e86ff03a4f78651
+translated_from: c4da245cc6b923a1ba29a82bced988d6fd87ff32
 ---
 
 # Browser-Sitzungen
@@ -41,7 +41,7 @@ Die Token liegen im lokalen Speicher des Browsers: Alle Tabs teilen sich die Sit
 
 ## Wie lange sie dauert
 
-Zwei Einstellungen entscheiden darüber. Eine unter **Einstellungen > System > Sicherheit** (**Allgemein** bis 7.13) im Tab **Sitzungen** gespeicherte Änderung gilt ohne Neustart, für die ab dann ausgegebenen Token:
+Zwei Einstellungen entscheiden darüber. Eine unter **Einstellungen > System > Sicherheit** im Tab **Token** (**Allgemein**, Tab **Authentifizierung**, bis 7.13) gespeicherte Änderung gilt ohne Neustart, für die ab dann ausgegebenen Token:
 
 | Einstellung | Standard | Was sie entscheidet |
 |---|---|---|

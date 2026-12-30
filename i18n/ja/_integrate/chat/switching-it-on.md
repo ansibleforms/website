@@ -3,7 +3,7 @@ layout: default
 title: "有効にする"
 parent: "チャットアシスタント"
 nav_order: 1
-translated_from: 357b8f11a69c8a98c006fa12853eb2f16638833e
+translated_from: c2374b382741e05764f70d49889bac1dbcfea977
 ---
 
 # 有効にする
@@ -17,7 +17,7 @@ translated_from: 357b8f11a69c8a98c006fa12853eb2f16638833e
 アシスタントを使うには、次の 4 つがすべて必要です。
 
 1. **`ENABLE_CHAT=1`** : 環境変数です。設定ページ（ **一般** タブ）でオンまたはオフにすると、再起動なしですぐに反映されます。オフの間は、チャットのエンドポイントは `404` を返します。 [`ENABLE_CHAT`](../customization/features.html#env_ENABLE_CHAT) を参照してください。
-2. **モデルプロバイダー** : 設定 -> 接続 -> **チャットアシスタント** （Kubernetes では [構成シード](../seed) ）。
+2. **モデルプロバイダー** : 設定 -> システム -> **チャットアシスタント** 。7.13 までは接続の下にありました（Kubernetes では [構成シード](../seed) ）。
 3. **対象となるフォーム** : 各フォームに `enableForChat: true` を指定します。アシスタントはそれ以外のフォームをすべて無視します。
 4. **利用できるユーザー** : ロールオプション `allowChat` （既定: true）。ロールに `allowChat: false` を設定すると、そのメンバーを除外できます。
 

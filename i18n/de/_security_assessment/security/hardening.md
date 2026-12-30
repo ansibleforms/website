@@ -4,7 +4,7 @@ title: "Härtung"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Härtung
@@ -133,7 +133,7 @@ Einige [Rollenoptionen](../repositories/role-options.html) gewähren mehr, als i
 | `showSettings` | Öffnet die Administrationsseiten. Ohne die Rolle admin kann sie die Konten und Gruppen, die Admin-Rechte geben, nicht ändern, siehe [Benutzer und Gruppen](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Verwaltet ab 7.13.0 die Benutzer, Gruppen, Vertretungen und den Haftungsausschluss ohne die übrigen Einstellungen. Sie kann nur Konten und Gruppen ändern, die nicht mehr Rechte haben als der Benutzer selbst. |
 | `showLogs` | Zeigt das Serverprotokoll, das Hostnamen, Benutzernamen und Fehlerdetails enthalten kann. |
-| `showConnectionsSettings` | Öffnet die Verbindungsseiten: Anmeldedaten, Runner, Benachrichtigungskanäle und mehr. Das Hinzufügen, Ändern und Löschen von Runnern und Secret Stores bleibt Sache eines Admins, ebenso die Anmeldedaten von Verbindungen und Anmeldungen. Bei einem Repository bleiben das Hinzufügen oder Löschen sowie das Ändern seiner Adresse, seines Branches oder seiner `use_for_*`-Flags Sache eines Admins. |
+| `showConnectionsSettings` | Öffnet die Verbindungsseiten: Anmeldedaten, Runner, Benachrichtigungskanäle und mehr, und die Seiten SSH, Chat-Assistent und MCP. Das Hinzufügen, Ändern und Löschen von Runnern und Secret Stores bleibt Sache eines Admins, ebenso die Anmeldedaten von Verbindungen und Anmeldungen. Bei einem Repository bleiben das Hinzufügen oder Löschen sowie das Ändern seiner Adresse, seines Branches oder seiner `use_for_*`-Flags Sache eines Admins. |
 | `showAllJobLogs` | Zeigt die Jobs jedes Benutzers, nicht nur die eigenen. |
 | `manageAllJobs` | Bricht die Jobs jedes Benutzers ab, löscht sie und startet sie neu. |
 | `allowApiTokens` | Ab 7.7.0 für Admins eingeschaltet. Lässt den Benutzer API-Token erstellen, die bis zu [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (standardmäßig 90) Tage gelten. Abmelden mit einem Token oder sein Widerruf beendet es, und eine Passwortänderung beendet alle Token des Benutzers, siehe [Vorzeitig beenden](../sessions-and-tokens/ending.html). |

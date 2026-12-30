@@ -4,7 +4,7 @@ title: "Enduriment"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Enduriment
@@ -133,7 +133,7 @@ Algunes [opcions de rol](../repositories/role-options.html) donen més del que s
 | `showSettings` | Obre les pàgines d'administració. Sense el rol admin, no pot canviar els comptes i els grups que donen admin, vegeu [Usuaris i grups](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Des de la 7.13.0, gestiona els usuaris, els grups, les delegacions i l'avís legal sense la resta de la configuració. Només pot canviar els comptes i els grups que no tenen més drets que els del mateix usuari. |
 | `showLogs` | Mostra el registre del servidor, que pot contenir noms de host, noms d'usuari i detalls d'errors. |
-| `showConnectionsSettings` | Obre les pàgines de connexions: credencials, runners, canals de notificació i més. Afegir, canviar i suprimir runners i magatzems de secrets continua sent cosa d'un admin, i també les credencials de les connexions i dels inicis de sessió. D'un repositori, afegir-lo o suprimir-lo i canviar-ne l'adreça, la branca o els indicadors `use_for_*` continua sent cosa d'un admin. |
+| `showConnectionsSettings` | Obre les pàgines de connexions: credencials, runners, canals de notificació i més, i les pàgines de SSH, de l'assistent de xat i de MCP. Afegir, canviar i suprimir runners i magatzems de secrets continua sent cosa d'un admin, i també les credencials de les connexions i dels inicis de sessió. D'un repositori, afegir-lo o suprimir-lo i canviar-ne l'adreça, la branca o els indicadors `use_for_*` continua sent cosa d'un admin. |
 | `showAllJobLogs` | Mostra les tasques de tots els usuaris, no només les de l'usuari. |
 | `manageAllJobs` | Avorta, suprimeix i torna a llançar les tasques de tots els usuaris. |
 | `allowApiTokens` | Activada per als admins des de la 7.7.0. Permet a l'usuari crear tokens d'API que duren fins a [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (90 per defecte). Tancar la sessió amb un token o revocar-lo l'acaba, i un canvi de contrasenya acaba tots els tokens de l'usuari, vegeu [Acabar-los abans d'hora](../sessions-and-tokens/ending.html). |

@@ -3,7 +3,7 @@ layout: default
 title: "另一个数据中心"
 parent: "AnsibleForms 运行器"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # 位于另一个数据中心的运行器
@@ -406,7 +406,7 @@ fields: []
 
 启动它。输出以 `ok: [Running on runner rte-dc2 (outbound)]` 开头，每台主机都显示 `pong`，作业以成功结束；其页面显示它运行所用的 **镜像**。运行期间，在主机上执行 `docker ps --filter label=ansibleforms.job` 会列出该作业的容器，作业结束后运行器会删除该容器。
 
-控制器随作业发送 playbook 文件夹和清单，运行器按哈希保存它们，因此未改变的文件夹永远不会发送两次。大于 [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB)（默认512）的文件夹不会被发送：作业会失败并说明原因。
+控制器随作业发送 playbook 文件夹和清单，运行器按哈希保存它们，因此未改变的文件夹永远不会发送两次。从 7.14.0 起，任意大小的文件夹都会被发送。7.13 及之前，大于 `RTE_FILES_MAX_MB`（默认 512）的文件夹不会被发送：作业会失败并说明原因。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Voorbeeld"
 parent: "Config seed"
 nav_order: 1
-translated_from: 38e5b01bbb901c72b4a03a86a6fe1d5f40eeae13
+translated_from: a4bf5174d011d7b9891255957629b25ee40d7a15
 ---
 
 # Voorbeeld
@@ -285,6 +285,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -466,9 +467,9 @@ Sinds 7.8.0 declareert de seed ook instellingen waarvan de app er één heeft, e
 | `defaults` | **Instellingen > Uiterlijk > Standaardwaarden** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Instellingen > Uiterlijk > Huisstijl**, op de tabbladen **Logo** en **Pictogram** | `logo` of `icon`: het pad van een afbeeldingsbestand, relatief ten opzichte van het seedbestand; `""` zet het meegeleverde terug |
 | `name` | **Instellingen > Uiterlijk > Huisstijl**, op het tabblad **Naam** | `app_name` |
-| `links` | **Instellingen > Uiterlijk > Links** | `header_links` (elk `id`, `label`, `url`, `icon`, `newTab`, `parent`) en `show_designer` |
-| `mcp` | **Instellingen > Verbindingen > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Instellingen > Verbindingen > SSH** | `private_key` en `known_hosts` |
+| `links` | **Instellingen > Uiterlijk > Links** | `header_links` (elk `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` en, vanaf 7.14.0, `show_observability` |
+| `mcp` | **Instellingen > Systeem > MCP** (**Verbindingen** tot en met 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Instellingen > Systeem > SSH** (**Verbindingen** tot en met 7.13) | `private_key` en `known_hosts` |
 | `announcements` | **Instellingen > Uiterlijk > Aankondigingen** | Items met `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Instellingen > Toegang > Disclaimer** | Items met `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

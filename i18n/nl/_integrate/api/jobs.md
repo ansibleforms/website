@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST API"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Jobs
@@ -134,7 +134,7 @@ Een record van de jobslijst bevat ook `paused_at`, `paused_seconds` en `ran_befo
 
 | Parameter | Betekenis |
 |---|---|
-| `records` | Hoeveel jobs, hooguit. De standaard is [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), en 5000 het maximum tenzij `JOBS_LIST_SIZE` hoger is. |
+| `records` | Hoeveel jobs, standaard `1000` en hooguit `5000`. Tot en met 7.13 bepaalde `JOBS_LIST_SIZE` de standaard, en een hogere waarde ook het maximum. |
 | `user`, `user_type` | Alleen de jobs van deze gebruiker. `user_type` is `local` als je het weglaat (`ldap`, `azuread`, `oidc` voor de andere). |
 | `runner` | Alleen de jobs die op deze runner draaiden |
 | `stored_job` | Alleen de jobs die vanuit de opgeslagen job met deze ID zijn gestart (vanaf 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Een gebruiker ziet zijn eigen jobs en de jobs die wachten op een goedkeuring die hij mag geven. Een beheerder, of een rol met de instelling `showAllJobLogs` of `manageAllJobs`, ziet elke job. Een record bevat de samenvatting van de job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lees de job zelf voor de extravars en de uitvoer.
+
+Vanaf 7.14.0 leest `GET /api/v2/job/list` elke bewaarde job, een pagina tegelijk, zoals de pagina Jobs doet: `limit` (standaard 20, hooguit 500) en `offset` kiezen de pagina, `status` houdt één status over, en `sort` en `dir` bepalen de volgorde. Het antwoord bevat het `total`, de `records` van de pagina en de `steps` van de multistep-jobs erop. `GET /api/v2/job/counts` telt de jobs van elke status.
 
 `GET /api/v2/job/approvals` antwoordt met een getal: hoeveel jobs wachten op een goedkeuring die de gebruiker mag geven en waarover hij nog niet heeft gestemd. Vanaf 7.12.0 antwoordt `GET /api/v2/job/paused` ook met een getal: hoeveel gepauzeerde jobs de gebruiker onder **Jobs > Gepauzeerd** ziet.
 

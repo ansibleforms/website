@@ -3,7 +3,7 @@ layout: default
 title: "Eine Genehmigung beantworten"
 parent: "Genehmigungen"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Eine Genehmigung beantworten
@@ -54,7 +54,7 @@ Ein Admin wählt beim Hinzufügen des Kanals, wie Slack funktioniert (siehe [In 
 
 ## Genehmigen oder ablehnen
 
-**Genehmigung prüfen**, auf der Seite des Jobs oder in seinem Zeilenmenü, zeigt, was gefragt wird, das Formular, wer den Job gestartet hat und wann. Es zeigt auch, wie viele Genehmigungen er bisher hat und wann sie abläuft, wenn das Formular das festlegt.
+**Genehmigung prüfen**, auf der Seite des Jobs oder in seinem Zeilenmenü, zeigt, was gefragt wird, das Formular, wer den Job gestartet hat und wann. Es zeigt auch, wie viele Genehmigungen er bisher hat und wann sie abläuft, wenn das Formular das festlegt oder, ab 7.14.0, die Instanz ein [Zeitlimit](../../forms/approval.html#a-time-limit) hat.
 
 | Antwort | Was passiert |
 |---|---|

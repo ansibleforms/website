@@ -3,7 +3,7 @@ layout: default
 title: "セットアップ"
 parent: "MCP サーバー"
 nav_order: 1
-translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
+translated_from: 63288d66ba31c4a6df72fa829e7c4a6f00cb5086
 ---
 
 # セットアップ
@@ -19,7 +19,7 @@ translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
 
 ## 有効にする
 
-[`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) を `1` に設定するか、 **設定 > 接続 > MCP** で有効にします（ [MCP ページ](#the-mcp-page) を参照）。設定ページで変更すると、再起動なしですぐに反映されます。オフの間は、エンドポイントは `404` を返します。エンドポイントは次のとおりです。
+[`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) を `1` に設定するか、 **設定 > システム > MCP** （7.13 までは **設定 > 接続 > MCP** ）で有効にします（ [MCP ページ](#the-mcp-page) を参照）。設定ページで変更すると、再起動なしですぐに反映されます。オフの間は、エンドポイントは `404` を返します。エンドポイントは次のとおりです。
 
 ```
 POST <your url>/api/v2/mcp
@@ -44,9 +44,9 @@ POST <your url>/api/v2/mcp
 
 ## MCP ページ
 
-**設定 > 接続 > MCP** には、MCP サーバーの設定が 2 つのタブにまとめられています。
+**設定 > システム > MCP** （7.13 までは **設定 > 接続 > MCP** ）には、MCP サーバーの設定が 2 つのタブにまとめられています。
 
-- **一般** には 3 つのスイッチ `ENABLE_MCP` 、 `MCP_READ_ONLY` 、 `MCP_CHAT_FORMS_ONLY` があり、 **保存** で保存します。ほかの 2 つは MCP サーバーがオンの間だけ変更できます。 [構成シード](../seed/) が設定するスイッチは、ここでは読み取り専用です。
+- **一般** には 3 つのスイッチ `ENABLE_MCP` 、 `MCP_READ_ONLY` 、 `MCP_CHAT_FORMS_ONLY` があり、 **保存** で保存します。ほかの 2 つは MCP サーバーがオンの間だけ変更でき、7.14.0 からはその間だけ表示されます。 [構成シード](../seed/) が設定するスイッチは、ここでは読み取り専用です。
 - **クライアントの構成** には、コピー用のボタン付きの **エンドポイント** と、 **Claude Code** （ `.mcp.json` 、または `claude mcp add` コマンド）、 **Cursor** （ `~/.cursor/mcp.json` ）、 **VS Code** （ `.vscode/mcp.json` 。サーバーの初回起動時にトークンを尋ねます）、 **Codex** （ `~/.codex/config.toml` 。トークンは環境変数 `ANSIBLEFORMS_TOKEN` に入れます）用のすぐに使える構成が表示されます。それぞれにコピーボタンがあります。 `<your-token>` は、 **トークンを作成** リンクで作成した自分のトークンに置き換えてください。
 
 エンドポイントは、**公開ルート URL** （ **設定 > システム > 全般** の **サーバー** タブ）が設定されていればそこから、なければブラウザーのアドレスから組み立てられます。

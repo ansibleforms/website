@@ -2,7 +2,7 @@
 layout: default
 title: "Com funciona"
 nav_order: 2
-translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
+translated_from: a6e5f98f580df3cff4f16e468d38a62cdee2af6a
 ---
 
 # Com funciona
@@ -199,7 +199,7 @@ Algunes coses només es desen en fitxers, i d'altres només a la base de dades M
 | Formularis, playbooks, workflows, inventaris, fitxers de variables, rols, categories i constants | Sempre: en un [repositori git](repositories/), o a la carpeta persistent | No |
 | [Entorns d'execució](rte/designer.html) definits al Dissenyador | Sempre: en un repositori git | No |
 | Usuaris, grups, credencials, magatzems de secrets, bases de dades, runners, programacions, canals de notificació, inicis de sessió i aparença | Quan un repositori git [es fa servir per a ells](repositories/config-as-code.html), des de la 7.8.0 | Sempre: la còpia amb què funciona el controlador |
-| La configuració **General**, **Seguretat** i **MCP**, la clau SSH i els amfitrions coneguts | Sempre: al `.env` i a la carpeta SSH del servidor, i en un repositori git que es faci servir per a ells | Només l'**URL arrel pública** |
+| La configuració **General**, **Tasques**, **Seguretat** i **MCP**, la clau SSH i els amfitrions coneguts | Sempre: al `.env` i a la carpeta SSH del servidor, i en un repositori git que es faci servir per a ells | Només l'**URL arrel pública** |
 | Tasques, sortida, aprovacions, tasques desades, tokens d'API i el registre d'auditoria | No | Sempre |
 
 ### A git

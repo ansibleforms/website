@@ -18,7 +18,7 @@ Switch the server on and authenticate the client
 
 ## Enabling it
 
-Set [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) to `1`, or switch it on under **Settings > Connections > MCP** (see [The MCP page](#the-mcp-page)). Changed on the settings page, the switch applies at once, without a restart. While it is off, the endpoint answers `404`. The endpoint is:
+Set [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) to `1`, or switch it on under **Settings > System > MCP**, or **Settings > Connections > MCP** up to 7.13 (see [The MCP page](#the-mcp-page)). Changed on the settings page, the switch applies at once, without a restart. While it is off, the endpoint answers `404`. The endpoint is:
 
 ```
 POST <your url>/api/v2/mcp
@@ -43,9 +43,9 @@ Both are off by default: agents see every form the user's roles allow, and may l
 
 ## The MCP page
 
-**Settings > Connections > MCP** holds the MCP server's settings in two tabs.
+**Settings > System > MCP** (**Settings > Connections > MCP** up to 7.13) holds the MCP server's settings in two tabs.
 
-- **General** has the three switches, `ENABLE_MCP`, `MCP_READ_ONLY` and `MCP_CHAT_FORMS_ONLY`, saved with **Save**. The two others can only be changed while the MCP server is on. A switch that the [config seed](../seed/) sets is read only here.
+- **General** has the three switches, `ENABLE_MCP`, `MCP_READ_ONLY` and `MCP_CHAT_FORMS_ONLY`, saved with **Save**. The two others can only be changed while the MCP server is on; from 7.14.0 they show only then. A switch that the [config seed](../seed/) sets is read only here.
 - **Client configuration** shows the **Endpoint**, with a button to copy it, and a ready configuration for **Claude Code** (`.mcp.json`, or a `claude mcp add` command), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, which asks for the token when the server first starts) and **Codex** (`~/.codex/config.toml`, with the token in the `ANSIBLEFORMS_TOKEN` environment variable). Each has its copy button; replace `<your-token>` with a token of your own, made with the **Create a token** link.
 
 The endpoint is built from the **Public root URL** (**Settings > System > General**, **Server** tab) when it is set, else from the address of the browser.

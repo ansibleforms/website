@@ -3,7 +3,7 @@ layout: default
 title: "模式"
 parent: "AnsibleForms 运行器"
 nav_order: 1
-translated_from: 2c4651b85c2288d12177626880466aae60ad68f3
+translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
 ---
 
 # 运行器如何与控制器通信
@@ -90,7 +90,7 @@ Docker Compose 项目、Helm chart 和安装程序的控制器都以这种方式
 | `transfer`（默认） | 控制器随作业发送 playbook 文件夹和清单，每个都打包并以其内容的哈希命名。运行器将它们以打包形式保存在 [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) 下，保留最近使用的，最多 [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB)（默认 1024 MB），并且只请求它没有的哈希：未改变的文件夹永远不会发送两次。运行器不需要共享磁盘，也不需要访问仓库 |
 | `local` | 运行器从自己的文件夹运行，与数据库模式的运行器一样：在其上挂载 playbook（[`ANSIBLE_PATH`](../customization/paths.html#env_ANSIBLE_PATH)）、清单（[`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH)）和仓库（[`REPO_PATH`](../customization/paths.html#env_REPO_PATH)） |
 
-使用 `transfer` 时，每个作业都在自己的私有文件夹中解压文件，作业结束时删除：任何作业都看不到其他作业写入的内容，运行器的磁盘上也不会留下解压后的清单或 extravars 文件。多个运行器可以共用一个 `RTE_CACHE_PATH`；每个运行器都把自己的作业放在自己的文件夹中，已停止的运行器（在作业中途被杀死，或以另一个主机名重新创建）的文件夹会在 10 分钟后被其他运行器删除。大于 [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB)（默认 512，由控制器读取，无需重启即可生效）的文件夹不会被发送：作业会失败，并提示改为在运行器上挂载该文件夹。ssh 文件夹永远不会被发送。Node 运行器在 `/home/node/.ssh` 中保存自己的私钥和 `known_hosts`；AnsibleForms 运行器的作业则从 [SSH 凭据](../credentials/types.html#an-ssh-credentials-private-key)获得密钥，或通过 [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) 使用运行器上的文件夹。
+使用 `transfer` 时，每个作业都在自己的私有文件夹中解压文件，作业结束时删除：任何作业都看不到其他作业写入的内容，运行器的磁盘上也不会留下解压后的清单或 extravars 文件。多个运行器可以共用一个 `RTE_CACHE_PATH`；每个运行器都把自己的作业放在自己的文件夹中，已停止的运行器（在作业中途被杀死，或以另一个主机名重新创建）的文件夹会在 10 分钟后被其他运行器删除。从 7.14.0 起，任意大小的文件夹都会被发送。7.13 及之前，大于 `RTE_FILES_MAX_MB`（默认 512，由控制器读取）的文件夹不会被发送：作业会失败，并提示改为在运行器上挂载该文件夹。ssh 文件夹永远不会被发送。Node 运行器在 `/home/node/.ssh` 中保存自己的私钥和 `known_hosts`；AnsibleForms 运行器的作业则从 [SSH 凭据](../credentials/types.html#an-ssh-credentials-private-key)获得密钥，或通过 [`RTE_JOB_MOUNTS`](runner/docker.html#host-folders-in-the-jobs) 使用运行器上的文件夹。
 
 **记录的事件。** 从 7.3.0 起，任何模式的运行器都会在文本输出之外记录 playbook 的结构化事件：每个 play、任务和主机结果，以及汇总，由其 `af_events` 回调插件写入。点击输出中的某个结果，即会根据这些事件打开它（参见 [跟踪作业](../jobs/following.html#task-results)）。
 

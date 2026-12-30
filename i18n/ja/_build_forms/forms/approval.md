@@ -3,7 +3,7 @@ layout: default
 title: "承認ポイント"
 parent: "フォームファイル"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # 承認ポイント
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- `timeout` がないか `0` の場合、ジョブは誰かが判断するまで待ちます。
+- `timeout` がないか `0` の場合、ジョブは誰かが判断するまで待ちます。7.14.0 からは、インスタンスに制限時間があれば、その時間までです。
 - `required` が 1 より大きい場合も、その時点で何人が承認していても `onTimeout` で決まります。
 - `stages` を使う場合は、段階ごとに独自の設定があります。時間切れによって承認された段階の後は、次の段階が始まります。
 - ジョブの出力には `expired after 86400 seconds` または `automatically approved after 86400 seconds` と表示されます。これは投票ではありません。
 - `onEvent: [timeout]` を設定した [通知](../notifications/jobs.html) で知らせを受け取れます。
 
-**期限切れの承認を終了** の [システム処理](../jobs/system-tasks.html) が、これを 1 分ごとに確認します。
+7.14.0 からは、独自の `timeout` を持たないすべての承認に対して、管理者が時間単位の制限時間を設定できます。 **設定 > システム > ジョブ** の **制限** タブにある [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS) です。既定は `0` で、制限はありません。
+
+- それだけ待ったジョブは却下され、出力に `expired after 48 h (APPROVAL_MAX_HOURS)` と表示されます。 `timeout` イベントも送られます。
+- `timeout` を持つ承認は、短くても長くてもその値と `onTimeout` を使います。
+- `stages` を使う場合、 `timeout` のない各段階は、その段階の開始から数えます。
+- 変更は再起動なしで反映され、すでに待機しているジョブにも適用されます。
+
+**期限切れの承認を終了** の [システム処理](../jobs/system-tasks.html) が、両方を 1 分ごとに確認します。
 
 ---
 

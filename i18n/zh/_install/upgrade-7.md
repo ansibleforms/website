@@ -3,7 +3,7 @@ layout: default
 title: "升级到 v7"
 parent: "升级"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # 升级到 v7
@@ -81,7 +81,7 @@ v2 以 HTTP 状态码（`400`、`403`、`404`、`422`）和普通的 JSON 正文
 
 ## 7 中有哪些变化
 
-版本 7 改变了 playbook 的运行方式，并收紧了若干默认设置。从 6.5 迁移时，请逐项检查以下内容。
+版本 7 改变了 playbook 的运行方式，并收紧了若干默认设置。从 6.5 迁移时，请逐项检查以下内容，以及 [7.14.0 对设置的更改](upgrading/index.html#from-713-to-714)，例如不再读取的四个变量。
 
 ### playbook 在运行器上运行
 

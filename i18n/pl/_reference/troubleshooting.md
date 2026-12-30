@@ -2,7 +2,7 @@
 layout: default
 title: "Rozwiązywanie problemów"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # Rozwiązywanie problemów
@@ -573,7 +573,7 @@ Git nie mógł połączyć się ze zdalnym repozytorium lub się w nim uwierzyte
 
 **Jak to naprawić**
 
-Dla SSH skopiuj klucz publiczny z karty **Klucz** w **Połączenia > SSH** i dodaj go jako klucz wdrożeniowy (deploy key) lub do użytkownika z dostępem do repozytorium. AnsibleForms dodaje zdalny host do znanych hostów przy klonowaniu; dla innych hostów użyj karty **Znane hosty** na tej samej stronie. Dla HTTPS odnów token. Zobacz [Repozytoria git](gui/designer-and-git.html#git-repositories) i [O repozytoriach](faq.html#about-repositories).
+Dla SSH skopiuj klucz publiczny z karty **Klucz** w **Ustawienia > System > SSH** (**Połączenia > SSH** do wersji 7.13) i dodaj go jako klucz wdrożeniowy (deploy key) lub do użytkownika z dostępem do repozytorium. AnsibleForms dodaje zdalny host do znanych hostów przy klonowaniu; dla innych hostów użyj karty **Znane hosty** na tej samej stronie. Dla HTTPS odnów token. Zobacz [Repozytoria git](gui/designer-and-git.html#git-repositories) i [O repozytoriach](faq.html#about-repositories).
 
 ---
 

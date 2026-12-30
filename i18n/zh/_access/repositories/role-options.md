@@ -3,7 +3,7 @@ layout: default
 title: "角色选项"
 parent: "角色"
 nav_order: 4
-translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
+translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 ---
 
 # 角色选项
@@ -31,7 +31,7 @@ translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
 | `showSettings` | 查看和修改所有设置页面；服务器日志和备份有各自的选项 | 仅管理员 |
 | `showAppearanceSettings` | 修改外观设置，但不能修改其他设置（从 7.3.0 起） | 关 |
 | `showAccessSettings` | 在自身权限范围内管理用户、组、委托和免责声明，但不能修改其他设置（从 7.13.0 起） | 关 |
-| `showConnectionsSettings` | 管理连接设置（凭据、运行器等），但不能修改其他设置（从 7.3.0 起） | 关 |
+| `showConnectionsSettings` | 管理连接设置（凭据、运行器等）以及 SSH、聊天助手和 MCP，但不能修改其他设置（从 7.3.0 起） | 关 |
 | `allowBackupOps` | 备份和恢复数据库 | 仅管理员 |
 | **可观测性** | | |
 | `showObservability` | 查看摘要、拓扑、资源和状态，但不能查看设置（从 7.13.0 起） | 仅管理员 |

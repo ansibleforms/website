@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Upgraden
@@ -37,6 +37,37 @@ De upgradeprocedure hangt af van hoe je AnsibleForms hebt geïnstalleerd. Elke m
 > **Eerst een back-up** Maak een back-up voordat je upgradet (**Instellingen → Back-ups**). Het databaseschema wordt bij de eerste start van de nieuwe release geüpgraded, dus de back-up is je terugvalpunt als er iets misgaat. Vanaf 7.3.0 maakt de worker er ook zelf een voordat hij vanaf een oudere release upgradet, met de naam van de release, tenzij [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) `0` is.
 
 Welke release je krijgt, hangt af van de image-tag die je draait: `latest` volgt de nieuwste hoofdversie, terwijl een tag als `7` op die hoofdversie blijft. Alle tags staan onder [Image-tags](../installation/#image-tags).
+
+---
+
+## Van 7.13 naar 7.14
+
+7.14.0 groepeert de instellingen naar hun doel, en een paar ervan zijn verdwenen of worden anders gelezen. Controleer deze punten na de upgrade, bij elke methode:
+
+* **Verplaatste instellingen**: de instellingen van de jobs hebben een eigen pagina, **Instellingen > Systeem > Jobs**, en die van aanmelden, tokens, HTTPS, headers en expressies staan onder **Instellingen > Systeem > Beveiliging**. **SSH**, **Chat-assistent** en **MCP** gingen van **Verbindingen** naar **Systeem**. Hun waarden blijven zoals ze zijn
+* **Het logniveau van de console**: de console volgt [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Als `LOG_CONSOLE_LEVEL` (`notice` als het niet is ingesteld) daarvan afweek, tonen `docker logs` en `kubectl logs` meer of minder regels dan voorheen
+* **Het filter van de jobuitvoer**: de standaard is het woord `low`, niet meer de tekst `[low]`. Een waarde die je zelf hebt ingesteld, blijft (zie [Een job volgen](../jobs/following.html#follow-a-job))
+* **Het zoeken in het serverlog**: het zoekt de tekst die je typt, niet meer een reguliere expressie
+
+Vier variabelen worden niet meer gelezen. Verwijder ze uit de omgeving: een die nog is ingesteld, wordt bij de start in het log genoemd, en een in de `controller_general:` van een repository wordt overgeslagen en in de pull-uitvoer genoemd:
+
+| Variabele | Wat nu geldt |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` is ook het niveau van de console |
+| `JOBS_LIST_SIZE` | De jobslijst toont elke job, in pagina's |
+| `LOG_VIEW_LINES` | Het serverlog toont elke regel, in pagina's |
+| `RTE_FILES_MAX_MB` | De mappen die naar een runner worden gestuurd, hebben geen maximale grootte |
+
+De oude adressen van de verplaatste pagina's worden niet gevonden, en verwijzen niet door. Wijzig de bladwijzers en links die ze gebruiken:
+
+| Tot en met 7.13 | Vanaf 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, of `/settings/jobs` voor de validatie bij het starten, de te maskeren extravars en de velden van de gebruiker |
+| `/settings/general/jobs` | `/settings/jobs`, of `/settings/general/folders` voor de mappen |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` en `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

@@ -81,7 +81,7 @@ A job left paused too long is aborted: a paused playbook holds a slot of its run
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | The hours a job may stay paused; `0` never aborts one |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | When the check runs |
 
-The [system task](system-tasks.html) **Abort expired paused jobs** checks the paused jobs every 5 minutes and aborts those paused longer than the limit, which their output says. The limit is set under **Settings > System > General**, on the **Jobs** tab.
+The [system task](system-tasks.html) **Abort expired paused jobs** checks the paused jobs every 5 minutes and aborts those paused longer than the limit, which their output says. The limit is set under **Settings > System > Jobs**, on the **Limits** tab (**General**, on the **Jobs** tab, up to 7.13).
 
 ---
 

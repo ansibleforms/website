@@ -3,7 +3,7 @@ layout: default
 title: "Protokollierung"
 parent: "Umgebungsvariablen"
 nav_order: 7
-translated_from: 4a492eb9f764c87cc00e658e7d1dda5aab77928c
+translated_from: dda83db4e85c4ea13b4edf1283284346b821aa0a
 ---
 
 # Protokollierung
@@ -23,13 +23,14 @@ Protokollebenen, Dateien, Syslog und Konsolenfarben
 
 ## Beispiel
 
-In den Dateien mehr protokollieren als auf der Konsole und Protokoll- und Job-Zeitstempel in Amsterdamer Zeit anzeigen. In der `.env` des Compose-Projekts:
+Mehr protokollieren, in den Dateien und auf der Konsole, und die Zeitstempel des Protokolls in Amsterdamer Zeit schreiben. In der `.env` des Compose-Projekts:
 
 ```bash
 LOG_LEVEL=info
-LOG_CONSOLE_LEVEL=notice
 LOG_TZ=Europe/Amsterdam
 ```
+
+Ab 7.14.0 folgt die Konsole `LOG_LEVEL`, wie die Dateien. Bis 7.13 hatte sie eine eigene Stufe, `LOG_CONSOLE_LEVEL`, die nicht mehr gelesen wird.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Tareas del sistema"
 parent: "Mantenimiento"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Tareas del sistema
@@ -31,7 +31,7 @@ El servidor ejecuta estas tareas por sí solo, cada una con un cron en la zona h
 | **Liberar nodos detenidos** | Cada minuto | Libera los trabajos, las reclamaciones y los runners que tenían los nodos que dejaron de responder (procesos de AnsibleForms o runners), y elimina los runners que pidieron unirse y no se aprobaron en un día |
 | **Abortar trabajos en pausa vencidos** | Cada 5 minutos | Aborta los trabajos [en pausa](pausing.html#the-pause-time-limit) más tiempo que `JOB_PAUSE_MAX_HOURS`, y elimina los puntos de control de los playbooks terminados |
 | **Terminar programaciones vencidas** | Cada minuto | Desactiva o elimina las [programaciones](schedules.html) que llegaron a su fin |
-| **Terminar aprobaciones expiradas** | Cada minuto | Desde la 7.12.0, aprueba o rechaza los trabajos cuya [aprobación agotó su tiempo](../forms/approval.html#a-time-limit) |
+| **Terminar aprobaciones expiradas** | Cada minuto | Desde la 7.12.0, aprueba o rechaza los trabajos cuya [aprobación agotó su tiempo](../forms/approval.html#a-time-limit). Desde la 7.14.0, también rechaza los que esperaron más de `APPROVAL_MAX_HOURS` |
 | **Sincronizar programaciones** | Cada 5 minutos | Vuelve a leer de la base de datos las programaciones y los pulls de repositorios, por si se perdió un aviso de cambio |
 | **Eliminar tokens caducados** | Cada día a las 03:00 | Elimina los tokens de inicio de sesión caducados, las revocaciones de tokens y los tokens de API |
 | **Eliminar auditoría antigua** | Cada día a las 03:30 | Elimina las entradas de auditoría más antiguas que `AUDIT_RETENTION_DAYS` |
@@ -42,7 +42,7 @@ El servidor ejecuta estas tareas por sí solo, cada una con un cron en la zona h
 
 Los ajustes de retención se describen en [Copias de seguridad y retención](../customization/retention.html), y las copias en [Copias de seguridad](../production/backups.html). La tarea **Reaplicar el config seed** está desactivada sin [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-El límite de tiempo de pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), es de 24 horas por defecto; con `0` la tarea no aborta ningún trabajo.
+El límite de tiempo de pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), es de 24 horas por defecto; con `0` la tarea no aborta ningún trabajo. El límite de tiempo de aprobación, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), es `0` por defecto: solo caduca una aprobación con un tiempo de espera propio. Los dos están en **Configuración > Sistema > Trabajos**, en la pestaña **Límites**.
 
 Estas tareas se ejecutan en el nodo que hace el trabajo de fondo: el proceso sin `AF_ROLE`, o el `worker` que tiene el bloqueo del worker cuando la aplicación se reparte en varios nodos (consulta [Escalado](../production/scaling.html#roles)).
 

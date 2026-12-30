@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
+translated_from: e92526f5107b00b48ba461f57b2b303b5f498bdb
 ---
 
 # Variabili d'ambiente
@@ -31,9 +31,9 @@ Il server legge ogni variabile dalla prima di queste fonti che la imposta, quind
 3. **`server/.env.<NODE_ENV>`**, per esempio `.env.development`. Viene letto solo quando `NODE_ENV` non è `production` (o con `FORCE_DOTENV=1`), in pratica quando si esegue [dai sorgenti](../installation/from-source.html) in modalità sviluppo.
 4. **Il valore predefinito integrato**, mostrato nelle tabelle di ogni gruppo.
 
-Le pagine delle impostazioni, in **Impostazioni > Sistema > Generale** e, dalla 7.14.0, **Sicurezza**, mostrano il valore in vigore e salvano le modifiche in `persistent/.env`. Molte variabili si applicano appena salvate; le altre vengono salvate ma richiedono un riavvio, e la pagina le elenca dopo il salvataggio. Una variabile impostata nell'ambiente del processo non si può modificare lì: la pagina la mostra come *Impostata nell'ambiente, non modificabile qui.* Alcune variabili, come `ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`, non si possono mai modificare dalla pagina.
+Le pagine delle impostazioni, in **Impostazioni > Sistema > Generale** e, dalla 7.14.0, **Job** e **Sicurezza**, mostrano il valore in vigore e salvano le modifiche in `persistent/.env`. Molte variabili si applicano appena salvate; le altre vengono salvate ma richiedono un riavvio, e la pagina le elenca dopo il salvataggio. Una variabile impostata nell'ambiente del processo non si può modificare lì: la pagina la mostra come *Impostata nell'ambiente, non modificabile qui.* Alcune variabili, come `ENCRYPTION_SECRET` e `ACCESS_TOKEN_SECRET`, non si possono mai modificare dalla pagina.
 
-Le variabili che legge un [runner](../rte/runner/settings.html), come `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, e `AF_ROLE` per il runner Node, non compaiono affatto nelle pagine delle impostazioni: il controller non le usa, quindi impostale nell'ambiente in cui gira il runner. Le variabili `RTE_*` che legge il controller stesso, `RTE_QUEUE_MINUTES` e `RTE_FILES_MAX_MB`, sono l'eccezione e restano nelle pagine. Quattro variabili del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` e `RTE_DRAIN_SECONDS`, si possono invece impostare per singolo runner nella sua pagina, dove un valore vince sulla variabile (vedi [La scheda Impostazioni](../runners/runner-page.html#the-settings-tab)).
+Le variabili che legge un [runner](../rte/runner/settings.html), come `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, e `AF_ROLE` per il runner Node, non compaiono affatto nelle pagine delle impostazioni: il controller non le usa, quindi impostale nell'ambiente in cui gira il runner. `RTE_QUEUE_MINUTES`, che legge il controller stesso, è l'eccezione e resta nelle pagine. Quattro variabili del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` e `RTE_DRAIN_SECONDS`, si possono invece impostare per singolo runner nella sua pagina, dove un valore vince sulla variabile (vedi [La scheda Impostazioni](../runners/runner-page.html#the-settings-tab)).
 
 Con [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` le pagine mostrano solo i valori e il salvataggio viene rifiutato. Usala quando l'ambiente è dichiarato in un manifest, come descritto in [Modifica e audit](../seed/environment-and-audit.html).
 

@@ -3,7 +3,7 @@ layout: default
 title: "答复审批"
 parent: "审批"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # 答复审批
@@ -54,7 +54,7 @@ translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
 
 ## 批准或拒绝
 
-作业页面或其行菜单中的**审核审批**会显示所请求的内容、表单、作业的启动者和启动时间。如果表单设置了相应选项，还会显示目前已有多少个批准，以及何时过期。
+作业页面或其行菜单中的**审核审批**会显示所请求的内容、表单、作业的启动者和启动时间。如果表单设置了相应选项，或者从 7.14.0 起实例设置了[时间上限](../../forms/approval.html#a-time-limit)，还会显示目前已有多少个批准，以及何时过期。
 
 | 回答 | 结果 |
 |---|---|

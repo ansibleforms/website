@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
+translated_from: e92526f5107b00b48ba461f57b2b303b5f498bdb
 ---
 
 # 环境变量
@@ -31,9 +31,9 @@ translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
 3. **`server/.env.<NODE_ENV>`**，例如 `.env.development`。仅当 `NODE_ENV` 不是 `production` 时（或设置了 `FORCE_DOTENV=1` 时）读取，实际上就是在开发模式下 [从源码安装](../installation/from-source.html) 运行时。
 4. **内置默认值**，显示在每组的表格中。
 
-**设置 > 系统 > 常规** 以及（自 7.14.0 起）**设置 > 系统 > 安全** 下的设置页面显示当前生效的值，并将更改保存到 `persistent/.env`。许多变量保存后立即生效；其他变量会被保存但需要重启，页面会在保存后列出它们。在进程环境中设置的变量无法在那里修改：页面会将其显示为 *已在环境变量中设置，因此无法在此处更改。* 少数变量，例如 `ENCRYPTION_SECRET` 和 `ACCESS_TOKEN_SECRET`，永远无法通过页面修改。
+**设置 > 系统 > 常规** 以及（自 7.14.0 起）**作业** 和 **安全** 下的设置页面显示当前生效的值，并将更改保存到 `persistent/.env`。许多变量保存后立即生效；其他变量会被保存但需要重启，页面会在保存后列出它们。在进程环境中设置的变量无法在那里修改：页面会将其显示为 *已在环境变量中设置，因此无法在此处更改。* 少数变量，例如 `ENCRYPTION_SECRET` 和 `ACCESS_TOKEN_SECRET`，永远无法通过页面修改。
 
-[运行器](../rte/runner/settings.html)读取的变量，例如 `RTE_MODE`、`CONTROLLER_URL` 或 `RTE_MAX_JOBS`，以及 Node 运行器的 `AF_ROLE`，根本不在设置页面上：控制器不使用它们，因此请在运行器运行的环境中设置。控制器本身读取的 `RTE_*` 变量，即 `RTE_QUEUE_MINUTES` 和 `RTE_FILES_MAX_MB`，是例外，仍保留在页面上。`RTE_MAX_JOBS`、 `RTE_CACHE_MB`、`RTE_FILES` 和 `RTE_DRAIN_SECONDS` 这四个运行器变量也可以改为在每个运行器的页面上设置，那里的值优先于变量（参见 [设置选项卡](../runners/runner-page.html#the-settings-tab)）。
+[运行器](../rte/runner/settings.html)读取的变量，例如 `RTE_MODE`、`CONTROLLER_URL` 或 `RTE_MAX_JOBS`，以及 Node 运行器的 `AF_ROLE`，根本不在设置页面上：控制器不使用它们，因此请在运行器运行的环境中设置。控制器本身读取的 `RTE_QUEUE_MINUTES` 是例外，仍保留在页面上。`RTE_MAX_JOBS`、 `RTE_CACHE_MB`、`RTE_FILES` 和 `RTE_DRAIN_SECONDS` 这四个运行器变量也可以改为在每个运行器的页面上设置，那里的值优先于变量（参见 [设置选项卡](../runners/runner-page.html#the-settings-tab)）。
 
 当 [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` 时，页面只显示值，保存会被拒绝。当环境在清单中声明时请使用它，详见 [编辑与审计](../seed/environment-and-audit.html)。
 

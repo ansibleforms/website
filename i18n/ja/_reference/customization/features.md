@@ -3,13 +3,13 @@ layout: default
 title: "機能"
 parent: "環境変数"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # 機能
 {: .no_toc }
 
-デザイナー、MCP、チャット、起動時の検証、ジョブリスト、メトリクス、トレース、AWX API、クエリのログ
+デザイナー、可観測性のページ、MCP、チャット、起動時の検証、承認と一時停止の制限時間、メトリクス、トレース、AWX API、クエリのログ
 {: .fs-6 .fw-300 }
 
 1. TOC

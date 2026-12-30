@@ -3,7 +3,7 @@ layout: default
 title: "Aktualizacja do v7"
 parent: "Aktualizacja"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # Aktualizacja do v7
@@ -81,7 +81,7 @@ v2 odpowiada kodami stanu HTTP (`400`, `403`, `404`, `422`) i zwykłą treścią
 
 ## Co się zmienia w 7
 
-Wersja 7 zmienia sposób uruchamiania playbooków i zaostrza kilka ustawień domyślnych. Sprawdź każdy z poniższych punktów przy przejściu z 6.5.
+Wersja 7 zmienia sposób uruchamiania playbooków i zaostrza kilka ustawień domyślnych. Sprawdź każdy z poniższych punktów przy przejściu z 6.5 oraz to, co [7.14.0 zmienia w ustawieniach](upgrading/index.html#from-713-to-714), np. cztery zmienne, które nie są już odczytywane.
 
 ### Playbooki działają na runnerze
 

@@ -2,7 +2,7 @@
 layout: default
 title: "Como funciona"
 nav_order: 2
-translated_from: 4c18f0ee34e6b99ddeeb4e2c6bf86f84b41bfbf7
+translated_from: a6e5f98f580df3cff4f16e468d38a62cdee2af6a
 ---
 
 # Como funciona
@@ -199,7 +199,7 @@ Algumas coisas guardam-se só em ficheiros, outras só na base de dados MySQL. O
 | Formulários, playbooks, workflows, inventários, ficheiros de variáveis, funções, categorias e constantes | Sempre: num [repositório git](repositories/), ou na pasta persistente | Não |
 | [Ambientes de execução](rte/designer.html) definidos no Designer | Sempre: num repositório git | Não |
 | Utilizadores, grupos, credenciais, cofres de segredos, bases de dados, runners, agendamentos, canais de notificação, inícios de sessão e aparência | Quando um repositório git é [usado para eles](repositories/config-as-code.html), desde a 7.8.0 | Sempre: a cópia com que o controlador funciona |
-| As definições **Geral**, **Segurança** e **MCP**, a chave SSH e os hosts conhecidos | Sempre: no `.env` e na pasta SSH do servidor, e num repositório git usado para eles | Só o **URL raiz público** |
+| As definições **Geral**, **Tarefas**, **Segurança** e **MCP**, a chave SSH e os hosts conhecidos | Sempre: no `.env` e na pasta SSH do servidor, e num repositório git usado para eles | Só o **URL raiz público** |
 | Tarefas, saída, aprovações, tarefas guardadas, tokens de API e o registo de auditoria | Não | Sempre |
 
 ### No git

@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Aparença
@@ -100,6 +100,13 @@ Tria un fitxer, mira'n la previsualització a **Icona nova** i després fes clic
 
 **Integrats** té l'interruptor **Dissenyador**, desat a [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) i aplicat sense reiniciar. Si es desactiva, el dissenyador desapareix per a tothom: el seu enllaç, la seva pàgina i la seva API.
 
+Des de la 7.14.0 també té l'interruptor **Observabilitat**, desat a [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), activat per defecte i aplicat també sense reiniciar. Si es desactiva:
+
+- Les [pàgines d'observabilitat](observability/) desapareixen per a tothom, també per als admins, i les seves adreces no es troben.
+- El [registre d'auditoria](observability/audit-log.html) i el [registre del servidor](production/logs.html) es mantenen per a qui els pot llegir, i l'enllaç de la capçalera s'anomena **Registres**.
+- No s'afegeix res a l'historial que conserven aquestes pàgines. El que s'havia conservat abans s'elimina al cap de 90 dies.
+- L'API continua responent a qui té l'opció de rol.
+
 **Personalitzats** conté els teus propis enllaços, com ara una wiki, un runbook o un portal de suport. **Afegeix enllaç** afegeix una fila amb aquests camps:
 
 | Camp | Significat |
@@ -147,7 +154,7 @@ Una previsualització mostra la capçalera amb totes les etiquetes activades i l
 
 Fins a la 7.2, **Configuració > Aparença > Entorn** definia una sola etiqueta al costat del logotip.
 
-Amb una sola etiqueta, PRODUCTION EU i PRODUCTION US es llegeixen totes dues com a PRODUCTION quan hi ha diverses instàncies obertes alhora. Des de la 7.3.0 l'actualització converteix aquesta etiqueta en la primera de la llista, amb el seu text, el seu color i si es mostrava, i l'antiga adreça d'**Entorn** obre la llista.
+Amb una sola etiqueta, PRODUCTION EU i PRODUCTION US es llegeixen totes dues com a PRODUCTION quan hi ha diverses instàncies obertes alhora. Des de la 7.3.0 l'actualització converteix aquesta etiqueta en la primera de la llista, amb el seu text, el seu color i si es mostrava, i fins a la 7.13 l'antiga adreça d'**Entorn** obre la llista.
 
 ### Etiquetes al config seed
 

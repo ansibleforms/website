@@ -3,7 +3,7 @@ layout: default
 title: "Seguir una tasca"
 parent: "Tasques"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Seguir una tasca
@@ -55,7 +55,9 @@ A l'esquerra de la barra d'eines, el botó **Replega-ho tot** plega totes les se
 
 **Mostra les extravars** requereix l'opció de rol `showExtravars`, i **Mostra els artefactes**, l'opció de rol `showArtifacts` (vegeu [opcions de rol](../repositories/role-options.html)). Els valors dels camps de contrasenya i de les claus que coincideixen amb [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) s'emmascaren.
 
-El filtre el defineix [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), `\[low\]` per defecte. Posa `[low]` al nom d'una tasca sorollosa, i **Aplica el filtre** amaga aquesta tasca i les seves línies.
+Des de la 7.14.0 el filtre és una llista de paraules, que es defineix a **Configuració > Sistema > Tasques**, a la pestanya **Sortida**. **Aplica el filtre** amaga cada tasca que en té una al nom, i les seves línies. El valor per defecte és la paraula `low`, en majúscules o minúscules: posa `[low]` al nom d'una tasca sorollosa per amagar-la, mentre que `Allow the port` es queda. Fins a la 7.13 el filtre era una expressió regular, a la pestanya **Tasques** de **General**, i el seu valor per defecte era el text `[low]`, claudàtors inclosos.
+
+El filtre es desa a [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) com una expressió regular, com ara `\blow\b|\bdebug\b` per a dues paraules. Un valor definit a mà continua funcionant: el `\[low\]` d'abans amaga les mateixes tasques que amagava, i es mostra com a `[low]` a la llista.
 
 La pàgina d'una tasca multipas mostra tots els passos sota la tasca principal, l'un sota l'altre, cadascun sota una barra de títol com ara **Pas 1 · Prepare the server (id de tasca 98)** amb el seu estat. Fes clic en un títol (o prem Retorn o Espai a sobre) per plegar aquella sortida, i torna-hi a fer clic per desplegar-la. Els workflows d'AWX/AAP també mostren l'estat dels seus nodes.
 

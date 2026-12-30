@@ -3,7 +3,7 @@ layout: default
 title: "Responder a uma aprovação"
 parent: "Aprovações"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Responder a uma aprovação
@@ -54,7 +54,7 @@ Um administrador escolhe como funciona o Slack ao adicionar o canal (consulte [V
 
 ## Aprovar ou rejeitar
 
-**Rever aprovação**, na página da tarefa ou no seu menu da linha, mostra o que é pedido, o formulário, quem lançou a tarefa e quando. Mostra também quantas aprovações tem até ao momento e quando expira, se o formulário o definir.
+**Rever aprovação**, na página da tarefa ou no seu menu da linha, mostra o que é pedido, o formulário, quem lançou a tarefa e quando. Mostra também quantas aprovações tem até ao momento e quando expira, se o formulário o definir ou, a partir da 7.14.0, se a instância tiver um [limite de tempo](../../forms/approval.html#a-time-limit).
 
 | Resposta | O que acontece |
 |---|---|

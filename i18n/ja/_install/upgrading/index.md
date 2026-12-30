@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # アップグレード
@@ -37,6 +37,37 @@ AnsibleForms を新しいリリースに移行します
 > **まずバックアップ** アップグレードの前にバックアップを取ってください（ **設定 → バックアップ** ）。データベースのスキーマは新しいリリースの初回起動時にアップグレードされるため、問題が起きたときにはバックアップがロールバックの起点になります。7.3.0 以降は、古いリリースからアップグレードする前にワーカー自身もリリース名を付けたバックアップを取ります。ただし [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) が `0` の場合は取りません。
 
 受け取るリリースは、実行しているイメージのタグによって決まります。 `latest` は最新のメジャーバージョンを追いかけ、 `7` のようなタグはそのメジャーバージョンに留まります。すべてのタグは [イメージタグ](../installation/#image-tags) に記載されています。
+
+---
+
+## 7.13 から 7.14 へ
+
+7.14.0 では設定が用途ごとにまとめられ、いくつかはなくなるか、読み込まれ方が変わりました。どの方法でも、アップグレードの後に次の点を確認してください。
+
+* **移動した設定**: ジョブの設定は専用のページ **設定 > システム > ジョブ** に、サインイン、トークン、HTTPS、ヘッダー、式の設定は **設定 > システム > セキュリティ** にあります。 **SSH** 、 **チャットアシスタント** 、 **MCP** は **接続** から **システム** に移りました。値はそのまま残ります
+* **コンソールのログレベル**: コンソールは [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL) に従います。 `LOG_CONSOLE_LEVEL` （未設定なら `notice` ）がそれと異なっていた場合、 `docker logs` や `kubectl logs` に表示される行は以前より増えるか減ります
+* **ジョブ出力のフィルター**: 既定値は `[low]` というテキストではなく、 `low` という単語になりました。自分で設定した値は残ります（ [ジョブを追跡する](../jobs/following.html#follow-a-job) を参照）
+* **サーバーログの検索**: 正規表現ではなく、入力したテキストを探します
+
+四つの変数は読み込まれなくなりました。環境から削除してください。まだ設定されているものは起動時にログに名前が示され、リポジトリの `controller_general:` にあるものは無視されて、プルの出力に名前が示されます。
+
+| 変数 | 現在の動作 |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` がコンソールのレベルにもなります |
+| `JOBS_LIST_SIZE` | ジョブ一覧には、すべてのジョブがページに分けて表示されます |
+| `LOG_VIEW_LINES` | サーバーログには、すべての行がページに分けて表示されます |
+| `RTE_FILES_MAX_MB` | ランナーに送るフォルダーにサイズの制限はありません |
+
+移動したページの古いアドレスは見つからなくなり、リダイレクトもされません。それらを使うブックマークやリンクを変更してください。
+
+| 7.13 まで | 7.14.0 から |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security` 。起動時の検証、マスクする extravars、ユーザーのフィールドは `/settings/jobs` |
+| `/settings/general/jobs` | `/settings/jobs` 。フォルダーは `/settings/general/folders` |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute` 、 `/observability/memory` 、 `/observability/network` 、 `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Aktualisieren
@@ -37,6 +37,37 @@ Das Vorgehen beim Aktualisieren hängt davon ab, wie Sie AnsibleForms installier
 > **Zuerst ein Backup** Erstellen Sie vor der Aktualisierung ein Backup (**Einstellungen → Backups**). Das Datenbankschema wird beim ersten Start der neuen Version aktualisiert, daher ist das Backup Ihr Rückkehrpunkt, falls etwas schiefgeht. Ab 7.3.0 erstellt der Worker auch selbst eines, bevor er von einer älteren Version aktualisiert, benannt nach der Version, sofern [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) nicht `0` ist.
 
 Welche Version Sie erhalten, hängt vom Image-Tag ab, das Sie betreiben: `latest` folgt der neuesten Hauptversion, während ein Tag wie `7` bei dieser Hauptversion bleibt. Alle Tags sind unter [Image-Tags](../installation/#image-tags) aufgeführt.
+
+---
+
+## Von 7.13 auf 7.14
+
+7.14.0 ordnet die Einstellungen nach ihrem Zweck, und einige sind entfallen oder werden anders gelesen. Prüfen Sie nach der Aktualisierung diese Punkte, egal mit welcher Methode:
+
+* **Verschobene Einstellungen**: Die Einstellungen der Jobs haben eine eigene Seite, **Einstellungen > System > Jobs**, und die für Anmeldung, Token, HTTPS, Header und Ausdrücke stehen unter **Einstellungen > System > Sicherheit**. **SSH**, **Chat-Assistent** und **MCP** sind von **Verbindungen** nach **System** gewandert. Ihre Werte bleiben, wie sie sind
+* **Die Protokollstufe der Konsole**: Die Konsole folgt [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Wich `LOG_CONSOLE_LEVEL` (`notice`, wenn nicht gesetzt) davon ab, zeigen `docker logs` und `kubectl logs` mehr oder weniger Zeilen als vorher
+* **Der Filter der Job-Ausgabe**: Sein Standard ist das Wort `low`, nicht mehr der Text `[low]`. Ein selbst gesetzter Wert bleibt (siehe [Einen Job verfolgen](../jobs/following.html#follow-a-job))
+* **Die Suche im Serverprotokoll**: Sie sucht den eingegebenen Text, nicht mehr einen regulären Ausdruck
+
+Vier Variablen werden nicht mehr gelesen. Entfernen Sie sie aus der Umgebung: Eine noch gesetzte wird beim Start im Protokoll genannt, und eine im `controller_general:` eines Repositorys wird übergangen und in der Pull-Ausgabe genannt:
+
+| Variable | Was jetzt gilt |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` ist auch die Stufe der Konsole |
+| `JOBS_LIST_SIZE` | Die Jobliste zeigt jeden Job, auf Seiten verteilt |
+| `LOG_VIEW_LINES` | Das Serverprotokoll zeigt jede Zeile, auf Seiten verteilt |
+| `RTE_FILES_MAX_MB` | Die an einen Runner gesendeten Ordner haben keine Größengrenze |
+
+Die alten Adressen der verschobenen Seiten werden nicht gefunden und leiten nicht weiter. Ändern Sie die Lesezeichen und Links, die sie verwenden:
+
+| Bis 7.13 | Ab 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security` oder `/settings/jobs` für die Start-Validierung, die zu maskierenden Extravars und die Felder des Benutzers |
+| `/settings/general/jobs` | `/settings/jobs` oder `/settings/general/folders` für die Ordner |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` und `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

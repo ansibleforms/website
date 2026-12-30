@@ -2,7 +2,7 @@
 layout: default
 title: "Plik workflow"
 nav_order: 2
-translated_from: e8e8444dd7fcd75f7384fc02fbe0a99ee8ffc199
+translated_from: b5663bdfc3255e414cf79ae523ba86f8c6d33d9b
 ---
 
 # Plik workflow
@@ -156,7 +156,7 @@ Węzeł zatwierdzenia przyjmuje kilka dodatkowych kluczy, w swoim `unified_job_t
 | Klucz | Co to jest |
 |---|---|
 | `description` | Wiadomość zatwierdzenia |
-| `timeout` | Jak długo czeka, w sekundach; `0` lub brak: `timeout` z zatwierdzenia formularza, a bez niego czeka tak długo, jak trzeba |
+| `timeout` | Jak długo czeka, w sekundach; `0` lub brak: `timeout` z zatwierdzenia formularza, a bez niego czeka tak długo, jak trzeba, albo, od wersji 7.14.0, do [limitu czasu](../forms/approval.html#a-time-limit) instancji |
 | `required_approvals` | Ilu różnych użytkowników musi zatwierdzić (od wersji 7.12.0); brak: `required` z zatwierdzenia formularza, w przeciwnym razie jeden |
 | `on_timeout` | Co robi upływ limitu czasu (od wersji 7.12.0): `approve` albo `deny`, które kończy węzeł błędem; brak: `onTimeout` z zatwierdzenia formularza |
 

@@ -3,7 +3,7 @@ layout: default
 title: "Otro centro de datos"
 parent: "Runner de AnsibleForms"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Un runner en otro centro de datos
@@ -406,7 +406,7 @@ fields: []
 
 Lánzalo. La salida empieza con `ok: [Running on runner rte-dc2 (outbound)]`, muestra `pong` para cada host, y el trabajo termina con éxito; su página muestra la **Imagen** en la que corrió. Mientras se ejecuta, `docker ps --filter label=ansibleforms.job` en el host lista el contenedor del trabajo, y el runner elimina ese contenedor cuando el trabajo ha terminado.
 
-El controlador envía la carpeta de playbooks y el inventory con el trabajo, y el runner los guarda por su hash, así que una carpeta sin cambios nunca se envía dos veces. Una carpeta mayor que [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 por defecto) no se envía: el trabajo falla e indica el motivo.
+El controlador envía la carpeta de playbooks y el inventory con el trabajo, y el runner los guarda por su hash, así que una carpeta sin cambios nunca se envía dos veces. Desde la 7.14.0 se envía una carpeta de cualquier tamaño. Hasta la 7.13, una mayor que `RTE_FILES_MAX_MB` (512 por defecto) no se enviaba: el trabajo fallaba e indicaba el motivo.
 
 ---
 

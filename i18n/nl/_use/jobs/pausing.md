@@ -3,7 +3,7 @@ layout: default
 title: "Jobs pauzeren"
 parent: "Jobs"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # Jobs pauzeren
@@ -82,7 +82,7 @@ Een job die te lang gepauzeerd blijft, wordt afgebroken: een gepauzeerd playbook
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | De uren dat een job gepauzeerd mag blijven; `0` breekt er nooit een af |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Wanneer de controle draait |
 
-De [systeemtaak](system-tasks.html) **Verlopen gepauzeerde jobs afbreken** controleert elke 5 minuten de gepauzeerde jobs en breekt de jobs af die langer dan de limiet gepauzeerd zijn, wat hun uitvoer meldt. De limiet staat onder **Instellingen > Systeem > Algemeen**, tabblad **Jobs**.
+De [systeemtaak](system-tasks.html) **Verlopen gepauzeerde jobs afbreken** controleert elke 5 minuten de gepauzeerde jobs en breekt de jobs af die langer dan de limiet gepauzeerd zijn, wat hun uitvoer meldt. De limiet staat onder **Instellingen > Systeem > Jobs**, op het tabblad **Limieten** (**Algemeen**, op het tabblad **Jobs**, tot en met 7.13).
 
 ---
 

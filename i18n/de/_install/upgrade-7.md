@@ -3,7 +3,7 @@ layout: default
 title: "Auf v7 aktualisieren"
 parent: "Aktualisieren"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # Auf v7 aktualisieren
@@ -81,7 +81,7 @@ v2 antwortet mit HTTP-Statuscodes (`400`, `403`, `404`, `422`) und einem einfach
 
 ## Was sich in 7 ändert
 
-Version 7 ändert, wie Playbooks laufen, und verschärft mehrere Standardwerte. Prüfen Sie jeden der folgenden Punkte, wenn Sie von 6.5 wechseln.
+Version 7 ändert, wie Playbooks laufen, und verschärft mehrere Standardwerte. Prüfen Sie jeden der folgenden Punkte, wenn Sie von 6.5 wechseln, und was [7.14.0 an den Einstellungen ändert](upgrading/index.html#from-713-to-714), etwa vier Variablen, die nicht mehr gelesen werden.
 
 ### Playbooks laufen auf einem Runner
 

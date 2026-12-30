@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /customization/
-translated_from: 9eb960bc9115d609c4cf564c0ca5632b8e650b4f
+translated_from: e92526f5107b00b48ba461f57b2b303b5f498bdb
 ---
 
 # Variables de entorno
@@ -31,9 +31,9 @@ El servidor lee cada variable de la primera de estas fuentes que la define, así
 3. **`server/.env.<NODE_ENV>`**, por ejemplo `.env.development`. Solo se lee cuando `NODE_ENV` no es `production` (o con `FORCE_DOTENV=1`), en la práctica al ejecutar [desde el código fuente](../installation/from-source.html) en modo de desarrollo.
 4. **El valor predeterminado integrado**, que aparece en las tablas de cada grupo.
 
-Las páginas de configuración, en **Configuración > Sistema > General** y, desde la 7.14.0, **Seguridad**, muestran el valor vigente y guardan los cambios en `persistent/.env`. Muchas variables se aplican en cuanto se guardan; las demás se guardan pero necesitan un reinicio, y la página las lista tras guardar. Una variable definida en el entorno del proceso no se puede cambiar ahí: la página la muestra como *Definida en el entorno, no se puede cambiar aquí.* Algunas variables, como `ENCRYPTION_SECRET` y `ACCESS_TOKEN_SECRET`, no se pueden cambiar nunca desde la página.
+Las páginas de configuración, en **Configuración > Sistema > General** y, desde la 7.14.0, **Trabajos** y **Seguridad**, muestran el valor vigente y guardan los cambios en `persistent/.env`. Muchas variables se aplican en cuanto se guardan; las demás se guardan pero necesitan un reinicio, y la página las lista tras guardar. Una variable definida en el entorno del proceso no se puede cambiar ahí: la página la muestra como *Definida en el entorno, no se puede cambiar aquí.* Algunas variables, como `ENCRYPTION_SECRET` y `ACCESS_TOKEN_SECRET`, no se pueden cambiar nunca desde la página.
 
-Las variables que lee un [runner](../rte/runner/settings.html), como `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, y `AF_ROLE` para el runner de Node, no están en las páginas de configuración: el controlador no las usa, así que defínelas en el entorno donde se ejecuta el runner. Las variables `RTE_*` que lee el propio controlador, `RTE_QUEUE_MINUTES` y `RTE_FILES_MAX_MB`, son la excepción y siguen en las páginas. Cuatro variables del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` y `RTE_DRAIN_SECONDS`, se pueden definir por runner en su página, donde un valor gana a la variable (consulta [La pestaña Configuración](../runners/runner-page.html#the-settings-tab)).
+Las variables que lee un [runner](../rte/runner/settings.html), como `RTE_MODE`, `CONTROLLER_URL` o `RTE_MAX_JOBS`, y `AF_ROLE` para el runner de Node, no están en las páginas de configuración: el controlador no las usa, así que defínelas en el entorno donde se ejecuta el runner. `RTE_QUEUE_MINUTES`, que lee el propio controlador, es la excepción y sigue en las páginas. Cuatro variables del runner, `RTE_MAX_JOBS`, `RTE_CACHE_MB`, `RTE_FILES` y `RTE_DRAIN_SECONDS`, se pueden definir por runner en su página, donde un valor gana a la variable (consulta [La pestaña Configuración](../runners/runner-page.html#the-settings-tab)).
 
 Con [`ALLOW_ENV_EDIT`](configuration.html#env_ALLOW_ENV_EDIT)`=0` las páginas solo muestran los valores y se rechaza el guardado. Úsalo cuando el entorno se declara en un manifiesto, como se describe en [Edición y auditoría](../seed/environment-and-audit.html).
 

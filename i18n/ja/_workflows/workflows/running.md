@@ -2,7 +2,7 @@
 layout: default
 title: "ワークフローの実行"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # ワークフローの実行
@@ -67,7 +67,7 @@ AWX のルールに従い、ノードが失敗し、それを処理するもの�
 承認ノードは、誰かが応答するまでワークフロージョブを止めておきます。ワークフローが承認ノードに到達すると、ジョブのステータスは **承認待ち** になります。フォームの [承認ポイント](../forms/approval.html) と同じように、ベルとジョブのページに表示されます。ノードの名前が承認のタイトルに、説明がメッセージになります。それ以外はフォームの `approval` から取得します。
 
 - `roles` と、7.12.0 からは `groups` と `users` で、誰が承認または却下できるかを決め、 `allowSelf` で、起動したユーザーも承認できるかを決めます。
-- `required`、 `timeout`、 `onTimeout` (7.12.0 から) で、必要な承認の人数と待機する時間を決めます。ただし、ノードが独自の `required_approvals`、 `timeout`、 `on_timeout` を設定している場合を除きます ( [ノードの種類](file.html#node-types) を参照)。
+- `required`、 `timeout`、 `onTimeout` (7.12.0 から) で、必要な承認の人数と待機する時間を決めます。ただし、ノードが独自の `required_approvals`、 `timeout`、 `on_timeout` を設定している場合を除きます ( [ノードの種類](file.html#node-types) を参照)。どれもない場合、7.14.0 からはインスタンスの [制限時間](../forms/approval.html#a-time-limit) が適用されます。
 - `stages` (7.12.0 から) はすべての承認ノードで実行され、その場合、ノード自身の定足数とタイムアウトは使われません。
 - `notifications` と `channels` に依頼が送信されます。
 

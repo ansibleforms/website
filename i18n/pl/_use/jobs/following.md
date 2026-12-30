@@ -3,7 +3,7 @@ layout: default
 title: "Śledzenie zadania"
 parent: "Zadania"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # Śledzenie zadania
@@ -55,7 +55,9 @@ Po lewej stronie paska narzędzi przycisk **Zwiń wszystko** zwija każdą sekcj
 
 **Pokaż extravars** wymaga opcji roli `showExtravars`, a **Pokaż artefakty** opcji roli `showArtifacts` (zobacz [opcje ról](../repositories/role-options.html)). Wartości pól haseł i kluczy pasujących do [`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) są maskowane.
 
-Filtr ustawia [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT), domyślnie `\[low\]`. Dodaj `[low]` do nazwy hałaśliwego zadania, a **Zastosuj filtr** ukryje to zadanie i jego wiersze.
+Od wersji 7.14.0 filtr jest listą słów, ustawianą w **Ustawienia > System > Zadania**, na karcie **Wyjście**. **Zastosuj filtr** ukrywa każde zadanie, które ma jedno z nich w nazwie, i jego wiersze. Domyślne jest słowo `low`, bez względu na wielkość liter: dodaj `[low]` do nazwy hałaśliwego zadania, aby je ukryć, a `Allow the port` zostanie. Do wersji 7.13 filtr był wyrażeniem regularnym, na karcie **Zadania** strony **Ogólne**, a jego wartością domyślną był tekst `[low]`, razem z nawiasami.
+
+Filtr jest zapisany w [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) jako wyrażenie regularne, np. `\blow\b|\bdebug\b` dla dwóch słów. Wartość ustawiona ręcznie nadal działa: dawne `\[low\]` ukrywa te same zadania co wcześniej, a na liście jest widoczne jako `[low]`.
 
 Strona zadania wieloetapowego pokazuje każdy krok pod zadaniem głównym, jeden pod drugim, każdy pod paskiem tytułu, np. **Krok 1 · Prepare the server (id zadania 98)**, z jego stanem. Kliknij tytuł (lub naciśnij na nim Enter albo Spację), aby zwinąć ten wynik, i ponownie, aby go rozwinąć. Workflowy AWX/AAP pokazują też stan swoich węzłów.
 

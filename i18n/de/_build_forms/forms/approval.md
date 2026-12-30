@@ -3,7 +3,7 @@ layout: default
 title: "Genehmigungspunkte"
 parent: "Formulardateien"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # Genehmigungspunkte
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- Ohne `timeout` oder mit `0` wartet der Job, bis jemand entscheidet.
+- Ohne `timeout` oder mit `0` wartet der Job, bis jemand entscheidet oder, ab 7.14.0, bis zum Zeitlimit der Instanz, wenn sie eines hat.
 - Mit `required` über 1 entscheidet `onTimeout`, egal wie viele bis dahin genehmigt haben.
 - Mit `stages` hat jede Stufe ihre eigene Frist; eine durch Fristablauf genehmigte startet die nächste Stufe.
 - Die Ausgabe des Jobs sagt es: `expired after 86400 seconds` oder `automatically approved after 86400 seconds`. Das ist keine Stimme.
 - Eine [Benachrichtigung](../notifications/jobs.html) mit `onEvent: [timeout]` informiert Sie darüber.
 
-Die [Systemaufgabe](../jobs/system-tasks.html) **Abgelaufene Genehmigungen beenden** prüft das jede Minute.
+Ab 7.14.0 kann ein Admin ein Zeitlimit in Stunden für jede Genehmigung ohne eigenes `timeout` setzen: [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), unter **Einstellungen > System > Jobs**, Tab **Grenzen**. Es ist standardmäßig `0`, was kein Limit setzt.
+
+- Ein Job, der so lange wartet, wird abgelehnt, und seine Ausgabe sagt `expired after 48 h (APPROVAL_MAX_HOURS)`. Auch das Ereignis `timeout` wird gesendet.
+- Eine Genehmigung mit einem `timeout` behält es, ob kürzer oder länger, samt ihrem `onTimeout`.
+- Mit `stages` zählt jede Stufe ohne `timeout` ab ihrem eigenen Beginn.
+- Eine Änderung gilt ohne Neustart, auch für die bereits wartenden Jobs.
+
+Die [Systemaufgabe](../jobs/system-tasks.html) **Abgelaufene Genehmigungen beenden** prüft beides jede Minute.
 
 ---
 

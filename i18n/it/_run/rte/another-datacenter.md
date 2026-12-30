@@ -3,7 +3,7 @@ layout: default
 title: "Un altro datacenter"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Un runner in un altro datacenter
@@ -406,7 +406,7 @@ fields: []
 
 Avvialo. L'output inizia con `ok: [Running on runner rte-dc2 (outbound)]`, mostra `pong` per ogni host, e il job termina con successo; la sua pagina mostra l'**Immagine** in cui ha girato. Mentre gira, `docker ps --filter label=ansibleforms.job` sull'host elenca il container del job, e il runner rimuove quel container una volta terminato il job.
 
-Il controller invia la cartella dei playbook e l'inventario con il job, e il runner li conserva in base al loro hash, così una cartella invariata non viene mai inviata due volte. Una cartella più grande di [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (512 per impostazione predefinita) non viene inviata: il job fallisce e lo segnala.
+Il controller invia la cartella dei playbook e l'inventario con il job, e il runner li conserva in base al loro hash, così una cartella invariata non viene mai inviata due volte. Dalla 7.14.0 viene inviata una cartella di qualsiasi dimensione. Fino alla 7.13 una più grande di `RTE_FILES_MAX_MB` (512 per impostazione predefinita) non lo era: il job falliva e lo segnalava.
 
 ---
 

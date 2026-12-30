@@ -3,7 +3,7 @@ layout: default
 title: "Todos os tipos, com um exemplo"
 parent: "Configuração em git"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # Todos os tipos, com um exemplo
@@ -98,7 +98,7 @@ As tarefas "Executar mais tarde" que os utilizadores planeiam ficam na aplicaç�
 
 ## Geral
 
-As definições **Geral** são um mapa, pelos nomes das suas variáveis de ambiente em minúsculas. As da página **Segurança** estão entre elas.
+As definições **Geral** são um mapa, pelos nomes das suas variáveis de ambiente em minúsculas. As das páginas **Tarefas** e **Segurança** estão entre elas.
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-Só são aceites as variáveis que a página Geral altera; uma chave em maiúsculas, ou uma variável definida no ambiente real, é recusada. Também o são as variáveis que decidem o que o servidor executa, lê ou em que confia, que só a página altera: as `*_COMMAND` e `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` e as do início de sessão da Microsoft `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` e `AZURE_GRAPH_URI`. Uma variável cujo nome termina em `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` ou `_TOKEN` é só uma referência `${ENV}`, a uma variável com outro nome: a própria `${METRICS_TOKEN}` é do servidor, e é recusada.
+Só são aceites as variáveis que estas páginas alteram; uma chave em maiúsculas, ou uma variável definida no ambiente real, é recusada. Também o são as variáveis que decidem o que o servidor executa, lê ou em que confia, que só as páginas alteram: as `*_COMMAND` e `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` e as do início de sessão da Microsoft `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` e `AZURE_GRAPH_URI`. Uma variável cujo nome termina em `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` ou `_TOKEN` é só uma referência `${ENV}`, a uma variável com outro nome: a própria `${METRICS_TOKEN}` é do servidor, e é recusada.
+
+A partir da 7.14.0 uma variável que a aplicação já não lê, como `jobs_list_size`, é ignorada em vez de recusada. O resto do ficheiro é aplicado, e uma linha `Deprecated` da saída do pull indica o seu nome (consulte [as variáveis que já não são lidas](../upgrading/#from-713-to-714)).
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

@@ -3,7 +3,7 @@ layout: default
 title: "Opzioni dei ruoli"
 parent: "Ruoli"
 nav_order: 4
-translated_from: 781a5c15a9803a78800f7682759e8ed23eb91513
+translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 ---
 
 # Opzioni dei ruoli
@@ -31,7 +31,7 @@ Le `options` di un ruolo attivano o disattivano funzionalità per i suoi membri.
 | `showSettings` | Vedere e modificare ogni pagina delle impostazioni; il log del server e i backup hanno opzioni proprie | Solo admin |
 | `showAppearanceSettings` | Modificare le impostazioni dell'aspetto, senza le altre impostazioni (dalla 7.3.0) | Disattivato |
 | `showAccessSettings` | Gestire gli utenti, i gruppi, le deleghe e il disclaimer, fino ai propri diritti, senza le altre impostazioni (dalla 7.13.0) | Disattivato |
-| `showConnectionsSettings` | Gestire le impostazioni delle connessioni (credenziali, runner e altro), senza le altre impostazioni (dalla 7.3.0) | Disattivato |
+| `showConnectionsSettings` | Gestire le impostazioni delle connessioni (credenziali, runner e altro), e SSH, l'assistente chat e MCP, senza le altre impostazioni (dalla 7.3.0) | Disattivato |
 | `allowBackupOps` | Fare il backup del database e ripristinarlo | Solo admin |
 | **Osservabilità** | | |
 | `showObservability` | Vedere Riepilogo, Topologia, Risorse e Stato, senza le impostazioni (dalla 7.13.0) | Solo admin |

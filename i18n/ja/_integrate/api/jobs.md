@@ -3,7 +3,7 @@ layout: default
 title: "ジョブ"
 parent: "REST API"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # ジョブ
@@ -134,7 +134,7 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 
 | パラメーター | 意味 |
 |---|---|
-| `records` | 返すジョブの最大数。既定は [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) （1000）で、 `JOBS_LIST_SIZE` がそれより大きくない限り最大は 5000 です。 |
+| `records` | 返すジョブの最大数。既定は `1000` 、最大は `5000` です。7.13 までは `JOBS_LIST_SIZE` が既定値を決め、それがより大きい場合は最大値にもなりました。 |
 | `user`, `user_type` | このユーザーのジョブだけ。 `user_type` は省略すると `local` です（それ以外は `ldap` 、 `azuread` 、 `oidc` ）。 |
 | `runner` | このランナーで実行されたジョブだけ |
 | `stored_job` | この ID の保存済みジョブから起動されたジョブだけ（7.7.0 から） |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 ユーザーに見えるのは、自分のジョブと、自分が承認できる承認待ちのジョブです。管理者、または `showAllJobLogs` か `manageAllJobs` のオプションを持つロールには、すべてのジョブが見えます。レコードにはジョブの概要（ `id` 、 `form` 、 `status` 、 `start` 、 `end` 、 `user` 、 `runner` など）が含まれます。extravars と出力を見るには、ジョブ自体を読み取ってください。
+
+7.14.0 からは、 `GET /api/v2/job/list` が、ジョブページと同じように、保持されているすべてのジョブを 1 ページずつ読み込みます。 `limit` （既定は 20、最大 500）と `offset` でページを選び、 `status` で一つのステータスに絞り、 `sort` と `dir` で並べ替えます。応答には、 `total` 、そのページの `records` 、マルチステップジョブの `steps` が含まれます。 `GET /api/v2/job/counts` は、ステータスごとのジョブを数えます。
 
 `GET /api/v2/job/approvals` は数値を返します。ユーザーが承認でき、まだ投票していない、承認待ちのジョブの数です。7.12.0 からは、 `GET /api/v2/job/paused` も数値を返します。ユーザーが **ジョブ > 一時停止中** で見る、一時停止中のジョブの数です。
 

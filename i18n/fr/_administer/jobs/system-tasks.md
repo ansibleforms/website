@@ -3,7 +3,7 @@ layout: default
 title: "Tâches système"
 parent: "Maintenance"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Tâches système
@@ -31,7 +31,7 @@ Le serveur exécute ces tâches de lui-même, chacune selon un cron dans le fuse
 | **Libérer les nœuds arrêtés** | Toutes les minutes | Libère les jobs, les réservations et les runners détenus par des nœuds qui ne répondent plus (processus AnsibleForms ou runners), et retire les runners qui ont demandé à rejoindre l'instance et n'ont pas été approuvés en une journée |
 | **Interrompre les pauses expirées** | Toutes les 5 minutes | Arrête les jobs [en pause](pausing.html#the-pause-time-limit) depuis plus de `JOB_PAUSE_MAX_HOURS`, et supprime les points de reprise des playbooks terminés |
 | **Terminer les planifications échues** | Toutes les minutes | Désactive ou supprime les [planifications](schedules.html) arrivées à leur fin |
-| **Terminer les approbations expirées** | Toutes les minutes | Depuis la 7.12.0, approuve ou rejette les jobs dont l'[approbation a expiré](../forms/approval.html#a-time-limit) |
+| **Terminer les approbations expirées** | Toutes les minutes | Depuis la 7.12.0, approuve ou rejette les jobs dont l'[approbation a expiré](../forms/approval.html#a-time-limit). Depuis la 7.14.0, rejette aussi ceux qui ont attendu plus longtemps que `APPROVAL_MAX_HOURS` |
 | **Synchroniser les planifications** | Toutes les 5 minutes | Relit dans la base de données les planifications et les pulls de dépôts, au cas où un avis de changement aurait été manqué |
 | **Supprimer les jetons expirés** | Chaque jour à 03:00 | Supprime les jetons de connexion expirés, les révocations de jetons et les jetons d'API expirés |
 | **Purger les anciens audits** | Chaque jour à 03:30 | Supprime les entrées d'audit plus anciennes que `AUDIT_RETENTION_DAYS` |
@@ -42,7 +42,7 @@ Le serveur exécute ces tâches de lui-même, chacune selon un cron dans le fuse
 
 Les paramètres de conservation sont décrits dans [Sauvegardes et conservation](../customization/retention.html), et les sauvegardes dans [Sauvegardes](../production/backups.html). La tâche **Réappliquer le config seed** est désactivée sans [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-La durée maximale de pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), est de 24 heures par défaut ; à `0`, la tâche n'arrête aucun job.
+La durée maximale de pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), est de 24 heures par défaut ; à `0`, la tâche n'arrête aucun job. La limite de temps des approbations, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), est de `0` par défaut : seule une approbation qui a son propre délai expire. Les deux se trouvent sous **Paramètres > Système > Jobs**, dans l'onglet **Limites**.
 
 Ces tâches s'exécutent sur le nœud qui fait le travail de fond : le processus sans `AF_ROLE`, ou le `worker` qui détient le verrou du worker quand l'application est répartie sur plusieurs nœuds (voir [Mise à l'échelle](../production/scaling.html#roles)).
 

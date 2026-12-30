@@ -3,7 +3,7 @@ layout: default
 title: "Elk type, met een voorbeeld"
 parent: "Configuratie in git"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # Elk type, met een voorbeeld
@@ -98,7 +98,7 @@ De jobs die gebruikers met "Later uitvoeren" plannen, blijven in de app. Zie [Ti
 
 ## Algemeen
 
-De instellingen van **Algemeen** zijn één map, op de namen van hun omgevingsvariabelen in kleine letters. Die van de pagina **Beveiliging** horen daar ook bij.
+De instellingen van **Algemeen** zijn één map, op de namen van hun omgevingsvariabelen in kleine letters. Die van de pagina's **Jobs** en **Beveiliging** horen daar ook bij.
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-Alleen de variabelen die de pagina Algemeen wijzigt, worden overgenomen; een sleutel in hoofdletters, of een variabele die in de echte omgeving is ingesteld, wordt geweigerd. Dat geldt ook voor de variabelen die bepalen wat de server uitvoert, leest of vertrouwt, en die alleen de pagina wijzigt: die op `*_COMMAND` en `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY`, en `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` en `AZURE_GRAPH_URI` van de Microsoft-aanmelding. Een variabele waarvan de naam eindigt op `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` of `_TOKEN` is alleen een `${ENV}`-verwijzing, naar een variabele met een andere naam: `${METRICS_TOKEN}` zelf is van de server, en wordt geweigerd.
+Alleen de variabelen die deze pagina's wijzigen, worden overgenomen; een sleutel in hoofdletters, of een variabele die in de echte omgeving is ingesteld, wordt geweigerd. Dat geldt ook voor de variabelen die bepalen wat de server uitvoert, leest of vertrouwt, en die alleen de pagina's wijzigen: die op `*_COMMAND` en `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY`, en `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` en `AZURE_GRAPH_URI` van de Microsoft-aanmelding. Een variabele waarvan de naam eindigt op `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` of `_TOKEN` is alleen een `${ENV}`-verwijzing, naar een variabele met een andere naam: `${METRICS_TOKEN}` zelf is van de server, en wordt geweigerd.
+
+Vanaf 7.14.0 wordt een variabele die de app niet meer leest, zoals `jobs_list_size`, overgeslagen in plaats van geweigerd. De rest van het bestand wordt toegepast, en een regel `Deprecated` van de pull-uitvoer noemt haar (zie [de variabelen die niet meer worden gelezen](../upgrading/#from-713-to-714)).
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

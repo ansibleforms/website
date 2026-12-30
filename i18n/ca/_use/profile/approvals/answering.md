@@ -3,7 +3,7 @@ layout: default
 title: "Respondre una aprovació"
 parent: "Aprovacions"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Respondre una aprovació
@@ -54,7 +54,7 @@ Un admin tria com funciona Slack quan afegeix el canal (vegeu [Votar des de Slac
 
 ## Aprovar o rebutjar
 
-**Revisar l'aprovació**, a la pàgina de la tasca o al menú de la seva fila, mostra què es demana, el formulari, qui ha llançat la tasca i quan. També mostra quantes aprovacions té fins ara i quan caduca, si el formulari ho defineix.
+**Revisar l'aprovació**, a la pàgina de la tasca o al menú de la seva fila, mostra què es demana, el formulari, qui ha llançat la tasca i quan. També mostra quantes aprovacions té fins ara i quan caduca, si el formulari ho defineix o, des de la 7.14.0, si la instància té un [límit de temps](../../forms/approval.html#a-time-limit).
 
 | Resposta | Què passa |
 |---|---|

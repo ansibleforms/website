@@ -3,7 +3,7 @@ layout: default
 title: "Een goedkeuring beantwoorden"
 parent: "Goedkeuringen"
 nav_order: 1
-translated_from: a5daed57927b7c0bfd5d94f1fd47293c3df074a5
+translated_from: 16ac16af03f0b2145e691a5a13d33168d1b54aef
 ---
 
 # Een goedkeuring beantwoorden
@@ -54,7 +54,7 @@ Een admin kiest hoe Slack werkt bij het toevoegen van het kanaal (zie [Stemmen v
 
 ## Goedkeuren of afwijzen
 
-**Goedkeuring beoordelen**, op de pagina van de job of in zijn rijmenu, toont wat er wordt gevraagd, het formulier, wie de job startte en wanneer. Het toont ook hoeveel goedkeuringen er tot nu toe zijn en wanneer het verloopt, als het formulier die instelt.
+**Goedkeuring beoordelen**, op de pagina van de job of in zijn rijmenu, toont wat er wordt gevraagd, het formulier, wie de job startte en wanneer. Het toont ook hoeveel goedkeuringen er tot nu toe zijn en wanneer het verloopt, als het formulier die instelt of, vanaf 7.14.0, de instantie een [tijdslimiet](../../forms/approval.html#a-time-limit) heeft.
 
 | Antwoord | Wat er gebeurt |
 |---|---|

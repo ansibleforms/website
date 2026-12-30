@@ -4,7 +4,7 @@ title: "セキュリティ強化"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # セキュリティ強化
@@ -133,7 +133,7 @@ AnsibleForms はすべての認証情報とジョブを MySQL データベース
 | `showSettings` | 管理ページを開きます。admin ロールがない場合、管理者権限を与えるアカウントとグループは変更できません。 [ユーザーとグループ](../users-and-groups/admin-accounts.html) を参照してください。 |
 | `showAccessSettings` | 7.13.0 から、ほかの設定なしで、ユーザー、グループ、委任、免責事項を管理します。変更できるのは、自分より多くの権限を持たないアカウントとグループだけです。 |
 | `showLogs` | ホスト名、ユーザー名、エラーの詳細を含むことがあるサーバーログを表示します。 |
-| `showConnectionsSettings` | 接続のページ（認証情報、ランナー、通知チャネルなど）を開きます。ランナーとシークレットストアの追加、変更、削除は管理者のものであり、接続とサインインの認証情報も同様です。リポジトリについては、追加、削除、アドレス、ブランチ、 `use_for_*` フラグの変更は管理者のものです。 |
+| `showConnectionsSettings` | 接続のページ（認証情報、ランナー、通知チャネルなど）と、SSH、チャットアシスタント、MCP のページを開きます。ランナーとシークレットストアの追加、変更、削除は管理者のものであり、接続とサインインの認証情報も同様です。リポジトリについては、追加、削除、アドレス、ブランチ、 `use_for_*` フラグの変更は管理者のものです。 |
 | `showAllJobLogs` | ユーザー自身のジョブだけでなく、すべてのユーザーのジョブを表示します。 |
 | `manageAllJobs` | すべてのユーザーのジョブを中止、削除、再実行します。 |
 | `allowApiTokens` | 7.7.0 から、管理者には既定でオンです。最大 [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) 日（既定は 90）有効な API トークンをユーザーが作成できるようにします。トークンでサインアウトするか取り消すとそのトークンは終了し、パスワードを変更するとそのユーザーのすべてのトークンが終了します。 [早期の終了](../sessions-and-tokens/ending.html) を参照してください。 |

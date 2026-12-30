@@ -4,7 +4,7 @@ title: "Renforcement"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Renforcement
@@ -133,7 +133,7 @@ Certaines [options de rôle](../repositories/role-options.html) donnent plus que
 | `showSettings` | Ouvre les pages d'administration. Sans le rôle admin, elle ne permet pas de modifier les comptes et les groupes qui donnent l'administration, voir [Utilisateurs et groupes](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Depuis la 7.13.0, gère les utilisateurs, les groupes, les délégations et l'avertissement sans les autres paramètres. Elle ne permet de modifier que les comptes et les groupes qui n'ont pas plus de droits que l'utilisateur lui-même. |
 | `showLogs` | Montre le journal du serveur, qui peut contenir des noms d'hôtes, des noms d'utilisateurs et des détails d'erreurs. |
-| `showConnectionsSettings` | Ouvre les pages de connexions : identifiants, runners, canaux de notification et plus. Ajouter, modifier et supprimer des runners et des coffres de secrets reste réservé à un admin, de même que les identifiants des connexions et des authentifications. Pour un dépôt, l'ajouter ou le supprimer et changer son adresse, sa branche ou ses indicateurs `use_for_*` restent réservés à un admin. |
+| `showConnectionsSettings` | Ouvre les pages de connexions : identifiants, runners, canaux de notification et plus, ainsi que les pages SSH, assistant de chat et MCP. Ajouter, modifier et supprimer des runners et des coffres de secrets reste réservé à un admin, de même que les identifiants des connexions et des authentifications. Pour un dépôt, l'ajouter ou le supprimer et changer son adresse, sa branche ou ses indicateurs `use_for_*` restent réservés à un admin. |
 | `showAllJobLogs` | Montre les jobs de tous les utilisateurs, pas seulement ceux de l'utilisateur. |
 | `manageAllJobs` | Interrompt, supprime et relance les jobs de tous les utilisateurs. |
 | `allowApiTokens` | Activée pour les admins depuis la 7.7.0. Permet à l'utilisateur de créer des jetons d'API qui vivent jusqu'à [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (90 par défaut). Se déconnecter avec un jeton ou le révoquer y met fin, et un changement de mot de passe met fin à tous les jetons de l'utilisateur, voir [Fin anticipée](../sessions-and-tokens/ending.html). |

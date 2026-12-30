@@ -3,13 +3,13 @@ layout: default
 title: "功能"
 parent: "环境变量"
 nav_order: 4
-translated_from: 8655d8ecb007a4281a45c7b787643794e0fe4637
+translated_from: f3d6e0375da544342947ec94e6cc700c70645185
 ---
 
 # 功能
 {: .no_toc }
 
-设计器、MCP、聊天、运行验证、作业列表、指标、追踪、AWX API 和查询日志
+设计器、可观测性页面、MCP、聊天、运行验证、审批和暂停的时间上限、指标、追踪、AWX API 和查询日志
 {: .fs-6 .fw-300 }
 
 1. TOC

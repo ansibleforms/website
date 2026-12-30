@@ -2,7 +2,7 @@
 layout: default
 title: "Eseguire un workflow"
 nav_order: 4
-translated_from: 64703da6570549e206ec39fc8084f797500d3224
+translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
 ---
 
 # Eseguire un workflow
@@ -67,7 +67,7 @@ Il job fallisce quando un nodo è fallito e nulla ha gestito l'errore, secondo l
 Un nodo di approvazione trattiene il job di workflow finché qualcuno non risponde. Quando il workflow raggiunge un nodo di approvazione, lo stato del job diventa **In attesa di approvazione**: compare nella campanella e nella pagina del job, come un [punto di approvazione](../forms/approval.html) di un modulo. Il nome del nodo è il titolo dell'approvazione e la sua descrizione il messaggio; il resto viene dall'`approval` del modulo:
 
 - i suoi `roles`, e dalla 7.12.0 i suoi `groups` e `users`, decidono chi può approvarla o rifiutarla, e `allowSelf` se chi l'ha avviato può anche approvarla;
-- i suoi `required`, `timeout` e `onTimeout` (dalla 7.12.0) dicono quanti devono approvare e quanto attende, salvo che il nodo imposti i propri `required_approvals`, `timeout` e `on_timeout` (vedi [Tipi di nodo](file.html#node-types));
+- i suoi `required`, `timeout` e `onTimeout` (dalla 7.12.0) dicono quanti devono approvare e quanto attende, salvo che il nodo imposti i propri `required_approvals`, `timeout` e `on_timeout` (vedi [Tipi di nodo](file.html#node-types)); senza nessuno di questi vale, dalla 7.14.0, il [limite di tempo](../forms/approval.html#a-time-limit) dell'istanza;
 - i suoi `stages` (dalla 7.12.0) si applicano a ogni nodo di approvazione, e il quorum e il timeout propri del nodo non vengono allora usati;
 - le sue `notifications` e i suoi `channels` ricevono la richiesta.
 

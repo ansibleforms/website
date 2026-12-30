@@ -3,7 +3,7 @@ layout: default
 title: "すべての種類と例"
 parent: "git での設定"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # すべての種類と例
@@ -98,7 +98,7 @@ controller_schedules:
 
 ## 全般
 
-**全般** の設定は 1 つのマップで、環境変数名を小文字にしたキーで指定します。 **セキュリティ** ページの設定も含まれます。
+**全般** の設定は 1 つのマップで、環境変数名を小文字にしたキーで指定します。 **ジョブ** と **セキュリティ** のページの設定も含まれます。
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-受け付けられるのは、全般ページで変更できる変数だけです。大文字のキーや、実際の環境で設定されている変数は拒否されます。サーバーが何を実行し、読み取り、信頼するかを決める変数も拒否され、これらはページでしか変更できません。該当するのは `*_COMMAND` と `*_PATH` の変数、 `DB_*`、 `HTTPS*`、 `PORT`、 `ENABLE_CONFIG_IN_DATABASE`、 `USE_YTT`、 `YTT_*`、 `EXPRESSION_SANITIZER`、 `CONTENT_SECURITY_POLICY`、 `REST_ALLOWED_HOSTS`、 `REST_DENIED_HOSTS`、 `REST_IGNORE_CERTS`、 `TRUST_PROXY` と、Microsoft サインインの `ENTRA_AUTHORITY_URI`、 `ENTRA_GRAPH_URI`、 `AZURE_AUTHORITY_URI`、 `AZURE_GRAPH_URI` です。名前が `_PASSWORD`、 `_PASSPHRASE`、 `_SECRET`、 `_SECRET_PREVIOUS`、 `_TOKEN` で終わる変数は、別の名前の変数への `${ENV}` 参照だけです。 `${METRICS_TOKEN}` そのものはサーバー自身の変数なので拒否されます。
+受け付けられるのは、これらのページで変更できる変数だけです。大文字のキーや、実際の環境で設定されている変数は拒否されます。サーバーが何を実行し、読み取り、信頼するかを決める変数も拒否され、これらはページでしか変更できません。該当するのは `*_COMMAND` と `*_PATH` の変数、 `DB_*`、 `HTTPS*`、 `PORT`、 `ENABLE_CONFIG_IN_DATABASE`、 `USE_YTT`、 `YTT_*`、 `EXPRESSION_SANITIZER`、 `CONTENT_SECURITY_POLICY`、 `REST_ALLOWED_HOSTS`、 `REST_DENIED_HOSTS`、 `REST_IGNORE_CERTS`、 `TRUST_PROXY` と、Microsoft サインインの `ENTRA_AUTHORITY_URI`、 `ENTRA_GRAPH_URI`、 `AZURE_AUTHORITY_URI`、 `AZURE_GRAPH_URI` です。名前が `_PASSWORD`、 `_PASSPHRASE`、 `_SECRET`、 `_SECRET_PREVIOUS`、 `_TOKEN` で終わる変数は、別の名前の変数への `${ENV}` 参照だけです。 `${METRICS_TOKEN}` そのものはサーバー自身の変数なので拒否されます。
+
+7.14.0 からは、 `jobs_list_size` のようにアプリが読み込まなくなった変数は、拒否されずに無視されます。ファイルの残りは適用され、プルの出力の `Deprecated` 行にその変数の名前が示されます（ [読み込まれなくなった変数](../upgrading/#from-713-to-714) を参照）。
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

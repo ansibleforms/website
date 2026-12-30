@@ -2,7 +2,7 @@
 layout: default
 title: "Resolució de problemes"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # Resolució de problemes
@@ -573,7 +573,7 @@ Git no ha pogut arribar al remot o autenticar-s'hi. Per als URL SSH (`git@host:p
 
 **Com corregir-ho**
 
-Per a SSH, copia la clau pública de la pestanya **Clau** de **Connexions > SSH** i afegeix-la com a deploy key, o a un usuari amb accés al repositori. AnsibleForms afegeix l'host remot als amfitrions coneguts en un clonatge; per a altres hosts, fes servir la pestanya **Amfitrions coneguts** de la mateixa pàgina. Per a HTTPS, renova el token. Consulta [Repositoris git](gui/designer-and-git.html#git-repositories) i [Sobre els repositoris](faq.html#about-repositories).
+Per a SSH, copia la clau pública de la pestanya **Clau** de **Configuració > Sistema > SSH** (**Connexions > SSH** fins a la 7.13) i afegeix-la com a deploy key, o a un usuari amb accés al repositori. AnsibleForms afegeix l'host remot als amfitrions coneguts en un clonatge; per a altres hosts, fes servir la pestanya **Amfitrions coneguts** de la mateixa pàgina. Per a HTTPS, renova el token. Consulta [Repositoris git](gui/designer-and-git.html#git-repositories) i [Sobre els repositoris](faq.html#about-repositories).
 
 ---
 

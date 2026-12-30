@@ -3,7 +3,7 @@ layout: default
 title: "Procesy systemowe"
 parent: "Konserwacja"
 nav_order: 1
-translated_from: e0baff140fd2e53297e78b1957768c2f2388929f
+translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
 ---
 
 # Procesy systemowe
@@ -31,7 +31,7 @@ Serwer uruchamia te procesy sam, każdy według crona w strefie czasowej serwera
 | **Zwolnij zatrzymane węzły** | Co minutę | Zwalnia zadania, przejęcia i runnery trzymane przez węzły, które przestały odpowiadać (procesy AnsibleForms lub runnery), i usuwa runnery, które poprosiły o dołączenie i nie zostały zatwierdzone w ciągu doby |
 | **Przerwij wygasłe pauzy zadań** | Co 5 minut | Przerywa zadania [wstrzymane](pausing.html#the-pause-time-limit) dłużej niż `JOB_PAUSE_MAX_HOURS` i usuwa punkty kontrolne zakończonych playbooków |
 | **Zakończ wygasłe harmonogramy** | Co minutę | Wyłącza lub usuwa [harmonogramy](schedules.html), które dotarły do swojego końca |
-| **Zakończ wygasłe akceptacje** | Co minutę | Od wersji 7.12.0 zatwierdza lub odrzuca zadania, których [zatwierdzenie przekroczyło limit czasu](../forms/approval.html#a-time-limit) |
+| **Zakończ wygasłe akceptacje** | Co minutę | Od wersji 7.12.0 zatwierdza lub odrzuca zadania, których [zatwierdzenie przekroczyło limit czasu](../forms/approval.html#a-time-limit). Od wersji 7.14.0 odrzuca też te, które czekały dłużej niż `APPROVAL_MAX_HOURS` |
 | **Synchronizuj harmonogramy** | Co 5 minut | Ponownie odczytuje z bazy danych harmonogramy i pobrania repozytoriów, na wypadek pominiętego powiadomienia o zmianie |
 | **Usuń wygasłe tokeny** | Codziennie o 03:00 | Usuwa wygasłe tokeny logowania, unieważnienia tokenów i tokeny API |
 | **Usuń stare wpisy audytu** | Codziennie o 03:30 | Usuwa wpisy audytu starsze niż `AUDIT_RETENTION_DAYS` |
@@ -42,7 +42,7 @@ Serwer uruchamia te procesy sam, każdy według crona w strefie czasowej serwera
 
 Ustawienia przechowywania opisuje strona [Kopie zapasowe i retencja](../customization/retention.html), a kopie zapasowe strona [Kopie zapasowe](../production/backups.html). Zadanie **Zastosuj ponownie config seed** jest wyłączone bez [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
-Limit czasu wstrzymania, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), domyślnie wynosi 24 godziny; przy `0` zadanie nie przerywa żadnego zadania.
+Limit czasu wstrzymania, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), domyślnie wynosi 24 godziny; przy `0` zadanie nie przerywa żadnego zadania. Limit czasu zatwierdzeń, [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), domyślnie wynosi `0`: wygasa tylko zatwierdzenie z własnym limitem czasu. Oba są w **Ustawienia > System > Zadania**, na karcie **Limity**.
 
 Te procesy działają na węźle, który wykonuje pracę w tle: na procesie bez `AF_ROLE` albo na `worker`, który trzyma blokadę workera, gdy aplikacja jest podzielona na kilka węzłów (zobacz [Skalowanie](../production/scaling.html#roles)).
 

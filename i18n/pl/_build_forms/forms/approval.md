@@ -3,7 +3,7 @@ layout: default
 title: "Punkty zatwierdzenia"
 parent: "Pliki formularzy"
 nav_order: 6
-translated_from: fb82211960fe1e257ea590d39928eb275b104e0c
+translated_from: 1a92f5e0efea46e97b6e462891fde124b7f755de
 ---
 
 # Punkty zatwierdzenia
@@ -108,13 +108,20 @@ approval:
   onTimeout: reject
 ```
 
-- Bez `timeout` lub z wartością `0` zadanie czeka, aż ktoś zdecyduje.
+- Bez `timeout` lub z wartością `0` zadanie czeka, aż ktoś zdecyduje, albo, od wersji 7.14.0, do limitu czasu instancji, jeśli go ma.
 - Przy `required` większym niż 1 decyduje `onTimeout`, bez względu na to, ile osób do tego czasu zatwierdziło.
 - Z `stages` każdy etap ma własny limit; etap zatwierdzony przez upływ czasu rozpoczyna następny.
 - Mówi o tym wynik zadania: `expired after 86400 seconds` lub `automatically approved after 86400 seconds`. To nie jest głos.
 - Informuje o tym [powiadomienie](../notifications/jobs.html) z `onEvent: [timeout]`.
 
-[Proces systemowy](../jobs/system-tasks.html) **Zakończ wygasłe akceptacje** sprawdza to co minutę.
+Od wersji 7.14.0 admin może ustawić limit czasu w godzinach dla każdego zatwierdzenia bez własnego `timeout`: [`APPROVAL_MAX_HOURS`](../customization/features.html#env_APPROVAL_MAX_HOURS), w **Ustawienia > System > Zadania**, na karcie **Limity**. Domyślnie wynosi `0`, co nie ustawia limitu.
+
+- Zadanie, które czeka tak długo, jest odrzucane, a jego wynik mówi `expired after 48 h (APPROVAL_MAX_HOURS)`. Wysyłane jest też zdarzenie `timeout`.
+- Zatwierdzenie z `timeout` zachowuje go, krótszy lub dłuższy, wraz z jego `onTimeout`.
+- Z `stages` każdy etap bez `timeout` liczy czas od własnego początku.
+- Zmiana działa bez restartu, także dla zadań, które już czekają.
+
+[Proces systemowy](../jobs/system-tasks.html) **Zakończ wygasłe akceptacje** sprawdza oba co minutę.
 
 ---
 

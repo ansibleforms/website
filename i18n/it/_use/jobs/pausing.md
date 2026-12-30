@@ -3,7 +3,7 @@ layout: default
 title: "Mettere in pausa i job"
 parent: "Job"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # Mettere in pausa i job
@@ -82,7 +82,7 @@ Un job in pausa troppo a lungo viene interrotto: un playbook in pausa occupa un 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Le ore che un job può restare in pausa; `0` non ne interrompe mai uno |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quando gira il controllo |
 
-L'[attività di sistema](system-tasks.html) **Interrompi i job in pausa scaduti** controlla i job in pausa ogni 5 minuti e interrompe quelli oltre il limite. Il limite si imposta in **Impostazioni > Sistema > Generale**, scheda **Job**.
+L'[attività di sistema](system-tasks.html) **Interrompi i job in pausa scaduti** controlla i job in pausa ogni 5 minuti e interrompe quelli oltre il limite. Il limite si imposta in **Impostazioni > Sistema > Job**, nella scheda **Limiti** (**Generale**, nella scheda **Job**, fino alla 7.13).
 
 ---
 

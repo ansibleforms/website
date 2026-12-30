@@ -4,7 +4,7 @@ title: "Hardening"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Hardening
@@ -133,7 +133,7 @@ Alcune [opzioni dei ruoli](../repositories/role-options.html) concedono più di 
 | `showSettings` | Apre le pagine di amministrazione. Senza il ruolo admin, non può modificare gli account e i gruppi che concedono l'admin, vedi [Utenti e gruppi](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Dalla 7.13.0, gestisce gli utenti, i gruppi, le deleghe e il disclaimer senza le altre impostazioni. Può modificare solo gli account e i gruppi che non hanno più diritti di quelli dell'utente stesso. |
 | `showLogs` | Mostra il log del server, che può contenere nomi host, nomi utente e dettagli degli errori. |
-| `showConnectionsSettings` | Apre le pagine delle connessioni: credenziali, runner, canali di notifica e altro. Aggiungere, modificare ed eliminare runner e archivi di segreti resta compito di un admin, e così le credenziali delle connessioni e degli accessi. Di un repository, aggiungerlo o eliminarlo e cambiarne l'indirizzo, il branch o i flag `use_for_*` resta compito di un admin. |
+| `showConnectionsSettings` | Apre le pagine delle connessioni: credenziali, runner, canali di notifica e altro, e le pagine SSH, assistente chat e MCP. Aggiungere, modificare ed eliminare runner e archivi di segreti resta compito di un admin, e così le credenziali delle connessioni e degli accessi. Di un repository, aggiungerlo o eliminarlo e cambiarne l'indirizzo, il branch o i flag `use_for_*` resta compito di un admin. |
 | `showAllJobLogs` | Mostra i job di tutti gli utenti, non solo quelli dell'utente stesso. |
 | `manageAllJobs` | Interrompe, elimina e rilancia i job di tutti gli utenti. |
 | `allowApiTokens` | Attiva per gli admin dalla 7.7.0. Permette all'utente di creare token API che durano fino a [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (90 per impostazione predefinita). Disconnettersi con un token o revocarlo lo termina, e un cambio di password termina tutti i token dell'utente, vedi [Terminarli prima](../sessions-and-tokens/ending.html). |

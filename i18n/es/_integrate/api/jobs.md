@@ -3,7 +3,7 @@ layout: default
 title: "Trabajos"
 parent: "API REST"
 nav_order: 2
-translated_from: bbb4c78ffc697bd91777da37f9df4d7b9e57dd82
+translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
 ---
 
 # Trabajos
@@ -134,7 +134,7 @@ Un registro de la lista de trabajos incluye también `paused_at`, `paused_second
 
 | Parámetro | Significado |
 |---|---|
-| `records` | Cuántos trabajos, como máximo. El valor predeterminado es [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (1000), y 5000 el máximo salvo que `JOBS_LIST_SIZE` sea mayor. |
+| `records` | Cuántos trabajos, `1000` por defecto y `5000` como máximo. Hasta la 7.13 `JOBS_LIST_SIZE` definía el valor predeterminado, y uno más alto el máximo. |
 | `user`, `user_type` | Solo los trabajos de este usuario. `user_type` es `local` si se omite (`ldap`, `azuread`, `oidc` para los demás). |
 | `runner` | Solo los trabajos que se ejecutaron en este runner |
 | `stored_job` | Solo los trabajos lanzados desde el trabajo almacenado con este ID (desde la 7.7.0) |
@@ -145,6 +145,8 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 ```
 
 Un usuario ve sus propios trabajos y los trabajos que esperan una aprobación que puede dar. Un administrador, o un rol con la opción `showAllJobLogs` o `manageAllJobs`, ve todos los trabajos. Un registro contiene el resumen del trabajo (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lee el propio trabajo para obtener sus extravars y su salida.
+
+Desde la 7.14.0 `GET /api/v2/job/list` lee todos los trabajos conservados, una página cada vez, como hace la página Trabajos: `limit` (20 por defecto, 500 como máximo) y `offset` eligen la página, `status` deja un solo estado, y `sort` y `dir` la ordenan. Su respuesta tiene el `total`, los `records` de la página y los `steps` de sus trabajos de varios pasos. `GET /api/v2/job/counts` cuenta los trabajos de cada estado.
 
 `GET /api/v2/job/approvals` responde con un número: cuántos trabajos esperan una aprobación que el usuario puede dar y sobre la que aún no ha votado. Desde la 7.12.0 `GET /api/v2/job/paused` también responde con un número: cuántos trabajos en pausa ve el usuario en **Trabajos > En pausa**.
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # 升级
@@ -37,6 +37,37 @@ translated_from: 08942d64c1313500c7436c9fc04e409984a17641
 > **先备份** 升级前请先进行备份（**设置 → 备份**）。数据库 schema 会在新版本首次启动时升级，因此一旦出现问题，备份就是您的回滚点。从 7.3.0 起，worker 在从旧版本升级之前也会自行创建一个以版本命名的备份，除非 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) 为 `0`。
 
 您获得的版本取决于所运行的镜像标签：`latest` 跟随最新的主版本，而 `7` 之类的标签则停留在该主版本上。所有标签都列在 [镜像标签](../installation/#image-tags) 中。
+
+---
+
+## 从 7.13 到 7.14
+
+7.14.0 按用途对设置进行分组，其中少数设置已取消或读取方式不同。无论采用哪种方式，升级后请检查以下内容：
+
+* **移动的设置**：作业的设置有了自己的页面 **设置 > 系统 > 作业**，登录、令牌、HTTPS、标头和表达式的设置位于 **设置 > 系统 > 安全** 下。**SSH**、**聊天助手** 和 **MCP** 从 **连接** 移到了 **系统**。它们的值保持不变
+* **控制台的日志级别**：控制台遵循 [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL)。如果 `LOG_CONSOLE_LEVEL`（未设置时为 `notice`）与它不同，`docker logs` 和 `kubectl logs` 显示的行会比以前多或少
+* **作业输出的筛选条件**：其默认值是单词 `low`，不再是文本 `[low]`。您自己设置的值保持不变（参见 [跟踪作业](../jobs/following.html#follow-a-job)）
+* **服务器日志的搜索**：它查找您输入的文本，不再是正则表达式
+
+有四个变量不再读取。请从环境中移除它们：仍然设置的变量会在启动时写入日志，仓库的 `controller_general:` 中的变量会被跳过，并在拉取输出中写明：
+
+| 变量 | 现在的情况 |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` 也是控制台的级别 |
+| `JOBS_LIST_SIZE` | 作业列表分页显示所有作业 |
+| `LOG_VIEW_LINES` | 服务器日志分页显示所有行 |
+| `RTE_FILES_MAX_MB` | 发送给运行器的文件夹没有大小限制 |
+
+已移动页面的旧地址无法找到，也不会重定向。请更改使用它们的书签和链接：
+
+| 7.13 及之前 | 从 7.14.0 起 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`，运行验证、要遮盖的 extravars 和用户的字段则为 `/settings/jobs` |
+| `/settings/general/jobs` | `/settings/jobs`，文件夹则为 `/settings/general/folders` |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`、`/observability/memory`、`/observability/network` 和 `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

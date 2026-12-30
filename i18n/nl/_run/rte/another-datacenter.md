@@ -3,7 +3,7 @@ layout: default
 title: "Een ander datacenter"
 parent: "AnsibleForms-runner"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Een runner in een ander datacenter
@@ -406,7 +406,7 @@ fields: []
 
 Start het. De uitvoer begint met `ok: [Running on runner rte-dc2 (outbound)]`, toont `pong` voor elke host, en de job eindigt met succes; zijn pagina toont het **Image** waarin hij draaide. Terwijl hij draait, toont `docker ps --filter label=ansibleforms.job` op de host de container van de job, en de runner verwijdert die container zodra de job is geëindigd.
 
-De controller stuurt de playbookmap en de inventaris met de job mee, en de runner bewaart ze op hun hash, zodat een ongewijzigde map nooit twee keer wordt verstuurd. Een map die groter is dan [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (standaard 512) wordt niet verstuurd: de job mislukt en zegt dat.
+De controller stuurt de playbookmap en de inventaris met de job mee, en de runner bewaart ze op hun hash, zodat een ongewijzigde map nooit twee keer wordt verstuurd. Vanaf 7.14.0 wordt een map van elke grootte verstuurd. Tot en met 7.13 gebeurde dat niet met een map groter dan `RTE_FILES_MAX_MB` (standaard 512): de job mislukte en zei dat.
 
 ---
 

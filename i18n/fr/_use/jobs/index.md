@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: b33f6ab90e1150779c34a12317c48acbbb2d0167
+translated_from: 459a7349db2950329b17b05ede42bcb641341775
 ---
 
 # Jobs
@@ -64,17 +64,17 @@ Le compteur d'une entrée de **Présent** devient orange tant qu'elle contient u
 Au-dessus du tableau, sur la ligne de titre :
 
 * la **zone de recherche** garde les jobs dont les colonnes affichées contiennent le texte (sans tenir compte de la casse), ou dont l'une des étapes l'a comme id ou comme cible ;
-* **Tout sélectionner** coche tous les jobs que vous pouvez supprimer, et ceux en pause que vous pouvez reprendre ou interrompre, sur toutes les pages, et **Effacer la sélection** les décoche ;
+* **Tout sélectionner** coche tous les jobs de la liste que vous pouvez supprimer, et ceux en pause que vous pouvez reprendre ou interrompre, sur toutes les pages, en tenant compte de la recherche et des filtres, et **Effacer la sélection** les décoche ;
 * **Supprimer** (avec le nombre de jobs cochés) supprime ensemble les jobs cochés dans la première colonne ;
 * **Reprendre** et **Interrompre**, depuis la 7.10.0, agissent sur les jobs en pause parmi ceux qui sont cochés ;
 * **Colonnes** affiche ou masque les colonnes **ID**, **Formulaire**, **Type de job**, **Heure de début**, **Heure de fin**, **Durée**, **Statut** et **Lancé par** ; la durée d'un job en cours augmente en direct ;
 * **Actualiser** recharge la liste.
 
-La liste charge les jobs les plus récents, autant que l'indique le réglage [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Paramètres > Système > Général**, onglet **Jobs**, `1000` par défaut) ; ses pages, sa recherche et les compteurs du menu portent sur ces jobs.
+Depuis la 7.14.0, la liste contient tous les jobs conservés, lus sur le serveur une page à la fois : sa recherche, ses filtres et son ordre portent sur tous, pas seulement sur la page affichée. Le menu compte tous les jobs que vous pouvez voir, quels que soient la recherche et les filtres. Jusqu'à la 7.13, la liste, sa recherche et les compteurs du menu ne portaient que sur les jobs les plus récents, `1000` sauf si `JOBS_LIST_SIZE` en disait autrement.
 
 Un clic sur l'en-tête d'une colonne trie selon elle. Depuis la 7.14.0, il ouvre plutôt un menu sous l'en-tête, qui trie la liste dans les deux sens et la filtre selon cette colonne :
 
-* **texte** : une zone de recherche et une case à cocher par valeur, avec **Tout sélectionner** ;
+* **texte** : une zone de recherche et une case à cocher pour chaque valeur que laissent la recherche et les autres filtres, avec **Tout sélectionner** ;
 * **nombres** : de et à, une durée en minutes ;
 * **dates** : de et à, chacune choisie dans un calendrier.
 

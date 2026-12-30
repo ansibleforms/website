@@ -53,7 +53,7 @@ An admin chooses how Slack works when adding the channel (see [Voting from Slack
 
 ## Approve or reject
 
-**Review approval**, on the job's page or in its row menu, shows what is asked, the form, who launched the job and when. It also shows how many approvals it has so far and when it expires, if the form sets those.
+**Review approval**, on the job's page or in its row menu, shows what is asked, the form, who launched the job and when. It also shows how many approvals it has so far and when it expires, if the form sets those or, from 7.14.0, the instance has a [time limit](../../forms/approval.html#a-time-limit).
 
 | Answer | What happens |
 |---|---|

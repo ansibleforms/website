@@ -3,7 +3,7 @@ layout: default
 title: "Authenticatie"
 parent: "Git-repositories"
 nav_order: 2
-translated_from: a0b61fae5e1c779b5fcd16a993f94bdfa700df31
+translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
 ---
 
 # Authenticatie
@@ -33,7 +33,7 @@ Tot en met 7.2.0 werden beide in de URL gezet, als `https://<user>:<token>@git.e
 
 Voor een SSH-remote authenticeert AnsibleForms zich met een eigen sleutelpaar, dat het bij de eerste start genereert.
 
-1. Open **Instellingen > Verbindingen > SSH**, op het tabblad **Sleutel**, en kopieer de **Publieke sleutel**.
+1. Open **Instellingen > Systeem > SSH** (**Instellingen > Verbindingen > SSH** tot en met 7.13), op het tabblad **Sleutel**, en kopieer de **Publieke sleutel**.
 2. Voeg hem toe op de git-server, als deploy key van de repository (met schrijftoegang als je pusht), of bij een gebruiker met toegang.
 3. Voeg de repository toe met een SSH-**Uri**, bijvoorbeeld `git@git.example.com:team/forms.git`, en kies geen referentie.
 
@@ -41,7 +41,7 @@ Het sleutelpaar staat in `.ssh/id_rsa` onder [`HOME_PATH`](../customization/path
 
 Om een andere sleutel te gebruiken, plak je die op hetzelfde tabblad in **Privésleutel** en klik je op **Opslaan**. Hij vervangt de huidige, die niet kan worden teruggelezen, en zijn publieke sleutel wordt eruit gemaakt: voeg die toe op de git-servers.
 
-Bij een clone met een Uri van de vorm `user@host:path` voert AnsibleForms eerst `ssh-keyscan` uit op de host en voegt het de sleutel toe aan de known hosts. Voeg voor andere remotes de host toe op het tabblad **Known hosts** van **Instellingen > Verbindingen > SSH**, vóór de eerste clone.
+Bij een clone met een Uri van de vorm `user@host:path` voert AnsibleForms eerst `ssh-keyscan` uit op de host en voegt het de sleutel toe aan de known hosts. Voeg voor andere remotes de host toe op het tabblad **Known hosts** van dezelfde pagina **SSH**, vóór de eerste clone.
 
 ### Eigen git-commando's
 

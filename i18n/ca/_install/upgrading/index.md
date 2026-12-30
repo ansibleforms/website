@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 08942d64c1313500c7436c9fc04e409984a17641
+translated_from: 4166d1d855f2cb99c08e221418913cb59cf4914a
 ---
 
 # Actualització
@@ -37,6 +37,37 @@ El procediment d'actualització depèn de com vas instal·lar AnsibleForms. Cada
 > **Primer, una còpia de seguretat** Fes una còpia de seguretat abans d'actualitzar (**Configuració → Còpies de seguretat**). L'esquema de la base de dades s'actualitza en el primer inici de la versió nova, així que la còpia de seguretat és el teu punt de retorn si alguna cosa va malament. Des de la 7.3.0 el worker també en fa una ell mateix abans d'actualitzar des d'una versió anterior, amb el nom de la versió, tret que [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) sigui `0`.
 
 La versió que reps depèn de l'etiqueta d'imatge que executes: `latest` segueix la versió major més nova, mentre que una etiqueta com ara `7` es queda en aquella versió major. Totes les etiquetes es llisten a [Etiquetes d'imatge](../installation/#image-tags).
+
+---
+
+## De la 7.13 a la 7.14
+
+La 7.14.0 agrupa els ajustos segons per a què serveixen, i uns quants han desaparegut o es llegeixen d'una altra manera. Comprova això després de l'actualització, sigui quin sigui el mètode:
+
+* **Ajustos que han canviat de lloc**: els ajustos de les tasques tenen una pàgina pròpia, **Configuració > Sistema > Tasques**, i els de l'inici de sessió, els tokens, HTTPS, les capçaleres i les expressions són a **Configuració > Sistema > Seguretat**. **SSH**, **Assistent de xat** i **MCP** han passat de **Connexions** a **Sistema**. Els seus valors es queden com estan
+* **El nivell de registre de la consola**: la consola segueix [`LOG_LEVEL`](../customization/logging.html#env_LOG_LEVEL). Si `LOG_CONSOLE_LEVEL` (`notice` quan no està definit) era diferent, `docker logs` i `kubectl logs` mostren més o menys línies que abans
+* **El filtre de la sortida de les tasques**: el seu valor per defecte és la paraula `low`, ja no el text `[low]`. Un valor que hagis definit tu es manté (vegeu [Seguir una tasca](../jobs/following.html#follow-a-job))
+* **La cerca del registre del servidor**: busca el text que escrius, ja no una expressió regular
+
+Quatre variables ja no es llegeixen. Treu-les de l'entorn: una que encara estigui definida s'anomena al registre en arrencar, i una al `controller_general:` d'un repositori s'ignora i s'anomena a la sortida del pull:
+
+| Variable | Què val ara |
+|---|---|
+| `LOG_CONSOLE_LEVEL` | `LOG_LEVEL` és també el nivell de la consola |
+| `JOBS_LIST_SIZE` | La llista de tasques mostra totes les tasques, per pàgines |
+| `LOG_VIEW_LINES` | El registre del servidor mostra totes les línies, per pàgines |
+| `RTE_FILES_MAX_MB` | Les carpetes que s'envien a un runner no tenen límit de mida |
+
+Les adreces antigues de les pàgines que han canviat de lloc no es troben, i no redirigeixen. Canvia els marcadors i els enllaços que les fan servir:
+
+| Fins a la 7.13 | Des de la 7.14.0 |
+|---|---|
+| `/settings/general/authentication` | `/settings/security` |
+| `/settings/general/security` | `/settings/security`, o `/settings/jobs` per a la validació del llançament, les extravars que cal emmascarar i els camps de l'usuari |
+| `/settings/general/jobs` | `/settings/jobs`, o `/settings/general/folders` per a les carpetes |
+| `/settings/environment` | `/settings/labels` |
+| `/observability/resources` | `/observability/compute`, `/observability/memory`, `/observability/network` i `/observability/storage` |
+| `/observability/summary/<tab>` | `/observability/jobs/<tab>` |
 
 ---
 

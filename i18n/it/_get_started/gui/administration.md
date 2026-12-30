@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 944edcb99820b2665ad37ef426164af9add5d8ee
+translated_from: 09866f8d0ff6027268f2bf8ab048729037b78805
 ---
 
 # Amministrazione
@@ -33,7 +33,7 @@ Il menu Impostazioni: il sistema, il suo aspetto, l'accesso e le connessioni, e 
 |---|---|
 | `showAppearanceSettings` | Le pagine di **Aspetto** |
 | `showAccessSettings` | Le pagine di **Accesso**, tranne **LDAP** e **SSO**, dalla 7.13.0; si può modificare solo ciò che non ha più diritti dell'utente stesso |
-| `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog** e **Tracciamento**; repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
+| `showConnectionsSettings` | Le pagine di **Connessioni**, tranne **Syslog** e **Tracciamento**, e **SSH**, **Assistente chat** e **MCP** (in **Sistema** dalla 7.14.0); repository, archivi di segreti e credenziali protette restano modificabili solo da un admin |
 
 Vedi [Ruoli](../repositories/role-options.html) per le opzioni di ruolo.
 
@@ -59,13 +59,17 @@ Gli elenchi con una colonna **Abilitato** sono i provider SSO, le directory LDAP
 
 ## Sistema
 
-L'istanza stessa: le sue impostazioni, il suo stato di salute e i suoi backup.
+L'istanza stessa: le sue impostazioni, i suoi backup e, dalla 7.14.0, la sua chiave SSH, il suo assistente chat e il suo server MCP.
 
 | Pagina | A cosa serve |
 |---|---|
-| **Generale** | Le variabili d'ambiente del server, in schede da Server a Registrazione, tranne quelle che si modificano in un'altra pagina (**Sicurezza**, **MCP**, **Assistente chat**, le [attività di sistema](../jobs/system-tasks.html)) o che solo l'ambiente imposta, come `OTEL_*`. Vedi [Variabili d'ambiente](../customization/). |
+| **Generale** | Le variabili d'ambiente del server, in schede, dalla 7.14.0 **Server**, **Database**, **Cartelle**, **Conservazione**, **Backup**, **Git**, **YTT** e **Registrazione**. Lascia fuori quelle che si modificano in un'altra pagina (**Job**, **Sicurezza**, **MCP**, **Assistente chat**, le [attività di sistema](../jobs/system-tasks.html)) e quelle che solo l'ambiente imposta, come `OTEL_*`. Vedi [Variabili d'ambiente](../customization/). |
+| **Job** | Dalla 7.14.0, come vengono eseguiti i job e cosa può fare un avvio, in schede: **Avvio**, **Output**, **Limiti**, **Caricamenti** e **AWX / Ascender**. Fino alla 7.13 queste impostazioni erano in **Generale**. Vedi [Funzionalità](../customization/features.html). |
 | **Backup** | Crea, ripristina ed elimina i backup del database e delle cartelle locali del Designer. Vedi [Backup](../production/backups.html). |
-| **Sicurezza** | Dalla 7.14.0, le regole che proteggono l'istanza, in schede: **Accesso**, **Sessioni**, **Web**, **Espressioni**, **Avvii** e **Segreti**. Fino alla 7.13 queste impostazioni erano in **Generale**. Vedi [Variabili di sicurezza](../customization/security.html). |
+| **SSH** | La coppia di chiavi con cui l'app si collega a git, e gli host conosciuti. In **Connessioni** fino alla 7.13. Vedi [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
+| **Sicurezza** | Dalla 7.14.0, le regole che proteggono l'istanza, in schede: **Accesso**, **Token**, **HTTPS**, **Intestazioni** ed **Espressioni**. Fino alla 7.13 queste impostazioni erano in **Generale**. Vedi [Variabili di sicurezza](../customization/security.html). |
+| **Assistente chat** | Il fornitore di IA dell'assistente chat. In **Connessioni** fino alla 7.13. Vedi [Assistente chat](../chat/). |
+| **MCP** | Il server MCP per gli agenti di IA. In **Connessioni** fino alla 7.13. Vedi [MCP](../mcp/). |
 
 ![Impostazioni > Generale](../assets/screenshots/settings.jpg)
 
@@ -91,7 +95,7 @@ Come appare l'istanza per tutti, e i messaggi che mostra.
 |---|---|
 | **Valori predefiniti** | Il tema, la lingua, la vista dei moduli, il fuso orario, il formato della data e la larghezza del menu degli utenti che non ne hanno scelto nessuno. Vedi [Valori predefiniti](../appearance.html#defaults). |
 | **Branding** | Dalla 7.12.0 un'unica pagina con tre schede: il [nome](../appearance.html#name) dell'applicazione, il [logo](../appearance.html#logo) nell'intestazione e l'[icona](../appearance.html#icon) nella scheda del browser. |
-| **Collegamenti** | Il link al Designer, e i tuoi link e menu nell'intestazione. Vedi [Collegamenti](../appearance.html#links). |
+| **Collegamenti** | Il link al Designer e, dalla 7.14.0, quello all'Osservabilità, e i tuoi link e menu nell'intestazione. Vedi [Collegamenti](../appearance.html#links). |
 | **Etichette** | Etichette accanto al logo, come PRODUCTION ed EU. Vedi [Etichette](../appearance.html#labels). |
 | **Annunci** | Messaggi sotto l'intestazione, ognuno dal suo inizio alla sua fine. Vedi [Annunci](../announcements.html). |
 
@@ -128,10 +132,7 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 | **Database** | I database che i moduli interrogano, ognuno con la sua credenziale. Vedi [Database](../databases.html). |
 | **Runner** | Dove girano i job: runner AnsibleForms per i playbook, e AWX e simili per i template. Vedi [runner](../runners.html). |
 | **Builder** | I builder che costruiscono le immagini degli ambienti di esecuzione, dalla 7.9.0. Vedi [Builder AnsibleForms](../rte/builder.html). La scheda **Impostazioni** di ogni builder imposta il suo **Build simultanee max**. |
-| **SSH** | La coppia di chiavi con cui l'app si collega a git, e gli host conosciuti. Vedi [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifiche** | Server SMTP, Slack, Microsoft Teams, Telegram e webhook. Vedi [Canali di notifica](../notification-channels.html). |
-| **Assistente chat** | Il fornitore di IA dell'assistente chat. Vedi [Assistente chat](../chat/). |
-| **MCP** | Il server MCP per gli agenti di IA. Vedi [MCP](../mcp/). |
 | **Syslog** | Server syslog che ricevono il log del server, il registro di audit, o entrambi. Vedi [Syslog](../production/logs.html#syslog). |
 | **Tracciamento** | I collettori a cui viene inviata la traccia OpenTelemetry di ogni job, dalla 7.13.0. Vedi [Tracciamento](../production/tracing.html). |
 

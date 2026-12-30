@@ -4,7 +4,7 @@ title: "Utwardzanie"
 nav_order: 2
 redirect_from:
   - /production/hardening.html
-translated_from: 773c61066b48806a3edeefcd6e74eaeea489bc38
+translated_from: 6c47d17dd5fdbc6c2951b9bbc042a964285a2c80
 ---
 
 # Utwardzanie
@@ -133,7 +133,7 @@ Niektóre [opcje ról](../repositories/role-options.html) dają więcej, niż su
 | `showSettings` | Otwiera strony administracyjne. Bez roli admin nie pozwala zmieniać kont i grup, które dają uprawnienia admina, zobacz [Użytkownicy i grupy](../users-and-groups/admin-accounts.html). |
 | `showAccessSettings` | Od wersji 7.13.0 zarządza użytkownikami, grupami, delegacjami i zastrzeżeniem bez pozostałych ustawień. Może zmieniać tylko konta i grupy, które nie mają więcej uprawnień niż sam użytkownik. |
 | `showLogs` | Pokazuje dziennik serwera, który może zawierać nazwy hostów, nazwy użytkowników i szczegóły błędów. |
-| `showConnectionsSettings` | Otwiera strony połączeń: poświadczenia, runnery, kanały powiadomień i inne. Dodawanie, zmiana i usuwanie runnerów i magazynów sekretów pozostają w gestii admina, tak samo jak poświadczenia połączeń i logowań. W przypadku repozytorium dodawanie go lub usuwanie oraz zmiana jego adresu, gałęzi lub flag `use_for_*` pozostają w gestii admina. |
+| `showConnectionsSettings` | Otwiera strony połączeń: poświadczenia, runnery, kanały powiadomień i inne, a także strony SSH, asystenta czatu i MCP. Dodawanie, zmiana i usuwanie runnerów i magazynów sekretów pozostają w gestii admina, tak samo jak poświadczenia połączeń i logowań. W przypadku repozytorium dodawanie go lub usuwanie oraz zmiana jego adresu, gałęzi lub flag `use_for_*` pozostają w gestii admina. |
 | `showAllJobLogs` | Pokazuje zadania każdego użytkownika, nie tylko własne. |
 | `manageAllJobs` | Przerywa, usuwa i ponownie uruchamia zadania każdego użytkownika. |
 | `allowApiTokens` | Od wersji 7.7.0 domyślnie włączona dla administratorów. Pozwala użytkownikowi tworzyć tokeny API, które żyją do [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) (domyślnie 90). Wylogowanie tokenem lub jego unieważnienie go kończy, a zmiana hasła kończy wszystkie tokeny użytkownika, zobacz [Wcześniejsze kończenie](../sessions-and-tokens/ending.html). |

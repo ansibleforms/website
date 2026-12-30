@@ -3,7 +3,7 @@ layout: default
 title: "Inne centrum danych"
 parent: "Runner AnsibleForms"
 nav_order: 6
-translated_from: 5553adfcbb2d713501485942b1f0f4a889cf3270
+translated_from: 3bfa15b03cdb1e38f3f9dc39293d68c39c6714b7
 ---
 
 # Runner w innym centrum danych
@@ -406,7 +406,7 @@ fields: []
 
 Uruchom go. Wynik zaczyna się od `ok: [Running on runner rte-dc2 (outbound)]`, pokazuje `pong` dla każdego hosta, a zadanie kończy się sukcesem; jego strona pokazuje **Obraz**, w którym działało. Gdy działa, `docker ps --filter label=ansibleforms.job` na hoście wyświetla kontener zadania, a runner usuwa ten kontener, gdy zadanie się zakończy.
 
-Kontroler wysyła folder playbooków i inwentarz z zadaniem, a runner przechowuje je według hasha, więc niezmieniony folder nigdy nie jest wysyłany dwa razy. Folder większy niż [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) (domyślnie 512) nie jest wysyłany: zadanie kończy się błędem i o tym informuje.
+Kontroler wysyła folder playbooków i inwentarz z zadaniem, a runner przechowuje je według hasha, więc niezmieniony folder nigdy nie jest wysyłany dwa razy. Od wersji 7.14.0 wysyłany jest folder o dowolnym rozmiarze. Do wersji 7.13 folder większy niż `RTE_FILES_MAX_MB` (domyślnie 512) nie był wysyłany: zadanie kończyło się błędem i o tym informowało.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "ジョブの追跡"
 parent: "ジョブ"
 nav_order: 3
-translated_from: b864657b77cc2094e7694b747a6db15019901799
+translated_from: 20d44b22284d77c0d82d69e82c790bd69db41b07
 ---
 
 # ジョブの追跡
@@ -55,7 +55,9 @@ AWX、AAP、Ascender、Jenkins、Semaphore、Rundeck で実行されたジョブ
 
 **Extravars を表示** には `showExtravars` ロールオプションが、 **Artifacts を表示** には `showArtifacts` ロールオプションが必要です ( [ロールオプション](../repositories/role-options.html) を参照)。パスワードフィールドの値と、[`MASK_EXTRAVARS_REGEX`](../customization/security.html#env_MASK_EXTRAVARS_REGEX) に一致するキーの値はマスクされます。
 
-フィルターは [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) で設定し、既定値は `\[low\]` です。出力の多いタスクの名前に `[low]` を入れておくと、 **フィルターを適用** でそのタスクとその行が非表示になります。
+7.14.0 からは、フィルターは単語のリストで、 **設定 > システム > ジョブ** の **出力** タブで設定します。 **フィルターを適用** は、名前にそのいずれかを含む各タスクとその行を非表示にします。既定値は `low` という単語で、大文字と小文字は区別しません。出力の多いタスクの名前に `[low]` を入れておくと非表示になり、 `Allow the port` は残ります。7.13 までは、フィルターは **全般** の **ジョブ** タブにある正規表現で、既定値は角かっこも含めた `[low]` というテキストでした。
+
+フィルターは [`REGEX_FILTER_JOB_OUTPUT`](../customization/security.html#env_REGEX_FILTER_JOB_OUTPUT) に正規表現として保存されます。たとえば、二つの単語なら `\blow\b|\bdebug\b` です。手動で設定した値も引き続き機能します。以前の `\[low\]` は、これまでと同じタスクを非表示にし、リストには `[low]` と表示されます。
 
 マルチステップジョブのページでは、メインジョブの下にすべてのステップが順に表示され、それぞれ **ステップ 1 · Prepare the server (ジョブ ID 98)** のようなタイトルバーとステータスが付きます。タイトルをクリック (またはタイトル上で Enter キーかスペースキーを押す) すると、その出力が折りたたまれ、もう一度クリックすると展開されます。AWX/AAP のワークフローでは、ノードのステータスも表示されます。
 

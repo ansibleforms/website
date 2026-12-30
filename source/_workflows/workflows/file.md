@@ -155,7 +155,7 @@ An approval node takes a few more keys, under its `unified_job_template`:
 | Key | What it is |
 |---|---|
 | `description` | The message of the approval |
-| `timeout` | How long it waits, in seconds; `0` or none: the form's approval `timeout`, and without one it waits however long it takes |
+| `timeout` | How long it waits, in seconds; `0` or none: the form's approval `timeout`, and without one it waits however long it takes or, from 7.14.0, until the instance's [time limit](../forms/approval.html#a-time-limit) |
 | `required_approvals` | How many different users must approve (from 7.12.0); none: the form's approval `required`, else one |
 | `on_timeout` | What a timeout does (from 7.12.0): `approve`, or `deny`, which fails the node; none: the form's approval `onTimeout` |
 

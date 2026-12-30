@@ -3,7 +3,7 @@ layout: default
 title: "Instellen"
 parent: "MCP-server"
 nav_order: 1
-translated_from: a55665087688ec6bc94412ea1a97a5d7e2a9bd11
+translated_from: 63288d66ba31c4a6df72fa829e7c4a6f00cb5086
 ---
 
 # Instellen
@@ -19,7 +19,7 @@ Schakel de server in en authenticeer de client
 
 ## Inschakelen
 
-Zet [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) op `1`, of schakel hem in onder **Instellingen > Verbindingen > MCP** (zie [De MCP-pagina](#the-mcp-page)). Gewijzigd op de instellingenpagina geldt de schakelaar meteen, zonder herstart. Zolang hij uit staat, antwoordt het endpoint `404`. Het endpoint is:
+Zet [`ENABLE_MCP`](../customization/features.html#env_ENABLE_MCP) op `1`, of schakel hem in onder **Instellingen > Systeem > MCP**, of **Instellingen > Verbindingen > MCP** tot en met 7.13 (zie [De MCP-pagina](#the-mcp-page)). Gewijzigd op de instellingenpagina geldt de schakelaar meteen, zonder herstart. Zolang hij uit staat, antwoordt het endpoint `404`. Het endpoint is:
 
 ```
 POST <your url>/api/v2/mcp
@@ -44,9 +44,9 @@ Beide staan standaard uit: agents zien elk formulier dat de rollen van de gebrui
 
 ## De MCP-pagina
 
-**Instellingen > Verbindingen > MCP** bevat de instellingen van de MCP-server in twee tabbladen.
+**Instellingen > Systeem > MCP** (**Instellingen > Verbindingen > MCP** tot en met 7.13) bevat de instellingen van de MCP-server in twee tabbladen.
 
-- **Algemeen** heeft de drie schakelaars, `ENABLE_MCP`, `MCP_READ_ONLY` en `MCP_CHAT_FORMS_ONLY`, opgeslagen met **Opslaan**. De twee andere kunnen alleen worden gewijzigd zolang de MCP-server aan staat. Een schakelaar die de [config seed](../seed/) instelt, is hier alleen-lezen.
+- **Algemeen** heeft de drie schakelaars, `ENABLE_MCP`, `MCP_READ_ONLY` en `MCP_CHAT_FORMS_ONLY`, opgeslagen met **Opslaan**. De twee andere kunnen alleen worden gewijzigd zolang de MCP-server aan staat; vanaf 7.14.0 zijn ze alleen dan te zien. Een schakelaar die de [config seed](../seed/) instelt, is hier alleen-lezen.
 - **Clientconfiguratie** toont het **Eindpunt**, met een knop om het te kopiëren, en een kant-en-klare configuratie voor **Claude Code** (`.mcp.json`, of een commando `claude mcp add`), **Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, dat om het token vraagt als de server voor het eerst start) en **Codex** (`~/.codex/config.toml`, met het token in de omgevingsvariabele `ANSIBLEFORMS_TOKEN`). Elk heeft een kopieerknop; vervang `<your-token>` door een eigen token, gemaakt met de link **Token maken**.
 
 Het endpoint wordt opgebouwd uit de **Publieke root URL** (**Instellingen > Systeem > Algemeen**, tabblad **Server**) als die is ingesteld, en anders uit het adres van de browser.

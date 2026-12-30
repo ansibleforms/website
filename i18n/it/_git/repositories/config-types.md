@@ -3,7 +3,7 @@ layout: default
 title: "Ogni tipo, con un esempio"
 parent: "Configurazione in git"
 nav_order: 1
-translated_from: c3e1ac4d6a9b0b87ffab75d40a679397ec5cdfbd
+translated_from: 9ab695b7f634b8531ed0134cf97dca3b48b5adcd
 ---
 
 # Ogni tipo, con un esempio
@@ -98,7 +98,7 @@ I job "Esegui più tardi" che gli utenti pianificano restano nell'app. Vedi [Ora
 
 ## Generale
 
-Le impostazioni **Generale** sono una sola mappa, secondo i nomi delle loro variabili d'ambiente in minuscolo. Ne fanno parte anche quelle della pagina **Sicurezza**.
+Le impostazioni **Generale** sono una sola mappa, secondo i nomi delle loro variabili d'ambiente in minuscolo. Ne fanno parte anche quelle delle pagine **Job** e **Sicurezza**.
 
 ```yaml
 controller_general:
@@ -107,7 +107,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-Vengono accettate solo le variabili che la pagina Generale modifica; una chiave in maiuscolo, o una variabile impostata nell'ambiente reale, viene rifiutata. Lo stesso vale per le variabili che decidono cosa il server esegue, legge o considera attendibile, che solo la pagina modifica: quelle `*_COMMAND` e `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` e quelle dell'accesso Microsoft `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` e `AZURE_GRAPH_URI`. Una variabile il cui nome termina in `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` o `_TOKEN` è solo un riferimento `${ENV}`, a una variabile con un altro nome: `${METRICS_TOKEN}` stessa è del server, e viene rifiutata.
+Vengono accettate solo le variabili che queste pagine modificano; una chiave in maiuscolo, o una variabile impostata nell'ambiente reale, viene rifiutata. Lo stesso vale per le variabili che decidono cosa il server esegue, legge o considera attendibile, che solo le pagine modificano: quelle `*_COMMAND` e `*_PATH`, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` e quelle dell'accesso Microsoft `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` e `AZURE_GRAPH_URI`. Una variabile il cui nome termina in `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` o `_TOKEN` è solo un riferimento `${ENV}`, a una variabile con un altro nome: `${METRICS_TOKEN}` stessa è del server, e viene rifiutata.
+
+Dalla 7.14.0 una variabile che l'app non legge più, come `jobs_list_size`, viene saltata invece di essere rifiutata. Il resto del file viene applicato, e una riga `Deprecated` dell'output del pull la indica (vedi [le variabili non più lette](../upgrading/#from-713-to-714)).
 
 ---
 
@@ -132,6 +134,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

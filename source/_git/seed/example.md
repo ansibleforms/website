@@ -284,6 +284,7 @@ name:
   app_name: ACME Automation
 
 links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs
@@ -465,9 +466,9 @@ Since 7.8.0 the seed also declares settings the app has one of, each section in 
 | `defaults` | **Settings > Appearance > Defaults** | `default_theme`, `default_theme_color`, `default_forms_view`, `default_timezone`, `default_date_format`, `default_language`, `default_menu_width` |
 | `logo`, `icon` | **Settings > Appearance > Branding**, on the tabs **Logo** and **Icon** | `logo` or `icon`: an image file's path, relative to the seed file; `""` restores the bundled one |
 | `name` | **Settings > Appearance > Branding**, on the tab **Name** | `app_name` |
-| `links` | **Settings > Appearance > Links** | `header_links` (each `id`, `label`, `url`, `icon`, `newTab`, `parent`) and `show_designer` |
-| `mcp` | **Settings > Connections > MCP** | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
-| `ssh` | **Settings > Connections > SSH** | `private_key` and `known_hosts` |
+| `links` | **Settings > Appearance > Links** | `header_links` (each `id`, `label`, `url`, `icon`, `newTab`, `parent`), `show_designer` and, from 7.14.0, `show_observability` |
+| `mcp` | **Settings > System > MCP** (**Connections** up to 7.13) | `enable_mcp`, `mcp_read_only`, `mcp_chat_forms_only` |
+| `ssh` | **Settings > System > SSH** (**Connections** up to 7.13) | `private_key` and `known_hosts` |
 | `announcements` | **Settings > Appearance > Announcements** | Items with `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Settings > Access > Disclaimer** | Items with `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 

@@ -11,7 +11,7 @@ redirect_from:
   - /appearance/labels.html
   - /appearance/environment.html
 permalink: /appearance.html
-translated_from: 45b5839caabe19e6c5991add342357c36ae087c8
+translated_from: 3fcf2a4084f5ac1b4f8cefcccd8b07225ca84afa
 ---
 
 # Aparência
@@ -100,6 +100,13 @@ Escolha um ficheiro, veja a sua pré-visualização em **Novo ícone** e clique 
 
 **Integradas** tem o interruptor **Designer**, guardado em [`SHOW_DESIGNER`](customization/features.html#env_SHOW_DESIGNER) e aplicado sem reiniciar. Desligado, o designer desaparece para todos: a sua ligação, a sua página e a sua API.
 
+A partir da 7.14.0 tem também o interruptor **Observabilidade**, guardado em [`SHOW_OBSERVABILITY`](customization/features.html#env_SHOW_OBSERVABILITY), ligado por predefinição e também aplicado sem reiniciar. Desligado:
+
+- As [páginas de observabilidade](observability/) desaparecem para todos, administradores incluídos, e os seus endereços não são encontrados.
+- O [registo de auditoria](observability/audit-log.html) e o [registo do servidor](production/logs.html) continuam para quem os pode ler, e a ligação do cabeçalho chama-se **Registos**.
+- Nada é acrescentado ao histórico que estas páginas guardam. O que foi guardado antes é removido ao fim de 90 dias.
+- A API continua a responder a quem tem a opção de função.
+
 **Personalizadas** guarda as suas próprias ligações, como uma wiki, um runbook ou um portal de suporte. **Adicionar ligação** adiciona uma linha com estes campos:
 
 | Campo | Significado |
@@ -147,7 +154,7 @@ Uma pré-visualização mostra o cabeçalho com todas as etiquetas ativadas e a 
 
 Até à 7.2, **Definições > Aparência > Ambiente** definia uma única etiqueta ao lado do logótipo.
 
-Com uma só etiqueta, PRODUCTION EU e PRODUCTION US ficavam ambas como PRODUCTION quando várias instâncias estavam abertas lado a lado. A partir da 7.3.0, a atualização faz dessa etiqueta a primeira da lista, com o seu texto, a sua cor e se aparecia ou não, e o antigo endereço **Ambiente** abre a lista.
+Com uma só etiqueta, PRODUCTION EU e PRODUCTION US ficavam ambas como PRODUCTION quando várias instâncias estavam abertas lado a lado. A partir da 7.3.0, a atualização faz dessa etiqueta a primeira da lista, com o seu texto, a sua cor e se aparecia ou não, e até à 7.13 o antigo endereço **Ambiente** abria a lista.
 
 ### Etiquetas no config seed
 

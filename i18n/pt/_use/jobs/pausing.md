@@ -3,7 +3,7 @@ layout: default
 title: "Pausar tarefas"
 parent: "Tarefas"
 nav_order: 5
-translated_from: 493c050399fe0e29d0d4b0594be23a75cc80e20f
+translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
 ---
 
 # Pausar tarefas
@@ -82,7 +82,7 @@ Uma tarefa em pausa demasiado tempo é interrompida: um playbook em pausa ocupa 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | As horas que uma tarefa pode ficar em pausa; `0` nunca interrompe nenhuma |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quando a verificação corre |
 
-O [processo do sistema](system-tasks.html) **Interromper pausas vencidas** verifica as tarefas em pausa a cada 5 minutos e interrompe as que passam do limite, como diz a sua saída. O limite define-se em **Definições > Sistema > Geral**, separador **Tarefas**.
+O [processo do sistema](system-tasks.html) **Interromper pausas vencidas** verifica as tarefas em pausa a cada 5 minutos e interrompe as que passam do limite, como diz a sua saída. O limite define-se em **Definições > Sistema > Tarefas**, no separador **Limites** (**Geral**, no separador **Tarefas**, até à 7.13).
 
 ---
 

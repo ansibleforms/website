@@ -97,7 +97,7 @@ The "Run later" jobs users plan stay in the app. See [Timing and end](../jobs/sc
 
 ## General
 
-The **General** settings are one map, by their environment variable names in lower case. Those of the **Security** page are among them.
+The **General** settings are one map, by their environment variable names in lower case. Those of the **Jobs** and **Security** pages are among them.
 
 ```yaml
 controller_general:
@@ -106,7 +106,9 @@ controller_general:
   metrics_token: ${AF_METRICS_TOKEN}
 ```
 
-Only the variables the General page changes are taken; a key in upper case, or a variable set in the real environment, is refused. So are the variables that decide what the server runs, reads or trusts, which only the page changes: the `*_COMMAND` and `*_PATH` ones, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` and the Microsoft sign-in's `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` and `AZURE_GRAPH_URI`. A variable whose name ends in `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` or `_TOKEN` is only an `${ENV}` reference, to a variable of another name: `${METRICS_TOKEN}` itself is the server's own, and is refused.
+Only the variables these pages change are taken; a key in upper case, or a variable set in the real environment, is refused. So are the variables that decide what the server runs, reads or trusts, which only the pages change: the `*_COMMAND` and `*_PATH` ones, `DB_*`, `HTTPS*`, `PORT`, `ENABLE_CONFIG_IN_DATABASE`, `USE_YTT`, `YTT_*`, `EXPRESSION_SANITIZER`, `CONTENT_SECURITY_POLICY`, `REST_ALLOWED_HOSTS`, `REST_DENIED_HOSTS`, `REST_IGNORE_CERTS`, `TRUST_PROXY` and the Microsoft sign-in's `ENTRA_AUTHORITY_URI`, `ENTRA_GRAPH_URI`, `AZURE_AUTHORITY_URI` and `AZURE_GRAPH_URI`. A variable whose name ends in `_PASSWORD`, `_PASSPHRASE`, `_SECRET`, `_SECRET_PREVIOUS` or `_TOKEN` is only an `${ENV}` reference, to a variable of another name: `${METRICS_TOKEN}` itself is the server's own, and is refused.
+
+From 7.14.0 a variable the app no longer reads, such as `jobs_list_size`, is passed over instead of refused. The rest of the file is applied, and a `Deprecated` line of the pull output names it (see [the variables no longer read](../upgrading/#from-713-to-714)).
 
 ---
 
@@ -131,6 +133,7 @@ controller_icon:
 controller_name:
   app_name: ACME Automation
 controller_links:
+  show_observability: true    # from 7.14.0
   show_designer: true
   header_links:
     - id: docs

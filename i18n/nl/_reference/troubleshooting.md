@@ -2,7 +2,7 @@
 layout: default
 title: "Problemen oplossen"
 nav_order: 2
-translated_from: 0cf0a855ccd3ae1273aa1a17c1913dbf11a2517c
+translated_from: 3274dd66a913888663f2ea5ca8d87d886a021a16
 ---
 
 # Problemen oplossen
@@ -573,7 +573,7 @@ Git kon de remote niet bereiken of zich er niet bij authenticeren. Voor SSH-URL'
 
 **Hoe je het oplost**
 
-Kopieer voor SSH de publieke sleutel uit het tabblad **Sleutel** van **Verbindingen > SSH** en voeg hem toe als deploy key, of aan een gebruiker met toegang tot de repository. AnsibleForms voegt de remote host bij een clone toe aan de known hosts; voor andere hosts gebruik je het tabblad **Known hosts** van dezelfde pagina. Vernieuw voor HTTPS het token. Zie [Git-repositories](gui/designer-and-git.html#git-repositories) en [Over repositories](faq.html#about-repositories).
+Kopieer voor SSH de publieke sleutel uit het tabblad **Sleutel** van **Instellingen > Systeem > SSH** (**Verbindingen > SSH** tot en met 7.13) en voeg hem toe als deploy key, of aan een gebruiker met toegang tot de repository. AnsibleForms voegt de remote host bij een clone toe aan de known hosts; voor andere hosts gebruik je het tabblad **Known hosts** van dezelfde pagina. Vernieuw voor HTTPS het token. Zie [Git-repositories](gui/designer-and-git.html#git-repositories) en [Over repositories](faq.html#about-repositories).
 
 ---
 

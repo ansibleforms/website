@@ -66,7 +66,7 @@ The job fails when a node failed and nothing handled it, by AWX's rule; otherwis
 An approval node holds the workflow job until someone answers it. When the workflow reaches an approval node, the job's status turns to **Waiting for approval**: it shows in the bell and on the job's page, as a form's [approval point](../forms/approval.html). The node's name is the approval's title and its description the message; the rest comes from the form's `approval`:
 
 - its `roles`, and from 7.12.0 its `groups` and `users`, decide who can approve or reject it, and `allowSelf` whether the launcher may approve it too;
-- its `required`, `timeout` and `onTimeout` (from 7.12.0) say how many must approve and how long it waits, unless the node sets its own `required_approvals`, `timeout` and `on_timeout` (see [Node types](file.html#node-types));
+- its `required`, `timeout` and `onTimeout` (from 7.12.0) say how many must approve and how long it waits, unless the node sets its own `required_approvals`, `timeout` and `on_timeout` (see [Node types](file.html#node-types)); without any, the instance's [time limit](../forms/approval.html#a-time-limit) applies, from 7.14.0;
 - its `stages` (from 7.12.0) run at every approval node, and the node's own quorum and timeout are then not used;
 - its `notifications` and `channels` are sent the request.
 

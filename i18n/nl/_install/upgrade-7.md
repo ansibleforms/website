@@ -3,7 +3,7 @@ layout: default
 title: "Upgraden naar v7"
 parent: "Upgraden"
 nav_order: 1
-translated_from: e819c0d75b0de8e5ac5f10c4960518662470d0bb
+translated_from: 22993d635f42618e03590ff445765080d9769842
 ---
 
 # Upgraden naar v7
@@ -81,7 +81,7 @@ v2 antwoordt met HTTP-statuscodes (`400`, `403`, `404`, `422`) en een gewone JSO
 
 ## Wat er verandert in 7
 
-Versie 7 verandert hoe playbooks draaien en maakt verschillende standaardwaarden strenger. Controleer elk punt hieronder als je van 6.5 overstapt.
+Versie 7 verandert hoe playbooks draaien en maakt verschillende standaardwaarden strenger. Controleer elk punt hieronder als je van 6.5 overstapt, en wat [7.14.0 in de instellingen wijzigt](upgrading/index.html#from-713-to-714), zoals vier variabelen die niet meer worden gelezen.
 
 ### Playbooks draaien op een runner
 

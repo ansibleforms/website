@@ -3,7 +3,7 @@ layout: default
 title: "Der Node-Runner"
 parent: "AnsibleForms-Runner"
 nav_order: 7
-translated_from: 0e37c1d35acc1eb5157c8c7eb089a0e98da4b62d
+translated_from: 1b6577f083764ffca4d49f174789122eee9eaf06
 ---
 
 # Der Node-Runner
@@ -186,11 +186,10 @@ Ein Runner in einem Socket-Modus, `outbound` oder `inbound`, liest außerdem die
 | [`RTE_NAME`](../customization/server.html#env_RTE_NAME) | Der Name seines Runners, den Formulare mit `runner:` nennen. Nicht gesetzt: seine Knoten-ID, `rte-<hostname>-<port>`, die sich mit dem Container ändert: Setzen Sie ihn in Produktion |
 | [`RTE_JOIN_TOKEN`](../customization/server.html#env_RTE_JOIN_TOKEN) | Optional, nur beim ersten Mal: ein über die API erstelltes Beitritts-Token, das seinen Runner sofort freigibt, statt auf einen Admin zu warten (siehe [Beitritts-Token](../runners/list.html#join-tokens)) |
 | [`RTE_URL`](../customization/server.html#env_RTE_URL) | Eingehend, wenn er um Beitritt bittet: die Adresse, unter der sich der Controller einwählt, etwa `http://rte-dmz.example.com:8000` |
-| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (Standard): Der Controller sendet die Playbooks und Inventare mit dem Job. `local`: Er arbeitet aus seinen eigenen eingehängten Ordnern |
+| [`RTE_FILES`](../customization/server.html#env_RTE_FILES) | `transfer` (Standard): Der Controller sendet die Playbooks und Inventare mit dem Job, ab 7.14.0 Ordner jeder Größe (bis 7.13 begrenzte `RTE_FILES_MAX_MB` auf dem Controller jeden, standardmäßig auf 512 MB). `local`: Er arbeitet aus seinen eigenen eingehängten Ordnern |
 | [`RTE_SPOOL_PATH`](../customization/server.html#env_RTE_SPOOL_PATH) | Wo Ausgabe, Ereignisse und Ende jedes Jobs warten, bis der Controller sie gespeichert hat, standardmäßig `<persistent>/rte-spool`: Halten Sie es auf einem Volume |
 | [`RTE_CACHE_PATH`](../customization/server.html#env_RTE_CACHE_PATH) | Mit `transfer`: wo die vom Controller gesendeten Ordner aufbewahrt werden, standardmäßig `<persistent>/rte-files` |
 | [`RTE_CACHE_MB`](../customization/server.html#env_RTE_CACHE_MB) | Mit `transfer`: wie viel Platz diese Ordner belegen dürfen, standardmäßig `1024`; die am längsten nicht verwendeten gehen zuerst, und `0` behält keine |
-| [`RTE_FILES_MAX_MB`](../customization/server.html#env_RTE_FILES_MAX_MB) | Vom Controller gelesen, nicht vom Runner: der größte Ordner, den er mit `transfer` sendet, standardmäßig `512` |
 
 `CONTROLLER_URL` und `CONTROLLER_TLS_VERIFY` sind neu in 7.8.0: Ein Runner eines älteren Release liest `APP_URL` und `APP_TLS_VERIFY`. Die alten Namen sind seit 7.8.0 veraltet und werden in 8.0 entfernt. Ein Runner liest einen davon weiterhin, wenn sein neuer Name nicht gesetzt ist, mit einer Warnung bei seinem Start, und der neue Name gewinnt, wenn beide gesetzt sind.
 
