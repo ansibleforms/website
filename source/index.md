@@ -21,6 +21,7 @@ permalink: /
   </div>
   <div class="af-hero-shot">
     <img src="assets/screenshots/dashboard.jpg" alt="The AnsibleForms dashboard">
+    <a href="gui/" class="af-hero-tour">Take a tour of the interface<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
   </div>
 </div>
 

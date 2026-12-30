@@ -801,6 +801,19 @@ p.warning {
     width: 100%;
     border-radius: 12px;
   }
+
+  // the link to the interface tour, centred under the screenshot
+  .af-hero-tour {
+    display: block;
+    width: fit-content;
+    margin: 1.75rem auto 0;
+    font-weight: 600;
+
+    i {
+      margin-left: 0.5rem;
+      font-size: 0.85em;
+    }
+  }
 }
 
 // the quick links grid holds 4 cards : 1, 2 or 4 columns keep every row full
