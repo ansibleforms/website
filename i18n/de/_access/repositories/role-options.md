@@ -3,7 +3,7 @@ layout: default
 title: "Rollenoptionen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Rollenoptionen
@@ -53,7 +53,7 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | **Jobs** | | |
 | `showJobs` | Die Seite Jobs sehen | Ein |
 | `showAllJobLogs` | Die Jobs jedes Benutzers sehen, nicht nur die eigenen | Nur Admins |
-| `manageAllJobs` | Die Jobs jedes Benutzers abbrechen, löschen und neu starten; Löschen und Neustarten brauchen zusätzlich die beiden Optionen unten (ab 7.3.0) | Nur Admins |
+| `manageAllJobs` | Die Jobs jedes Benutzers abbrechen, löschen und neu starten; Löschen und Neustarten brauchen zusätzlich die beiden Optionen unten (ab 7.3.0). Ab 7.14.0 bricht die Jobs eines Formulars mit `abortable: false` nur ein Admin ab | Nur Admins |
 | `showExtravars` | Die Extravars eines Formulars und eines Jobs sehen | Ein |
 | `showDebugButtons` | Die Debug-Buttons eines Formulars sehen | Ein |
 | `showArtifacts` | Die Artefakte eines Jobs sehen: was ein AWX-Job zurückgibt oder was ein Playbook mit `set_stats` gesammelt hat | Ein |

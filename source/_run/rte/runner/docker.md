@@ -146,4 +146,4 @@ RTE_SPOOL_PATH=/var/lib/af-runner/spool RTE_CACHE_PATH=/var/lib/af-runner/files 
 ansibleforms-rte-runner
 ```
 
-`ansibleforms-rte-runner version` prints its version, and `ansibleforms-rte-runner health` checks that a running one listens on its `PORT`.
+`ansibleforms-rte-runner version` prints its version, and `ansibleforms-rte-runner health` checks that a running one answers on its `PORT` and, from 7.14.0, that it can use its engine.

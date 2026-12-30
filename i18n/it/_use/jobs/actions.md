@@ -3,7 +3,7 @@ layout: default
 title: "Azioni sui job"
 parent: "Job"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Azioni sui job
@@ -116,7 +116,7 @@ Un modulo può avviare un job anche senza che una persona prema **Invia**:
 
 ## Interrompere un job
 
-**Interrompi** nel menu della riga (⋮) dell'elenco, o **Interrompi job** nella pagina del job, ferma un job con stato `running` o `paused`. Dopo la conferma, AnsibleForms contrassegna il job per l'interruzione:
+**Interrompi** nel menu della riga (⋮) dell'elenco, o **Interrompi job** nella pagina del job, ferma un job con stato `running` o `paused`, e dalla 7.14.0 un workflow in attesa a uno dei suoi nodi di approvazione. Dopo la conferma, AnsibleForms contrassegna il job per l'interruzione:
 
 * **Un playbook**: il [runner AnsibleForms](../rte/runner/) ferma il container del job, il runner Node il processo del playbook con i suoi fork, e il job termina come `aborted` (`Playbook was aborted by the operator`). Un job ancora in attesa di un runner viene interrotto prima di partire.
 * **Un job di template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms chiede al runner di annullare o fermare il job, e il job termina come `aborted`. Quando il runner rifiuta, l'output mostra `Abort request denied`, seguito da `reverting abort request`, e il job continua a girare. Una build Jenkins ancora in coda viene tolta dalla coda.
@@ -124,6 +124,8 @@ Un modulo può avviare un job anche senza che una persona prema **Invia**:
 * **`multistep`**: viene interrotto anche il passo in esecuzione, i passi non ancora iniziati vengono saltati (`skipping: [Abort is requested]`), e il job principale termina come `aborted`.
 
 Puoi interrompere i tuoi job; un amministratore, o dalla 7.3.0 un utente il cui ruolo imposta `manageAllJobs`, può interrompere qualsiasi job. `showAllJobLogs` permette a un utente di vedere i job degli altri utenti, non di interromperli.
+
+Un modulo con `abortable: false` impedisce di interrompere i suoi job. Dalla 7.14.0 vale ovunque e per tutti tranne un admin: nessun altro ha un pulsante **Interrompi**, e l'API lo rifiuta con `403`, anche per un ruolo con `manageAllJobs`. Fino alla 7.13 nascondeva solo il pulsante nella pagina del modulo stesso. Decide il modulo com'è ora, anche per un job in esecuzione, e i job di un modulo rimosso o rinominato si interrompono come al solito. Il [limite di tempo di un job in pausa](pausing.html#the-pause-time-limit) vale comunque.
 
 ---
 

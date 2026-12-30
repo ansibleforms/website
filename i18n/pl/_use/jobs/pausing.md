@@ -3,7 +3,7 @@ layout: default
 title: "Wstrzymywanie zadań"
 parent: "Zadania"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Wstrzymywanie zadań
@@ -43,14 +43,14 @@ Wyjście podaje `Paused by` i `Resumed by` z użytkownikiem, a czas trwania pomi
 
 ## Kto może wstrzymać zadanie
 
-Wstrzymywanie i wznawianie wymagają tych samych uprawnień co przerwanie, bez własnej opcji roli:
+Wstrzymywanie i wznawianie nie mają własnej opcji roli; są dla tych, którzy mogą działać na zadaniu:
 
 | Użytkownik | Może wstrzymywać i wznawiać |
 |---|---|
 | Właściciel zadania | Swoje własne zadania |
 | Administrator (rola `admin`) lub opcja roli `manageAllJobs` | Każde zadanie |
 
-`showAllJobLogs` pokazuje zadania innych użytkowników, ale nie pozwala ich wstrzymać.
+`showAllJobLogs` pokazuje zadania innych użytkowników, ale nie pozwala ich wstrzymać. `abortable: false` formularza, które od wersji 7.14.0 pozwala [przerywać jego zadania](actions.html#abort-a-job) tylko adminowi, nie blokuje ich wstrzymania ani wznowienia.
 
 ---
 

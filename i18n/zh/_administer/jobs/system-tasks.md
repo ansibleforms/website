@@ -3,7 +3,7 @@ layout: default
 title: "系统任务"
 parent: "维护"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # 系统任务
@@ -35,7 +35,7 @@ AnsibleForms 自动运行的维护任务，以及它们的运行时间
 | **同步计划** | 每 5 分钟 | 从数据库重新读取计划和仓库拉取，以防漏掉某个变更通知 |
 | **删除过期令牌** | 每天 03:00 | 删除过期的登录令牌、令牌撤销记录和 API 令牌 |
 | **删除旧的审计条目** | 每天 03:30 | 删除早于 `AUDIT_RETENTION_DAYS` 的审计条目 |
-| **删除旧作业** | 每天 02:30 | 删除早于 `JOB_RETENTION_DAYS` 的已结束作业及其输出 |
+| **删除旧作业** | 每天 02:30 | 删除早于 `JOB_RETENTION_DAYS` 的已结束作业及其输出；从 7.14.0 起，不删除[执行环境](cleanup.html#job-retention)最近一次成功的构建 |
 | **备份数据库** | 每天午夜 | 备份数据库，并删除超出 `NIGHTLY_BACKUP_RETENTION` 的最旧的每晚备份 |
 | **删除未使用的已保存作业** | 每天 04:00 | 删除已过期或在 `STORED_JOB_UNUSED_DAYS` 天内未使用的保存的作业，并遗忘已消失一天的节点 |
 | **重新应用配置种子** | 每分钟 | 当[配置种子](../seed/reloading.html)文件发生变化时重新应用它 |

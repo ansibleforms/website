@@ -3,7 +3,7 @@ layout: default
 title: "Tasques"
 parent: "API REST"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Tasques
@@ -173,7 +173,7 @@ Aquests endpoints actuen sobre una tasca existent:
 
 | Crida | Acció |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Avorta una tasca en execució o en pausa |
+| `POST /api/v2/job/{id}/abort` | Avorta una tasca en execució o en pausa, o una tasca de workflow que espera en un node d'aprovació. Des de la 7.14.0 una tasca d'un formulari amb `abortable: false` respon `403`, tret que siguis admin |
 | `POST /api/v2/job/{id}/pause` | Posa en pausa una tasca de playbook o de workflow en execució després del pas actual (vegeu [Posar en pausa i reprendre](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Reprèn una tasca en pausa, o retira una pausa que encara no s'ha assolit |
 | `POST /api/v2/job/{id}/relaunch` | Rellança una tasca, tal com es va executar o amb canvis (consulta [Rellançament](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Una pausa respon tan bon punt es demana: la tasca acaba la seva tasca Ansible (u
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Totes dues requereixen els mateixos permisos que avortar: el propietari de la tasca, un admin, o un rol amb `manageAllJobs`, no només `showAllJobLogs`.
+Totes dues són per al propietari de la tasca, un admin, o un rol amb `manageAllJobs`, no només `showAllJobLogs`. L'`abortable: false` d'un formulari només impedeix avortar les seves tasques, no posar-les en pausa ni reprendre-les.
 
 Es rebutgen amb aquestes respostes:
 

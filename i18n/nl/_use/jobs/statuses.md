@@ -3,7 +3,7 @@ layout: default
 title: "Jobstatussen"
 parent: "Jobs"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Jobstatussen
@@ -25,7 +25,7 @@ AnsibleForms zet de volgende statussen op een job. De lijst toont elke status al
 | Status | Betekenis | Wat je kunt doen |
 |---|---|---|
 | `running` | De job draait, of een goedgekeurde of gepauzeerde job is hervat | De uitvoer volgen, hem afbreken, een playbook of workflow pauzeren |
-| `approve` | De job wacht bij een [goedkeuringspunt](../forms/approval.html) voordat hij draait, voor een stap van een multistep, of bij een goedkeuringsknooppunt van een workflow | Keur hem goed of wijs hem af, als je een van zijn goedkeurders bent |
+| `approve` | De job wacht bij een [goedkeuringspunt](../forms/approval.html) voordat hij draait, voor een stap van een multistep, of bij een goedkeuringsknooppunt van een workflow | Keur hem goed of wijs hem af, als je een van zijn goedkeurders bent; breek vanaf 7.14.0 een workflow bij een goedkeuringsknooppunt af, als je de job mag afbreken |
 | `paused` | De job wacht tussen twee stappen: iemand heeft hem [gepauzeerd](pausing.html), of zijn runner herstartte onder een playbook | Hem hervatten, hem afbreken. Blijft hij langer dan [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (standaard 24 uur) gepauzeerd, dan wordt hij afgebroken |
 | `success` | Het playbook, de sjabloon of elke stap is zonder fouten afgerond | De uitvoer bekijken, herstarten, verwijderen |
 | `failed` | De job is met een fout geëindigd, of het starten zelf is mislukt | De uitvoer bekijken om te zien waarom, herstarten, verwijderen |

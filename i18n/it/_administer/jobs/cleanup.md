@@ -3,7 +3,7 @@ layout: default
 title: "Pulizia"
 parent: "Manutenzione"
 nav_order: 2
-translated_from: 2e7d40bfaa19d962f581c8a95e972f1e148d8d7c
+translated_from: fe829832120835fcc845a0225bf68610920d2180
 ---
 
 # Pulizia
@@ -27,6 +27,8 @@ Un job in esecuzione viene seguito dal processo AnsibleForms che l'ha avviato. Q
 
 Dalla 7.3.0 un job di template su AWX, AAP o Ascender abbandonato a causa di un riavvio o di un nodo fermo viene ripreso, se è partito nelle ultime 24 ore: un processo AnsibleForms lo prende in carico, lo segue di nuovo sul runner, e il job termina con ciò che è davvero successo lì. I job sugli altri runner, i playbook, i workflow e i job multistep restano abbandonati.
 
+Dalla 7.14.0 un job abbandonato invia la [notifica](../notifications/jobs.html#when-it-is-sent) del modulo per `abandoned` o `any`, una volta sola, almeno 10 minuti dopo essere stato abbandonato e solo quando lo è ancora. I job abbandonati prima dell'aggiornamento alla 7.14.0, i job silenziosi da 30 giorni e i job abbandonati di un backup ripristinato non ne inviano.
+
 Un playbook abbandonato potrebbe essere girato in parte. Controlla gli host gestiti prima di rilanciarlo; vedi [Un job mostra lo stato abandoned](../troubleshooting.html#a-job-shows-the-status-abandoned).
 
 ---
@@ -34,5 +36,7 @@ Un playbook abbandonato potrebbe essere girato in parte. Controlla gli host gest
 ## Conservazione dei job
 
 I job terminati vengono conservati per il numero di giorni che l'amministratore imposta in [`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS). L'attività di sistema notturna **Rimuovi i job vecchi** (alle 2:30) elimina i job terminati, con il loro output e i loro passi, che sono finiti da più di quel numero di giorni. Rimuove solo i job con stato `success`, `failed`, `warning`, `aborted`, `rejected` o `abandoned`, quindi i job in esecuzione e quelli in attesa di approvazione vengono conservati per quanto vecchi siano. Il valore predefinito è `90` dalla 7.6.0 (`0` prima), e `0` conserva ogni job.
+
+Dalla 7.14.0 viene conservato anche l'ultimo job di build riuscito di ogni [ambiente di esecuzione](../rte/designer.html), per quanto vecchio sia: contiene l'immagine in cui girano i job dell'ambiente. Eliminare a mano quel job viene rifiutato finché l'ambiente esiste: prima esegui di nuovo la build. Le sue build precedenti e quelle fallite vengono rimosse come ogni altro job. Fino alla 7.13 i moduli di un ambiente fallivano una volta sparito quel job; esegui ancora una volta la build di un ambiente così.
 
 Questi orari sono quelli predefiniti: dalla 7.8.0 un admin li cambia nella pagina dell'attività, sotto **Job > Sistema**, e vi vede ogni sua esecuzione (vedi [Attività di sistema](system-tasks.html)). Dalla 7.9.0 lì si può anche disattivare **Rimuovi i job vecchi**.

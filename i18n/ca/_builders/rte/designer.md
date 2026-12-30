@@ -3,7 +3,7 @@ layout: default
 title: "Al Dissenyador"
 parent: "Entorns d'execució"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Entorns d'execució al Dissenyador
@@ -31,7 +31,7 @@ Des de 7.9.0 descrius un entorn d'execució al Dissenyador; un [builder](builder
 
 Tots els entorns d'execució es compilen a partir de l'`ansibleforms-rte-base` de la versió de l'aplicació; per això un que té l'etiqueta `app` i la imatge compilada per a una versió anterior surt en un avís a sobre de l'editor, amb **Recompila**. **Compila** necessita un builder en línia, i es posa taronja quan la definició ha canviat des de l'última compilació correcta.
 
-Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-execution-environment)).
+Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-execution-environment)). Troba la imatge a través de la tasca de l'última compilació correcta, que des de la 7.14.0 es [conserva](../jobs/cleanup.html#job-retention) mentre l'entorn existeix.
 
 ---
 

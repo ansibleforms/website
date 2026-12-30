@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Domande frequenti
@@ -828,7 +828,7 @@ Per maggiori informazioni su ytt, vedi https://carvel.dev/ytt/.
 
 {: .important }  
 > Questa funzione non è stata testata a fondo, e non è arrivato nessun riscontro da quando è stata aggiunta come miglioramento.
-> Quando la configurazione di base, o il file di categorie, costanti o ruoli di un repository, è un template ytt, il Designer mostra i moduli, le categorie e le costanti in sola lettura. Un file di modulo con sintassi ytt non viene riconosciuto: salvarlo nel Designer sostituisce il template con il suo risultato, quindi modificalo dove è conservato.
+> Quando la configurazione di base, o il file di categorie, costanti o ruoli di un repository, è un template ytt, il Designer mostra i moduli, le categorie e le costanti in sola lettura. Dalla 7.14.0 anche un file di moduli che è un template ytt è in sola lettura nel Designer, e un salvataggio che lo modifica viene rifiutato, mentre gli altri file di moduli restano modificabili. Fino alla 7.13 non viene riconosciuto: salvarlo nel Designer sostituisce il template con il suo risultato, quindi modificalo dove è conservato.
 
 Nella directory radice deve esistere una directory `lib`; viene inclusa automaticamente nella chiamata a ytt. I dati si possono fornire globalmente impostando variabili d'ambiente con un prefisso:
 

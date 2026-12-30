@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # ジョブ
@@ -98,10 +98,10 @@ translated_from: 459a7349db2950329b17b05ede42bcb641341775
 |---|---|
 | 管理者 ( `admin` ロール) | すべてのジョブ |
 | ロールオプション `showAllJobLogs` | すべてのジョブ |
-| ロールオプション `manageAllJobs` (7.3.0 以降) | すべてのジョブ。中止、削除、再起動もできます |
+| ロールオプション `manageAllJobs` (7.3.0 以降) | すべてのジョブ。中止、削除、再起動もできます。7.14.0 からは、 `abortable: false` のフォームのジョブは中止できません |
 | その他のユーザー | 自分のジョブと、自分が承認できる承認を待っているジョブ。承認できるのは、ロールによる場合と、7.12.0 からはグループ、ユーザー、または [委任先](../profile/approvals/delegating.html) としての場合です |
 
-7.2 までは、どのユーザーも承認待ちのジョブを extravars や出力も含めて開くことができました。7.3.0 以降は、ジョブの所有者と承認者だけが開けます。ジョブが見えても、そのジョブに対するすべての操作が許可されるわけではありません。ほかのユーザーのジョブを中止、削除、再起動するには管理者または `manageAllJobs` が必要で、 `showAllJobLogs` はジョブを表示するだけです。削除にはさらに `allowJobDeletion` が、再起動には `allowJobRelaunch` が必要です。
+7.2 までは、どのユーザーも承認待ちのジョブを extravars や出力も含めて開くことができました。7.3.0 以降は、ジョブの所有者と承認者だけが開けます。ジョブが見えても、そのジョブに対するすべての操作が許可されるわけではありません。ほかのユーザーのジョブを中止、削除、再起動するには管理者または `manageAllJobs` が必要で、 `showAllJobLogs` はジョブを表示するだけです。7.14.0 からは、 `abortable: false` のフォームのジョブを中止できるのは管理者だけです。削除にはさらに `allowJobDeletion` が、再起動には `allowJobRelaunch` が必要です。
 
 ---
 

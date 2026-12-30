@@ -3,7 +3,7 @@ layout: default
 title: "Statuts de job"
 parent: "Jobs"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Statuts de job
@@ -25,7 +25,7 @@ AnsibleForms attribue les statuts suivants à un job. La liste affiche chaque st
 | Statut | Signification | Ce que vous pouvez faire |
 |---|---|---|
 | `running` | Le job est en cours, ou un job approuvé ou en pause a repris | Suivre sa sortie, l'arrêter, mettre en pause un playbook ou un workflow |
-| `approve` | Le job attend à un [point d'approbation](../forms/approval.html) avant de s'exécuter, avant une étape d'un job multi-étapes, ou à un nœud d'approbation d'un workflow | L'approuver ou le rejeter, si vous faites partie de ses approbateurs |
+| `approve` | Le job attend à un [point d'approbation](../forms/approval.html) avant de s'exécuter, avant une étape d'un job multi-étapes, ou à un nœud d'approbation d'un workflow | L'approuver ou le rejeter, si vous faites partie de ses approbateurs ; depuis la 7.14.0, interrompre un workflow à un nœud d'approbation, si vous pouvez interrompre le job |
 | `paused` | Le job est retenu entre deux étapes : quelqu'un l'a [mis en pause](pausing.html), ou son runner a redémarré sous un playbook | Le reprendre, l'arrêter. Resté en pause plus de [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 heures par défaut), il est arrêté |
 | `success` | Le playbook, le template ou chacune des étapes s'est terminé sans erreur | Voir la sortie, relancer, supprimer |
 | `failed` | Le job s'est terminé par une erreur, ou le lancement lui-même a échoué | Voir la sortie pour en comprendre la raison, relancer, supprimer |

@@ -3,7 +3,7 @@ layout: default
 title: "角色选项"
 parent: "角色"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # 角色选项
@@ -53,7 +53,7 @@ translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
 | **作业** | | |
 | `showJobs` | 查看作业页面 | 开 |
 | `showAllJobLogs` | 查看所有用户的作业，而不仅是自己的 | 仅管理员 |
-| `manageAllJobs` | 中止、删除和重新运行所有用户的作业；删除和重新运行还需要下面的两个选项（从 7.3.0 起） | 仅管理员 |
+| `manageAllJobs` | 中止、删除和重新运行所有用户的作业；删除和重新运行还需要下面的两个选项（从 7.3.0 起）。从 7.14.0 起，带有 `abortable: false` 的表单的作业只有管理员可以中止 | 仅管理员 |
 | `showExtravars` | 查看表单和作业的 extravars | 开 |
 | `showDebugButtons` | 查看表单上的调试按钮 | 开 |
 | `showArtifacts` | 查看作业的工件：AWX 作业返回的内容，或 playbook 用 `set_stats` 收集的内容 | 开 |

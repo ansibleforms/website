@@ -3,7 +3,7 @@ layout: default
 title: "ランナーの設定"
 parent: "ランナーの接続"
 nav_order: 3
-translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
+translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 ---
 
 # ランナーの設定
@@ -31,7 +31,7 @@ translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 
 各タブには、設定タブの `/settings/runners/<id>/rte` のような独自のアドレスがあるので、リンクやブックマークで開けます。そのタブのないランナーは詳細タブで開きます。
 
-**名前** は、ランナーがサインインに使う名前、つまり `RTE_NAME` です。ここで名前を変更したら、ランナーが動作する場所で `RTE_NAME` を新しい名前に設定して再起動してください。そうしないと、 `CONTROLLER_URL` を持つランナーは古い名前の新しいランナーとして参加を求めます。そのランナーを指定しているフォームの `runner:` も変更してください。
+**名前** は、ランナーがサインインに使う名前、つまり `RTE_NAME` です。ここで名前を変更したら、ランナーが動作する場所で `RTE_NAME` を新しい名前に設定して再起動してください。そうしないと、 `CONTROLLER_URL` を持つランナーは古い名前の新しいランナーとして参加を求めます。そのランナーを指定しているフォームの `runner:` も変更してください。7.14.0 からは、そのランナーが実行したジョブも新しい名前に変わります。7.13 までは古い名前のままです。
 
 **種類** と **モード** は読み取り専用です。ランナーの種類は変わらず、モードは参加したときのものです。 **バージョン** は、AnsibleForms ランナーではそのリリースで、接続するまでは「-」です。ほかの製品では、前回の接続テストで読み取ったバージョンです。
 
@@ -79,4 +79,6 @@ translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
 | アウトバウンドまたはインバウンド | すべてのコントローラーノードが記録している、誰がそのソケットを持っているか、そしてランナーが接続時に伝えた内容。何も呼び出しません | どのコントローラーノードもそのランナーへのソケットを持っていない場合： *the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller* 、インバウンドの場合は *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner* 。またはランナーが 3 以外の契約で通信している場合 |
 | データベース（非推奨） | トークンを付けて呼び出したランナーの `/rte/v1/health` | ランナーがそのアドレスで応答しない、トークンを拒否する、または 2 以外の契約で通信している場合 |
 
-詳細タブの **接続** バッジには、テストしなくても同じソケットの状態が表示されます。
+7.14.0 からは、 `ENGINE_SOCKET_GID` が間違っている場合など、接続されていてもエンジン（Docker、Podman、Kubernetes）を使えないランナーでもテストは失敗し、理由が示されます： *the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied* 。その場合、 **ステータス** ページではそのランナーに **cannot run jobs** と表示されます。ランナー自体が 7.14.0 以降である必要があります。それより古いランナーはこれを伝えず、テストは OK になります。
+
+詳細タブの **接続** バッジには、テストしなくてもソケットの状態が表示されます。エンジンを使えないランナーも、そこでは **接続済み** です。

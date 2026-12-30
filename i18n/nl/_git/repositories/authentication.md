@@ -3,7 +3,7 @@ layout: default
 title: "Authenticatie"
 parent: "Git-repositories"
 nav_order: 2
-translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
+translated_from: a1ad1cbd59ce3e2f12d5366c3db495e9e07c5da2
 ---
 
 # Authenticatie
@@ -39,7 +39,7 @@ Voor een SSH-remote authenticeert AnsibleForms zich met een eigen sleutelpaar, d
 
 Het sleutelpaar staat in `.ssh/id_rsa` onder [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), dus houd die map op persistente opslag, anders verandert de sleutel wanneer de container opnieuw wordt aangemaakt.
 
-Om een andere sleutel te gebruiken, plak je die op hetzelfde tabblad in **Privésleutel** en klik je op **Opslaan**. Hij vervangt de huidige, die niet kan worden teruggelezen, en zijn publieke sleutel wordt eruit gemaakt: voeg die toe op de git-servers.
+Om een andere sleutel te gebruiken, plak je die op hetzelfde tabblad in **Privésleutel** en klik je op **Opslaan**. Hij vervangt de huidige, die niet kan worden teruggelezen, en zijn publieke sleutel wordt eruit gemaakt: voeg die toe op de git-servers. Vanaf 7.14.0 wordt een onbruikbare sleutel, ongeldig, afgekapt of met een wachtwoordzin, geweigerd en blijft de gebruikte staan; een [config seed](../seed/) die er een aanlevert, stopt de start. Tot en met 7.13 verving die de werkende sleutel.
 
 Bij een clone met een Uri van de vorm `user@host:path` voert AnsibleForms eerst `ssh-keyscan` uit op de host en voegt het de sleutel toe aan de known hosts. Voeg voor andere remotes de host toe op het tabblad **Known hosts** van dezelfde pagina **SSH**, vóór de eerste clone.
 

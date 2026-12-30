@@ -3,7 +3,7 @@ layout: default
 title: "Procesy systemowe"
 parent: "Konserwacja"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # Procesy systemowe
@@ -35,7 +35,7 @@ Serwer uruchamia te procesy sam, każdy według crona w strefie czasowej serwera
 | **Synchronizuj harmonogramy** | Co 5 minut | Ponownie odczytuje z bazy danych harmonogramy i pobrania repozytoriów, na wypadek pominiętego powiadomienia o zmianie |
 | **Usuń wygasłe tokeny** | Codziennie o 03:00 | Usuwa wygasłe tokeny logowania, unieważnienia tokenów i tokeny API |
 | **Usuń stare wpisy audytu** | Codziennie o 03:30 | Usuwa wpisy audytu starsze niż `AUDIT_RETENTION_DAYS` |
-| **Usuń stare zadania** | Codziennie o 02:30 | Usuwa zakończone zadania starsze niż `JOB_RETENTION_DAYS`, wraz z ich wynikiem |
+| **Usuń stare zadania** | Codziennie o 02:30 | Usuwa zakończone zadania starsze niż `JOB_RETENTION_DAYS`, wraz z ich wynikiem; od wersji 7.14.0 z wyjątkiem ostatniego udanego buildu [środowiska wykonawczego](cleanup.html#job-retention) |
 | **Utwórz kopię bazy danych** | Codziennie o północy | Wykonuje kopię zapasową bazy danych i usuwa najstarsze nocne kopie ponad `NIGHTLY_BACKUP_RETENTION` |
 | **Usuń nieużywane zapisane zadania** | Codziennie o 04:00 | Usuwa zapisane zadania po dacie wygaśnięcia lub nieużywane przez `STORED_JOB_UNUSED_DAYS` i zapomina węzły nieobecne od doby |
 | **Zastosuj ponownie config seed** | Co minutę | Ponownie stosuje [config seed](../seed/reloading.html), gdy jego plik się zmienił |

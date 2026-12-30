@@ -3,7 +3,7 @@ layout: default
 title: "No Designer"
 parent: "Ambientes de execução"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Ambientes de execução no Designer
@@ -31,7 +31,7 @@ A partir de 7.9.0 descreve um ambiente de execução no Designer; um [builder](b
 
 Cada ambiente de execução é compilado a partir do `ansibleforms-rte-base` da release da aplicação, por isso um com a tag `app` cuja imagem foi compilada para uma release anterior é listado num aviso acima do editor, com **Recompilar**. **Compilar** precisa de um builder ligado, e fica laranja quando a definição mudou desde a sua última compilação bem-sucedida.
 
-Um formulário executa as suas tarefas num ambiente de execução com uma compilação bem-sucedida ao nomeá-lo, `executionEnvironment: rte-netapp`, num runner que executa cada tarefa num contentor próprio (consulte [O seu ambiente de execução](../forms/ansible.html#its-execution-environment)).
+Um formulário executa as suas tarefas num ambiente de execução com uma compilação bem-sucedida ao nomeá-lo, `executionEnvironment: rte-netapp`, num runner que executa cada tarefa num contentor próprio (consulte [O seu ambiente de execução](../forms/ansible.html#its-execution-environment)). Encontra a imagem através da tarefa da última compilação bem-sucedida, que a partir da 7.14.0 é [guardada](../jobs/cleanup.html#job-retention) enquanto o ambiente existir.
 
 ---
 

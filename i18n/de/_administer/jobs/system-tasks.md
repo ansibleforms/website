@@ -3,7 +3,7 @@ layout: default
 title: "Systemaufgaben"
 parent: "Wartung"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # Systemaufgaben
@@ -35,7 +35,7 @@ Der Server führt diese Aufgaben selbst aus, jede nach einem Cron in der Zeitzon
 | **Zeitpläne abgleichen** | Alle 5 Minuten | Liest die Zeitpläne und die Repository-Pulls erneut aus der Datenbank, falls eine Änderungsmeldung verpasst wurde |
 | **Abgelaufene Tokens entfernen** | Täglich um 03:00 | Entfernt die abgelaufenen Anmelde-Tokens, Token-Sperren und API-Token |
 | **Alte Audit-Einträge entfernen** | Täglich um 03:30 | Entfernt die Audit-Einträge, die älter als `AUDIT_RETENTION_DAYS` sind |
-| **Alte Jobs entfernen** | Täglich um 02:30 | Entfernt die beendeten Jobs, die älter als `JOB_RETENTION_DAYS` sind, samt ihrer Ausgabe |
+| **Alte Jobs entfernen** | Täglich um 02:30 | Entfernt die beendeten Jobs, die älter als `JOB_RETENTION_DAYS` sind, samt ihrer Ausgabe; ab 7.14.0 nicht den letzten erfolgreichen Build einer [Ausführungsumgebung](cleanup.html#job-retention) |
 | **Datenbank sichern** | Täglich um Mitternacht | Sichert die Datenbank und entfernt die ältesten nächtlichen Backups über `NIGHTLY_BACKUP_RETENTION` hinaus |
 | **Gespeicherte Jobs bereinigen** | Täglich um 04:00 | Entfernt die gespeicherten Jobs, die abgelaufen oder `STORED_JOB_UNUSED_DAYS` lang unbenutzt sind, und vergisst Knoten, die seit einem Tag fehlen |
 | **Config-Seed neu anwenden** | Jede Minute | Wendet den [Config-Seed](../seed/reloading.html) erneut an, wenn sich seine Datei geändert hat |

@@ -4,7 +4,7 @@ title: "Backup"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: cceb34e2e749b0568946a890def2541bbde831de
+translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
 ---
 
 # Backup
@@ -112,13 +112,13 @@ Un'importazione accetta al massimo 10 GiB, e 20 GiB una volta estratti. Un archi
 
 Ripristina dalla [pagina **Backup**](../gui/administration.html#restore), con **Crea un nuovo backup prima del ripristino** spuntato. Un ripristino:
 
-* riapplica `ansibleforms.sql`, che sostituisce l'intero database; dalla 7.3.0 un backup di una versione più vecchia viene poi aggiornato di nuovo, come all'avvio di una nuova versione, e una patch che non riesce viene segnalata
+* riapplica `ansibleforms.sql`, che sostituisce l'intero database; dalla 7.3.0 un backup di una versione più vecchia viene poi aggiornato di nuovo, come all'avvio di una nuova versione, e una patch che non riesce viene segnalata. Dalla 7.14.0 le tabelle che il backup non contiene, aggiunte da una versione più recente, vengono eliminate prima di quell'aggiornamento, altrimenti il token di una connessione AWX e l'accesso del server mail potrebbero andare persi
 * ricopia `config.yaml` quando il backup ne ha uno, e sostituisce ogni cartella che contiene con la sua copia: i file che non sono nel backup vengono rimossi invece di essere conservati, i link e il modo della cartella restano, e una copia non riuscita riporta la cartella allo stato precedente. Una cartella che il backup non contiene, come in un backup di prima della 7.11.0 che contiene solo i moduli, resta com'è
 * **non** ripristina `managed.env`, perché descrive l'host da cui proviene il backup. Il pulsante **Ripristina ambiente** lo rimette a richiesta, conserva il file attuale come `.env.bak`, e richiede un riavvio.
 
 Per tornare a una release più vecchia, ripristina il backup con **quella** release in esecuzione, o a mano, mai con quella più recente, che aggiorna subito di nuovo il database: vedi [Tornare a una release più vecchia](../upgrading/index.html#going-back-to-an-older-release).
 
-Un backup senza un dump utilizzabile viene rifiutato; dopo un ripristino interrotto, correggi la causa e ripristina di nuovo.
+Un backup senza un dump utilizzabile viene rifiutato; dalla 7.14.0 lo è anche uno il cui dump è troncato, prima di toccare qualsiasi cosa. Un ripristino che fallisce a metà lascia il database ripristinato in parte: correggi la causa ed esegui di nuovo il ripristino, prima che AnsibleForms si riavvii.
 
 I job che erano in esecuzione quando è stato fatto il backup tornano come `abandoned`, perché nulla li segue più.
 

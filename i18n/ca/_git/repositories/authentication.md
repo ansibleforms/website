@@ -3,7 +3,7 @@ layout: default
 title: "Autenticació"
 parent: "Repositoris Git"
 nav_order: 2
-translated_from: 5bc1987cfa79312f2f121725226614bad9e23e02
+translated_from: a1ad1cbd59ce3e2f12d5366c3db495e9e07c5da2
 ---
 
 # Autenticació
@@ -39,7 +39,7 @@ Per a un remot SSH, AnsibleForms s'autentica amb el seu propi parell de claus, q
 
 El parell de claus és a `.ssh/id_rsa` dins de [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), així que mantén aquesta carpeta en emmagatzematge persistent, o la clau canviarà quan es torni a crear el contenidor.
 
-Per fer servir una altra clau, enganxa-la a **Clau privada** de la mateixa pestanya i fes clic a **Desa**. Substitueix l'actual, que no es pot tornar a llegir, i se'n genera la clau pública: afegeix aquesta als servidors git.
+Per fer servir una altra clau, enganxa-la a **Clau privada** de la mateixa pestanya i fes clic a **Desa**. Substitueix l'actual, que no es pot tornar a llegir, i se'n genera la clau pública: afegeix aquesta als servidors git. Des de la 7.14.0 una clau que no es pot fer servir, no vàlida, tallada o amb una frase de pas, es rebutja i es manté la que està en ús; un [config seed](../seed/) que en porta una atura l'arrencada. Fins a la 7.13 substituïa la clau que funcionava.
 
 En un clon amb una URI `user@host:path`, AnsibleForms primer executa `ssh-keyscan` sobre l'amfitrió i n'afegeix la clau als amfitrions coneguts. Per a altres remots, afegeix l'amfitrió a la pestanya **Amfitrions coneguts** de la mateixa pàgina **SSH** abans del primer clonatge.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Estados das tarefas"
 parent: "Tarefas"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Estados das tarefas
@@ -25,7 +25,7 @@ O AnsibleForms define os seguintes estados numa tarefa. A lista mostra cada esta
 | Estado | Significado | O que pode fazer |
 |---|---|---|
 | `running` | A tarefa está em execução, ou uma tarefa aprovada ou em pausa foi retomada | Acompanhar a sua saída, interrompê-la, pausar um playbook ou um workflow |
-| `approve` | A tarefa espera num [ponto de aprovação](../forms/approval.html) antes de correr, antes de um passo de um multistep, ou num nó de aprovação de um workflow | Aprove-a ou rejeite-a, se for um dos seus aprovadores |
+| `approve` | A tarefa espera num [ponto de aprovação](../forms/approval.html) antes de correr, antes de um passo de um multistep, ou num nó de aprovação de um workflow | Aprove-a ou rejeite-a, se for um dos seus aprovadores; a partir da 7.14.0 interrompa um workflow num nó de aprovação, se puder interromper a tarefa |
 | `paused` | A tarefa espera entre dois passos: alguém a [pausou](pausing.html), ou o seu runner reiniciou sob um playbook | Retomá-la, interrompê-la. Em pausa mais tempo do que [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 horas por predefinição), é interrompida |
 | `success` | O playbook, o template ou todos os passos terminaram sem erros | Ver a saída, relançar, eliminar |
 | `failed` | A tarefa terminou com um erro, ou o próprio lançamento falhou | Ver a saída para saber porquê, relançar, eliminar |

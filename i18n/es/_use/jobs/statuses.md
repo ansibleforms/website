@@ -3,7 +3,7 @@ layout: default
 title: "Estados de los trabajos"
 parent: "Trabajos"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Estados de los trabajos
@@ -25,7 +25,7 @@ AnsibleForms asigna los siguientes estados a un trabajo. La lista muestra cada e
 | Estado | Significado | Qué puedes hacer |
 |---|---|---|
 | `running` | El trabajo se está ejecutando, o un trabajo aprobado o en pausa se ha reanudado | Seguir su salida, abortarlo, pausar un playbook o un workflow |
-| `approve` | El trabajo espera en un [punto de aprobación](../forms/approval.html) antes de ejecutarse, antes de un paso de un trabajo de varios pasos, o en un nodo de aprobación de un workflow | Apruébalo o recházalo, si eres uno de sus aprobadores |
+| `approve` | El trabajo espera en un [punto de aprobación](../forms/approval.html) antes de ejecutarse, antes de un paso de un trabajo de varios pasos, o en un nodo de aprobación de un workflow | Apruébalo o recházalo, si eres uno de sus aprobadores; desde la 7.14.0 aborta un workflow en un nodo de aprobación, si puedes abortar el trabajo |
 | `paused` | El trabajo espera entre dos pasos: alguien lo [pausó](pausing.html), o su runner se reinició bajo un playbook | Reanudarlo, abortarlo. Si sigue en pausa más de [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 horas por defecto), se aborta |
 | `success` | El playbook, la plantilla o todos los pasos terminaron sin errores | Ver la salida, relanzar, eliminar |
 | `failed` | El trabajo terminó con un error, o falló el propio lanzamiento | Ver la salida para saber por qué, relanzar, eliminar |

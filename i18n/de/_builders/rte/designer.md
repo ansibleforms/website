@@ -3,7 +3,7 @@ layout: default
 title: "Im Designer"
 parent: "Ausführungsumgebungen"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Ausführungsumgebungen im Designer
@@ -31,7 +31,7 @@ Ab 7.9.0 beschreiben Sie eine Ausführungsumgebung im Designer; ein [Builder](bu
 
 Jede Ausführungsumgebung wird auf `ansibleforms-rte-base` des Release der App gebaut, daher wird eine mit dem Tag `app`, deren Image für ein älteres Release gebaut wurde, in einem Hinweis über dem Editor aufgelistet, mit **Neu bauen**. **Bauen** braucht einen Builder, der online ist, und wird orange, wenn sich die Definition seit ihrem letzten erfolgreichen Build geändert hat.
 
-Ein Formular lässt seine Jobs in einer Ausführungsumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner, der jeden Job in einem eigenen Container ausführt (siehe [Seine Ausführungsumgebung](../forms/ansible.html#its-execution-environment)).
+Ein Formular lässt seine Jobs in einer Ausführungsumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner, der jeden Job in einem eigenen Container ausführt (siehe [Seine Ausführungsumgebung](../forms/ansible.html#its-execution-environment)). Es findet das Image über den Job des letzten erfolgreichen Builds, der ab 7.14.0 [aufbewahrt](../jobs/cleanup.html#job-retention) wird, solange die Umgebung existiert.
 
 ---
 

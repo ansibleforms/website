@@ -3,7 +3,7 @@ layout: default
 title: "Stati dei job"
 parent: "Job"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Stati dei job
@@ -25,7 +25,7 @@ AnsibleForms imposta su un job gli stati seguenti. L'elenco mostra ogni stato co
 | Stato | Significato | Cosa puoi fare |
 |---|---|---|
 | `running` | Il job è in esecuzione, oppure un job approvato o in pausa è ripartito | Seguirne l'output, interromperlo, mettere in pausa un playbook o un workflow |
-| `approve` | Il job attende a un [punto di approvazione](../forms/approval.html) prima di girare, prima di un passo di un multistep, o a un nodo di approvazione di un workflow | Approvalo o rifiutalo, se sei uno dei suoi approvatori |
+| `approve` | Il job attende a un [punto di approvazione](../forms/approval.html) prima di girare, prima di un passo di un multistep, o a un nodo di approvazione di un workflow | Approvalo o rifiutalo, se sei uno dei suoi approvatori; dalla 7.14.0 interrompi un workflow a un nodo di approvazione, se puoi interrompere il job |
 | `paused` | Il job è fermo tra due passi: qualcuno l'ha [messo in pausa](pausing.html), oppure il suo runner si è riavviato sotto un playbook | Riprenderlo, interromperlo. Se resta in pausa più di [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 ore per impostazione predefinita), viene interrotto |
 | `success` | Il playbook, il template o ogni passo è terminato senza errori | Vedere l'output, rilanciarlo, eliminarlo |
 | `failed` | Il job è terminato con un errore, oppure è fallito l'avvio stesso | Vedere l'output per capire perché, rilanciarlo, eliminarlo |

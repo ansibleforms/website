@@ -3,7 +3,7 @@ layout: default
 title: "ジョブの操作"
 parent: "ジョブ"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # ジョブの操作
@@ -116,7 +116,7 @@ fields:
 
 ## ジョブを中止する
 
-一覧の行メニュー (⋮) の **中止**、またはジョブのページの **ジョブを中止** で、ステータスが `running` または `paused` のジョブを停止します。確認すると、AnsibleForms はジョブに中止のマークを付けます。
+一覧の行メニュー (⋮) の **中止**、またはジョブのページの **ジョブを中止** で、ステータスが `running` または `paused` のジョブと、7.14.0 からは承認ノードで待機しているワークフローを停止します。確認すると、AnsibleForms はジョブに中止のマークを付けます。
 
 * **プレイブック**: [AnsibleForms ランナー](../rte/runner/) はジョブのコンテナーを、Node ランナーはプレイブックのプロセスをそのフォークとともに停止し、ジョブは `aborted` で終了します ( `Playbook was aborted by the operator` )。ランナーを待っているジョブは、開始前に中止されます。
 * **テンプレートジョブ** (AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins): AnsibleForms がランナーにジョブのキャンセルまたは停止を要求し、ジョブは `aborted` で終了します。ランナーが拒否した場合、出力に `Abort request denied` と、続いて `reverting abort request` が表示され、ジョブは実行を続けます。キューにある Jenkins のビルドはキューから取り除かれます。
@@ -124,6 +124,8 @@ fields:
 * **`multistep`**: 実行中のステップも中止され、まだ始まっていないステップはスキップされ ( `skipping: [Abort is requested]` )、メインジョブは `aborted` で終了します。
 
 自分のジョブは中止できます。管理者、または 7.3.0 以降はロールで `manageAllJobs` が設定されているユーザーは、どのジョブでも中止できます。 `showAllJobLogs` では、ほかのユーザーのジョブを表示できますが、中止はできません。
+
+`abortable: false` のフォームのジョブは中止できません。7.14.0 からは、これはどこでも、管理者以外の全員に適用されます。ほかのユーザーには **中止** ボタンが表示されず、API は `manageAllJobs` を持つロールに対しても `403` で拒否します。7.13 までは、フォーム自体のページのボタンを非表示にするだけでした。実行中のジョブでも、現在のフォームの設定で決まります。削除または名前を変更したフォームのジョブは、通常どおり中止できます。 [一時停止したジョブの制限時間](pausing.html#the-pause-time-limit) は引き続き適用されます。
 
 ---
 

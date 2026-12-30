@@ -3,7 +3,7 @@ layout: default
 title: "デザイナーで"
 parent: "実行環境"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # デザイナーの実行環境
@@ -31,7 +31,7 @@ translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
 
 すべての実行環境は、アプリのリリースの `ansibleforms-rte-base` からビルドされます。そのため、 `app` というタグが付いた実行環境のイメージが古いリリース用にビルドされている場合は、エディターの上の通知に **再ビルド** とともに表示されます。 **ビルド** にはオンラインのビルダーが必要で、前回成功したビルドの後に定義が変更されるとオレンジになります。
 
-フォームは、ビルドが成功した実行環境を `executionEnvironment: rte-netapp` のように指定することで、そこでジョブを実行します。各ジョブを専用のコンテナーで実行するランナーが必要です（ [実行環境](../forms/ansible.html#its-execution-environment) を参照）。
+フォームは、ビルドが成功した実行環境を `executionEnvironment: rte-netapp` のように指定することで、そこでジョブを実行します。各ジョブを専用のコンテナーで実行するランナーが必要です（ [実行環境](../forms/ansible.html#its-execution-environment) を参照）。イメージは最後に成功したビルドのジョブを通じて見つけます。7.14.0 からは、環境が存在する限りそのジョブは [保持されます](../jobs/cleanup.html#job-retention) 。
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Jobmeldingen
@@ -54,14 +54,17 @@ Twee lijsten zeggen wanneer: `onStatus` voor hoe een job eindigt, `onEvent` voor
 - `success`, `failed` of `aborted`, de uitkomst van de job;
 - `warning`, een job die eindigde maar [aandacht vraagt](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (vanaf 7.12.0), een job die eindigde in success, warning of failed en iets op een host veranderde; het bericht noemt de hosts die hij veranderde;
+- `abandoned` (vanaf 7.14.0), een job die AnsibleForms kwijtraakte, omdat zijn runner of de node die hem volgde wegviel;
 - `any`, elk van deze eindes.
 
-Een afgewezen job is hier geen einde maar de gebeurtenis `reject` hieronder, of `timeout` als zijn goedkeuring een time-out had. Een job met status `abandoned` verstuurt niets.
+Een afgewezen job is hier geen einde maar de gebeurtenis `reject` hieronder, of `timeout` als zijn goedkeuring een time-out had. Tot en met 7.13 verstuurt een job met status `abandoned` niets.
+
+Vanaf 7.14.0 omvat `any`, of geen `onStatus`, ook een [verlaten job](../jobs/cleanup.html#abandoned-jobs), en `failed` niet. Het bericht wordt één keer verstuurd, 10 minuten of meer nadat de job werd verlaten, en alleen als hij dat dan nog is: een job die weer wordt gevolgd en in die tijd eindigt, verstuurt in plaats daarvan zijn echte einde.
 
 `onEvent` gaat af als er onderweg iets met een job gebeurt:
 
 - `launch` en `relaunch`, als hij start of opnieuw start;
-- `approve` en `reject`, als zijn goedkeuring beslist is, en `timeout`, als de time-out van de goedkeuring haar besliste;
+- `approve` en `reject`, als zijn goedkeuring beslist is, en `timeout`, als de time-out van de goedkeuring haar besliste of, vanaf 7.14.0, de tijdslimiet van de instantie (`APPROVAL_MAX_HOURS`);
 - `delete`, als de job wordt verwijderd;
 - `any`, elk daarvan.
 

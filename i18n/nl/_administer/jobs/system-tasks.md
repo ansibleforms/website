@@ -3,7 +3,7 @@ layout: default
 title: "Systeemtaken"
 parent: "Onderhoud"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # Systeemtaken
@@ -35,7 +35,7 @@ De server voert deze taken zelf uit, elk op een cron in de tijdzone van de serve
 | **Planningen synchroniseren** | Elke 5 minuten | Leest de planningen en de repository-pulls opnieuw uit de database, voor het geval een wijzigingsmelding werd gemist |
 | **Verlopen tokens verwijderen** | Elke dag om 03:00 | Verwijdert de verlopen aanmeldtokens, tokenintrekkingen en API-tokens |
 | **Oude auditregels verwijderen** | Elke dag om 03:30 | Verwijdert de auditregels die ouder zijn dan `AUDIT_RETENTION_DAYS` |
-| **Oude jobs verwijderen** | Elke dag om 02:30 | Verwijdert de voltooide jobs die ouder zijn dan `JOB_RETENTION_DAYS`, met hun uitvoer |
+| **Oude jobs verwijderen** | Elke dag om 02:30 | Verwijdert de voltooide jobs die ouder zijn dan `JOB_RETENTION_DAYS`, met hun uitvoer; vanaf 7.14.0 niet de laatste geslaagde build van een [uitvoeringsomgeving](cleanup.html#job-retention) |
 | **Database back-uppen** | Elke dag om middernacht | Maakt een back-up van de database en verwijdert de oudste nachtelijke back-ups boven `NIGHTLY_BACKUP_RETENTION` |
 | **Opgeslagen jobs opruimen** | Elke dag om 04:00 | Verwijdert de opgeslagen jobs voorbij hun vervaldatum of `STORED_JOB_UNUSED_DAYS` ongebruikt, en vergeet de nodes die een dag weg zijn |
 | **Config seed opnieuw toepassen** | Elke minuut | Past de [config seed](../seed/reloading.html) opnieuw toe als het bestand is gewijzigd |

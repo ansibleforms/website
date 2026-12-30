@@ -3,7 +3,7 @@ layout: default
 title: "Tryby"
 parent: "Runner AnsibleForms"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Jak runner komunikuje się z kontrolerem
@@ -44,7 +44,7 @@ Połączenie otwiera runner, więc działa to z sieci, która w ogóle nie przyj
 * **Sieć** : tylko ze strefy runnera do kontrolera, na porcie kontrolera, przez proxy, gdy tak mówi `HTTPS_PROXY`. Reverse proxy przed kontrolerem musi przepuszczać WebSocket na tej ścieżce (zobacz [WebSockety runnerów](../production/reverse-proxy.html#runner-websockets))
 * **Certyfikat** : certyfikat kontrolera jest sprawdzany. Prywatne CA wskaż przez `NODE_EXTRA_CA_CERTS` albo, tylko wewnątrz jednej zaufanej sieci, wyłącz sprawdzanie przez [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **Runner** : nie potrzebuje adresu, więc jego poświadczenie AnsibleForms zawiera tylko token
-* **Gotowość** : `/ready` odpowiada `503`, dopóki gniazdo do kontrolera nie jest otwarte
+* **Gotowość** : `/ready` odpowiada `503`, dopóki gniazdo do kontrolera nie jest otwarte, a w [runnerze AnsibleForms](runner/) od wersji 7.14.0 także wtedy, gdy nie może używać swojego silnika
 
 Przy kilku węzłach kontrolera za load balancerem gniazdo trzyma ten węzeł, do którego dotrze runner. Zadanie może uruchomić dowolny węzeł: węzeł, który trzyma gniazdo, wysyła je do runnera, w ciągu dwóch sekund, gdy zadanie uruchomiono na innym węźle.
 

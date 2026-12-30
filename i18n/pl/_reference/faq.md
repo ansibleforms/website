@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Najczęściej zadawane pytania
@@ -828,7 +828,7 @@ Więcej informacji o ytt znajdziesz na https://carvel.dev/ytt/.
 
 {: .important }  
 > Ta funkcja nie została gruntownie przetestowana i od czasu dodania jej jako usprawnienia nie otrzymano żadnych opinii.
-> Gdy konfiguracja bazowa albo plik kategorii, stałych lub ról w repozytorium jest szablonem ytt, projektant pokazuje formularze, kategorie i stałe tylko do odczytu. Plik formularza ze składnią ytt nie jest rozpoznawany: zapisanie go w projektancie zastępuje szablon jego wynikiem, więc zmieniaj go tam, gdzie jest przechowywany.
+> Gdy konfiguracja bazowa albo plik kategorii, stałych lub ról w repozytorium jest szablonem ytt, projektant pokazuje formularze, kategorie i stałe tylko do odczytu. Od wersji 7.14.0 plik formularzy, który jest szablonem ytt, też jest w projektancie tylko do odczytu, a zapis, który go zmienia, jest odrzucany, podczas gdy pozostałe pliki formularzy można edytować. Do wersji 7.13 nie jest rozpoznawany: zapisanie go w projektancie zastępuje szablon jego wynikiem, więc zmieniaj go tam, gdzie jest przechowywany.
 
 W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt. Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:
 

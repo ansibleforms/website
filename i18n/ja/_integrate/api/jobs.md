@@ -3,7 +3,7 @@ layout: default
 title: "ジョブ"
 parent: "REST API"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # ジョブ
@@ -173,7 +173,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 | 呼び出し | 操作 |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | 実行中または一時停止中のジョブを中止します |
+| `POST /api/v2/job/{id}/abort` | 実行中または一時停止中のジョブ、または承認ノードで待機しているワークフロージョブを中止します。7.14.0 からは、 `abortable: false` のフォームのジョブでは、管理者でない限り `403` を返します |
 | `POST /api/v2/job/{id}/pause` | 実行中のプレイブックまたはワークフローのジョブを、現在のステップの後で一時停止します ( [一時停止と再開](#pause-and-resume) を参照) |
 | `POST /api/v2/job/{id}/resume` | 一時停止中のジョブを再開します。まだ達していない一時停止を取り消すこともできます |
 | `POST /api/v2/job/{id}/relaunch` | ジョブを、実行したとおりに、または変更を加えて再起動します（ [再起動](../launch-validation/relaunching.html) を参照） |
@@ -247,7 +247,7 @@ curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bear
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-どちらも中止と同じ権限が必要です。ジョブの所有者、管理者、または `manageAllJobs` を持つロールで、 `showAllJobLogs` だけでは足りません。
+どちらも、ジョブの所有者、管理者、または `manageAllJobs` を持つロールが使えます。 `showAllJobLogs` だけでは足りません。フォームの `abortable: false` が拒否するのはジョブの中止だけで、一時停止や再開は拒否しません。
 
 拒否されると次の応答を返します。
 

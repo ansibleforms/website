@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "アップグレード"
 nav_order: 2
-translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
+translated_from: 10e2c253e5dce90efd9a02e9093f626bcff17364
 ---
 
 # Docker Compose
@@ -107,7 +107,7 @@ docker-compose プロジェクトは 3 つのコンテナーを実行します�
 7.9.0 から、 `rte` サービスは Node ランナーに代わって [AnsibleForms ランナー](../rte/runner/) です。エンジンのソケットを通して、各ジョブを `RTE_IMAGE` から専用のコンテナーで起動します。 `.env` は残したまま、リポジトリの `main` ブランチから `docker-compose.yml` を取得してください。
 
 * リポジトリの `.env` と同じように、 `RTE_ENGINE` 、 `ENGINE_SOCKET` 、 `ENGINE_SOCKET_GID` 、 `RTE_USER` を `.env` に追加します
-* `ENGINE_SOCKET_GID` には、リポジトリの `0` ではなく、自分のホストにあるエンジンのソケットのグループを設定します。グループが違うと、ランナーは正常に見えても、すべてのジョブが `/run/engine.sock` への `permission denied` で失敗します。
+* `ENGINE_SOCKET_GID` には、リポジトリの `0` ではなく、自分のホストにあるエンジンのソケットのグループを設定します。グループが違うと、すべてのジョブが `/run/engine.sock` への `permission denied` で失敗します。その場合、7.14.0 以降のランナーは unhealthy と表示され、設定すべきグループがログに示されます。それより古いランナーは正常に見えます。
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

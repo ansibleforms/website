@@ -3,7 +3,7 @@ layout: default
 title: "Posar tasques en pausa"
 parent: "Tasques"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Posar tasques en pausa
@@ -43,14 +43,14 @@ La sortida indica `Paused by` i `Resumed by` amb l'usuari, i la durada no compta
 
 ## Qui pot posar una tasca en pausa
 
-Posar en pausa i reprendre requereixen els mateixos permisos que avortar, sense una opció de rol pròpia:
+Posar en pausa i reprendre no tenen cap opció de rol pròpia; són per a qui pot actuar sobre la tasca:
 
 | Usuari | Pot posar en pausa i reprendre |
 |---|---|
 | El propietari de la tasca | Les seves pròpies tasques |
 | Admin (rol `admin`), o opció de rol `manageAllJobs` | Qualsevol tasca |
 
-`showAllJobLogs` mostra les tasques d'altres usuaris, però no et deixa posar-les en pausa.
+`showAllJobLogs` mostra les tasques d'altres usuaris, però no et deixa posar-les en pausa. L'`abortable: false` d'un formulari, que des de la 7.14.0 només deixa que un admin [avorti les seves tasques](actions.html#abort-a-job), no impedeix posar-les en pausa ni reprendre-les.
 
 ---
 

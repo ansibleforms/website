@@ -3,7 +3,7 @@ layout: default
 title: "Mettre des jobs en pause"
 parent: "Jobs"
 nav_order: 5
-translated_from: e353b8dd9917be2ba41d03556ce65985e5e51e75
+translated_from: b01295f653c2e2814b1e8322233606b6a4ec52c3
 ---
 
 # Mettre des jobs en pause
@@ -43,14 +43,14 @@ La sortie indique `Paused by` et `Resumed by` avec l'utilisateur, et la durée d
 
 ## Qui peut mettre un job en pause
 
-Mettre en pause et reprendre demandent les mêmes droits qu'un arrêt, sans option de rôle propre :
+Mettre en pause et reprendre n'ont pas d'option de rôle propre ; c'est réservé à ceux qui peuvent agir sur le job :
 
 | Utilisateur | Peut mettre en pause et reprendre |
 |---|---|
 | Le propriétaire du job | Ses propres jobs |
 | Admin (rôle `admin`), ou option de rôle `manageAllJobs` | Tout job |
 
-`showAllJobLogs` montre les jobs des autres utilisateurs, mais ne permet pas de les mettre en pause.
+`showAllJobLogs` montre les jobs des autres utilisateurs, mais ne permet pas de les mettre en pause. Le `abortable: false` d'un formulaire, qui depuis la 7.14.0 ne laisse qu'un admin [interrompre ses jobs](actions.html#abort-a-job), n'empêche ni leur mise en pause ni leur reprise.
 
 ---
 

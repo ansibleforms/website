@@ -3,7 +3,7 @@ layout: default
 title: "Processos del sistema"
 parent: "Manteniment"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # Processos del sistema
@@ -35,7 +35,7 @@ El servidor executa aquests processos sol, cadascun amb un cron a la zona horàr
 | **Sincronitzar les programacions** | Cada 5 minuts | Torna a llegir de la base de dades les programacions i els pulls dels repositoris, per si s'ha perdut un avís de canvi |
 | **Eliminar els tokens caducats** | Cada dia a les 03:00 | Elimina els tokens d'inici de sessió caducats, les revocacions de tokens i els tokens d'API |
 | **Eliminar auditoria antiga** | Cada dia a les 03:30 | Elimina les entrades d'auditoria més antigues que `AUDIT_RETENTION_DAYS` |
-| **Eliminar les tasques antigues** | Cada dia a les 02:30 | Elimina les tasques acabades més antigues que `JOB_RETENTION_DAYS`, amb la seva sortida |
+| **Eliminar les tasques antigues** | Cada dia a les 02:30 | Elimina les tasques acabades més antigues que `JOB_RETENTION_DAYS`, amb la seva sortida; des de la 7.14.0 no l'última compilació correcta d'un [entorn d'execució](cleanup.html#job-retention) |
 | **Copiar la base de dades** | Cada dia a mitjanit | Fa una còpia de seguretat de la base de dades i elimina les còpies nocturnes més antigues per sobre de `NIGHTLY_BACKUP_RETENTION` |
 | **Netejar tasques desades** | Cada dia a les 04:00 | Elimina les tasques desades caducades o sense ús durant `STORED_JOB_UNUSED_DAYS`, i oblida els nodes absents des de fa un dia |
 | **Tornar a aplicar el config seed** | Cada minut | Torna a aplicar el [config seed](../seed/reloading.html) quan el seu fitxer ha canviat |

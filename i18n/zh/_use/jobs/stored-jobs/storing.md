@@ -3,7 +3,7 @@ layout: default
 title: "保存和加载"
 parent: "保存的作业"
 nav_order: 1
-translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
+translated_from: d36d758e375f574b555b98f93461278715017aad
 ---
 
 # 保存和加载
@@ -30,5 +30,7 @@ translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
 | `allowStoredJobsViewAll` | 在**从已保存项加载**下看到其他用户共享的作业，每个作业都带有其所有者的名称 |
 
 默认只有管理员拥有这些选项。其他人只能看到其可以打开的表单的保存作业，且不含密码值；设置了 `allowStoredJobSharing: false` 的表单会关闭其保存作业的共享。
+
+从 7.14.0 起，保存的作业不会在任何层级保留密码：在列表的行、YAML 子表单或子表单对话框中输入的密码在 7.13 及之前会被保存，现在也会被排除。较早保存的作业会在升级后首次启动时清理。表单无法加载的保存作业会显示为不含任何值，在日志中写明，并在每天和每次启动时重试。此前创建的[备份](../../production/backups.html)，包括升级之前创建的备份，仍包含旧值。
 
 保存的作业保存在 AnsibleForms 数据库中（表 `stored_jobs` ），包含表单名称、以 `<type>/<username>` 表示的您的用户（例如 `local/admin` ），以及 JSON 格式的值。名称在每个用户和表单中必须唯一；用相同的名称再保存一个会失败，并提示 "A saved form with this name already exists."。

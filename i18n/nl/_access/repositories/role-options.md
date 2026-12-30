@@ -3,7 +3,7 @@ layout: default
 title: "Rolinstellingen"
 parent: "Rollen"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Rolinstellingen
@@ -53,7 +53,7 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 | **Jobs** | | |
 | `showJobs` | De jobpagina te zien | Aan |
 | `showAllJobLogs` | De jobs van elke gebruiker te zien, niet alleen de eigen | Alleen admins |
-| `manageAllJobs` | De jobs van elke gebruiker af te breken, te verwijderen en opnieuw te starten; verwijderen en opnieuw starten vereisen ook de twee instellingen hieronder (vanaf 7.3.0) | Alleen admins |
+| `manageAllJobs` | De jobs van elke gebruiker af te breken, te verwijderen en opnieuw te starten; verwijderen en opnieuw starten vereisen ook de twee instellingen hieronder (vanaf 7.3.0). Vanaf 7.14.0 worden de jobs van een formulier met `abortable: false` alleen door een admin afgebroken | Alleen admins |
 | `showExtravars` | De extravars van een formulier en van een job te zien | Aan |
 | `showDebugButtons` | De debugknoppen op een formulier te zien | Aan |
 | `showArtifacts` | De artifacts van een job te zien: wat een AWX-job teruggeeft, of wat een playbook met `set_stats` heeft verzameld | Aan |

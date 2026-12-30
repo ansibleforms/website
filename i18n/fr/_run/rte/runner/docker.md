@@ -3,7 +3,7 @@ layout: default
 title: "Docker et Podman"
 parent: "Runner AnsibleForms"
 nav_order: 3
-translated_from: 3cd05c461383f074e4575c82d91b1d093266f622
+translated_from: b93b4be196478a232398c89a3ed6b631145b4d2b
 ---
 
 # Le runner sur Docker et Podman
@@ -147,4 +147,4 @@ RTE_SPOOL_PATH=/var/lib/af-runner/spool RTE_CACHE_PATH=/var/lib/af-runner/files 
 ansibleforms-rte-runner
 ```
 
-`ansibleforms-rte-runner version` affiche sa version, et `ansibleforms-rte-runner health` vérifie qu'un Runner en marche écoute sur son `PORT`.
+`ansibleforms-rte-runner version` affiche sa version, et `ansibleforms-rte-runner health` vérifie qu'un Runner en marche répond sur son `PORT` et, depuis la 7.14.0, qu'il peut utiliser son moteur.

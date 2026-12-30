@@ -4,7 +4,7 @@ title: "Sauvegardes"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: cceb34e2e749b0568946a890def2541bbde831de
+translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
 ---
 
 # Sauvegardes
@@ -112,13 +112,13 @@ Un import accepte 10 GiB au plus, et 20 GiB une fois décompressé. Une archive 
 
 Restaurez depuis la [page **Sauvegardes**](../gui/administration.html#restore), avec **Créer une nouvelle sauvegarde avant la restauration** coché. Une restauration :
 
-* rejoue `ansibleforms.sql`, qui remplace toute la base de données ; depuis la 7.3.0, une sauvegarde d'une version plus ancienne est ensuite mise à jour à nouveau, comme au démarrage d'une nouvelle version, et un patch qui échoue est signalé
+* rejoue `ansibleforms.sql`, qui remplace toute la base de données ; depuis la 7.3.0, une sauvegarde d'une version plus ancienne est ensuite mise à jour à nouveau, comme au démarrage d'une nouvelle version, et un patch qui échoue est signalé. Depuis la 7.14.0, les tables que la sauvegarde ne contient pas, ajoutées par une version plus récente, sont supprimées avant cette mise à jour, sans quoi le jeton d'une connexion AWX et l'identifiant du serveur mail pouvaient être perdus
 * recopie `config.yaml` quand la sauvegarde en contient un, et remplace chaque dossier qu'elle contient par sa copie : les fichiers absents de la sauvegarde sont supprimés au lieu d'être conservés, les liens et le mode du dossier restent, et une copie qui échoue remet le dossier dans son état précédent. Un dossier que la sauvegarde ne contient pas, comme dans une sauvegarde d'avant la 7.11.0 qui ne contient que les formulaires, reste tel quel
 * ne restaure **pas** `managed.env`, car il décrit l'hôte d'où provient la sauvegarde. Le bouton **Restaurer l'environnement** le remet en place à la demande, conserve le fichier actuel sous `.env.bak`, et nécessite un redémarrage.
 
 Pour revenir à une version plus ancienne, restaurez la sauvegarde pendant que **cette** version tourne, ou à la main, jamais avec la plus récente, qui remet aussitôt la base de données à niveau : voir [Revenir à une version plus ancienne](../upgrading/index.html#going-back-to-an-older-release).
 
-Une sauvegarde sans dump utilisable est refusée ; après une restauration interrompue, corrigez la cause et restaurez à nouveau.
+Une sauvegarde sans dump utilisable est refusée ; depuis la 7.14.0, une sauvegarde dont le dump est tronqué l'est aussi, avant toute modification. Une restauration qui échoue à mi-chemin laisse la base de données partiellement restaurée : corrigez la cause et relancez la restauration, avant qu'AnsibleForms ne redémarre.
 
 Les jobs qui étaient en cours au moment de la sauvegarde reviennent comme `abandoned`, puisque plus rien ne les suit.
 

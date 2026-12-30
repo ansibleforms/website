@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Notifiche dei job
@@ -54,14 +54,17 @@ Due elenchi dicono quando: `onStatus` per come termina un job, `onEvent` per ci�
 - `success`, `failed` o `aborted`, l'esito del job;
 - `warning`, un job che è terminato ma [richiede attenzione](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (dalla 7.12.0), un job terminato in success, warning o failed che ha cambiato qualcosa su un host; il messaggio indica gli host che ha cambiato;
+- `abandoned` (dalla 7.14.0), un job che AnsibleForms ha perso, perché il suo runner o il nodo che lo seguiva è sparito;
 - `any`, ognuna di queste conclusioni.
 
-Un job rifiutato qui non è una conclusione ma l'evento `reject` qui sotto, o `timeout` quando la sua approvazione è scaduta. Un job `abandoned` non invia nulla.
+Un job rifiutato qui non è una conclusione ma l'evento `reject` qui sotto, o `timeout` quando la sua approvazione è scaduta. Fino alla 7.13 un job `abandoned` non invia nulla.
+
+Dalla 7.14.0 `any`, o nessun `onStatus`, comprende un [job abbandonato](../jobs/cleanup.html#abandoned-jobs), e `failed` no. Il suo messaggio viene inviato una volta sola, almeno 10 minuti dopo che il job è stato abbandonato, e solo quando lo è ancora: un job che viene di nuovo seguito e termina in quel tempo invia invece la sua vera conclusione.
 
 `onEvent` scatta quando succede qualcosa a un job lungo il percorso:
 
 - `launch` e `relaunch`, quando parte o riparte;
-- `approve` e `reject`, quando la sua approvazione viene decisa, e `timeout`, quando l'ha decisa il timeout dell'approvazione;
+- `approve` e `reject`, quando la sua approvazione viene decisa, e `timeout`, quando l'ha decisa il timeout dell'approvazione o, dalla 7.14.0, il limite di tempo dell'istanza (`APPROVAL_MAX_HOURS`);
 - `delete`, quando il job viene eliminato;
 - `any`, ognuno di questi.
 

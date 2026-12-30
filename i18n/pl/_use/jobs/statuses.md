@@ -3,7 +3,7 @@ layout: default
 title: "Stany zadań"
 parent: "Zadania"
 nav_order: 1
-translated_from: b7f336b003a634e00040e3bbe509a3c77494264f
+translated_from: 6dbf177840b6392d491a552080faaf9e9733f315
 ---
 
 # Stany zadań
@@ -25,7 +25,7 @@ AnsibleForms ustawia na zadaniu następujące stany. Lista pokazuje każdy stan 
 | Stan | Znaczenie | Co możesz zrobić |
 |---|---|---|
 | `running` | Zadanie działa lub zatwierdzone albo wstrzymane zadanie zostało wznowione | Śledzić jego wynik, przerwać je, wstrzymać playbook lub workflow |
-| `approve` | Zadanie czeka w [punkcie zatwierdzenia](../forms/approval.html), zanim się uruchomi, przed krokiem formularza wieloetapowego lub w węźle zatwierdzenia workflow | Zatwierdź je lub odrzuć, jeśli jesteś jednym z zatwierdzających |
+| `approve` | Zadanie czeka w [punkcie zatwierdzenia](../forms/approval.html), zanim się uruchomi, przed krokiem formularza wieloetapowego lub w węźle zatwierdzenia workflow | Zatwierdź je lub odrzuć, jeśli jesteś jednym z zatwierdzających; od 7.14.0 przerwij workflow w węźle zatwierdzenia, jeśli możesz przerwać zadanie |
 | `paused` | Zadanie czeka między dwoma krokami: ktoś je [wstrzymał](pausing.html) albo jego runner zrestartował się w trakcie playbooka | Wznowić je, przerwać je. Wstrzymane dłużej niż [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (domyślnie 24 godziny) jest przerywane |
 | `success` | Playbook, szablon lub każdy krok zakończył się bez błędów | Wyświetlić wynik, uruchomić ponownie, usunąć |
 | `failed` | Zadanie zakończyło się błędem lub samo uruchomienie się nie powiodło | Wyświetlić wynik, aby sprawdzić przyczynę, uruchomić ponownie, usunąć |

@@ -3,7 +3,7 @@ layout: default
 title: "作业操作"
 parent: "作业"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # 作业操作
@@ -116,7 +116,7 @@ fields:
 
 ## 中止作业
 
-在列表的行菜单（⋮）中点击**中止**，或在作业页面上点击**中止作业**，可以停止状态为 `running` 或 `paused` 的作业。确认后，AnsibleForms 会把该作业标记为中止：
+在列表的行菜单（⋮）中点击**中止**，或在作业页面上点击**中止作业**，可以停止状态为 `running` 或 `paused` 的作业，从 7.14.0 起还可以停止在其某个审批节点处等待的工作流。确认后，AnsibleForms 会把该作业标记为中止：
 
 * **Playbook**：[AnsibleForms 运行器](../rte/runner/) 会停止作业的容器，Node 运行器则停止 playbook 的进程及其 fork，作业以 `aborted` 结束（`Playbook was aborted by the operator`）。仍在等待运行器的作业会在开始前被中止。
 * **模板作业**（AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins）：AnsibleForms 请求运行器取消或停止该作业，作业以 `aborted` 结束。当运行器拒绝时，输出会显示 `Abort request denied` ，随后是 `reverting abort request` ，作业继续运行。仍在队列中的 Jenkins 构建会被移出队列。
@@ -124,6 +124,8 @@ fields:
 * **`multistep`**：正在运行的步骤也会被中止，尚未开始的步骤会被跳过（`skipping: [Abort is requested]`），主作业以 `aborted` 结束。
 
 您可以中止自己的作业；管理员，或者从 7.3.0 起角色设置了 `manageAllJobs` 的用户，可以中止任何作业。 `showAllJobLogs` 只让用户能看到其他用户的作业，而不能中止它们。
+
+带有 `abortable: false` 的表单不允许中止其作业。从 7.14.0 起，这在任何地方都适用于除管理员之外的所有人：其他人都没有**中止**按钮，API 也会以 `403` 拒绝，对具有 `manageAllJobs` 的角色也是如此。7.13 及之前，它只隐藏表单自身页面上的按钮。以表单当前的设置为准，对正在运行的作业也是如此；已删除或已重命名的表单的作业则照常中止。[已暂停作业的时间上限](pausing.html#the-pause-time-limit)仍然适用。
 
 ---
 

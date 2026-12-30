@@ -24,7 +24,7 @@ AnsibleForms sets the following statuses on a job. The list shows each status as
 | Status | Meaning | What you can do |
 |---|---|---|
 | `running` | The job is running, or an approved or paused job has resumed | Follow its output, abort it, pause a playbook or a workflow |
-| `approve` | The job waits at an [approval point](../forms/approval.html) before it runs, before a step of a multistep, or at an approval node of a workflow | Approve or reject it, if you are one of its approvers |
+| `approve` | The job waits at an [approval point](../forms/approval.html) before it runs, before a step of a multistep, or at an approval node of a workflow | Approve or reject it, if you are one of its approvers; from 7.14.0 abort a workflow at an approval node, if you may abort the job |
 | `paused` | The job holds between two steps: someone [paused](pausing.html) it, or its runner restarted under a playbook | Resume it, abort it. Left paused longer than [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 hours by default), it is aborted |
 | `success` | The playbook, template or every step finished without errors | View the output, relaunch, delete |
 | `failed` | The job ended with an error, or the launch itself failed | View the output to see why, relaunch, delete |

@@ -3,7 +3,7 @@ layout: default
 title: "Tarefas"
 parent: "API REST"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Tarefas
@@ -173,7 +173,7 @@ Estes endpoints atuam sobre uma tarefa existente:
 
 | Chamada | Ação |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Abortar uma tarefa em execução ou em pausa |
+| `POST /api/v2/job/{id}/abort` | Abortar uma tarefa em execução ou em pausa, ou uma tarefa de workflow à espera num nó de aprovação. A partir da 7.14.0 uma tarefa de um formulário com `abortable: false` responde `403`, a menos que seja administrador |
 | `POST /api/v2/job/{id}/pause` | Pausar uma tarefa de playbook ou de workflow em execução após o seu passo atual (consulte [Pausar e retomar](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Retomar uma tarefa em pausa, ou retirar uma pausa ainda não alcançada |
 | `POST /api/v2/job/{id}/relaunch` | Relançar uma tarefa, tal como foi executada ou com alterações (consulte [Relançar](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Uma pausa responde assim que é pedida: a tarefa termina a sua tarefa Ansible (u
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Ambas exigem os mesmos direitos que interromper: o dono da tarefa, um administrador, ou uma função com `manageAllJobs`, não só `showAllJobLogs`.
+Ambas são para o dono da tarefa, um administrador, ou uma função com `manageAllJobs`, não só `showAllJobLogs`. O `abortable: false` de um formulário recusa apenas a interrupção das suas tarefas, não a sua pausa nem a sua retoma.
 
 Recusam com estas respostas:
 

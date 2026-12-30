@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Perguntas frequentes
@@ -828,7 +828,7 @@ Para mais informação sobre o ytt, consulte https://carvel.dev/ytt/.
 
 {: .important }  
 > Esta funcionalidade não foi testada de forma extensiva, e não foi recebido nenhum feedback desde que foi adicionada como melhoria.
-> Quando a configuração base, ou o ficheiro de categorias, constantes ou funções de um repositório, é um template ytt, o Designer mostra os formulários, as categorias e as constantes só de leitura. Um ficheiro de formulário com sintaxe ytt não é reconhecido: guardá-lo no Designer substitui o template pelo seu resultado, por isso altere-o onde está guardado.
+> Quando a configuração base, ou o ficheiro de categorias, constantes ou funções de um repositório, é um template ytt, o Designer mostra os formulários, as categorias e as constantes só de leitura. A partir da 7.14.0 um ficheiro de formulários que é um template ytt também é só de leitura no Designer, e uma gravação que o altere é recusada, enquanto os outros ficheiros de formulários continuam editáveis. Até à 7.13 não é reconhecido: guardá-lo no Designer substitui o template pelo seu resultado, por isso altere-o onde está guardado.
 
 Tem de existir um diretório `lib` no diretório raiz; é incluído automaticamente na chamada ao ytt. Os dados podem ser fornecidos globalmente definindo variáveis de ambiente com prefixo:
 

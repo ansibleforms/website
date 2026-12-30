@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Notificacions de tasques
@@ -54,14 +54,17 @@ Dues llistes diuen quan: `onStatus` per a com acaba una tasca, `onEvent` per al 
 - `success`, `failed` o `aborted`, el resultat de la tasca;
 - `warning`, una tasca que ha acabat però [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (des de la 7.12.0), una tasca que ha acabat amb success, warning o failed i ha canviat alguna cosa en un host; el missatge indica els hosts que ha canviat;
+- `abandoned` (des de la 7.14.0), una tasca que AnsibleForms ha perdut, perquè el seu runner o el node que la seguia ha desaparegut;
 - `any`, qualsevol d'aquests finals.
 
-Una tasca rebutjada no és aquí un final, sinó l'esdeveniment `reject` de més avall, o `timeout` quan la seva aprovació ha caducat. Una tasca `abandoned` no envia res.
+Una tasca rebutjada no és aquí un final, sinó l'esdeveniment `reject` de més avall, o `timeout` quan la seva aprovació ha caducat. Fins a la 7.13 una tasca `abandoned` no envia res.
+
+Des de la 7.14.0 `any`, o no posar `onStatus`, inclou una [tasca abandonada](../jobs/cleanup.html#abandoned-jobs), i `failed` no. El seu missatge s'envia una sola vegada, 10 minuts o més després que la tasca s'hagi abandonat, i només si encara ho està: una tasca que es torna a seguir i acaba en aquest temps envia en canvi el seu final real.
 
 `onEvent` es dispara quan li passa alguna cosa a una tasca pel camí:
 
 - `launch` i `relaunch`, quan comença o torna a començar;
-- `approve` i `reject`, quan es decideix la seva aprovació, i `timeout`, quan l'ha decidida el temps d'espera de l'aprovació;
+- `approve` i `reject`, quan es decideix la seva aprovació, i `timeout`, quan l'ha decidida el temps d'espera de l'aprovació o, des de la 7.14.0, el límit de temps de la instància (`APPROVAL_MAX_HOURS`);
 - `delete`, quan s'elimina la tasca;
 - `any`, qualsevol d'aquests.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "升级"
 nav_order: 2
-translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
+translated_from: 10e2c253e5dce90efd9a02e9093f626bcff17364
 ---
 
 # Docker Compose
@@ -107,7 +107,7 @@ docker-compose 项目运行三个容器：MySQL（`mysqldb`）、AnsibleForms（
 从 7.9.0 起，`rte` 服务是 [AnsibleForms 运行器](../rte/runner/)，取代了 Node 运行器：它通过引擎的套接字，从 `RTE_IMAGE` 在独立的容器中启动每个作业。保留您的 `.env`，从仓库的 `main` 分支获取 `docker-compose.yml`：
 
 * 像仓库的 `.env` 那样，在你的 `.env` 中添加 `RTE_ENGINE`、`ENGINE_SOCKET`、`ENGINE_SOCKET_GID` 和 `RTE_USER`
-* 把 `ENGINE_SOCKET_GID` 设为您主机上引擎套接字的所属组，而不是仓库中的 `0`。组不正确时，运行器看起来正常，但每个作业都会失败，并在 `/run/engine.sock` 上报告 `permission denied`：
+* 把 `ENGINE_SOCKET_GID` 设为您主机上引擎套接字的所属组，而不是仓库中的 `0`。组不正确时，每个作业都会失败，并在 `/run/engine.sock` 上报告 `permission denied`。7.14.0 或更高版本的运行器此时会显示为不健康，其日志会写明要设置的组；更早的版本看起来正常：
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

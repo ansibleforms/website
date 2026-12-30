@@ -3,7 +3,7 @@ layout: default
 title: "Acciones de trabajo"
 parent: "Trabajos"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Acciones de trabajo
@@ -116,7 +116,7 @@ Un formulario también puede iniciar un trabajo sin que una persona pulse **Envi
 
 ## Abortar un trabajo
 
-**Abortar** en el menú de la fila (⋮) de la lista, o **Abortar trabajo** en la página del trabajo, detiene un trabajo con estado `running` o `paused`. Tras confirmar, AnsibleForms marca el trabajo para abortarlo:
+**Abortar** en el menú de la fila (⋮) de la lista, o **Abortar trabajo** en la página del trabajo, detiene un trabajo con estado `running` o `paused` y, desde la 7.14.0, un workflow que espera en uno de sus nodos de aprobación. Tras confirmar, AnsibleForms marca el trabajo para abortarlo:
 
 * **Un playbook**: el [runner de AnsibleForms](../rte/runner/) detiene el contenedor del trabajo, el runner de Node el proceso del playbook con sus forks, y el trabajo termina como `aborted` (`Playbook was aborted by the operator`). Un trabajo que aún espera un runner se aborta antes de empezar.
 * **Un trabajo de plantilla** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms pide al runner que cancele o detenga el trabajo, y el trabajo termina como `aborted`. Cuando el runner se niega, la salida muestra `Abort request denied`, seguido de `reverting abort request`, y el trabajo sigue ejecutándose. Un build de Jenkins que aún está en la cola se saca de ella.
@@ -124,6 +124,8 @@ Un formulario también puede iniciar un trabajo sin que una persona pulse **Envi
 * **`multistep`**: el paso en ejecución también se aborta, los pasos que aún no han empezado se omiten (`skipping: [Abort is requested]`), y el trabajo principal termina como `aborted`.
 
 Puedes abortar tus propios trabajos; un administrador, o desde la 7.3.0 un usuario cuyo rol activa `manageAllJobs`, puede abortar cualquier trabajo. `showAllJobLogs` permite a un usuario ver los trabajos de otros usuarios, no abortarlos.
+
+Un formulario con `abortable: false` impide que se aborten sus trabajos. Desde la 7.14.0 eso vale en todas partes y para todos salvo un admin: nadie más tiene un botón **Abortar**, y la API lo rechaza con `403`, también para un rol con `manageAllJobs`. Hasta la 7.13 solo ocultaba el botón en la página del propio formulario. Decide el formulario tal como está ahora, también para un trabajo en ejecución, y los trabajos de un formulario que se eliminó o se renombró se abortan como de costumbre. El [límite de tiempo de un trabajo en pausa](pausing.html#the-pause-time-limit) se sigue aplicando.
 
 ---
 

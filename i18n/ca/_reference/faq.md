@@ -2,7 +2,7 @@
 layout: default
 title: "PMF"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Preguntes més freqüents
@@ -828,7 +828,7 @@ Per a més informació sobre ytt, consulta https://carvel.dev/ytt/.
 
 {: .important }  
 > Aquesta funció no s'ha provat a fons, i no s'ha rebut cap comentari des que es va afegir com a millora.
-> Quan la configuració base, o el fitxer de categories, constants o rols d'un repositori, és una plantilla de ytt, el Dissenyador mostra els formularis, les categories i les constants en mode de només lectura. Un fitxer de formulari amb sintaxi de ytt no es reconeix: desar-lo al Dissenyador substitueix la plantilla pel seu resultat, així que canvia'l allà on es guarda.
+> Quan la configuració base, o el fitxer de categories, constants o rols d'un repositori, és una plantilla de ytt, el Dissenyador mostra els formularis, les categories i les constants en mode de només lectura. Des de la 7.14.0 un fitxer de formularis que és una plantilla de ytt també és de només lectura al Dissenyador, i es rebutja desar un canvi que l'afecti, mentre que els altres fitxers de formularis es poden continuar editant. Fins a la 7.13 no es reconeix: desar-lo al Dissenyador substitueix la plantilla pel seu resultat, així que canvia'l allà on es guarda.
 
 Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt. Es poden proporcionar dades globalment definint variables d'entorn amb prefix:
 

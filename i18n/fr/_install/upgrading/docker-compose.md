@@ -3,7 +3,7 @@ layout: default
 title: "Docker Compose"
 parent: "Mise à niveau"
 nav_order: 2
-translated_from: 1062131ca0c146ca2ec8b7bb2723396a2342781f
+translated_from: 10e2c253e5dce90efd9a02e9093f626bcff17364
 ---
 
 # Docker Compose
@@ -107,7 +107,7 @@ L'[installateur](../installation/installer.html#upgrade) effectue ces étapes de
 Depuis la 7.9.0, le service `rte` est le [runner AnsibleForms](../rte/runner/), à la place du runner Node : il lance chaque job dans un conteneur à lui, depuis `RTE_IMAGE`, par le socket du moteur. Reprenez `docker-compose.yml` de la branche `main` du dépôt, en gardant votre `.env` :
 
 * Ajoutez `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` et `RTE_USER` à votre `.env`, comme le `.env` du dépôt les a
-* Mettez dans `ENGINE_SOCKET_GID` le groupe du socket du moteur sur votre hôte, pas le `0` du dépôt. Avec le mauvais groupe, le runner semble en bonne santé, mais chaque job échoue avec `permission denied` sur `/run/engine.sock` :
+* Mettez dans `ENGINE_SOCKET_GID` le groupe du socket du moteur sur votre hôte, pas le `0` du dépôt. Avec le mauvais groupe, chaque job échoue avec `permission denied` sur `/run/engine.sock`. Un runner en 7.14.0 ou plus récent s'affiche alors comme unhealthy, et son journal nomme le groupe à définir ; un plus ancien semble en bonne santé :
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

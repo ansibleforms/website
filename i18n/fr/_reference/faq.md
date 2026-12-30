@@ -2,7 +2,7 @@
 layout: default
 title: "FAQ"
 nav_order: 3
-translated_from: 55a4571d902c82f58269e622922322c2410854f6
+translated_from: c08c3289f90c50812d3b6bb49aaad3f1f0311695
 ---
 
 # Questions fréquentes
@@ -828,7 +828,7 @@ Pour plus d'informations sur ytt, voir https://carvel.dev/ytt/.
 
 {: .important }  
 > Cette fonctionnalité n'a pas été testée en profondeur, et aucun retour n'a été reçu depuis son ajout comme amélioration.
-> Quand la configuration de base, ou le fichier de catégories, de constantes ou de rôles d'un dépôt, est un modèle ytt, le concepteur affiche les formulaires, les catégories et les constantes en lecture seule. Un fichier de formulaire avec de la syntaxe ytt n'est pas reconnu : l'enregistrer dans le concepteur remplace le modèle par son résultat, modifiez-le donc là où il est conservé.
+> Quand la configuration de base, ou le fichier de catégories, de constantes ou de rôles d'un dépôt, est un modèle ytt, le concepteur affiche les formulaires, les catégories et les constantes en lecture seule. Depuis la 7.14.0, un fichier de formulaires qui est un modèle ytt est aussi en lecture seule dans le concepteur, et un enregistrement qui le modifie est refusé, tandis que les autres fichiers de formulaires restent modifiables. Jusqu'à la 7.13, il n'est pas reconnu : l'enregistrer dans le concepteur remplace le modèle par son résultat, modifiez-le donc là où il est conservé.
 
 Un répertoire `lib` doit exister dans le répertoire racine ; il est inclus automatiquement dans l'appel à ytt. Des données peuvent être fournies globalement en définissant des variables d'environnement préfixées :
 

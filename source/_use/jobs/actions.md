@@ -115,7 +115,7 @@ A form can also start a job without a person pressing **Submit**:
 
 ## Abort a job
 
-**Abort** in the row's menu (⋮) of the list, or **Abort job** on the job's page, stops a job with status `running` or `paused`. After you confirm, AnsibleForms marks the job for abort:
+**Abort** in the row's menu (⋮) of the list, or **Abort job** on the job's page, stops a job with status `running` or `paused`, and from 7.14.0 a workflow waiting at one of its approval nodes. After you confirm, AnsibleForms marks the job for abort:
 
 * **A playbook**: the [AnsibleForms runner](../rte/runner/) stops the job's container, the Node runner the playbook's process with its forks, and the job ends `aborted` (`Playbook was aborted by the operator`). A job still waiting for a runner is aborted before it starts.
 * **A template job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms asks the runner to cancel or stop the job, and the job ends as `aborted`. When the runner refuses, the output shows `Abort request denied`, followed by `reverting abort request`, and the job keeps running. A Jenkins build still in the queue is taken out of it.
@@ -123,6 +123,8 @@ A form can also start a job without a person pressing **Submit**:
 * **`multistep`**: the step that is running is aborted too, the steps that have not started yet are skipped (`skipping: [Abort is requested]`), and the main job ends as `aborted`.
 
 You can abort your own jobs; an admin, or from 7.3.0 a user whose role sets `manageAllJobs`, can abort any job. `showAllJobLogs` lets a user see other users' jobs, not abort them.
+
+A form with `abortable: false` keeps its jobs from being aborted. From 7.14.0 that holds everywhere and for everybody but an admin: nobody else has an **Abort** button, and the API refuses it with `403`, for a role with `manageAllJobs` too. Up to 7.13 it only hid the button on the form's own page. The form as it is now decides, for a running job too, and the jobs of a form that was removed or renamed are aborted as usual. The [time limit of a paused job](pausing.html#the-pause-time-limit) still applies.
 
 ---
 

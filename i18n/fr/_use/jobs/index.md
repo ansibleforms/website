@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Jobs
@@ -98,10 +98,10 @@ Les jobs qu'un utilisateur voit dépendent de ses rôles :
 |---|---|
 | Admin (rôle `admin`) | Tous les jobs |
 | Option de rôle `showAllJobLogs` | Tous les jobs |
-| Option de rôle `manageAllJobs` (depuis la 7.3.0) | Tous les jobs, et peut les arrêter, les supprimer et les relancer |
+| Option de rôle `manageAllJobs` (depuis la 7.3.0) | Tous les jobs, et peut les arrêter, les supprimer et les relancer ; depuis la 7.14.0, pas arrêter ceux d'un formulaire avec `abortable: false` |
 | Tout autre utilisateur | Leurs propres jobs, et les jobs en attente d'une approbation qu'ils peuvent donner : par leur rôle et, depuis la 7.12.0, par groupe, par utilisateur ou en tant que [délégué](../profile/approvals/delegating.html) |
 
-Jusqu'à la 7.2, tout utilisateur pouvait ouvrir n'importe quel job en attente d'approbation, extravars et sortie comprises ; depuis la 7.3.0, seuls son propriétaire et ses approbateurs le peuvent. Voir un job ne donne pas droit à toutes les actions sur lui : arrêter, supprimer et relancer le job d'un autre utilisateur demande d'être admin ou d'avoir `manageAllJobs`, et `showAllJobLogs` ne fait qu'afficher les jobs. Supprimer demande aussi `allowJobDeletion`, et relancer `allowJobRelaunch`.
+Jusqu'à la 7.2, tout utilisateur pouvait ouvrir n'importe quel job en attente d'approbation, extravars et sortie comprises ; depuis la 7.3.0, seuls son propriétaire et ses approbateurs le peuvent. Voir un job ne donne pas droit à toutes les actions sur lui : arrêter, supprimer et relancer le job d'un autre utilisateur demande d'être admin ou d'avoir `manageAllJobs`, et `showAllJobLogs` ne fait qu'afficher les jobs. Depuis la 7.14.0, seul un admin arrête les jobs d'un formulaire avec `abortable: false`. Supprimer demande aussi `allowJobDeletion`, et relancer `allowJobRelaunch`.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: "Job-Aktionen"
 parent: "Jobs"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Job-Aktionen
@@ -116,7 +116,7 @@ Ein Formular kann einen Job auch starten, ohne dass eine Person auf **Senden** k
 
 ## Einen Job abbrechen
 
-**Abbrechen** im Zeilenmenü (⋮) der Liste oder **Job abbrechen** auf der Seite des Jobs stoppt einen Job mit Status `running` oder `paused`. Nach Ihrer Bestätigung markiert AnsibleForms den Job zum Abbruch:
+**Abbrechen** im Zeilenmenü (⋮) der Liste oder **Job abbrechen** auf der Seite des Jobs stoppt einen Job mit Status `running` oder `paused` und ab 7.14.0 einen Workflow, der an einem seiner Genehmigungsknoten wartet. Nach Ihrer Bestätigung markiert AnsibleForms den Job zum Abbruch:
 
 * **Ein Playbook**: Der [AnsibleForms-Runner](../rte/runner/) stoppt den Container des Jobs, der Node-Runner den Prozess des Playbooks mit seinen Forks, und der Job endet `aborted` (`Playbook was aborted by the operator`). Ein Job, der noch auf einen Runner wartet, wird abgebrochen, bevor er startet.
 * **Ein Vorlagen-Job** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms bittet den Runner, den Job abzubrechen oder zu stoppen, und der Job endet als `aborted`. Lehnt der Runner ab, zeigt die Ausgabe `Abort request denied`, gefolgt von `reverting abort request`, und der Job läuft weiter. Ein Jenkins-Build, der noch in der Warteschlange steht, wird daraus entfernt.
@@ -124,6 +124,8 @@ Ein Formular kann einen Job auch starten, ohne dass eine Person auf **Senden** k
 * **`multistep`**: Der gerade laufende Schritt wird ebenfalls abgebrochen, die noch nicht gestarteten Schritte werden übersprungen (`skipping: [Abort is requested]`), und der Hauptjob endet als `aborted`.
 
 Sie können Ihre eigenen Jobs abbrechen; ein Admin oder ab 7.3.0 ein Benutzer, dessen Rolle `manageAllJobs` setzt, kann jeden Job abbrechen. `showAllJobLogs` lässt einen Benutzer die Jobs anderer Benutzer sehen, aber nicht abbrechen.
+
+Ein Formular mit `abortable: false` verhindert, dass seine Jobs abgebrochen werden. Ab 7.14.0 gilt das überall und für alle außer Admins: Niemand sonst hat eine Schaltfläche **Abbrechen**, und die API verweigert es mit `403`, auch einer Rolle mit `manageAllJobs`. Bis 7.13 blendete es nur die Schaltfläche auf der eigenen Seite des Formulars aus. Es entscheidet das Formular, wie es jetzt ist, auch für einen laufenden Job, und die Jobs eines entfernten oder umbenannten Formulars werden wie üblich abgebrochen. Das [Zeitlimit eines pausierten Jobs](pausing.html#the-pause-time-limit) gilt weiterhin.
 
 ---
 

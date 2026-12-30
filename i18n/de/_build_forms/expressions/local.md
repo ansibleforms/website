@@ -3,7 +3,7 @@ layout: default
 title: "Lokale Ausdrücke"
 parent: "Ausdrücke"
 nav_order: 2
-translated_from: fbfe16a1d9397e66d7600396067896670ccdf00b
+translated_from: 723cc241ece974e92fc7b6e057dba7ad191efa97
 ---
 
 # Lokale Ausdrücke
@@ -116,8 +116,8 @@ AnsibleForms bringt einen eigenen Helfer mit, der diesen Code kurz hält.
 ```javascript
 /* 
   fnArray.from($(your_array_field))                               // custom helper library
-      .filterBy({property1:'value1',property2:'value2', ...})     // filters by property value (a string, * wildcards allowed)
-      .regexBy({property1:'regex1',property2:'regex2', ...})      // filters the array by property matched against regex
+      .filterBy({property1:'value1',property2:'value2', ...})     // filters by property value (* wildcards allowed ; a string, from 7.14.0 a boolean or a number too)
+      .regexBy({property1:'regex1',property2:'regex2', ...})      // filters the array by property matched against regex (from 7.14.0 a number or a boolean too)
       .distinctBy('property1','property2', ...)                   // will make the array entries unique by property
       .selectAttr({prop1:'property1',prop2:'property2'})          // only selects a certain property, and you can relabel them
       .sortBy('property1','-property2', ...)                      // will order the array.  To have descending add a "-" (minus) before the property
@@ -148,7 +148,7 @@ AnsibleForms bringt einen eigenen Helfer mit, der diesen Code kurz hält.
 
 fnArray.from($(mylist))         /* take data from another field 'mylist' */
 .regexBy({name:'.*man$'})       /* name must end with 'man' */
-.filterBy({has_ability:'true'}) /* must have abilities (a string: 'true', not true) */
+.filterBy({has_ability:'true'}) /* must have abilities (from 7.14.0 true works too, up to 7.13 only the string 'true') */
 .selectAttr({name:'name',ability:'ability'})   /* only take properties name and ability */
 .sortBy('-name')                /* sort by name descending */
 

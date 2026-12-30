@@ -3,7 +3,7 @@ layout: default
 title: "Ações sobre tarefas"
 parent: "Tarefas"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Ações sobre tarefas
@@ -116,7 +116,7 @@ Um formulário também pode iniciar uma tarefa sem que uma pessoa carregue em **
 
 ## Interromper uma tarefa
 
-**Interromper** no menu da linha (⋮) da lista, ou **Interromper tarefa** na página da tarefa, para uma tarefa com o estado `running` ou `paused`. Depois de confirmar, o AnsibleForms marca a tarefa para interrupção:
+**Interromper** no menu da linha (⋮) da lista, ou **Interromper tarefa** na página da tarefa, para uma tarefa com o estado `running` ou `paused`, e a partir da 7.14.0 um workflow à espera num dos seus nós de aprovação. Depois de confirmar, o AnsibleForms marca a tarefa para interrupção:
 
 * **Um playbook**: o [runner AnsibleForms](../rte/runner/) para o contentor da tarefa, o runner Node o processo do playbook com os seus forks, e a tarefa termina `aborted` (`Playbook was aborted by the operator`). Uma tarefa ainda à espera de um runner é interrompida antes de arrancar.
 * **Uma tarefa de template** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): o AnsibleForms pede ao runner que cancele ou pare a tarefa, e a tarefa termina como `aborted`. Quando o runner recusa, a saída mostra `Abort request denied`, seguido de `reverting abort request`, e a tarefa continua em execução. Um build de Jenkins ainda na fila é retirado dela.
@@ -124,6 +124,8 @@ Um formulário também pode iniciar uma tarefa sem que uma pessoa carregue em **
 * **`multistep`**: o passo em execução também é interrompido, os passos que ainda não começaram são saltados (`skipping: [Abort is requested]`), e a tarefa principal termina como `aborted`.
 
 Pode interromper as suas próprias tarefas; um administrador, ou a partir da 7.3.0 um utilizador cuja função defina `manageAllJobs`, pode interromper qualquer tarefa. `showAllJobLogs` permite a um utilizador ver as tarefas de outros utilizadores, não interrompê-las.
+
+Um formulário com `abortable: false` impede que as suas tarefas sejam interrompidas. A partir da 7.14.0 isso vale em todo o lado e para todos menos um administrador: mais ninguém tem um botão **Interromper**, e a API recusa-o com `403`, também a uma função com `manageAllJobs`. Até à 7.13 só escondia o botão na própria página do formulário. Decide o formulário tal como está agora, também para uma tarefa em execução, e as tarefas de um formulário que foi removido ou mudou de nome interrompem-se como de costume. O [limite de tempo de uma tarefa em pausa](pausing.html#the-pause-time-limit) continua a aplicar-se.
 
 ---
 

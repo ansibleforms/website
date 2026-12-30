@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Powiadomienia o zadaniach
@@ -54,14 +54,17 @@ Kiedy wysyłać, mówią dwie listy: `onStatus` dla tego, jak zadanie się końc
 - `success`, `failed` lub `aborted`, wynik zadania;
 - `warning`, zadanie, które się zakończyło, ale [wymaga uwagi](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (od 7.12.0), zadanie, które zakończyło się ze statusem success, warning lub failed i coś zmieniło na hoście; wiadomość wymienia zmienione hosty;
+- `abandoned` (od 7.14.0), zadanie, które AnsibleForms utracił, bo zniknął jego runner lub węzeł, który je śledził;
 - `any`, każde z tych zakończeń.
 
-Odrzucone zadanie nie jest tu zakończeniem, lecz zdarzeniem `reject` poniżej, albo `timeout`, gdy upłynął limit czasu jego zatwierdzenia. Zadanie `abandoned` nie wysyła niczego.
+Odrzucone zadanie nie jest tu zakończeniem, lecz zdarzeniem `reject` poniżej, albo `timeout`, gdy upłynął limit czasu jego zatwierdzenia. Do wersji 7.13 zadanie `abandoned` nie wysyła niczego.
+
+Od wersji 7.14.0 `any` lub brak `onStatus` obejmuje [porzucone zadanie](../jobs/cleanup.html#abandoned-jobs), a `failed` go nie obejmuje. Jego wiadomość jest wysyłana raz, co najmniej 10 minut po porzuceniu zadania i tylko wtedy, gdy nadal jest porzucone: zadanie, które znów jest śledzone i kończy się w tym czasie, wysyła zamiast tego swoje rzeczywiste zakończenie.
 
 `onEvent` działa, gdy coś dzieje się z zadaniem po drodze:
 
 - `launch` i `relaunch`, gdy startuje lub startuje ponownie;
-- `approve` i `reject`, gdy zapada decyzja o jego zatwierdzeniu, oraz `timeout`, gdy zdecydował o nim limit czasu zatwierdzenia;
+- `approve` i `reject`, gdy zapada decyzja o jego zatwierdzeniu, oraz `timeout`, gdy zdecydował o nim limit czasu zatwierdzenia lub, od wersji 7.14.0, limit czasu instancji (`APPROVAL_MAX_HOURS`);
 - `delete`, gdy zadanie zostaje usunięte;
 - `any`, każde z nich.
 

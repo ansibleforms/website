@@ -3,7 +3,7 @@ layout: default
 title: "Speichern und laden"
 parent: "Gespeicherte Jobs"
 nav_order: 1
-translated_from: 049750d9dab6cd6030f2bb7b0fb8c74a5d5522b0
+translated_from: d36d758e375f574b555b98f93461278715017aad
 ---
 
 # Speichern und laden
@@ -30,5 +30,7 @@ Ab 7.5.0 lässt sich ein gespeicherter Job teilen. Er bleibt Ihrer: Die anderen 
 | `allowStoredJobsViewAll` | Die geteilten Jobs anderer Benutzer unter **Aus Speicher laden** sehen, jeden mit dem Namen seines Besitzers |
 
 Standardmäßig haben sie nur Admins. Die anderen sehen einen gespeicherten Job nur bei einem Formular, das sie öffnen dürfen, und ohne seine Passwortwerte, und ein Formular mit `allowStoredJobSharing: false` schaltet das Teilen für seine gespeicherten Jobs aus.
+
+Ab 7.14.0 behält ein gespeicherter Job in keiner Tiefe ein Passwort: Auch die in den Zeilen einer Liste, in einem YAML-Unterformular oder im Dialog eines Unterformulars eingegebenen, die bis 7.13 gespeichert wurden, werden weggelassen. Ältere gespeicherte Jobs werden beim ersten Start nach der Aktualisierung bereinigt. Einer, dessen Formular nicht geladen werden kann, wird ohne Werte angezeigt, im Protokoll genannt und jeden Tag sowie bei jedem Start erneut versucht. Vorher erstellte [Backups](../../production/backups.html), auch das vor der Aktualisierung erstellte, enthalten weiterhin die alten Werte.
 
 Gespeicherte Jobs liegen in der AnsibleForms-Datenbank (Tabelle `stored_jobs`), mit dem Formularnamen, Ihrem Benutzer als `<type>/<username>` (zum Beispiel `local/admin`) und den Werten als JSON. Ein Name muss pro Benutzer und Formular eindeutig sein; das Speichern eines zweiten mit demselben Namen schlägt mit „Ein gespeichertes Formular mit diesem Namen existiert bereits.“ fehl.

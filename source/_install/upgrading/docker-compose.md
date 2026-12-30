@@ -106,7 +106,7 @@ The [installer](../installation/installer.html#upgrade) does these steps on its 
 From 7.9.0 the `rte` service is the [AnsibleForms runner](../rte/runner/), in place of the Node runner: it starts each job in a container of its own, from `RTE_IMAGE`, through the engine's socket. Take `docker-compose.yml` from the repository's `main` branch, keeping your `.env`:
 
 * Add `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` and `RTE_USER` to your `.env`, as the repository's `.env` has them
-* Set `ENGINE_SOCKET_GID` to the group of the engine's socket on your host, not the `0` of the repository. With the wrong group the runner looks healthy, but every job fails with `permission denied` on `/run/engine.sock`:
+* Set `ENGINE_SOCKET_GID` to the group of the engine's socket on your host, not the `0` of the repository. With the wrong group every job fails with `permission denied` on `/run/engine.sock`. A runner of 7.14.0 or later then shows as unhealthy, and its log names the group to set; an older one looks healthy:
 
   ```bash
   sudo sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env

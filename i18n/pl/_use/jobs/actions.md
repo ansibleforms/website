@@ -3,7 +3,7 @@ layout: default
 title: "Akcje na zadaniach"
 parent: "Zadania"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Akcje na zadaniach
@@ -116,7 +116,7 @@ Formularz może też uruchomić zadanie bez naciskania **Wyślij** przez człowi
 
 ## Przerywanie zadania
 
-**Przerwij** w menu wiersza (⋮) listy lub **Przerwij zadanie** na stronie zadania zatrzymuje zadanie o stanie `running` lub `paused`. Po potwierdzeniu AnsibleForms oznacza zadanie do przerwania:
+**Przerwij** w menu wiersza (⋮) listy lub **Przerwij zadanie** na stronie zadania zatrzymuje zadanie o stanie `running` lub `paused`, a od wersji 7.14.0 także workflow czekający w jednym ze swoich węzłów zatwierdzenia. Po potwierdzeniu AnsibleForms oznacza zadanie do przerwania:
 
 * **Playbook**: [runner AnsibleForms](../rte/runner/) zatrzymuje kontener zadania, a runner Node proces playbooka z jego forkami, i zadanie kończy się jako `aborted` (`Playbook was aborted by the operator`). Zadanie, które wciąż czeka na runner, jest przerywane, zanim się uruchomi.
 * **Zadanie szablonu** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms prosi runner o anulowanie lub zatrzymanie zadania, a zadanie kończy się jako `aborted`. Gdy runner odmawia, wynik pokazuje `Abort request denied`, a po nim `reverting abort request`, i zadanie działa dalej. Build Jenkins, który wciąż jest w kolejce, zostaje z niej usunięty.
@@ -124,6 +124,8 @@ Formularz może też uruchomić zadanie bez naciskania **Wyślij** przez człowi
 * **`multistep`**: krok, który działa, też jest przerywany, kroki, które jeszcze się nie zaczęły, są pomijane (`skipping: [Abort is requested]`), a zadanie główne kończy się jako `aborted`.
 
 Możesz przerywać własne zadania; administrator lub, od wersji 7.3.0, użytkownik, którego rola ustawia `manageAllJobs`, może przerwać dowolne zadanie. `showAllJobLogs` pozwala użytkownikowi widzieć zadania innych użytkowników, ale nie przerywać ich.
+
+Formularz z `abortable: false` nie pozwala przerywać swoich zadań. Od wersji 7.14.0 obowiązuje to wszędzie i wszystkich oprócz admina: nikt inny nie ma przycisku **Przerwij**, a API odrzuca przerwanie z `403`, także dla roli z `manageAllJobs`. Do wersji 7.13 ukrywało tylko przycisk na stronie samego formularza. Decyduje formularz w obecnej postaci, także dla działającego zadania, a zadania formularza usuniętego lub o zmienionej nazwie przerywa się jak zwykle. [Limit czasu wstrzymanego zadania](pausing.html#the-pause-time-limit) nadal obowiązuje.
 
 ---
 

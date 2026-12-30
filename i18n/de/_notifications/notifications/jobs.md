@@ -5,7 +5,7 @@ nav_order: 2
 redirect_from:
   - /forms/notifications.html
   - /notification-channels/in-a-form.html
-translated_from: 0307de67ce5af7bb2edad2ef751140e0f9d0a7fd
+translated_from: 60a2ba709a6dae4ebbb91cbe3ecc7554ffde5c17
 ---
 
 # Job-Benachrichtigungen
@@ -54,14 +54,17 @@ Zwei Listen sagen, wann: `onStatus` dafür, wie ein Job endet, `onEvent` dafür,
 - `success`, `failed` oder `aborted`, das Ergebnis des Jobs;
 - `warning`, ein Job, der endete, aber [Aufmerksamkeit braucht](../jobs/statuses.html#a-job-that-needs-attention);
 - `changed` (ab 7.12.0), ein Job, der mit success, warning oder failed endete und auf einem Host etwas änderte; die Nachricht nennt die geänderten Hosts;
+- `abandoned` (ab 7.14.0), ein Job, den AnsibleForms verloren hat, weil sein Runner oder der Knoten, der ihn verfolgte, verschwand;
 - `any`, jedes dieser Enden.
 
-Ein abgelehnter Job ist hier kein Ende, sondern das Ereignis `reject` unten, oder `timeout`, wenn seine Genehmigung abgelaufen ist. Ein verwaister Job (`abandoned`) sendet nichts.
+Ein abgelehnter Job ist hier kein Ende, sondern das Ereignis `reject` unten, oder `timeout`, wenn seine Genehmigung abgelaufen ist. Bis 7.13 sendet ein verwaister Job (`abandoned`) nichts.
+
+Ab 7.14.0 umfasst `any`, oder kein `onStatus`, einen [verwaisten Job](../jobs/cleanup.html#abandoned-jobs), `failed` dagegen nicht. Seine Nachricht wird einmal gesendet, 10 Minuten oder mehr, nachdem der Job verwaist ist, und nur, wenn er es dann noch ist: Ein Job, der wieder verfolgt wird und in dieser Zeit endet, sendet stattdessen sein wirkliches Ende.
 
 `onEvent` greift, wenn einem Job unterwegs etwas geschieht:
 
 - `launch` und `relaunch`, wenn er startet oder neu startet;
-- `approve` und `reject`, wenn über seine Genehmigung entschieden wird, und `timeout`, wenn das Timeout der Genehmigung entschied;
+- `approve` und `reject`, wenn über seine Genehmigung entschieden wird, und `timeout`, wenn das Timeout der Genehmigung entschied oder, ab 7.14.0, das Zeitlimit der Instanz (`APPROVAL_MAX_HOURS`);
 - `delete`, wenn der Job gelöscht wird;
 - `any`, jedes davon.
 

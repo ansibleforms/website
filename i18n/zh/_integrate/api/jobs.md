@@ -3,7 +3,7 @@ layout: default
 title: "作业"
 parent: "REST API"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # 作业
@@ -173,7 +173,7 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 | 调用 | 操作 |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | 中止正在运行或已暂停的作业 |
+| `POST /api/v2/job/{id}/abort` | 中止正在运行或已暂停的作业，或在审批节点处等待的工作流作业。从 7.14.0 起，对于带有 `abortable: false` 的表单的作业会返回 `403`，除非您是管理员 |
 | `POST /api/v2/job/{id}/pause` | 在当前步骤之后暂停正在运行的 Playbook 或工作流作业（参见[暂停和恢复](#pause-and-resume)） |
 | `POST /api/v2/job/{id}/resume` | 恢复已暂停的作业，或撤回尚未到达的暂停 |
 | `POST /api/v2/job/{id}/relaunch` | 重新运行作业，按原样或带修改（参见 [重新运行](../launch-validation/relaunching.html)） |
@@ -247,7 +247,7 @@ curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bear
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-两者都需要与中止相同的权限：作业的所有者、管理员，或具有 `manageAllJobs` 的角色，仅有 `showAllJobLogs` 不够。
+两者都供作业的所有者、管理员或具有 `manageAllJobs` 的角色使用，仅有 `showAllJobLogs` 不够。表单的 `abortable: false` 只拒绝中止其作业，不影响暂停或恢复。
 
 它们以下列回答拒绝请求：
 

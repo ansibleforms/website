@@ -3,7 +3,7 @@ layout: default
 title: "Configuració d'un runner"
 parent: "Connectar un runner"
 nav_order: 3
-translated_from: 009bdf3de3b46fdb13d72a1fb9f0fc531d7d9525
+translated_from: 637e32d020f4fb10bb86eb864a669066e31d2ddb
 ---
 
 # Configuració d'un runner
@@ -31,7 +31,7 @@ La pàgina d'un runner mostra els seus camps en pestanyes, més el que s'hi exec
 
 Cada pestanya té la seva pròpia adreça, com ara `/settings/runners/<id>/rte` per a Configuració, de manera que un enllaç o una adreça d'interès l'obre. Un runner sense aquesta pestanya s'obre a Detalls.
 
-**Nom** és el nom amb què el runner inicia sessió, el seu `RTE_NAME`. Després d'un canvi de nom aquí, defineix `RTE_NAME` amb el nom nou allà on s'executa el runner i reinicia'l, o un runner amb `CONTROLLER_URL` demanarà unir-se com a nou amb el nom antic. Canvia també el `runner:` dels formularis que l'anomenen.
+**Nom** és el nom amb què el runner inicia sessió, el seu `RTE_NAME`. Després d'un canvi de nom aquí, defineix `RTE_NAME` amb el nom nou allà on s'executa el runner i reinicia'l, o un runner amb `CONTROLLER_URL` demanarà unir-se com a nou amb el nom antic. Canvia també el `runner:` dels formularis que l'anomenen. Des de la 7.14.0 les tasques que ha executat segueixen el nom nou; fins a la 7.13 conserven l'antic.
 
 **Tipus** i **Mode** són només de lectura: un runner conserva el seu tipus, i el seu mode és aquell amb què es va unir. **Versió** és la versió d'un runner d'AnsibleForms, un guió fins que es connecta; per a un altre producte, la versió que va llegir l'última prova de connexió.
 
@@ -79,4 +79,6 @@ Els botons de dalt a la dreta actuen sobre el runner tal com està desat. Al cos
 | Sortint o Entrant | Qui té el seu socket, tal com ho registra cada node del controlador, i el que ha dit el runner quan s'ha connectat. No crida res | Cap node del controlador no hi té un socket: *the runner '&lt;name&gt;' (outbound) is not connected: it has not dialed the controller: check its CONTROLLER_URL, its token and the network from the runner to the controller*, o per a un d'entrant, *no controller node could dial it at &lt;address&gt;: check its RTE_URL, its token and the network from the controller to the runner*. O el runner parla un altre contracte que no és el 3 |
 | Base de dades (obsolet) | El `/rte/v1/health` del runner, cridat amb el seu token | El runner no respon a la seva adreça, rebutja el token, o parla un altre contracte que no és el 2 |
 
-La insígnia de **Connexió** de la pestanya Detalls mostra el mateix estat del socket sense cap prova.
+Des de la 7.14.0 la prova també falla per a un runner que està connectat però no pot fer servir el seu motor (Docker, Podman o Kubernetes), per exemple amb un `ENGINE_SOCKET_GID` equivocat, i en dona el motiu: *the runner '&lt;name&gt;' is connected but cannot use its engine, so no job can run: permission denied*. La pàgina **Estat** en diu llavors **cannot run jobs**. El runner mateix ha de ser de la 7.14.0 o posterior: un de més antic no ho diu, i la seva prova diu que és correcta.
+
+La insígnia de **Connexió** de la pestanya Detalls mostra l'estat del socket sense cap prova: un runner que no pot fer servir el seu motor hi és **Connectat**.

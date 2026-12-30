@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 459a7349db2950329b17b05ede42bcb641341775
+translated_from: e32a5b8169c2c8fbca4c030cfb70dbe5c54a234a
 ---
 
 # Jobs
@@ -98,10 +98,10 @@ Welke jobs een gebruiker ziet, hangt af van zijn rollen:
 |---|---|
 | Admin (rol `admin`) | Elke job |
 | Rolinstelling `showAllJobLogs` | Elke job |
-| Rolinstelling `manageAllJobs` (vanaf 7.3.0) | Elke job, en mag hem afbreken, verwijderen en herstarten |
+| Rolinstelling `manageAllJobs` (vanaf 7.3.0) | Elke job, en mag hem afbreken, verwijderen en herstarten; vanaf 7.14.0 niet een job van een formulier met `abortable: false` afbreken |
 | Elke andere gebruiker | Zijn eigen jobs, en de jobs die wachten op een goedkeuring die hij mag geven: via zijn rol en, vanaf 7.12.0, via een groep, als gebruiker of als [gedelegeerde](../profile/approvals/delegating.html) |
 
-Tot en met 7.2 kon elke gebruiker elke job openen die op goedkeuring wachtte, extravars en uitvoer inbegrepen; vanaf 7.3.0 kunnen alleen de eigenaar en de goedkeurders dat. Een job zien geeft niet elke actie erop: de job van een andere gebruiker afbreken, verwijderen en herstarten vereist een admin of `manageAllJobs`, en `showAllJobLogs` toont de jobs alleen. Verwijderen vereist daarnaast `allowJobDeletion` en herstarten `allowJobRelaunch`.
+Tot en met 7.2 kon elke gebruiker elke job openen die op goedkeuring wachtte, extravars en uitvoer inbegrepen; vanaf 7.3.0 kunnen alleen de eigenaar en de goedkeurders dat. Een job zien geeft niet elke actie erop: de job van een andere gebruiker afbreken, verwijderen en herstarten vereist een admin of `manageAllJobs`, en `showAllJobLogs` toont de jobs alleen. Vanaf 7.14.0 breekt alleen een admin de jobs van een formulier met `abortable: false` af. Verwijderen vereist daarnaast `allowJobDeletion` en herstarten `allowJobRelaunch`.
 
 ---
 

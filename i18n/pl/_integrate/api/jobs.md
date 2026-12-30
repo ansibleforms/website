@@ -3,7 +3,7 @@ layout: default
 title: "Zadania"
 parent: "API REST"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Zadania
@@ -173,7 +173,7 @@ Te endpointy działają na istniejącym zadaniu:
 
 | Wywołanie | Akcja |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Przerwanie działającego lub wstrzymanego zadania |
+| `POST /api/v2/job/{id}/abort` | Przerwanie działającego lub wstrzymanego zadania albo zadania workflow czekającego w węźle zatwierdzenia. Od 7.14.0 zadanie formularza z `abortable: false` odpowiada `403`, chyba że jesteś administratorem |
 | `POST /api/v2/job/{id}/pause` | Wstrzymanie działającego zadania playbooka lub workflow po bieżącym kroku (zobacz [Wstrzymywanie i wznawianie](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Wznowienie wstrzymanego zadania lub cofnięcie wstrzymania jeszcze nieosiągniętego |
 | `POST /api/v2/job/{id}/relaunch` | Ponowne uruchomienie zadania, tak jak działało lub ze zmianami (zobacz [Ponowne uruchamianie](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Wstrzymanie odpowiada od razu po żądaniu: zadanie kończy swój task (playbook
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Oba wymagają tych samych uprawnień co przerwanie: właściciel zadania, administrator lub rola z `manageAllJobs`, nie samo `showAllJobLogs`.
+Oba są dla właściciela zadania, administratora lub roli z `manageAllJobs`, nie dla samego `showAllJobLogs`. `abortable: false` formularza odrzuca tylko przerwanie jego zadań, a nie ich wstrzymanie lub wznowienie.
 
 Odmawiają tymi odpowiedziami:
 

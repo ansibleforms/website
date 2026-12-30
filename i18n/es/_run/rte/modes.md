@@ -3,7 +3,7 @@ layout: default
 title: "Modos"
 parent: "Runner de AnsibleForms"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Cómo habla un runner con el controlador
@@ -44,7 +44,7 @@ El runner abre la conexión, así que funciona desde una red que no acepta ningu
 * **La red** : solo desde la zona del runner hacia el controlador, en el puerto del controlador, a través de un proxy cuando `HTTPS_PROXY` lo indica. Un proxy inverso delante del controlador debe dejar pasar el WebSocket en esa ruta (consulta [WebSockets de los runners](../production/reverse-proxy.html#runner-websockets))
 * **El certificado** : se comprueba el certificado del controlador. Indica una CA privada con `NODE_EXTRA_CA_CERTS`, o, solo dentro de una red de confianza, desactiva la comprobación con [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **El runner** : no necesita dirección, así que su credencial AnsibleForms contiene solo el token
-* **Listo** : `/ready` responde `503` hasta que el socket con el controlador está abierto
+* **Listo** : `/ready` responde `503` hasta que el socket con el controlador está abierto, y en el [runner de AnsibleForms](runner/) desde la 7.14.0 también mientras no puede usar su motor
 
 Con varios nodos del controlador tras un balanceador de carga, el nodo al que llega el runner tiene su socket. Cualquier nodo puede lanzar un trabajo: el nodo que tiene el socket se lo envía al runner, en dos segundos cuando el trabajo se lanzó en otro nodo.
 

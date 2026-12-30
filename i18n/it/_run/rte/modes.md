@@ -3,7 +3,7 @@ layout: default
 title: "Modalità"
 parent: "Runner AnsibleForms"
 nav_order: 1
-translated_from: c4e5311c7ffecb343b44757d91e6eb8685ee4d37
+translated_from: ccd7d5597dd80a1a87b5c558e0317acd324378e4
 ---
 
 # Come un runner comunica con il controller
@@ -44,7 +44,7 @@ Il runner apre la connessione, quindi funziona da una rete che non accetta alcun
 * **La rete** : solo dalla zona del runner verso il controller, sulla porta del controller, attraverso un proxy quando `HTTPS_PROXY` lo indica. Un reverse proxy davanti al controller deve far passare il WebSocket su quel percorso (vedi [WebSocket dei runner](../production/reverse-proxy.html#runner-websockets))
 * **Il certificato** : il certificato del controller viene verificato. Indica una CA privata con `NODE_EXTRA_CA_CERTS`, o, solo all'interno di una rete fidata, disattiva la verifica con [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **Il runner** : non ha bisogno di un indirizzo, quindi la sua credenziale AnsibleForms contiene solo il token
-* **Pronto** : `/ready` risponde `503` finché il socket verso il controller non è aperto
+* **Pronto** : `/ready` risponde `503` finché il socket verso il controller non è aperto, e sul [runner AnsibleForms](runner/) dalla 7.14.0 anche finché non può usare il suo motore
 
 Con più nodi del controller dietro un load balancer, il nodo che il runner raggiunge detiene il suo socket. Qualsiasi nodo può avviare un job: il nodo che detiene il socket lo invia al runner, entro due secondi quando il job è stato avviato su un altro nodo.
 

@@ -52,7 +52,7 @@ The `options` of a role switch features on or off for its members. The role's pa
 | **Jobs** | | |
 | `showJobs` | See the jobs page | On |
 | `showAllJobLogs` | See the jobs of every user, not only their own | Admins only |
-| `manageAllJobs` | Abort, delete and relaunch the jobs of every user; deleting and relaunching also need the two options below (from 7.3.0) | Admins only |
+| `manageAllJobs` | Abort, delete and relaunch the jobs of every user; deleting and relaunching also need the two options below (from 7.3.0). From 7.14.0 the jobs of a form with `abortable: false` are aborted by an admin only | Admins only |
 | `showExtravars` | See the extravars of a form and of a job | On |
 | `showDebugButtons` | See the debug buttons on a form | On |
 | `showArtifacts` | See a job's artifacts: what an AWX job returns, or what a playbook gathered with `set_stats` | On |

@@ -3,7 +3,7 @@ layout: default
 title: "Opcions de rol"
 parent: "Rols"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Opcions de rol
@@ -53,7 +53,7 @@ Les `options` d'un rol activen o desactiven funcions per als seus membres. La p�
 | **Tasques** | | |
 | `showJobs` | Veure la pàgina de tasques | Activat |
 | `showAllJobLogs` | Veure les tasques de tots els usuaris, no només les seves | Només admins |
-| `manageAllJobs` | Avortar, suprimir i tornar a llançar les tasques de tots els usuaris; suprimir i tornar a llançar també necessiten les dues opcions següents (des de la 7.3.0) | Només admins |
+| `manageAllJobs` | Avortar, suprimir i tornar a llançar les tasques de tots els usuaris; suprimir i tornar a llançar també necessiten les dues opcions següents (des de la 7.3.0). Des de la 7.14.0 les tasques d'un formulari amb `abortable: false` només les avorta un admin | Només admins |
 | `showExtravars` | Veure les extravars d'un formulari i d'una tasca | Activat |
 | `showDebugButtons` | Veure els botons de depuració d'un formulari | Activat |
 | `showArtifacts` | Veure els artefactes d'una tasca: el que retorna una tasca d'AWX, o el que un playbook ha recollit amb `set_stats` | Activat |

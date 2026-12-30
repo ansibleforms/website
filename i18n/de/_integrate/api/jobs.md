@@ -3,7 +3,7 @@ layout: default
 title: "Jobs"
 parent: "REST-API"
 nav_order: 2
-translated_from: 5488deedab33561e4def304a163a9f5fd3a96e06
+translated_from: 662f2edd525a10919195a2be467315f3d217d43d
 ---
 
 # Jobs
@@ -173,7 +173,7 @@ Diese Endpunkte wirken auf einen bestehenden Job:
 
 | Aufruf | Aktion |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Einen laufenden oder pausierten Job abbrechen |
+| `POST /api/v2/job/{id}/abort` | Einen laufenden oder pausierten Job abbrechen oder einen Workflow-Job, der an einem Genehmigungsknoten wartet. Ab 7.14.0 antwortet ein Job eines Formulars mit `abortable: false` mit `403`, außer Sie sind Admin |
 | `POST /api/v2/job/{id}/pause` | Einen laufenden Playbook- oder Workflow-Job nach seinem aktuellen Schritt pausieren (siehe [Pausieren und fortsetzen](#pause-and-resume)) |
 | `POST /api/v2/job/{id}/resume` | Einen pausierten Job fortsetzen, oder eine noch nicht erreichte Pause zurücknehmen |
 | `POST /api/v2/job/{id}/relaunch` | Einen Job erneut starten, wie er lief oder mit Änderungen (siehe [Neustarten](../launch-validation/relaunching.html)) |
@@ -247,7 +247,7 @@ Eine Pause antwortet, sobald sie angefordert ist: Der Job beendet seinen Task (e
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
 ```
 
-Beide erfordern dieselben Rechte wie das Abbrechen: der Besitzer des Jobs, ein Admin oder eine Rolle mit `manageAllJobs`, nicht nur `showAllJobLogs`.
+Beide sind für den Besitzer des Jobs, einen Admin oder eine Rolle mit `manageAllJobs`, nicht für `showAllJobLogs` allein. `abortable: false` eines Formulars verweigert nur das Abbrechen seiner Jobs, nicht das Pausieren oder Fortsetzen.
 
 Sie lehnen mit diesen Antworten ab:
 

@@ -3,7 +3,7 @@ layout: default
 title: "Jobacties"
 parent: "Jobs"
 nav_order: 4
-translated_from: fd662da13d8f7120acac8e8f8accde8328da397f
+translated_from: 9acb0180b32f743a682431307259023dc8686b28
 ---
 
 # Jobacties
@@ -116,7 +116,7 @@ Een formulier kan ook een job starten zonder dat iemand op **Verzenden** drukt:
 
 ## Een job afbreken
 
-**Afbreken** in het menu van de rij (⋮) in de lijst, of **Job afbreken** op de pagina van de job, stopt een job met status `running` of `paused`. Na je bevestiging markeert AnsibleForms de job om af te breken:
+**Afbreken** in het menu van de rij (⋮) in de lijst, of **Job afbreken** op de pagina van de job, stopt een job met status `running` of `paused`, en vanaf 7.14.0 een workflow die bij een van zijn goedkeuringsknooppunten wacht. Na je bevestiging markeert AnsibleForms de job om af te breken:
 
 * **Een playbook**: de [AnsibleForms-runner](../rte/runner/) stopt de container van de job, de Node-runner het playbookproces met zijn forks, en de job eindigt als `aborted` (`Playbook was aborted by the operator`). Een job die nog op een runner wacht, wordt afgebroken voordat hij start.
 * **Een sjabloonjob** (AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins): AnsibleForms vraagt de runner de job te annuleren of te stoppen, en de job eindigt als `aborted`. Weigert de runner, dan toont de uitvoer `Abort request denied`, gevolgd door `reverting abort request`, en blijft de job draaien. Een Jenkins-build die nog in de wachtrij staat, wordt eruit gehaald.
@@ -124,6 +124,8 @@ Een formulier kan ook een job starten zonder dat iemand op **Verzenden** drukt:
 * **`multistep`**: de stap die draait, wordt ook afgebroken, de stappen die nog niet zijn gestart worden overgeslagen (`skipping: [Abort is requested]`), en de hoofdjob eindigt als `aborted`.
 
 Je kunt je eigen jobs afbreken; een admin, of vanaf 7.3.0 een gebruiker van wie de rol `manageAllJobs` instelt, kan elke job afbreken. Met `showAllJobLogs` kan een gebruiker de jobs van andere gebruikers zien, niet afbreken.
+
+Een formulier met `abortable: false` voorkomt dat zijn jobs worden afgebroken. Vanaf 7.14.0 geldt dat overal en voor iedereen behalve een admin: niemand anders heeft een knop **Afbreken**, en de API weigert het met `403`, ook voor een rol met `manageAllJobs`. Tot en met 7.13 verborg het alleen de knop op de eigen pagina van het formulier. Het formulier zoals het nu is beslist, ook voor een lopende job, en de jobs van een formulier dat is verwijderd of hernoemd, worden zoals gewoonlijk afgebroken. De [tijdslimiet van een gepauzeerde job](pausing.html#the-pause-time-limit) blijft gelden.
 
 ---
 

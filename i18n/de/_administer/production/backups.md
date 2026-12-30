@@ -4,7 +4,7 @@ title: "Backups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: cceb34e2e749b0568946a890def2541bbde831de
+translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
 ---
 
 # Backups
@@ -112,13 +112,13 @@ Ein Import nimmt höchstens 10 GiB an, entpackt 20 GiB. Ein Archiv, das kein von
 
 Stellen Sie über die [Seite **Backups**](../gui/administration.html#restore) wieder her, mit angehaktem **Vor dem Wiederherstellen ein neues Backup erstellen**. Eine Wiederherstellung:
 
-* spielt `ansibleforms.sql` ein, was die gesamte Datenbank ersetzt; ab 7.3.0 wird ein Backup eines älteren Release danach erneut aktualisiert, wie beim Start eines neuen Release, und ein fehlschlagender Patch wird gemeldet
+* spielt `ansibleforms.sql` ein, was die gesamte Datenbank ersetzt; ab 7.3.0 wird ein Backup eines älteren Release danach erneut aktualisiert, wie beim Start eines neuen Release, und ein fehlschlagender Patch wird gemeldet. Ab 7.14.0 werden die Tabellen, die das Backup nicht enthält, weil ein neueres Release sie hinzugefügt hat, vor dieser Aktualisierung gelöscht, sonst könnten das Token einer AWX-Verbindung und die Anmeldung des Mailservers verloren gehen
 * kopiert `config.yaml` zurück, wenn das Backup eine hat, und ersetzt jeden enthaltenen Ordner durch die Kopie des Backups: Dateien, die nicht im Backup sind, werden entfernt statt behalten, die Links und der Modus des Ordners bleiben, und eine fehlgeschlagene Kopie setzt den Ordner zurück. Ein Ordner, den das Backup nicht enthält, wie in einem Backup von vor 7.11.0, das nur die Formulare enthält, bleibt, wie er ist
 * stellt `managed.env` **nicht** wieder her, da sie den Host beschreibt, von dem das Backup stammt. Die Schaltfläche **Umgebung wiederherstellen** stellt sie auf Anfrage wieder her, behält die aktuelle Datei als `.env.bak` und erfordert einen Neustart.
 
 Um zu einer älteren Version zurückzukehren, stellen Sie das Backup wieder her, während **diese** Version läuft, oder von Hand, nie mit der neueren, die die Datenbank sofort erneut aktualisiert: siehe [Zurück zu einer älteren Version](../upgrading/index.html#going-back-to-an-older-release).
 
-Ein Backup ohne brauchbaren Dump wird abgewiesen; beheben Sie nach einer unterbrochenen Wiederherstellung die Ursache und stellen Sie erneut wieder her.
+Ein Backup ohne brauchbaren Dump wird abgewiesen; ab 7.14.0 auch eines, dessen Dump abgeschnitten ist, bevor etwas angetastet wird. Eine Wiederherstellung, die mittendrin fehlschlägt, lässt die Datenbank teilweise wiederhergestellt zurück: Beheben Sie die Ursache und stellen Sie erneut wieder her, bevor AnsibleForms neu startet.
 
 Jobs, die beim Erstellen des Backups liefen, kommen als `abandoned` zurück, da ihnen nichts mehr folgt.
 

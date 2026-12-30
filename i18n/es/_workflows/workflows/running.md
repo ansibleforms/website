@@ -2,7 +2,7 @@
 layout: default
 title: "Ejecutar un workflow"
 nav_order: 4
-translated_from: 4a8d962928bffe46eb68b65bcc81496e5e86e87c
+translated_from: e7891abb83b04d3aa2070ca755fe5d694cc40a13
 ---
 
 # Ejecutar un workflow
@@ -81,7 +81,7 @@ Un formulario de workflow sin `approval` también retiene el trabajo en un nodo 
 
 ## Abortar
 
-**Abortar** en un trabajo de workflow en ejecución lo detiene: los trabajos de nodo en ejecución se abortan, no arranca nada más y se cancela la aprobación que esté esperando. Un trabajo de workflow que espera una aprobación no tiene botón **Abortar**: haz que se rechace la aprobación, o aborta el trabajo mediante la [API](../api/jobs.html). Para retener un workflow en lugar de detenerlo, [ponlo en pausa](../jobs/pausing.html) (desde la 7.10.0): sus nodos en ejecución terminan, y no arranca nada más hasta que se reanuda.
+**Abortar** en un trabajo de workflow en ejecución lo detiene: los trabajos de nodo en ejecución se abortan, no arranca nada más y se cancela la aprobación que esté esperando. Desde la 7.14.0 un trabajo de workflow que espera una aprobación también tiene **Abortar**, para quien puede [abortar el trabajo](../jobs/actions.html#abort-a-job), no para quien solo puede aprobarlo; hasta la 7.13, haz que se rechace la aprobación, o aborta el trabajo mediante la [API](../api/jobs.html). Para retener un workflow en lugar de detenerlo, [ponlo en pausa](../jobs/pausing.html) (desde la 7.10.0): sus nodos en ejecución terminan, y no arranca nada más hasta que se reanuda.
 
 ---
 

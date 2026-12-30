@@ -3,7 +3,7 @@ layout: default
 title: "Tareas del sistema"
 parent: "Mantenimiento"
 nav_order: 1
-translated_from: 55d26f2a7846b61c825ee1d79985096427f0413a
+translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
 ---
 
 # Tareas del sistema
@@ -35,7 +35,7 @@ El servidor ejecuta estas tareas por sí solo, cada una con un cron en la zona h
 | **Sincronizar programaciones** | Cada 5 minutos | Vuelve a leer de la base de datos las programaciones y los pulls de repositorios, por si se perdió un aviso de cambio |
 | **Eliminar tokens caducados** | Cada día a las 03:00 | Elimina los tokens de inicio de sesión caducados, las revocaciones de tokens y los tokens de API |
 | **Eliminar auditoría antigua** | Cada día a las 03:30 | Elimina las entradas de auditoría más antiguas que `AUDIT_RETENTION_DAYS` |
-| **Eliminar trabajos antiguos** | Cada día a las 02:30 | Elimina los trabajos terminados más antiguos que `JOB_RETENTION_DAYS`, con su salida |
+| **Eliminar trabajos antiguos** | Cada día a las 02:30 | Elimina los trabajos terminados más antiguos que `JOB_RETENTION_DAYS`, con su salida; desde la 7.14.0 no la última compilación correcta de un [entorno de ejecución](cleanup.html#job-retention) |
 | **Copiar la base de datos** | Cada día a medianoche | Hace una copia de la base de datos y elimina las copias nocturnas más antiguas que superan `NIGHTLY_BACKUP_RETENTION` |
 | **Purgar trabajos guardados sin uso** | Cada día a las 04:00 | Elimina los trabajos almacenados caducados o sin usar durante `STORED_JOB_UNUSED_DAYS`, y olvida los nodos desaparecidos hace un día |
 | **Reaplicar el config seed** | Cada minuto | Vuelve a aplicar la [semilla de configuración](../seed/reloading.html) cuando su archivo ha cambiado |

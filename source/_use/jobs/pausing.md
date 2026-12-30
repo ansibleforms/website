@@ -42,14 +42,14 @@ The output says `Paused by` and `Resumed by` a user, and the duration leaves out
 
 ## Who may pause a job
 
-Pausing and resuming take the same rights as an abort, without a role option of their own:
+Pausing and resuming have no role option of their own; they are for whoever may act on the job:
 
 | User | May pause and resume |
 |---|---|
 | The job's owner | Their own jobs |
 | Admin (`admin` role), or role option `manageAllJobs` | Every job |
 
-`showAllJobLogs` shows the jobs of other users, but does not let you pause them.
+`showAllJobLogs` shows the jobs of other users, but does not let you pause them. A form's `abortable: false`, which from 7.14.0 lets only an admin [abort its jobs](actions.html#abort-a-job), does not stop their pause or resume.
 
 ---
 

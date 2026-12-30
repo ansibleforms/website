@@ -3,7 +3,7 @@ layout: default
 title: "Opciones de rol"
 parent: "Roles"
 nav_order: 4
-translated_from: 78b9173818282cc7d20cf15efdb9e31afab2f998
+translated_from: 72ded7620fc9729c75c3bd0fe6b0a5496d080d00
 ---
 
 # Opciones de rol
@@ -53,7 +53,7 @@ Las `options` de un rol activan o desactivan funciones para sus miembros. La pá
 | **Trabajos** | | |
 | `showJobs` | Ver la página de trabajos | Activado |
 | `showAllJobLogs` | Ver los trabajos de todos los usuarios, no solo los suyos | Solo admins |
-| `manageAllJobs` | Abortar, eliminar y relanzar los trabajos de todos los usuarios; eliminar y relanzar también necesitan las dos opciones siguientes (desde la 7.3.0) | Solo admins |
+| `manageAllJobs` | Abortar, eliminar y relanzar los trabajos de todos los usuarios; eliminar y relanzar también necesitan las dos opciones siguientes (desde la 7.3.0). Desde la 7.14.0, los trabajos de un formulario con `abortable: false` solo los aborta un admin | Solo admins |
 | `showExtravars` | Ver las extravars de un formulario y de un trabajo | Activado |
 | `showDebugButtons` | Ver los botones de depuración de un formulario | Activado |
 | `showArtifacts` | Ver los artefactos de un trabajo: lo que devuelve un trabajo en AWX, o lo que un playbook recogió con `set_stats` | Activado |

@@ -43,7 +43,7 @@ The runner opens the connection, so it works from a network that accepts no inco
 * **The network** : only from the runner's zone to the controller, on the controller's port, through a proxy when `HTTPS_PROXY` says so. A reverse proxy in front of the controller must let the WebSocket through on that path (see [runner WebSockets](../production/reverse-proxy.html#runner-websockets))
 * **The certificate** : the controller's certificate is checked. Name a private CA with `NODE_EXTRA_CA_CERTS`, or, inside one trusted network only, turn the check off with [`CONTROLLER_TLS_VERIFY=0`](../customization/server.html#env_CONTROLLER_TLS_VERIFY)
 * **The runner** : it needs no address, so its AnsibleForms credential holds the token only
-* **Ready** : `/ready` answers `503` until the socket to the controller is open
+* **Ready** : `/ready` answers `503` until the socket to the controller is open, and on the [AnsibleForms runner](runner/) from 7.14.0 also while it cannot use its engine
 
 With several controller nodes behind a load balancer, the node the runner reaches holds its socket. Any node may launch a job: the node that holds the socket sends it to the runner, within two seconds when the job was launched on another node.
 

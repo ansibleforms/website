@@ -3,7 +3,7 @@ layout: default
 title: "Dans le concepteur"
 parent: "Environnements d'exécution"
 nav_order: 2
-translated_from: ac286c8a2f031f1ef8f95f9b2f5ac158b9319ba4
+translated_from: 0ca880ea6918df0b1248499bd5d03b7ec7e66c7a
 ---
 
 # Les environnements d'exécution dans le concepteur
@@ -31,7 +31,7 @@ Depuis la 7.9.0, vous décrivez un environnement d'exécution dans le concepteur
 
 Chaque environnement d'exécution est construit à partir de l'`ansibleforms-rte-base` de la version de l'application : celui dont le tag est `app` et dont l'image a été construite pour une version plus ancienne est donc listé dans un avis au-dessus de l'éditeur, avec **Reconstruire**. **Construire** a besoin d'un builder en ligne, et passe à l'orange quand la définition a changé depuis sa dernière construction réussie.
 
-Un formulaire exécute ses jobs dans un environnement d'exécution dont la construction a réussi en le nommant, `executionEnvironment: rte-netapp`, sur un runner qui exécute chaque job dans un conteneur à part (voir [Son environnement d'exécution](../forms/ansible.html#its-execution-environment)).
+Un formulaire exécute ses jobs dans un environnement d'exécution dont la construction a réussi en le nommant, `executionEnvironment: rte-netapp`, sur un runner qui exécute chaque job dans un conteneur à part (voir [Son environnement d'exécution](../forms/ansible.html#its-execution-environment)). Il trouve l'image grâce au job du dernier build réussi, qui depuis la 7.14.0 est [conservé](../jobs/cleanup.html#job-retention) aussi longtemps que l'environnement existe.
 
 ---
 
