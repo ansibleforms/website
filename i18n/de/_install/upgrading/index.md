@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Aktualisieren
@@ -82,7 +82,7 @@ Eine ältere Version startet auf einer Datenbank, die eine neuere aktualisiert h
 | 7.7.x oder älter | Das ganze Backup | 7.8.0 hat auch geändert, wie ein einmaliger Zeitplan seinen Zeitpunkt speichert, und 7.6.0 hat eine Spalte der Einstellungen umbenannt |
 | 6.5 | Das ganze Backup | Die AWX-Verbindungen, die Mail-Einstellungen und die Datenquellen-Definitionen sind verschoben oder entfallen, und 6.5 zeigt seine Schema-Seite statt der Formulare |
 
-Verwenden Sie ein Backup, das **vor** der Aktualisierung erstellt wurde: Ihr eigenes oder das, das AnsibleForms ab 7.3.0 selbst erstellt, bevor es die Datenbank aktualisiert, mit der Beschreibung *Before the upgrade to* und der neuen Version. Eines, das mit der neuen Version erstellt wurde, enthält eine leere `config.yaml`. Alles, was nach dem Backup gespeichert wurde, Jobs eingeschlossen, geht bei einer vollständigen Wiederherstellung verloren.
+Verwenden Sie ein Backup, das **vor** der Aktualisierung erstellt wurde: Ihr eigenes oder das, das AnsibleForms ab 7.3.0 selbst erstellt, bevor es die Datenbank aktualisiert, mit der Beschreibung *Before the upgrade to* und der neuen Version. Ab 7.15.0 entfernt die Aufbewahrung dieses Backup mit der Zeit; laden Sie es herunter, wenn Sie es später noch brauchen könnten. Eines, das mit der neuen Version erstellt wurde, enthält eine leere `config.yaml`. Alles, was nach dem Backup gespeichert wurde, Jobs eingeschlossen, geht bei einer vollständigen Wiederherstellung verloren.
 
 Drei Dinge gelten für jede Methode:
 

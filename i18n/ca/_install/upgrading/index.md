@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Actualització
@@ -82,7 +82,7 @@ Una versió anterior s'inicia amb una base de dades que ha actualitzat una de m�
 | 7.7.x o anterior | La còpia sencera | La 7.8.0 també va canviar com desa el seu moment una programació d'una sola vegada, i la 7.6.0 va canviar el nom d'una columna de la configuració |
 | 6.5 | La còpia sencera | Les connexions AWX, la configuració del correu i les definicions de fonts de dades s'han mogut o ja no hi són, i la 6.5 mostra la seva pàgina de l'esquema en lloc dels formularis |
 
-Fes servir una còpia de seguretat feta **abans** de l'actualització: la teva, o la que fa el mateix AnsibleForms abans d'actualitzar la base de dades, des de la 7.3.0, amb la descripció *Before the upgrade to* i la versió nova. Una de feta amb la versió nova conté un `config.yaml` buit. Tot el que es va desar després de la còpia, tasques incloses, es perd amb una restauració sencera.
+Fes servir una còpia de seguretat feta **abans** de l'actualització: la teva, o la que fa el mateix AnsibleForms abans d'actualitzar la base de dades, des de la 7.3.0, amb la descripció *Before the upgrade to* i la versió nova. Des de la 7.15.0 la retenció de còpies acaba eliminant aquesta última, així que descarrega-la si la pots necessitar més endavant. Una de feta amb la versió nova conté un `config.yaml` buit. Tot el que es va desar després de la còpia, tasques incloses, es perd amb una restauració sencera.
 
 Tres coses valen per a tots els mètodes:
 

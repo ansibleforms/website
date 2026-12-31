@@ -4,7 +4,7 @@ title: "Kopie zapasowe"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Kopie zapasowe
@@ -44,14 +44,14 @@ AnsibleForms tworzy własną kopię zapasową każdej nocy o północy, w strefi
 | Zmienna | Domyślnie | Znaczenie |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Gdzie zapisywane są kopie zapasowe, każda w folderze ze znacznikiem czasu |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Ile nocnych kopii zapasowych jest przechowywanych, `0` zachowuje wszystkie; do wersji 7.5 domyślnie `7` |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Ile automatycznych kopii zapasowych jest przechowywanych, nocnych i tych sprzed aktualizacji, `0` zachowuje wszystkie; do wersji 7.5 domyślnie `7` |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | Polecenie, które zrzuca bazę danych |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | Polecenie, które odtwarza zrzut przy przywracaniu |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Jak długo mogą trwać zrzut i przywracanie |
 
-Użytkownicy z opcją roli `allowBackupOps` mogą też w dowolnej chwili utworzyć kopię zapasową przyciskiem **Utwórz kopię zapasową** na stronie **Kopie zapasowe**. Retencja usuwa tylko nocne kopie zapasowe, a liczą się do niej tylko kopie z użytecznym zrzutem, więc seria nieudanych nocy nigdy nie wypycha ostatniej dobrej.
+Użytkownicy z opcją roli `allowBackupOps` mogą też w dowolnej chwili utworzyć kopię zapasową przyciskiem **Utwórz kopię zapasową** na stronie **Kopie zapasowe**. Retencja usuwa tylko te automatyczne kopie zapasowe, a liczą się do niej tylko kopie z użytecznym zrzutem, więc seria nieudanych nocy nigdy nie wypycha ostatniej dobrej.
 
-Zanim aktualizacja zmieni bazę danych, worker najpierw tworzy zwykłą kopię zapasową, raz na wydanie, o nazwie *Before the upgrade to &lt;version&gt;*. Pojawia się na stronie **Kopie zapasowe** i nocna retencja nigdy jej nie usuwa. Jeśli się nie uda (brak narzędzia do zrzutu, brak prawa zapisu w `BACKUP_PATH`), aktualizacja zatrzymuje się i podaje przyczynę, więc aplikacja nigdy nie startuje na częściowo zaktualizowanej bazie danych. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` aktualizuje bez kopii zapasowej.
+Zanim aktualizacja zmieni bazę danych, worker najpierw tworzy zwykłą kopię zapasową, raz na wydanie, o nazwie *Before the upgrade to &lt;version&gt;*. Pojawia się na stronie **Kopie zapasowe**. Od wersji 7.15.0 retencja liczy ją i usuwa razem z nocnymi; wcześniej nigdy nie była usuwana. Jeśli się nie uda (brak narzędzia do zrzutu, brak prawa zapisu w `BACKUP_PATH`), aktualizacja zatrzymuje się i podaje przyczynę, więc aplikacja nigdy nie startuje na częściowo zaktualizowanej bazie danych. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` aktualizuje bez kopii zapasowej.
 
 Polecenia mogą być nakładkami, np. `docker exec <container> mysqldump`, o ile ich pierwsze słowo istnieje lokalnie. Od wersji 7.3.0 uruchamiają się bez powłoki: cudzysłowy i `$NAME` ze środowiska polecenia działają, ale `;`, `|`, `&&`, `>` i `<` są odrzucane.
 

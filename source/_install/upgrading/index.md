@@ -81,7 +81,7 @@ An older release starts on a database a newer one upgraded, and can look healthy
 | 7.7.x or older | The whole backup | 7.8.0 also changed how a one-time schedule keeps its moment, and 7.6.0 renamed a column of the settings |
 | 6.5 | The whole backup | The AWX connections, the mail settings and the datasource definitions moved or are gone, and 6.5 shows its schema page instead of the forms |
 
-Use a backup made **before** the upgrade: your own, or the one AnsibleForms makes itself before it upgrades the database, from 7.3.0, described as *Before the upgrade to* and the new version. One made on the new release holds an empty `config.yaml`. Whatever was saved after the backup, jobs included, is lost with a whole restore.
+Use a backup made **before** the upgrade: your own, or the one AnsibleForms makes itself before it upgrades the database, from 7.3.0, described as *Before the upgrade to* and the new version. From 7.15.0 the backup retention removes that one in time, so download it if you may need it later. One made on the new release holds an empty `config.yaml`. Whatever was saved after the backup, jobs included, is lost with a whole restore.
 
 Three things hold for every method:
 

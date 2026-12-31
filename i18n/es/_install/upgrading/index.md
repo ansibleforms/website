@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Actualizar
@@ -82,7 +82,7 @@ Una release anterior arranca sobre una base de datos que actualizó una más rec
 | 7.7.x o anterior | La copia entera | La 7.8.0 también cambió cómo guarda su momento una programación de una sola vez, y la 7.6.0 cambió el nombre de una columna de los ajustes |
 | 6.5 | La copia entera | Las conexiones AWX, los ajustes de correo y las definiciones de datasources se movieron o ya no están, y la 6.5 muestra su página del esquema en lugar de los formularios |
 
-Usa una copia de seguridad hecha **antes** de la actualización: la tuya, o la que hace el propio AnsibleForms antes de actualizar la base de datos, desde la 7.3.0, con la descripción *Before the upgrade to* y la nueva versión. Una hecha en la nueva release contiene un `config.yaml` vacío. Todo lo que se guardó después de la copia, trabajos incluidos, se pierde con una restauración entera.
+Usa una copia de seguridad hecha **antes** de la actualización: la tuya, o la que hace el propio AnsibleForms antes de actualizar la base de datos, desde la 7.3.0, con la descripción *Before the upgrade to* y la nueva versión. Desde la 7.15.0 la retención de copias acaba eliminando esta última, así que descárgala si puedes necesitarla más adelante. Una hecha en la nueva release contiene un `config.yaml` vacío. Todo lo que se guardó después de la copia, trabajos incluidos, se pierde con una restauración entera.
 
 Tres cosas valen para todos los métodos:
 

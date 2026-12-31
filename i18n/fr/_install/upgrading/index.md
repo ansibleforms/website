@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: dfe42294c177845db49eaa2f18203090e45e26a0
+translated_from: 340923d9908e6789983cba2eb45ec50bc5016499
 ---
 
 # Mise à niveau
@@ -82,7 +82,7 @@ Une version plus ancienne démarre sur une base de données qu'une plus récente
 | 7.7.x ou plus ancienne | Toute la sauvegarde | La 7.8.0 a aussi changé la façon dont une planification unique garde son moment, et la 7.6.0 a renommé une colonne des paramètres |
 | 6.5 | Toute la sauvegarde | Les connexions AWX, les paramètres mail et les définitions de sources de données ont été déplacés ou ont disparu, et la 6.5 affiche sa page de schéma au lieu des formulaires |
 
-Utilisez une sauvegarde faite **avant** la mise à niveau : la vôtre, ou celle qu'AnsibleForms fait lui-même avant de mettre à niveau la base de données, depuis la 7.3.0, décrite par *Before the upgrade to* et la nouvelle version. Une sauvegarde faite sur la nouvelle version contient un `config.yaml` vide. Tout ce qui a été enregistré après la sauvegarde, jobs compris, est perdu avec une restauration complète.
+Utilisez une sauvegarde faite **avant** la mise à niveau : la vôtre, ou celle qu'AnsibleForms fait lui-même avant de mettre à niveau la base de données, depuis la 7.3.0, décrite par *Before the upgrade to* et la nouvelle version. Depuis la 7.15.0, la conservation finit par supprimer cette dernière : téléchargez-la si vous pouvez en avoir besoin plus tard. Une sauvegarde faite sur la nouvelle version contient un `config.yaml` vide. Tout ce qui a été enregistré après la sauvegarde, jobs compris, est perdu avec une restauration complète.
 
 Trois points valent pour toutes les méthodes :
 

@@ -4,7 +4,7 @@ title: "Backups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Backups
@@ -44,14 +44,14 @@ AnsibleForms sichert sich jede Nacht um Mitternacht selbst, in der Zeitzone von 
 | Variable | Standard | Bedeutung |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Wohin Backups geschrieben werden, jeweils ein Ordner mit Zeitstempel |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Wie viele nächtliche Backups aufbewahrt werden, `0` behält alle; der Standard war bis 7.5 `7` |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Wie viele automatische Backups aufbewahrt werden, die nächtlichen und die vor einem Upgrade, `0` behält alle; der Standard war bis 7.5 `7` |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | Der Befehl, der die Datenbank dumpt |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | Der Befehl, der bei der Wiederherstellung einen Dump einspielt |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Wie lange Dump und Wiederherstellung laufen dürfen |
 
-Benutzer mit der Rollenoption `allowBackupOps` können mit **Backup erstellen** auf der Seite **Backups** auch jederzeit ein Backup erstellen. Nur nächtliche Backups werden von der Aufbewahrung entfernt, und nur Backups mit einem brauchbaren Dump zählen dazu, sodass eine Reihe fehlgeschlagener Nächte nie das letzte gute Backup verdrängt.
+Benutzer mit der Rollenoption `allowBackupOps` können mit **Backup erstellen** auf der Seite **Backups** auch jederzeit ein Backup erstellen. Nur diese automatischen Backups werden von der Aufbewahrung entfernt, und nur Backups mit einem brauchbaren Dump zählen dazu, sodass eine Reihe fehlgeschlagener Nächte nie das letzte gute Backup verdrängt.
 
-Bevor ein Upgrade die Datenbank ändert, erstellt der Worker zuerst ein reguläres Backup, einmal pro Release, namens *Before the upgrade to &lt;version&gt;*. Es erscheint auf der Seite **Backups** und wird nie von der nächtlichen Aufbewahrung entfernt. Schlägt es fehl (kein Dump-Werkzeug, `BACKUP_PATH` nicht beschreibbar), hält das Upgrade an und nennt den Grund, sodass die App nie auf einer halb aktualisierten Datenbank startet. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` führt das Upgrade ohne Backup durch.
+Bevor ein Upgrade die Datenbank ändert, erstellt der Worker zuerst ein reguläres Backup, einmal pro Release, namens *Before the upgrade to &lt;version&gt;*. Es erscheint auf der Seite **Backups**. Ab 7.15.0 zählt und entfernt die Aufbewahrung es zusammen mit den nächtlichen; vorher wurde es nie entfernt. Schlägt es fehl (kein Dump-Werkzeug, `BACKUP_PATH` nicht beschreibbar), hält das Upgrade an und nennt den Grund, sodass die App nie auf einer halb aktualisierten Datenbank startet. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` führt das Upgrade ohne Backup durch.
 
 Die Befehle können Wrapper wie `docker exec <container> mysqldump` sein, sofern ihr erstes Wort lokal existiert. Ab 7.3.0 laufen sie ohne Shell: Anführungszeichen und `$NAME` aus der Umgebung des Befehls funktionieren, aber `;`, `|`, `&&`, `>` und `<` werden abgewiesen.
 

@@ -4,7 +4,7 @@ title: "Copias de seguridad"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Copias de seguridad
@@ -44,14 +44,14 @@ AnsibleForms hace una copia de seguridad de sí mismo cada noche a medianoche, e
 | Variable | Predeterminado | Significado |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Dónde se escriben las copias, cada una en una carpeta con su marca de tiempo |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Cuántas copias nocturnas se conservan; `0` las conserva todas; el valor por defecto era `7` hasta la 7.5 |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Cuántas copias automáticas se conservan, las nocturnas y las de antes de una actualización; `0` las conserva todas; el valor por defecto era `7` hasta la 7.5 |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | El comando que vuelca la base de datos |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | El comando que reproduce un volcado al restaurar |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Cuánto tiempo pueden durar el volcado y la restauración |
 
-Los usuarios con la opción de rol `allowBackupOps` también pueden hacer una copia en cualquier momento con **Crear copia de seguridad** en la página **Copias de seguridad**. La retención solo elimina copias nocturnas, y solo cuentan para ella las copias con un volcado utilizable, así que una serie de noches fallidas nunca desplaza la última copia buena.
+Los usuarios con la opción de rol `allowBackupOps` también pueden hacer una copia en cualquier momento con **Crear copia de seguridad** en la página **Copias de seguridad**. La retención solo elimina estas copias automáticas, y solo cuentan para ella las copias con un volcado utilizable, así que una serie de noches fallidas nunca desplaza la última copia buena.
 
-Antes de que una actualización cambie la base de datos, el worker hace primero una copia normal, una vez por versión, llamada *Before the upgrade to &lt;version&gt;*. Aparece en la página **Copias de seguridad** y la retención nocturna nunca la elimina. Si falla (no hay herramienta de volcado, no se puede escribir en `BACKUP_PATH`), la actualización se detiene e indica el motivo, de modo que la aplicación nunca arranca sobre una base de datos a medio actualizar. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` actualiza sin copia.
+Antes de que una actualización cambie la base de datos, el worker hace primero una copia normal, una vez por versión, llamada *Before the upgrade to &lt;version&gt;*. Aparece en la página **Copias de seguridad**. Desde la 7.15.0 la retención la cuenta y la elimina junto con las nocturnas; antes no se eliminaba nunca. Si falla (no hay herramienta de volcado, no se puede escribir en `BACKUP_PATH`), la actualización se detiene e indica el motivo, de modo que la aplicación nunca arranca sobre una base de datos a medio actualizar. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` actualiza sin copia.
 
 Los comandos pueden ser envoltorios como `docker exec <container> mysqldump`, siempre que su primera palabra exista localmente. Desde la 7.3.0 se ejecutan sin shell: las comillas y `$NAME` del entorno del comando funcionan, pero `;`, `|`, `&&`, `>` y `<` se rechazan.
 

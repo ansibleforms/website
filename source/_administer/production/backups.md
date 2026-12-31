@@ -43,14 +43,14 @@ AnsibleForms backs itself up every night at midnight, in the timezone of [`LOG_T
 | Variable | Default | Meaning |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Where backups are written, one timestamped folder each |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | How many nightly backups are kept, `0` keeps them all; the default was `7` up to 7.5 |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | How many automatic backups are kept, the nightly ones and the ones before an upgrade, `0` keeps them all; the default was `7` up to 7.5 |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | The command that dumps the database |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | The command that replays a dump on restore |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | How long the dump and the restore may run |
 
-Users with the `allowBackupOps` role option can also take a backup at any time with **Create backup** on the **Backups** page. Only nightly backups are removed by the retention, and only backups with a usable dump count towards it, so a series of failed nights never pushes out the last good one.
+Users with the `allowBackupOps` role option can also take a backup at any time with **Create backup** on the **Backups** page. Only these automatic backups are removed by the retention, and only backups with a usable dump count towards it, so a series of failed nights never pushes out the last good one.
 
-Before an upgrade changes the database, the worker takes a regular backup first, once per release, named *Before the upgrade to &lt;version&gt;*. It shows on the **Backups** page and is never removed by the nightly retention. If it fails (no dump tool, `BACKUP_PATH` not writable), the upgrade stops and says why, so the app never starts on a half-upgraded database. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` upgrades without a backup.
+Before an upgrade changes the database, the worker takes a regular backup first, once per release, named *Before the upgrade to &lt;version&gt;*. It shows on the **Backups** page. From 7.15.0 the retention counts and removes it together with the nightly ones; before, it was never removed. If it fails (no dump tool, `BACKUP_PATH` not writable), the upgrade stops and says why, so the app never starts on a half-upgraded database. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` upgrades without a backup.
 
 The commands may be wrappers such as `docker exec <container> mysqldump`, if their first word exists locally. From 7.3.0 they run without a shell: quotes and `$NAME` from the command's environment work, but `;`, `|`, `&&`, `>` and `<` are refused.
 

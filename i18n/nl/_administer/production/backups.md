@@ -4,7 +4,7 @@ title: "Back-ups"
 nav_order: 6
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: ca596d5cd2f274feb92ace41478799b85a55d667
+translated_from: bcdd491ac62c7e80be847814314e9cb0d815c764
 ---
 
 # Back-ups
@@ -44,14 +44,14 @@ AnsibleForms maakt elke nacht om middernacht een back-up van zichzelf, in de tij
 | Variabele | Standaard | Betekenis |
 |----------|---------|---------|
 | [`BACKUP_PATH`](../customization/paths.html#env_BACKUP_PATH) | `%PERSISTENT_FOLDER%/backups` | Waar back-ups worden geschreven, elk in een map met tijdstempel |
-| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Hoeveel nachtelijke back-ups worden bewaard, `0` bewaart ze allemaal; de standaard was `7` tot en met 7.5 |
+| [`NIGHTLY_BACKUP_RETENTION`](../customization/retention.html#env_NIGHTLY_BACKUP_RETENTION) | `30` | Hoeveel automatische back-ups worden bewaard, de nachtelijke en die van vóór een upgrade, `0` bewaart ze allemaal; de standaard was `7` tot en met 7.5 |
 | [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) | `mariadb-dump --ssl-verify-server-cert=OFF` | De opdracht die de database dumpt |
 | [`MYSQL_COMMAND`](../customization/retention.html#env_MYSQL_COMMAND) | `mariadb --ssl-verify-server-cert=OFF` | De opdracht die bij het terugzetten een dump afspeelt |
 | [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) | `3600` | Hoe lang de dump en het terugzetten mogen duren |
 
-Gebruikers met de rolinstelling `allowBackupOps` kunnen ook op elk moment een back-up maken met **Back-up maken** op de pagina **Back-ups**. Alleen nachtelijke back-ups worden door de bewaartermijn verwijderd, en alleen back-ups met een bruikbare dump tellen daarvoor mee, zodat een reeks mislukte nachten nooit de laatste goede verdringt.
+Gebruikers met de rolinstelling `allowBackupOps` kunnen ook op elk moment een back-up maken met **Back-up maken** op de pagina **Back-ups**. Alleen deze automatische back-ups worden door de bewaartermijn verwijderd, en alleen back-ups met een bruikbare dump tellen daarvoor mee, zodat een reeks mislukte nachten nooit de laatste goede verdringt.
 
-Voordat een upgrade de database wijzigt, maakt de worker eerst een gewone back-up, één keer per release, met de naam *Before the upgrade to &lt;version&gt;*. Die verschijnt op de pagina **Back-ups** en wordt nooit door de nachtelijke bewaartermijn verwijderd. Als ze mislukt (geen dumptool, `BACKUP_PATH` niet schrijfbaar), stopt de upgrade en zegt waarom, zodat de app nooit start op een half bijgewerkte database. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` voert de upgrade uit zonder back-up.
+Voordat een upgrade de database wijzigt, maakt de worker eerst een gewone back-up, één keer per release, met de naam *Before the upgrade to &lt;version&gt;*. Die verschijnt op de pagina **Back-ups**. Vanaf 7.15.0 telt en verwijdert de bewaartermijn haar samen met de nachtelijke; daarvoor werd ze nooit verwijderd. Als ze mislukt (geen dumptool, `BACKUP_PATH` niet schrijfbaar), stopt de upgrade en zegt waarom, zodat de app nooit start op een half bijgewerkte database. [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP)`=0` voert de upgrade uit zonder back-up.
 
 De opdrachten mogen wrappers zijn zoals `docker exec <container> mysqldump`, als hun eerste woord lokaal bestaat. Vanaf 7.3.0 draaien ze zonder shell: aanhalingstekens en `$NAME` uit de omgeving van de opdracht werken, maar `;`, `|`, `&&`, `>` en `<` worden geweigerd.
 

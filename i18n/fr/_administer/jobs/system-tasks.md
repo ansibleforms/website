@@ -3,7 +3,7 @@ layout: default
 title: "Tâches système"
 parent: "Maintenance"
 nav_order: 1
-translated_from: 2411a5db11ca3728b78d1a795cd9829426ac9657
+translated_from: 7e1fe19ecea738cef7130f056da7b5364c2be557
 ---
 
 # Tâches système
@@ -36,7 +36,7 @@ Le serveur exécute ces tâches de lui-même, chacune selon un cron dans le fuse
 | **Supprimer les jetons expirés** | Chaque jour à 03:00 | Supprime les jetons de connexion expirés, les révocations de jetons et les jetons d'API expirés |
 | **Purger les anciens audits** | Chaque jour à 03:30 | Supprime les entrées d'audit plus anciennes que `AUDIT_RETENTION_DAYS` |
 | **Supprimer les anciens jobs** | Chaque jour à 02:30 | Supprime les jobs terminés plus anciens que `JOB_RETENTION_DAYS`, avec leur sortie ; depuis la 7.14.0, pas le dernier build réussi d'un [environnement d'exécution](cleanup.html#job-retention) |
-| **Sauvegarder la base de données** | Chaque jour à minuit | Sauvegarde la base de données et supprime les plus anciennes sauvegardes nocturnes au-delà de `NIGHTLY_BACKUP_RETENTION` |
+| **Sauvegarder la base de données** | Chaque jour à minuit | Sauvegarde la base de données et supprime les plus anciennes sauvegardes automatiques au-delà de `NIGHTLY_BACKUP_RETENTION` |
 | **Purger les jobs enregistrés** | Chaque jour à 04:00 | Supprime les jobs enregistrés dont l'échéance est passée ou inutilisés depuis `STORED_JOB_UNUSED_DAYS`, et oublie les nœuds partis depuis un jour |
 | **Réappliquer le config seed** | Toutes les minutes | Applique de nouveau le [seed de configuration](../seed/reloading.html) quand son fichier a changé |
 
