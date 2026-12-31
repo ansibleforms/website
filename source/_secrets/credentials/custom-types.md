@@ -5,7 +5,6 @@ parent: Credentials
 nav_order: 4
 ---
 
-{% raw %}
 # Custom credential types
 {: .no_toc }
 
@@ -21,6 +20,7 @@ For admins and form designers: from 7.15.0, make a credential type for a service
 
 ---
 
+{% raw %}
 ## How it works
 
 A credential type says which fields its credentials ask, and how a job gets their values. The types are made in the designer and kept in git, in the format AWX uses for its own custom credential types.

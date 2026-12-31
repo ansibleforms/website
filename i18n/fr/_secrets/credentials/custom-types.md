@@ -3,10 +3,9 @@ layout: default
 title: "Types d'identifiants personnalisés"
 parent: "Identifiants"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Types d'identifiants personnalisés
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Pour les administrateurs et les concepteurs de formulaires : depuis la 7.15.0, c
 
 ---
 
+{% raw %}
 ## Fonctionnement
 
 Un type d'identifiants dit quels champs ses identifiants demandent, et comment un job reçoit leurs valeurs. Les types se créent dans le designer et sont gardés dans git, au format qu'AWX utilise pour ses propres types personnalisés.

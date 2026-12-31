@@ -3,10 +3,9 @@ layout: default
 title: "カスタム認証情報タイプ"
 parent: "認証情報"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # カスタム認証情報タイプ
 {: .no_toc }
 
@@ -22,6 +21,7 @@ translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
 
 ---
 
+{% raw %}
 ## 仕組み
 
 認証情報タイプは、その認証情報がどのフィールドを尋ね、ジョブが値をどう受け取るかを決めます。タイプはデザイナーで作成し、git に保存します。形式は AWX のカスタム認証情報タイプと同じです。

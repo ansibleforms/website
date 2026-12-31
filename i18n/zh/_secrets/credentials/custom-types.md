@@ -3,10 +3,9 @@ layout: default
 title: "自定义凭据类型"
 parent: "凭据"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # 自定义凭据类型
 {: .no_toc }
 
@@ -22,6 +21,7 @@ translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
 
 ---
 
+{% raw %}
 ## 工作原理
 
 凭据类型规定其凭据需要填写哪些字段，以及作业如何得到这些值。类型在设计器中创建并保存在 git 中，格式与 AWX 的自定义凭据类型相同。

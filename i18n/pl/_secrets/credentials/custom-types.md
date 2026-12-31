@@ -3,10 +3,9 @@ layout: default
 title: "Własne typy poświadczeń"
 parent: "Poświadczenia"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Własne typy poświadczeń
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Dla administratorów i projektantów formularzy: od 7.15.0 można utworzyć typ 
 
 ---
 
+{% raw %}
 ## Jak to działa
 
 Typ poświadczeń określa, o jakie pola pytają jego poświadczenia i jak zadanie dostaje ich wartości. Typy tworzy się w projektancie i przechowuje w git, w formacie, którego AWX używa dla własnych typów niestandardowych.

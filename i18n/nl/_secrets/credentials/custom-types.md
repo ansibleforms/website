@@ -3,10 +3,9 @@ layout: default
 title: "Eigen referentietypes"
 parent: "Referenties"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Eigen referentietypes
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Voor beheerders en ontwerpers van formulieren: maak vanaf 7.15.0 een referentiet
 
 ---
 
+{% raw %}
 ## Zo werkt het
 
 Een referentietype bepaalt welke velden zijn referenties vragen en hoe een job hun waarden krijgt. De types worden in de ontwerper gemaakt en in git bewaard, in de vorm die AWX voor zijn eigen aangepaste types gebruikt.

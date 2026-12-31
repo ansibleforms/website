@@ -3,10 +3,9 @@ layout: default
 title: "Tipus de credencial personalitzats"
 parent: "Credencials"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Tipus de credencial personalitzats
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Per a administradors i dissenyadors de formularis: des de la 7.15.0, crea un tip
 
 ---
 
+{% raw %}
 ## Com funciona
 
 Un tipus de credencial diu quins camps demanen les seves credencials i com un job en rep els valors. Els tipus es creen al dissenyador i es guarden a git, en el format que AWX fa servir per als seus tipus personalitzats.

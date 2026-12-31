@@ -3,10 +3,9 @@ layout: default
 title: "Eigene Anmeldedatentypen"
 parent: "Anmeldedaten"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Eigene Anmeldedatentypen
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Für Administratoren und Formulardesigner: Ab 7.15.0 lässt sich ein Anmeldedate
 
 ---
 
+{% raw %}
 ## So funktioniert es
 
 Ein Anmeldedatentyp legt fest, welche Felder seine Anmeldedaten abfragen und wie ein Job deren Werte erhält. Die Typen entstehen im Designer und liegen in git, im selben Format wie die eigenen Anmeldedatentypen von AWX.

@@ -3,10 +3,9 @@ layout: default
 title: "Tipi di credenziali personalizzati"
 parent: "Credenziali"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Tipi di credenziali personalizzati
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Per gli amministratori e chi progetta i moduli: dalla 7.15.0, crea un tipo di cr
 
 ---
 
+{% raw %}
 ## Come funziona
 
 Un tipo di credenziali dice quali campi chiedono le sue credenziali e come un job riceve i loro valori. I tipi si creano nel designer e si tengono in git, nel formato che AWX usa per i propri tipi personalizzati.

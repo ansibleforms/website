@@ -3,10 +3,9 @@ layout: default
 title: "Tipos de credencial personalizados"
 parent: "Credenciales"
 nav_order: 4
-translated_from: 829d0978737613bec8d6dd625ffaaa1d61ab4214
+translated_from: 103e21d81b6595f590e30e2c829ebd407d2ccf65
 ---
 
-{% raw %}
 # Tipos de credencial personalizados
 {: .no_toc }
 
@@ -22,6 +21,7 @@ Para administradores y diseñadores de formularios: desde la 7.15.0, crea un tip
 
 ---
 
+{% raw %}
 ## Cómo funciona
 
 Un tipo de credencial dice qué campos piden sus credenciales y cómo recibe un job sus valores. Los tipos se crean en el diseñador y se guardan en git, en el formato que AWX usa para sus propios tipos personalizados.
