@@ -3,7 +3,7 @@ layout: default
 title: "Types d'identifiants"
 parent: "Identifiants"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # Types d'identifiants
@@ -48,6 +48,8 @@ Le type indique à quoi sert un identifiant. Il décide des champs que demande l
 Un identifiant de base de données peut être de type MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. Depuis la 7.5.0, il est choisi par une base de données de [Connexions > Bases de données](../databases.html), et la mise à jour vers la 7.5.0 crée une base de données pour chacun, avec le même nom.
 
 Dans l'API et le [seed de configuration](../seed/), les types sont `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, et depuis la 7.9.0 `registry` et `signing_key`, et depuis la 7.13.0 `tracing`. La mise à jour depuis la 6 donne à chaque identifiant le type `userpass`, ou `database` pour un identifiant de base de données : un formulaire l'utilise comme dans la 6. Un identifiant garde le type avec lequel il a été créé : pour un accès avec lequel se connecte le playbook d'un nœud de workflow, ou pour une API REST, créez un nouvel identifiant de type SSH ou API.
+
+Depuis la 7.15.0, vous pouvez ajouter vos propres types dans le designer, voir [Types d'identifiants personnalisés](custom-types.html). Dans l'API, ils sont `custom`, avec le nom du type dans `custom_type`.
 
 ---
 

@@ -25,18 +25,18 @@ For admins who want the settings, the users and the connections of AnsibleForms 
 
 ## The usage types
 
-A repository's **Usage** step, in its wizard and on the **Usage** tab of its page, says what the app takes from it. The types are grouped under six headings, each with the number of types it holds, for example **Designer (7)**. Every type has its own checkbox and a short line saying what the repository holds for it; the box on a heading ticks or unticks every type of that heading that can be ticked.
+A repository's **Usage** step, in its wizard and on the **Usage** tab of its page, says what the app takes from it. The types are grouped under six headings, each with the number of types it holds, for example **Designer (8)**. Every type has its own checkbox and a short line saying what the repository holds for it; the box on a heading ticks or unticks every type of that heading that can be ticked.
 
 | Heading | Usage types (flag) |
 |---|---|
-| **Designer** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Forms** (`use_for_forms`), **Inventories** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Execution environments** (`use_for_rte`, from 7.9.0) |
+| **Designer** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Forms** (`use_for_forms`), **Inventories** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Execution environments** (`use_for_rte`, from 7.9.0), **Credential types** (`use_for_credential_types`, from 7.15.0) |
 | **Jobs** | **Schedules** (`use_for_schedules`) |
 | **System** | **General** (`use_for_general`, the settings of the **Jobs** and **Security** pages included) and, under **Connections** up to 7.13, **SSH** (`use_for_ssh`), **Chat assistant** (`use_for_chat_assistant`) and **MCP** (`use_for_mcp`) |
 | **Appearance** | **Defaults** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icon** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Announcements** (`use_for_announcements`) |
 | **Access** | **Disclaimer** (`use_for_disclaimer`), **Users** (`use_for_users`), **Groups** (`use_for_groups`), **Roles** (`use_for_roles`), **Delegations** (`use_for_delegations`, from 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connections** | **Repositories** (`use_for_repositories`), **Credentials** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, from 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **Notifications** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Tracing** (`use_for_tracing`, from 7.13.0) |
 
-**Forms**, **Inventories**, **Playbooks**, **Workflows** and **Execution environments** may be ticked on several repositories. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every other type belongs to one repository at most, and a second one is refused by the API and by the config seed. A type another repository holds shows ticked in grey and disabled, its tooltip naming that repository: `Already managed by the "platform" repository`.
+**Forms**, **Credential types**, **Inventories**, **Playbooks**, **Workflows** and **Execution environments** may be ticked on several repositories. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every other type belongs to one repository at most, and a second one is refused by the API and by the config seed. A type another repository holds shows ticked in grey and disabled, its tooltip naming that repository: `Already managed by the "platform" repository`.
 
 Turning a usage type on or off is an admin's change only, as the **Uri** and the **Branch** are (see [Who may change a repository](adding.html#who-may-change-a-repository)).
 
@@ -54,6 +54,7 @@ A repository holds a type in any YAML file, of any name, in any folder: the file
 | `controller_approval_delegations:` | a list of delegations, each found by its `user` and its `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | the roles and the categories as lists, the constants as one map: see [Roles](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | `runner_execution_environments:` | a list of [execution environments](../rte/designer.html), each found by its `name`, unique across the repositories (`runner_rte:` before 7.10.0, still read) |
+| `controller_credential_types:` | a list of [custom credential types](../credentials/custom-types.html), each found by its `name`, unique across the repositories; from 7.15.0 |
 | every other `controller_` key | a list of entries, each found by its `name` |
 
 An object is found by its name within its type, never by its file: an entry moved to another file keeps its object. A plain key (`credentials:`, a Galaxy requirements file's `roles:`, a vars file's `labels:`) is no type's, and the app never reads nor writes it. A form is never a type's file, and a key of a type the repository is not used for is left alone, with a hint in the pull output.

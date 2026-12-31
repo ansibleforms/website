@@ -3,7 +3,7 @@ layout: default
 title: "Typen referenties"
 parent: "Referenties"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # Typen referenties
@@ -48,6 +48,8 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit [Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
 
 In de API en de [config seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0 `registry` en `signing_key`, en vanaf 7.13.0 `tracing`. De upgrade vanaf 6 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Een referentie houdt het type waarmee ze is gemaakt: maak voor een aanmelding waarmee het playbook van een workflownode verbinding maakt, of voor een REST API, een nieuwe referentie van het type SSH of API.
+
+Vanaf 7.15.0 kunt u in de ontwerper eigen types toevoegen, zie [Eigen referentietypes](custom-types.html). In de API zijn ze `custom`, met de naam van het type in `custom_type`.
 
 ---
 

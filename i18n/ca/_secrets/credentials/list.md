@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina de credencials"
 parent: "Credencials"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # La pàgina de credencials
@@ -19,7 +19,7 @@ La pàgina de **Connexions > Credencials** llista totes les credencials amb el s
 | Pas | Camps |
 |---|---|
 | Credencial | Nom (obligatori) i descripció. |
-| Tipus | Un de 21 tipus, vegeu més avall. |
+| Tipus | Un de 21 tipus, vegeu més avall. Des de la 7.15.0, també els teus [tipus personalitzats](custom-types.html), pel seu nom. |
 | Magatzem | On es guarden l'usuari i la contrasenya: **Base de dades** (xifrats a la base de dades d'AnsibleForms) o **Magatzem de secrets**. Sota **Magatzem de secrets**, **Apunta a una clau** llegeix un secret que ja és al magatzem, i **Escriu a una clau** escriu al magatzem, en prémer **Desa**, l'usuari i la contrasenya escrits al pas **Accés**. Després tria el magatzem i omple la **Referència**; el seu exemple segueix el magatzem: un camí de HashiCorp Vault o un compte de CyberArk. No per a CyberArk ni HashiCorp Vault, amb els quals inicia la sessió un magatzem de secrets. |
 | Accés | Amb què i on inicia sessió el tipus, vegeu més avall. |
 

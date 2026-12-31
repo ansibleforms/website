@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Repozytoria git
@@ -33,11 +33,12 @@ Repozytorium to zdalne repozytorium git, które AnsibleForms klonuje i utrzymuje
 | **Workflowy** | Pliki [workflow](../workflows/), które projektant również do niego zapisuje | dowolny folder |
 | **Inwentarze** | Jeden inwentarz nazwany tak jak repozytorium, który formularz wskazuje przez `inventory:` | katalog główny: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Środowiska wykonawcze** | [Środowiska wykonawcze](../rte/designer.html), które buduje builder, a projektant też zapisuje z powrotem w repozytorium; od 7.9.0 | dowolny folder: pliki podające `runner_execution_environments:` |
+| **Typy poświadczeń** | [Własne typy poświadczeń](../credentials/custom-types.html), które projektant także tu zapisuje; od 7.15.0 | dowolny folder: pliki z `controller_credential_types:` |
 | **Kategorie**, **Stałe** | Kategorie i stałe, które projektant również zapisuje z powrotem do ich pliku | plik podający `controller_categories:` lub `controller_constants:` |
 
 Każdy inny typ przechowuje ustawienia, użytkowników lub połączenia aplikacji w plikach YAML, odczytywanych i zapisywanych w obu kierunkach: harmonogramy, ustawienia Ogólne, strony Wyglądu, użytkowników, grupy i role, logowania, poświadczenia, runnery i pozostałe połączenia. Opisuje je strona [Konfiguracja w git](config-as-code.html).
 
-**Formularze**, **Playbooki**, **Workflowy**, **Inwentarze** i **Środowiska wykonawcze** można zaznaczyć w kilku repozytoriach, a każdy inny typ najwyżej w jednym repozytorium. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każde repozytorium jest klonowane do podfolderu nazwanego tak jak ono, w [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Formularze**, **Typy poświadczeń**, **Playbooki**, **Workflowy**, **Inwentarze** i **Środowiska wykonawcze** można zaznaczyć w kilku repozytoriach, a każdy inny typ najwyżej w jednym repozytorium. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każde repozytorium jest klonowane do podfolderu nazwanego tak jak ono, w [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 Przełącznik **Używać do konfiguracji?** sprzed wersji 7.8.0 zastępują **Role**, **Kategorie** i **Stałe**, każdy odczytywany z pliku podającego jego klucz; dawny połączony plik repozytorium jest nadal odczytywany, jako przestarzały (zobacz [Role, kategorie i stałe](config-as-code.html#roles-categories-and-constants)), a każde ma swoją stronę: [Role](roles.html), [Kategorie](categories.html), [Stałe](constants.html).
 
@@ -80,6 +81,7 @@ Zawartość repozytorium zastępuje odpowiedni folder lokalny; ta tabela podsumo
 | Workflowy | Każde repozytorium **Workflowy** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), razem |
 | Inwentarze | Wszystkie repozytoria **Inwentarze**, każde z jednym inwentarzem, razem z [lokalnymi inwentarzami](../designer/#local-inventories) |
 | Środowiska wykonawcze | Wszystkie repozytoria **Środowiska wykonawcze** razem; nie mają lokalnego folderu |
+| Typy poświadczeń | Wszystkie repozytoria **Typy poświadczeń** razem; nie mają folderu lokalnego |
 
 Formularze z kilku repozytoriów są odczytywane w kolejności, w jakiej repozytoria zostały dodane. Gdy dwa z nich zawierają formularz o tej samej nazwie, używana jest kopia z repozytorium dodanego jako pierwsze, a ostrzeżenie wskazuje obie kopie, więc nazwy formularzy muszą być unikalne we wszystkich repozytoriach.
 

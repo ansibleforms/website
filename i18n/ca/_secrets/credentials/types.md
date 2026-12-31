@@ -3,7 +3,7 @@ layout: default
 title: "Tipus de credencial"
 parent: "Credencials"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # Tipus de credencial
@@ -48,6 +48,8 @@ El tipus indica per a què serveix una credencial. Decideix quins camps demana e
 Una credencial de base de dades pot ser de tipus MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Des de la 7.5.0 la tria una base de dades de [Connexions > Bases de dades](../databases.html), i l'actualització a la 7.5.0 en crea una per a cadascuna, amb el mateix nom.
 
 A l'API i al [config seed](../seed/), els tipus són `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, i des de la 7.9.0 `registry` i `signing_key`, i des de la 7.13.0 `tracing`. L'actualització des de la 6 dona a cada credencial el tipus `userpass`, o `database` a una de base de dades: un formulari la utilitza com a la 6. Una credencial conserva el tipus amb què es va crear: per a un accés amb què es connecta el playbook d'un node de workflow, o per a una API REST, crea una credencial nova de tipus SSH o API.
+
+Des de la 7.15.0 pots afegir els teus propis tipus al dissenyador, vegeu [Tipus de credencial personalitzats](custom-types.html). A l'API són `custom`, amb el nom del tipus a `custom_type`.
 
 ---
 

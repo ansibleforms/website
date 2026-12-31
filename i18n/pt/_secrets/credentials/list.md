@@ -3,7 +3,7 @@ layout: default
 title: "A página de credenciais"
 parent: "Credenciais"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # A página de credenciais
@@ -19,7 +19,7 @@ A página em **Ligações > Credenciais** lista todas as credenciais com o seu *
 | Passo | Campos |
 |---|---|
 | Credencial | Nome (obrigatório) e descrição. |
-| Tipo | Um de 21 tipos, ver abaixo. |
+| Tipo | Um de 21 tipos, ver abaixo. A partir da 7.15.0, também os seus [tipos personalizados](custom-types.html), pelo nome. |
 | Armazenamento | Onde o utilizador e a palavra-passe são guardados: **Base de dados** (cifrados na base de dados do AnsibleForms) ou **Cofre de segredos**. Em **Cofre de segredos**, **Apontar para uma chave** lê um segredo que já está no cofre, e **Escrever numa chave** escreve no cofre, ao **Guardar**, o utilizador e a palavra-passe escritos no passo **Acesso**. Depois escolha o cofre e preencha a **Referência**; o seu exemplo segue o cofre: um caminho do HashiCorp Vault ou uma conta do CyberArk. Não para CyberArk nem HashiCorp Vault, com os quais um cofre de segredos inicia sessão. |
 | Acesso | Com que e onde o tipo inicia sessão, ver abaixo. |
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # 認証情報
@@ -30,6 +30,7 @@ translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 | [認証情報の種類](credentials/types.html) | 各種類が保持するものと、選択できる場所 |
 | [認証情報ページ](credentials/list.html) | 認証情報のリストと、認証情報を追加するダイアログ |
 | [認証情報のページ](credentials/credential-page.html) | 認証情報のタブと、それを使っているもの |
+| [カスタム認証情報タイプ](credentials/custom-types.html) | git に保存する独自のタイプ: フィールドと、ジョブが受け取るもの |
 
 ---
 

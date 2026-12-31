@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # git 中的配置
@@ -26,18 +26,18 @@ translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
 
 ## 用途类型
 
-仓库的**用途**步骤（在其向导中，以及在其页面的**用途**选项卡上）说明应用从中获取什么。这些类型分组在六个标题下，每个标题带有其包含的类型数量，例如**设计器 (7)**。每种类型都有自己的复选框和一行简短说明，说明仓库为它包含什么；标题上的复选框会勾选或取消勾选该标题下所有可勾选的类型。
+仓库的**用途**步骤（在其向导中，以及在其页面的**用途**选项卡上）说明应用从中获取什么。这些类型分组在六个标题下，每个标题带有其包含的类型数量，例如**设计器 (8)**。每种类型都有自己的复选框和一行简短说明，说明仓库为它包含什么；标题上的复选框会勾选或取消勾选该标题下所有可勾选的类型。
 
 | 标题 | 用途类型（标志） |
 |---|---|
-| **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`）、**执行环境**（`use_for_rte`，自 7.9.0 起） |
+| **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`）、**执行环境**（`use_for_rte`，自 7.9.0 起）、**凭据类型**（`use_for_credential_types`，自 7.15.0 起） |
 | **作业** | **调度**（`use_for_schedules`） |
 | **系统** | **常规**（`use_for_general`，也包括 **作业** 和 **安全** 页面的设置），以及（7.13 及之前位于 **连接** 下）**SSH**（`use_for_ssh`）、**聊天助手**（`use_for_chat_assistant`）和 **MCP**（`use_for_mcp`） |
 | **外观** | **默认值**（`use_for_defaults`）、**徽标**（`use_for_logo`）、**图标**（`use_for_icon`）、**名称**（`use_for_name`）、**链接**（`use_for_links`）、**标签**（`use_for_labels`）、**公告**（`use_for_announcements`） |
 | **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**委托**（`use_for_delegations`，自 7.12.0 起）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`） |
 | **连接** | **仓库**（`use_for_repositories`）、**凭据**（`use_for_credentials`）、**密钥库**（`use_for_secret_stores`）、**镜像仓库**（`use_for_registries`，自 7.9.0 起）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**通知**（`use_for_notifications`）、**Syslog**（`use_for_syslog`）、**追踪**（`use_for_tracing`，自 7.13.0 起） |
 
-**表单**、**清单**、**Playbook**、**工作流**和**执行环境**可以在多个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。其他每种类型最多属于一个仓库，第二个仓库会被 API 和配置种子拒绝。由另一个仓库持有的类型显示为灰色的已勾选状态且不可用，其工具提示会指出该仓库：`Already managed by the "platform" repository`。
+**表单**、**凭据类型**、**清单**、**Playbook**、**工作流**和**执行环境**可以在多个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。其他每种类型最多属于一个仓库，第二个仓库会被 API 和配置种子拒绝。由另一个仓库持有的类型显示为灰色的已勾选状态且不可用，其工具提示会指出该仓库：`Already managed by the "platform" repository`。
 
 开启或关闭用途类型只能由管理员进行，与**URI**和**分支**一样（参见 [谁可以修改仓库](adding.html#who-may-change-a-repository)）。
 
@@ -55,6 +55,7 @@ translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
 | `controller_approval_delegations:` | 委托列表，每个委托由其 `user` 和 `start` 确定 |
 | `controller_roles:`、`controller_categories:`、`controller_constants:` | 角色和类别为列表，常量为一个映射：参见 [角色](roles.html)、[类别](categories.html)、[常量](constants.html) |
 | `runner_execution_environments:` | [执行环境](../rte/designer.html)的列表，每个都按其 `name` 查找，该名称在各仓库之间唯一（7.10.0 之前为 `runner_rte:`，仍可读取） |
+| `controller_credential_types:` | [自定义凭据类型](../credentials/custom-types.html)的列表，每个类型按其 `name` 查找，名称在所有仓库中唯一；自 7.15.0 起 |
 | 其他所有 `controller_` 键 | 条目列表，每个条目由其 `name` 确定 |
 
 对象在其类型内由名称确定，从不由文件确定：移到另一个文件的条目仍是原来的对象。普通键（`credentials:`、Galaxy requirements 文件的 `roles:`、变量文件的 `labels:`）不属于任何类型，应用从不读取也不写入它。表单从不是类型的文件；仓库未用于的类型的键保持不变，并在拉取输出中给出提示。

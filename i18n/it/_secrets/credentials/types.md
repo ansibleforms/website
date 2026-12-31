@@ -3,7 +3,7 @@ layout: default
 title: "Tipi di credenziale"
 parent: "Credenziali"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # Tipi di credenziale
@@ -48,6 +48,8 @@ Il tipo dice a cosa serve una credenziale. Decide quali campi chiede la finestra
 Una credenziale database può essere di tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Dalla 7.5.0 viene scelta da un database di [Connessioni > Database](../databases.html), e l'aggiornamento alla 7.5.0 crea un database per ognuna, con lo stesso nome.
 
 Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0 `registry` e `signing_key`, e dalla 7.13.0 `tracing`. L'aggiornamento dalla 6 assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Una credenziale mantiene il tipo con cui è stata creata: per un accesso con cui si connette il playbook di un nodo di workflow, o per una API REST, crea una nuova credenziale di tipo SSH o API.
+
+Dalla 7.15.0 puoi aggiungere i tuoi tipi nel designer, vedi [Tipi di credenziali personalizzati](custom-types.html). Nell'API sono `custom`, con il nome del tipo in `custom_type`.
 
 ---
 

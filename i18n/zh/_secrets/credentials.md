@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # 凭据
@@ -30,6 +30,7 @@ translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
 | [凭据类型](credentials/types.html) | 每种类型保存什么，以及可以在哪里选择 |
 | [凭据页面](credentials/list.html) | 凭据列表，以及添加凭据的对话框 |
 | [单个凭据的页面](credentials/credential-page.html) | 凭据的各个选项卡，以及哪些地方在使用它 |
+| [自定义凭据类型](credentials/custom-types.html) | 保存在 git 中的自有类型：其字段，以及作业得到什么 |
 
 ---
 

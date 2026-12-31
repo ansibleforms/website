@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # Poświadczenia
@@ -30,6 +30,7 @@ Dla administratorów: dodaj użytkowników, hasła i tokeny, którymi łączy si
 | [Typy poświadczeń](credentials/types.html) | Co zawiera każdy typ i gdzie można go wybrać |
 | [Strona poświadczeń](credentials/list.html) | Lista poświadczeń i okno, które dodaje nowe |
 | [Strona poświadczenia](credentials/credential-page.html) | Karty poświadczenia i to, co go używa |
+| [Własne typy poświadczeń](credentials/custom-types.html) | Twoje własne typy w git: ich pola i to, co dostaje zadanie |
 
 ---
 

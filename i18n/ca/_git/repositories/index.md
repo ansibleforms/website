@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Repositoris Git
@@ -33,11 +33,12 @@ Un repositori és un remot git que AnsibleForms clona i manté al dia, i els seu
 | **Workflows** | Els fitxers de [workflow](../workflows/), que el dissenyador també hi torna a desar | qualsevol carpeta |
 | **Inventaris** | Un inventari, amb el nom del repositori, que un formulari indica amb `inventory:` | l'arrel: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Entorns d'execució** | Els [entorns d'execució](../rte/designer.html) que compila un builder, que el dissenyador també hi torna a desar; des de la 7.9.0 | qualsevol carpeta: els fitxers que donen `runner_execution_environments:` |
+| **Tipus de credencial** | Els [tipus de credencial personalitzats](../credentials/custom-types.html), que el dissenyador també hi desa; des de la 7.15.0 | qualsevol carpeta: els fitxers amb `controller_credential_types:` |
 | **Categories**, **Constants** | Les categories i les constants, que el dissenyador també torna a desar al seu fitxer | el fitxer que dona `controller_categories:` o `controller_constants:` |
 
 Tots els altres tipus guarden ajustos, usuaris o connexions de l'aplicació en fitxers YAML, llegits i escrits en tots dos sentits: les programacions, els ajustos de General, les pàgines d'Aparença, els usuaris, grups i rols, els inicis de sessió, les credencials, els runners i les altres connexions. Es descriuen a [Configuració a git](config-as-code.html).
 
-**Formularis**, **Playbooks**, **Workflows**, **Inventaris** i **Entorns d'execució** es poden marcar en diversos repositoris, i cadascun dels altres tipus en un repositori com a màxim. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cada repositori es clona en una subcarpeta amb el seu nom, dins de [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Formularis**, **Tipus de credencial**, **Playbooks**, **Workflows**, **Inventaris** i **Entorns d'execució** es poden marcar en diversos repositoris, i cadascun dels altres tipus en un repositori com a màxim. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cada repositori es clona en una subcarpeta amb el seu nom, dins de [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 L'interruptor **Utilitzar per a la configuració ?** d'abans de la 7.8.0 se substitueix per **Rols**, **Categories** i **Constants**, cadascun llegit del fitxer que dona la seva clau; el fitxer combinat d'abans d'un repositori encara es llegeix, obsolet (vegeu [Rols, categories i constants](config-as-code.html#roles-categories-and-constants)), i cadascun té una pàgina: [Rols](roles.html), [Categories](categories.html), [Constants](constants.html).
 
@@ -80,6 +81,7 @@ El contingut dels repositoris substitueix la carpeta local corresponent; aquesta
 | Workflows | Tots els repositoris **Workflows** més [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), conjuntament |
 | Inventaris | Tots els repositoris d'**Inventaris**, un inventari cadascun, més els [inventaris locals](../designer/#local-inventories), junts |
 | Entorns d'execució | Tots els repositoris d'**Entorns d'execució**, junts; no tenen carpeta local |
+| Tipus de credencial | Tots els repositoris de **Tipus de credencial**, junts; no tenen carpeta local |
 
 Els formularis de diversos repositoris es llegeixen en l'ordre en què es van afegir els repositoris. Quan dos d'ells contenen un formulari amb el mateix nom, es fa servir la còpia del repositori afegit primer i un avís anomena totes dues còpies, així que mantén els noms dels formularis únics entre repositoris.
 

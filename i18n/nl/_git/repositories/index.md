@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Git-repositories
@@ -33,11 +33,12 @@ Een repository is een git-remote die AnsibleForms kloont en actueel houdt, en ha
 | **Workflows** | De [workflow](../workflows/)bestanden, die de designer er ook in terug opslaat | elke map |
 | **Inventarissen** | Eén inventaris, genoemd naar de repository, waarnaar een formulier verwijst met `inventory:` | de root: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Uitvoeringsomgevingen** | De [uitvoeringsomgevingen](../rte/designer.html) die een builder bouwt, die de designer er ook in terugschrijft; vanaf 7.9.0 | elke map: de bestanden met `runner_execution_environments:` |
+| **Referentietypes** | De [eigen referentietypes](../credentials/custom-types.html), die de ontwerper er ook in opslaat; vanaf 7.15.0 | elke map: de bestanden met `controller_credential_types:` |
 | **Categorieën**, **Constanten** | De categorieën en de constanten, die de designer ook terug in hun bestand opslaat | het bestand met `controller_categories:` of `controller_constants:` |
 
 Elk ander type bewaart instellingen, gebruikers of verbindingen van de app in YAML-bestanden, in beide richtingen gelezen en geschreven: de planners, de instellingen van Algemeen, de pagina's van Uiterlijk, de gebruikers, groepen en rollen, de aanmeldingen, de referenties, de runners en de andere verbindingen. Ze worden beschreven in [Configuratie in git](config-as-code.html).
 
-**Formulieren**, **Playbooks**, **Workflows**, **Inventarissen** en **Uitvoeringsomgevingen** mogen op meerdere repositories aangevinkt zijn, elk ander type op hoogstens één repository. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elke repository wordt gekloond in een submap met haar naam, onder [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Formulieren**, **Referentietypes**, **Playbooks**, **Workflows**, **Inventarissen** en **Uitvoeringsomgevingen** mogen op meerdere repositories aangevinkt zijn, elk ander type op hoogstens één repository. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elke repository wordt gekloond in een submap met haar naam, onder [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 De schakelaar **Gebruiken voor configuratie?** van vóór 7.8.0 is vervangen door **Rollen**, **Categorieën** en **Constanten**, elk gelezen uit het bestand met zijn sleutel; het gecombineerde bestand van vroeger van een repository wordt nog gelezen, verouderd (zie [Rollen, categorieën en constanten](config-as-code.html#roles-categories-and-constants)), en elk heeft een pagina: [Rollen](roles.html), [Categorieën](categories.html), [Constanten](constants.html).
 
@@ -80,6 +81,7 @@ De inhoud van een repository vervangt de bijbehorende lokale map; deze tabel vat
 | Workflows | Elke repository met **Workflows** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), samen |
 | Inventarissen | Elke **Inventarissen**-repository, elk één inventaris, plus de [lokale inventarissen](../designer/#local-inventories), samen |
 | Uitvoeringsomgevingen | Elke **Uitvoeringsomgevingen**-repository, samen; ze hebben geen lokale map |
+| Referentietypes | Alle repositories met **Referentietypes**, samen; ze hebben geen lokale map |
 
 Formulieren uit meerdere repositories worden gelezen in de volgorde waarin de repositories zijn toegevoegd. Bevatten twee ervan een formulier met dezelfde naam, dan wordt de kopie van de eerst toegevoegde repository gebruikt en noemt een waarschuwing beide kopieën, dus houd formuliernamen uniek over alle repositories.
 

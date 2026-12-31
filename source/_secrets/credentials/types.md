@@ -48,6 +48,8 @@ A database credential can be of type MySQL, MSSQL, PostgreSQL, Oracle or MongoDB
 
 In the API and the [config seed](../seed/), the types are `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, and from 7.9.0 `registry` and `signing_key`, and from 7.13.0 `tracing`. The upgrade from 6 gives every credential the type `userpass`, or `database` for a database one: a form uses it as in 6. A credential keeps the type it was made with: for a login a workflow node's playbook connects with, or for a REST API, make a new credential of type SSH or API.
 
+From 7.15.0 you can add your own types in the designer, see [Custom credential types](custom-types.html). In the API they are `custom`, with the type's name in `custom_type`.
+
 ---
 
 ## How a credential signs in

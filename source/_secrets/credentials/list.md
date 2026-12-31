@@ -18,7 +18,7 @@ The page under **Connections > Credentials** lists every credential with its **E
 | Step | Fields |
 |---|---|
 | Credential | Name (required) and description. |
-| Type | One of 21 types, see below. |
+| Type | One of 21 types, see below. From 7.15.0 also your [custom types](custom-types.html), by name. |
 | Store | Where the user and password are kept: **Database** (encrypted in the AnsibleForms database) or **Secret store**. Under **Secret store**, **Point to a key** reads a secret already in the store, and **Write to a key** writes the user and password typed in the **Login** step to the store on **Save**. Then pick the store and fill in the **Reference**; its example follows the store: a HashiCorp Vault path, or a CyberArk account. Not for CyberArk nor HashiCorp Vault, which a secret store logs in with. |
 | Login | What the type logs in with and where, see below. |
 

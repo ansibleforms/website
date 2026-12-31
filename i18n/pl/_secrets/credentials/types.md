@@ -3,7 +3,7 @@ layout: default
 title: "Typy poświadczeń"
 parent: "Poświadczenia"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # Typy poświadczeń
@@ -48,6 +48,8 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z [Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
 
 W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0 `registry` i `signing_key`, a od 7.13.0 `tracing`. Aktualizacja z wersji 6 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Poświadczenie zachowuje typ, z którym zostało utworzone: dla logowania, którym łączy się playbook węzła workflow, albo dla API REST utwórz nowe poświadczenie typu SSH lub API.
+
+Od 7.15.0 możesz dodawać własne typy w projektancie, zobacz [Własne typy poświadczeń](custom-types.html). W API mają typ `custom`, a nazwa typu jest w `custom_type`.
 
 ---
 

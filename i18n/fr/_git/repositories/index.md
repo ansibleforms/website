@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Dépôts git
@@ -33,11 +33,12 @@ Un dépôt est un dépôt git distant qu'AnsibleForms clone et tient à jour, et
 | **Workflows** | Les fichiers de [workflow](../workflows/), que le concepteur y enregistre aussi | n'importe quel dossier |
 | **Inventaires** | Un inventaire, nommé d'après le dépôt, qu'un formulaire désigne avec `inventory:` | la racine : `inventory.yaml`, `group_vars`, `host_vars` |
 | **Environnements d'exécution** | Les [environnements d'exécution](../rte/designer.html) qu'un builder construit, que le concepteur y réécrit aussi ; depuis la 7.9.0 | n'importe quel dossier : les fichiers qui donnent `runner_execution_environments:` |
+| **Types d'identifiants** | Les [types d'identifiants personnalisés](../credentials/custom-types.html), que le designer y enregistre aussi ; depuis la 7.15.0 | n'importe quel dossier : les fichiers donnant `controller_credential_types:` |
 | **Catégories**, **Constantes** | Les catégories et les constantes, que le concepteur enregistre aussi dans leur fichier | le fichier qui donne `controller_categories:` ou `controller_constants:` |
 
 Chaque autre type conserve des paramètres, des utilisateurs ou des connexions de l'application dans des fichiers YAML, lus et écrits dans les deux sens : les planifications, les paramètres Général, les pages Apparence, les utilisateurs, groupes et rôles, les méthodes de connexion, les identifiants, les runners et les autres connexions. Ils sont décrits dans [Configuration dans git](config-as-code.html).
 
-**Formulaires**, **Playbooks**, **Workflows**, **Inventaires** et **Environnements d'exécution** peuvent être cochés sur plusieurs dépôts, et chaque autre type sur un seul dépôt au plus. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque dépôt est cloné dans un sous-dossier qui porte son nom, sous [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Formulaires**, **Types d'identifiants**, **Playbooks**, **Workflows**, **Inventaires** et **Environnements d'exécution** peuvent être cochés sur plusieurs dépôts, et chaque autre type sur un seul dépôt au plus. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque dépôt est cloné dans un sous-dossier qui porte son nom, sous [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 L'interrupteur **Utiliser pour la configuration ?** d'avant la 7.8.0 est remplacé par **Rôles**, **Catégories** et **Constantes**, chacun lu depuis le fichier qui donne sa clé ; le fichier combiné d'avant d'un dépôt est encore lu, mais obsolète (voir [Rôles, catégories et constantes](config-as-code.html#roles-categories-and-constants)), et chacun a sa page : [Rôles](roles.html), [Catégories](categories.html), [Constantes](constants.html).
 
@@ -80,6 +81,7 @@ Le contenu d'un dépôt remplace le dossier local correspondant ; ce tableau ré
 | Workflows | Chaque dépôt **Workflows** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), ensemble |
 | Inventaires | Chaque dépôt **Inventaires**, un inventaire chacun, plus les [inventaires locaux](../designer/#local-inventories), ensemble |
 | Environnements d'exécution | Chaque dépôt **Environnements d'exécution**, ensemble ; ils n'ont pas de dossier local |
+| Types d'identifiants | Tous les dépôts **Types d'identifiants**, ensemble ; ils n'ont pas de dossier local |
 
 Les formulaires de plusieurs dépôts sont lus dans l'ordre où les dépôts ont été ajoutés. Quand deux d'entre eux contiennent un formulaire portant le même nom, la copie du dépôt ajouté en premier est utilisée, et un avertissement nomme les deux copies : gardez donc des noms de formulaire uniques entre les dépôts.
 

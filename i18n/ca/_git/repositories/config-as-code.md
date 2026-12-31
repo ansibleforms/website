@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Configuració a git
@@ -26,18 +26,18 @@ Per als administradors que volen els ajustos, els usuaris i les connexions d'Ans
 
 ## Els tipus d'ús
 
-El pas **Ús** d'un repositori, al seu assistent i a la pestanya **Ús** de la seva pàgina, indica què n'agafa l'aplicació. Els tipus s'agrupen sota sis encapçalaments, cadascun amb el nombre de tipus que conté, per exemple **Dissenyador (7)**. Cada tipus té la seva pròpia casella i una línia curta que diu què hi conté el repositori; la casella d'un encapçalament marca o desmarca tots els tipus d'aquest encapçalament que es poden marcar.
+El pas **Ús** d'un repositori, al seu assistent i a la pestanya **Ús** de la seva pàgina, indica què n'agafa l'aplicació. Els tipus s'agrupen sota sis encapçalaments, cadascun amb el nombre de tipus que conté, per exemple **Dissenyador (8)**. Cada tipus té la seva pròpia casella i una línia curta que diu què hi conté el repositori; la casella d'un encapçalament marca o desmarca tots els tipus d'aquest encapçalament que es poden marcar.
 
 | Encapçalament | Tipus d'ús (indicador) |
 |---|---|
-| **Dissenyador** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Formularis** (`use_for_forms`), **Inventaris** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Entorns d'execució** (`use_for_rte`, des de la 7.9.0) |
+| **Dissenyador** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Formularis** (`use_for_forms`), **Inventaris** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Entorns d'execució** (`use_for_rte`, des de la 7.9.0), **Tipus de credencial** (`use_for_credential_types`, des de la 7.15.0) |
 | **Tasques** | **Programacions** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`, que inclou també els ajustos de les pàgines **Tasques** i **Seguretat**) i, a **Connexions** fins a la 7.13, **SSH** (`use_for_ssh`), **Assistent de xat** (`use_for_chat_assistant`) i **MCP** (`use_for_mcp`) |
 | **Aparença** | **Valors predeterminats** (`use_for_defaults`), **Logotip** (`use_for_logo`), **Icona** (`use_for_icon`), **Nom** (`use_for_name`), **Enllaços** (`use_for_links`), **Etiquetes** (`use_for_labels`), **Anuncis** (`use_for_announcements`) |
 | **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **Delegacions** (`use_for_delegations`, des de la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connexions** | **Repositoris** (`use_for_repositories`), **Credencials** (`use_for_credentials`), **Magatzems de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, des de la 7.9.0), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificacions** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Traces** (`use_for_tracing`, des de la 7.13.0) |
 
-**Formularis**, **Inventaris**, **Playbooks**, **Workflows** i **Entorns d'execució** es poden marcar en diversos repositoris. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cadascun dels altres tipus pertany a un repositori com a màxim, i l'API i el config seed en rebutgen un segon. Un tipus que té un altre repositori es mostra marcat en gris i desactivat, amb un tooltip que anomena aquest repositori: `Already managed by the "platform" repository`.
+**Formularis**, **Tipus de credencial**, **Inventaris**, **Playbooks**, **Workflows** i **Entorns d'execució** es poden marcar en diversos repositoris. Un formulari executa els playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cadascun dels altres tipus pertany a un repositori com a màxim, i l'API i el config seed en rebutgen un segon. Un tipus que té un altre repositori es mostra marcat en gris i desactivat, amb un tooltip que anomena aquest repositori: `Already managed by the "platform" repository`.
 
 Activar o desactivar un tipus d'ús és un canvi només per a administradors, com ho són l'**URI** i la **Branca** (vegeu [Qui pot canviar un repositori](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Un repositori conté un tipus en qualsevol fitxer YAML, amb qualsevol nom i a qu
 | `controller_approval_delegations:` | una llista de delegacions, cadascuna identificada pel seu `user` i el seu `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | els rols i les categories com a llistes, les constants com un sol mapa: vegeu [Rols](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | `runner_execution_environments:` | una llista d'[entorns d'execució](../rte/designer.html), cadascun identificat pel seu `name`, únic entre tots els repositoris (`runner_rte:` abans de la 7.10.0, que encara es llegeix) |
+| `controller_credential_types:` | una llista de [tipus de credencial personalitzats](../credentials/custom-types.html), cadascun trobat pel seu `name`, únic entre els repositoris; des de la 7.15.0 |
 | qualsevol altra clau `controller_` | una llista d'entrades, cadascuna identificada pel seu `name` |
 
 Un objecte s'identifica pel seu nom dins del seu tipus, mai pel seu fitxer: una entrada moguda a un altre fitxer conserva el seu objecte. Una clau simple (`credentials:`, el `roles:` d'un fitxer de requisits de Galaxy, el `labels:` d'un fitxer de variables) no és de cap tipus, i l'aplicació mai no la llegeix ni l'escriu. Un formulari mai no és el fitxer d'un tipus, i una clau d'un tipus per al qual no es fa servir el repositori es deixa tal com és, amb una indicació a la sortida del pull.
