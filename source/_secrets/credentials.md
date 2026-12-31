@@ -29,6 +29,7 @@ For administrators: add the users, passwords and tokens AnsibleForms connects wi
 | [Credential types](credentials/types.html) | What each type holds, and where it can be picked |
 | [The credentials page](credentials/list.html) | The list of credentials, and the dialog that adds one |
 | [A credential's page](credentials/credential-page.html) | A credential's tabs, and what uses it |
+| [Custom credential types](credentials/custom-types.html) | Your own types, kept in git: their fields, and what a job gets |
 
 ---
 

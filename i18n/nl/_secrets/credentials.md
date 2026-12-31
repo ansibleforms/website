@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # Referenties
@@ -30,6 +30,7 @@ Voor beheerders: voeg de gebruikers, wachtwoorden en tokens toe waarmee AnsibleF
 | [Typen referenties](credentials/types.html) | Wat elk type bevat, en waar het kan worden gekozen |
 | [De pagina Referenties](credentials/list.html) | De lijst met referenties, en het dialoogvenster waarmee je er een toevoegt |
 | [De pagina van een referentie](credentials/credential-page.html) | De tabbladen van een referentie, en wat haar gebruikt |
+| [Eigen referentietypes](credentials/custom-types.html) | Uw eigen types, bewaard in git: hun velden en wat een job krijgt |
 
 ---
 

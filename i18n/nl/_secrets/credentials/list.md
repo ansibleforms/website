@@ -3,7 +3,7 @@ layout: default
 title: "De pagina Referenties"
 parent: "Referenties"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # De pagina Referenties
@@ -19,7 +19,7 @@ De pagina onder **Verbindingen > Referenties** toont elke referentie met haar **
 | Stap | Velden |
 |---|---|
 | Referentie | Naam (verplicht) en beschrijving. |
-| Type | Een van 21 typen, zie hieronder. |
+| Type | Een van 21 typen, zie hieronder. Vanaf 7.15.0 ook uw [eigen types](custom-types.html), met hun naam. |
 | Opslag | Waar gebruiker en wachtwoord worden bewaard: **Database** (versleuteld in de AnsibleForms-database) of **Geheimenkluis**. Onder **Geheimenkluis** leest **Verwijzen naar een sleutel** een geheim dat al in de kluis staat, en **Schrijven naar een sleutel** schrijft de in de stap **Aanmelding** getypte gebruiker en wachtwoord bij **Opslaan** naar de kluis. Kies dan de kluis en vul de **Referentie** in; het voorbeeld volgt de kluis: een HashiCorp Vault-pad of een CyberArk-account. Niet voor CyberArk en HashiCorp Vault, waarmee een geheimenkluis zich aanmeldt. |
 | Aanmelding | Waarmee en waar het type zich aanmeldt, zie hieronder. |
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # Identifiants
@@ -30,6 +30,7 @@ Pour les administrateurs : ajoutez les utilisateurs, mots de passe et jetons ave
 | [Types d'identifiants](credentials/types.html) | Ce que contient chaque type, et où il peut être choisi |
 | [La page des identifiants](credentials/list.html) | La liste des identifiants, et la boîte de dialogue qui en ajoute un |
 | [La page d'un identifiant](credentials/credential-page.html) | Les onglets d'un identifiant, et ce qui l'utilise |
+| [Types d'identifiants personnalisés](credentials/custom-types.html) | Vos propres types, gardés dans git : leurs champs, et ce qu'un job reçoit |
 
 ---
 

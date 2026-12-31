@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Configuration dans git
@@ -26,18 +26,18 @@ Pour les admins qui veulent les paramètres, les utilisateurs et les connexions 
 
 ## Les types d'usage
 
-L'étape **Utilisation** d'un dépôt, dans son assistant et dans l'onglet **Utilisation** de sa page, dit ce que l'application en tire. Les types sont regroupés sous six rubriques, chacune avec le nombre de types qu'elle contient, par exemple **Designer (7)**. Chaque type a sa propre case à cocher et une courte ligne qui dit ce que le dépôt contient pour lui ; la case d'une rubrique coche ou décoche chaque type de cette rubrique qui peut être coché.
+L'étape **Utilisation** d'un dépôt, dans son assistant et dans l'onglet **Utilisation** de sa page, dit ce que l'application en tire. Les types sont regroupés sous six rubriques, chacune avec le nombre de types qu'elle contient, par exemple **Designer (8)**. Chaque type a sa propre case à cocher et une courte ligne qui dit ce que le dépôt contient pour lui ; la case d'une rubrique coche ou décoche chaque type de cette rubrique qui peut être coché.
 
 | Rubrique | Types d'usage (drapeau) |
 |---|---|
-| **Designer** | **Catégories** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formulaires** (`use_for_forms`), **Inventaires** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Environnements d'exécution** (`use_for_rte`, depuis la 7.9.0) |
+| **Designer** | **Catégories** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formulaires** (`use_for_forms`), **Inventaires** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Environnements d'exécution** (`use_for_rte`, depuis la 7.9.0), **Types d'identifiants** (`use_for_credential_types`, depuis la 7.15.0) |
 | **Jobs** | **Planifications** (`use_for_schedules`) |
 | **Système** | **Général** (`use_for_general`, qui comprend aussi les paramètres des pages **Jobs** et **Sécurité**) et, sous **Connexions** jusqu'à la 7.13, **SSH** (`use_for_ssh`), **Assistant de chat** (`use_for_chat_assistant`) et **MCP** (`use_for_mcp`) |
 | **Apparence** | **Valeurs par défaut** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icône** (`use_for_icon`), **Nom** (`use_for_name`), **Liens** (`use_for_links`), **Étiquettes** (`use_for_labels`), **Annonces** (`use_for_announcements`) |
 | **Accès** | **Avertissement** (`use_for_disclaimer`), **Utilisateurs** (`use_for_users`), **Groupes** (`use_for_groups`), **Rôles** (`use_for_roles`), **Délégations** (`use_for_delegations`, depuis la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connexions** | **Dépôts** (`use_for_repositories`), **Identifiants** (`use_for_credentials`), **Coffres de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, depuis la 7.9.0), **Bases de données** (`use_for_databases`), **Runners** (`use_for_runners`), **Notifications** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Traçage** (`use_for_tracing`, depuis la 7.13.0) |
 
-**Formulaires**, **Inventaires**, **Playbooks**, **Workflows** et **Environnements d'exécution** peuvent être cochés sur plusieurs dépôts. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque autre type appartient à un dépôt au plus, et un deuxième est refusé par l'API et par le seed de configuration. Un type qu'un autre dépôt détient apparaît coché en gris et désactivé, son infobulle nommant ce dépôt : `Already managed by the "platform" repository`.
+**Formulaires**, **Types d'identifiants**, **Inventaires**, **Playbooks**, **Workflows** et **Environnements d'exécution** peuvent être cochés sur plusieurs dépôts. Un formulaire exécute les playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque autre type appartient à un dépôt au plus, et un deuxième est refusé par l'API et par le seed de configuration. Un type qu'un autre dépôt détient apparaît coché en gris et désactivé, son infobulle nommant ce dépôt : `Already managed by the "platform" repository`.
 
 Activer ou désactiver un type d'usage est une modification réservée à un admin, comme l'**URI** et la **Branche** (voir [Qui peut modifier un dépôt](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Un dépôt contient un type dans n'importe quel fichier YAML, de n'importe quel 
 | `controller_approval_delegations:` | une liste de délégations, chacune retrouvée par son `user` et son `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | les rôles et les catégories sous forme de listes, les constantes sous forme d'une map : voir [Rôles](roles.html), [Catégories](categories.html), [Constantes](constants.html) |
 | `runner_execution_environments:` | une liste d'[environnements d'exécution](../rte/designer.html), chacun retrouvé par son `name`, unique parmi tous les dépôts (`runner_rte:` avant la 7.10.0, toujours lu) |
+| `controller_credential_types:` | une liste de [types d'identifiants personnalisés](../credentials/custom-types.html), chacun trouvé par son `name`, unique dans tous les dépôts ; depuis la 7.15.0 |
 | toute autre clé `controller_` | une liste d'entrées, chacune retrouvée par son `name` |
 
 Un objet est retrouvé par son nom au sein de son type, jamais par son fichier : une entrée déplacée vers un autre fichier garde son objet. Une clé simple (`credentials:`, le `roles:` d'un fichier de requirements Galaxy, le `labels:` d'un fichier de variables) n'appartient à aucun type, et l'application ne la lit ni ne l'écrit jamais. Un formulaire n'est jamais le fichier d'un type, et une clé d'un type pour lequel le dépôt n'est pas utilisé est laissée telle quelle, avec une indication dans la sortie du pull.

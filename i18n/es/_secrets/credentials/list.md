@@ -3,7 +3,7 @@ layout: default
 title: "La página de credenciales"
 parent: "Credenciales"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # La página de credenciales
@@ -19,7 +19,7 @@ La página de **Conexiones > Credenciales** lista todas las credenciales con su 
 | Paso | Campos |
 |---|---|
 | Credencial | Nombre (obligatorio) y descripción. |
-| Tipo | Uno de 21 tipos, ver más abajo. |
+| Tipo | Uno de 21 tipos, ver más abajo. Desde la 7.15.0, también tus [tipos personalizados](custom-types.html), por su nombre. |
 | Almacén | Dónde se guardan el usuario y la contraseña: **Base de datos** (cifrados en la base de datos de AnsibleForms) o **Almacén de secretos**. En **Almacén de secretos**, **Apuntar a una clave** lee un secreto que ya está en el almacén, y **Escribir en una clave** escribe en el almacén, al **Guardar**, el usuario y la contraseña escritos en el paso **Acceso**. Luego elige el almacén y rellena la **Referencia**; su ejemplo sigue al almacén: una ruta de HashiCorp Vault o una cuenta de CyberArk. No para CyberArk ni HashiCorp Vault, con los que inicia sesión un almacén de secretos. |
 | Acceso | Con qué y dónde inicia sesión el tipo, ver más abajo. |
 

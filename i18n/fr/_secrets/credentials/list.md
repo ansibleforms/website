@@ -3,7 +3,7 @@ layout: default
 title: "La page des identifiants"
 parent: "Identifiants"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # La page des identifiants
@@ -19,7 +19,7 @@ La page **Connexions > Identifiants** liste chaque identifiant avec son **Activ�
 | Étape | Champs |
 |---|---|
 | Identifiant | Nom (obligatoire) et description. |
-| Type | L'un des 21 types, voir plus bas. |
+| Type | L'un des 21 types, voir plus bas. Depuis la 7.15.0, aussi vos [types personnalisés](custom-types.html), par leur nom. |
 | Stockage | Où l'utilisateur et le mot de passe sont conservés : **Base de données** (chiffrés dans la base de données d'AnsibleForms) ou **Coffre de secrets**. Sous **Coffre de secrets**, **Pointer vers une clé** lit un secret déjà présent dans le coffre, et **Écrire dans une clé** écrit dans le coffre l'utilisateur et le mot de passe saisis à l'étape **Connexion**, quand vous cliquez sur **Enregistrer**. Choisissez ensuite le coffre et remplissez la **Référence** ; son exemple suit le coffre : un chemin HashiCorp Vault ou un compte CyberArk. Pas pour CyberArk ni HashiCorp Vault, avec lesquels un coffre de secrets se connecte. |
 | Connexion | Ce avec quoi le type se connecte et où, voir plus bas. |
 

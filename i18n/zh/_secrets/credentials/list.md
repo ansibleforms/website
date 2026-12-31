@@ -3,7 +3,7 @@ layout: default
 title: "凭据页面"
 parent: "凭据"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # 凭据页面
@@ -19,7 +19,7 @@ translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
 | 步骤 | 字段 |
 |---|---|
 | 凭据 | 名称（必填）和描述。 |
-| 类型 | 21 种类型之一，见下文。 |
+| 类型 | 21 种类型之一，见下文。从 7.15.0 起，还会按名称列出您的[自定义类型](custom-types.html)。 |
 | 存储 | 用户和密码的保存位置：**数据库**（在 AnsibleForms 数据库中加密）或 **密钥库**。在 **密钥库** 下，**指向键** 读取存储中已有的密钥，**写入键** 在 **保存** 时将 **登录** 步骤中输入的用户和密码写入存储。然后选择存储并填写 **引用**；其示例随存储而定：HashiCorp Vault 路径或 CyberArk 账户。不适用于 CyberArk 和 HashiCorp Vault，密钥库用它们登录。 |
 | 登录 | 该类型用什么登录以及登录到哪里，见下文。 |
 

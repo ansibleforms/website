@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczeń"
 parent: "Poświadczenia"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # Strona poświadczeń
@@ -19,7 +19,7 @@ Strona w **Połączenia > Poświadczenia** wyświetla każde poświadczenie z je
 | Krok | Pola |
 |---|---|
 | Poświadczenie | Nazwa (wymagana) i opis. |
-| Typ | Jeden z 21 typów, zobacz niżej. |
+| Typ | Jeden z 21 typów, zobacz niżej. Od 7.15.0 także Twoje [własne typy](custom-types.html), pod ich nazwą. |
 | Magazyn | Gdzie są przechowywane użytkownik i hasło: **Baza danych** (zaszyfrowane w bazie danych AnsibleForms) lub **Magazyn sekretów**. W **Magazyn sekretów** opcja **Wskaż klucz** odczytuje sekret, który już jest w magazynie, a **Zapisz w kluczu** zapisuje w magazynie, przy **Zapisie**, użytkownika i hasło wpisane w kroku **Logowanie**. Potem wybierz magazyn i wypełnij **Odwołanie**; jego przykład zależy od magazynu: ścieżka HashiCorp Vault lub konto CyberArk. Nie dla CyberArk ani HashiCorp Vault, którymi loguje się magazyn sekretów. |
 | Logowanie | Czym i gdzie loguje się dany typ, zobacz niżej. |
 

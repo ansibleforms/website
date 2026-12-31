@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # Credenciais
@@ -30,6 +30,7 @@ Para administradores: adicione os utilizadores, palavras-passe e tokens com que 
 | [Tipos de credencial](credentials/types.html) | O que cada tipo contém, e onde pode ser escolhido |
 | [A página de credenciais](credentials/list.html) | A lista de credenciais, e a caixa de diálogo que adiciona uma |
 | [A página de uma credencial](credentials/credential-page.html) | Os separadores de uma credencial, e o que a usa |
+| [Tipos de credencial personalizados](credentials/custom-types.html) | Os seus próprios tipos, guardados em git: os campos e o que um job recebe |
 
 ---
 

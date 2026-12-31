@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Konfiguracja w git
@@ -26,18 +26,18 @@ Dla administratorów, którzy chcą przeglądać i wersjonować w git ustawienia
 
 ## Typy zastosowania
 
-Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie** jego strony, określa, co aplikacja z niego bierze. Typy są pogrupowane pod sześcioma nagłówkami, każdy z liczbą zawartych typów, na przykład **Projektant (7)**. Każdy typ ma własne pole wyboru i krótki wiersz mówiący, co repozytorium dla niego zawiera; pole przy nagłówku zaznacza lub odznacza wszystkie typy tego nagłówka, które można zaznaczyć.
+Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie** jego strony, określa, co aplikacja z niego bierze. Typy są pogrupowane pod sześcioma nagłówkami, każdy z liczbą zawartych typów, na przykład **Projektant (8)**. Każdy typ ma własne pole wyboru i krótki wiersz mówiący, co repozytorium dla niego zawiera; pole przy nagłówku zaznacza lub odznacza wszystkie typy tego nagłówka, które można zaznaczyć.
 
 | Nagłówek | Typy zastosowania (flaga) |
 |---|---|
-| **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`), **Środowiska wykonawcze** (`use_for_rte`, od 7.9.0) |
+| **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`), **Środowiska wykonawcze** (`use_for_rte`, od 7.9.0), **Typy poświadczeń** (`use_for_credential_types`, od 7.15.0) |
 | **Zadania** | **Harmonogramy** (`use_for_schedules`) |
 | **System** | **Ogólne** (`use_for_general`, obejmuje też ustawienia stron **Zadania** i **Bezpieczeństwo**) oraz, do wersji 7.13 w **Połączenia**, **SSH** (`use_for_ssh`), **Asystent czatu** (`use_for_chat_assistant`) i **MCP** (`use_for_mcp`) |
 | **Wygląd** | **Wartości domyślne** (`use_for_defaults`), **Logo** (`use_for_logo`), **Ikona** (`use_for_icon`), **Nazwa** (`use_for_name`), **Linki** (`use_for_links`), **Etykiety** (`use_for_labels`), **Ogłoszenia** (`use_for_announcements`) |
 | **Dostęp** | **Zastrzeżenie** (`use_for_disclaimer`), **Użytkownicy** (`use_for_users`), **Grupy** (`use_for_groups`), **Role** (`use_for_roles`), **Delegacje** (`use_for_delegations`, od 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Połączenia** | **Repozytoria** (`use_for_repositories`), **Poświadczenia** (`use_for_credentials`), **Magazyny sekretów** (`use_for_secret_stores`), **Rejestry** (`use_for_registries`, od 7.9.0), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **Powiadomienia** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Śledzenie** (`use_for_tracing`, od 7.13.0) |
 
-**Formularze**, **Inwentarze**, **Playbooki**, **Workflowy** i **Środowiska wykonawcze** można zaznaczyć w kilku repozytoriach. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każdy inny typ należy najwyżej do jednego repozytorium, a drugie jest odrzucane przez API i przez config seed. Typ, który ma inne repozytorium, jest pokazany jako zaznaczony na szaro i wyłączony, z podpowiedzią wskazującą to repozytorium: `Already managed by the "platform" repository`.
+**Formularze**, **Typy poświadczeń**, **Inwentarze**, **Playbooki**, **Workflowy** i **Środowiska wykonawcze** można zaznaczyć w kilku repozytoriach. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każdy inny typ należy najwyżej do jednego repozytorium, a drugie jest odrzucane przez API i przez config seed. Typ, który ma inne repozytorium, jest pokazany jako zaznaczony na szaro i wyłączony, z podpowiedzią wskazującą to repozytorium: `Already managed by the "platform" repository`.
 
 Włączanie i wyłączanie typu zastosowania to zmiana zastrzeżona dla administratora, tak jak **Uri** i **Gałąź** (zobacz [Kto może zmieniać repozytorium](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Repozytorium przechowuje typ w dowolnym pliku YAML, o dowolnej nazwie, w dowolny
 | `controller_approval_delegations:` | listę delegacji, każda rozpoznawana po swoim `user` i `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | role i kategorie jako listy, stałe jako jedną mapę: zobacz [Role](roles.html), [Kategorie](categories.html), [Stałe](constants.html) |
 | `runner_execution_environments:` | lista [środowisk wykonawczych](../rte/designer.html), każde rozpoznawane po `name`, unikalnym we wszystkich repozytoriach (`runner_rte:` przed 7.10.0, nadal odczytywane) |
+| `controller_credential_types:` | lista [własnych typów poświadczeń](../credentials/custom-types.html), każdy znajdowany po swoim `name`, unikalnym w repozytoriach; od 7.15.0 |
 | każdy inny klucz `controller_` | listę wpisów, każdy rozpoznawany po swoim `name` |
 
 Obiekt jest rozpoznawany po nazwie w obrębie swojego typu, nigdy po pliku: wpis przeniesiony do innego pliku zachowuje swój obiekt. Zwykły klucz (`credentials:`, `roles:` pliku wymagań Galaxy, `labels:` pliku zmiennych) nie należy do żadnego typu, a aplikacja nigdy go nie odczytuje ani nie zapisuje. Formularz nigdy nie jest plikiem typu, a klucz typu, do którego repozytorium nie jest używane, pozostaje nietknięty, z uwagą w wyniku pull.

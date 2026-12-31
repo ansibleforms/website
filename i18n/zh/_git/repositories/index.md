@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Git 仓库
@@ -33,11 +33,12 @@ translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
 | **工作流** | [工作流](../workflows/)文件，设计器也会把它们保存回该仓库 | 任意文件夹 |
 | **清单** | 一个以仓库命名的清单，表单通过 `inventory:` 引用它 | 根目录： `inventory.yaml` 、 `group_vars` 、 `host_vars` |
 | **执行环境** | 构建器构建的[执行环境](../rte/designer.html)，设计器也会把它们保存回该仓库；自 7.9.0 起 | 任意文件夹：包含 `runner_execution_environments:` 的文件 |
+| **凭据类型** | [自定义凭据类型](../credentials/custom-types.html)，设计器也会将其保存回仓库；自 7.15.0 起 | 任意文件夹：包含 `controller_credential_types:` 的文件 |
 | **类别**、**常量** | 类别和常量，设计器也会把它们保存回其文件 | 给出 `controller_categories:` 或 `controller_constants:` 的文件 |
 
 其他所有类型都把应用的设置、用户或连接保存在 YAML 文件中，双向读写：调度、常规设置、外观页面、用户、组和角色、登录方式、凭据、运行器以及其他连接。它们在 [git 中的配置](config-as-code.html) 中说明。
 
-**表单**、**Playbook**、**工作流**、**清单**和**执行环境**可以在多个仓库上勾选，其他每种类型最多在一个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。每个仓库都会被克隆到 [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) 下以其名称命名的子文件夹中。
+**表单**、**凭据类型**、**Playbook**、**工作流**、**清单**和**执行环境**可以在多个仓库上勾选，其他每种类型最多在一个仓库上勾选。表单运行第一个 **Playbook** 仓库中的 playbook，除非它用 `playbookRepository` 指定自己的仓库。每个仓库都会被克隆到 [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) 下以其名称命名的子文件夹中。
 
 7.8.0 之前的**用于配置？**开关已被**角色**、**类别**和**常量**取代，每一项都从给出其键的文件中读取；仓库以前的合并文件仍会被读取，但已弃用（参见 [角色、类别和常量](config-as-code.html#roles-categories-and-constants)），并且每一项都有自己的页面：[角色](roles.html)、[类别](categories.html)、[常量](constants.html)。
 
@@ -80,6 +81,7 @@ forms-repo/
 | 工作流 | 所有**工作流**仓库加上 [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH) ，一起使用 |
 | 清单 | 所有**清单**仓库（每个仓库一个清单）加上[本地清单](../designer/#local-inventories)，合并使用 |
 | 执行环境 | 所有**执行环境**仓库，合并使用；它们没有本地文件夹 |
+| 凭据类型 | 所有**凭据类型**仓库合并使用；它们没有本地文件夹 |
 
 来自多个仓库的表单按仓库添加的顺序读取。当其中两个仓库包含同名表单时，使用先添加的仓库中的那份，并有一条警告指出两份副本，因此请保持表单名称在各仓库之间唯一。
 

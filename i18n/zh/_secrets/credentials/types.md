@@ -3,7 +3,7 @@ layout: default
 title: "凭据类型"
 parent: "凭据"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # 凭据类型
@@ -48,6 +48,8 @@ translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
 数据库凭据的类型可以是 MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB。从 7.5.0 起，它由 [连接 > 数据库](../databases.html) 中的数据库选择，升级到 7.5.0 时会为每个这样的凭据创建一个同名的数据库。
 
 在 API 和 [配置种子](../seed/) 中，类型为 `userpass`、`ssh`、`git`、`api`、`database`、`cyberark`、`smtp`、 `ldap`、`entraid`、`oidc`、`rte`（AnsibleForms）、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault`，以及自 7.9.0 起的 `registry` 和 `signing_key`，以及自 7.13.0 起的 `tracing`。从 6 升级时，每个凭据都会获得类型 `userpass`，数据库凭据则为 `database`：表单会像在 6 中一样使用它。凭据会保持其创建时的类型：对于工作流节点的 playbook 用于连接的登录，或对于 REST API，请创建类型为 SSH 或 API 的新凭据。
+
+从 7.15.0 起，您可以在设计器中添加自己的类型，参见[自定义凭据类型](custom-types.html)。在 API 中它们为 `custom`，类型的名称在 `custom_type` 中。
 
 ---
 

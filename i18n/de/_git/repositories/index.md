@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Git-Repositories
@@ -33,11 +33,12 @@ Ein Repository ist ein git-Remote, das AnsibleForms klont und aktuell hält, und
 | **Workflows** | Die [Workflow](../workflows/)-Dateien, die der Designer auch dorthin zurückspeichert | jeder Ordner |
 | **Inventare** | Ein Inventar, nach dem Repository benannt, das ein Formular mit `inventory:` nennt | das Stammverzeichnis: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Ausführungsumgebungen** | Die [Ausführungsumgebungen](../rte/designer.html), die ein Builder baut und die der Designer auch wieder hineinspeichert; ab 7.9.0 | jeder Ordner: die Dateien mit `runner_execution_environments:` |
+| **Anmeldedatentypen** | Die [eigenen Anmeldedatentypen](../credentials/custom-types.html), die der Designer auch dorthin zurückspeichert; ab 7.15.0 | jeder Ordner: die Dateien mit `controller_credential_types:` |
 | **Kategorien**, **Konstanten** | Die Kategorien und die Konstanten, die der Designer auch in ihre Datei zurückspeichert | die Datei mit `controller_categories:` oder `controller_constants:` |
 
 Jeder andere Typ hält Einstellungen, Benutzer oder Verbindungen der App in YAML-Dateien, in beide Richtungen gelesen und geschrieben: die Zeitpläne, die Einstellungen unter Allgemein, die Seiten des Erscheinungsbilds, die Benutzer, Gruppen und Rollen, die Anmeldungen, die Anmeldedaten, die Runner und die anderen Verbindungen. Sie sind in [Konfiguration in Git](config-as-code.html) beschrieben.
 
-**Formulare**, **Playbooks**, **Workflows**, **Inventare** und **Ausführungsumgebungen** dürfen bei mehreren Repositories angehakt sein, jeder andere Typ bei höchstens einem Repository. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jedes Repository wird in einen nach ihm benannten Unterordner unter [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) geklont.
+**Formulare**, **Anmeldedatentypen**, **Playbooks**, **Workflows**, **Inventare** und **Ausführungsumgebungen** dürfen bei mehreren Repositories angehakt sein, jeder andere Typ bei höchstens einem Repository. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jedes Repository wird in einen nach ihm benannten Unterordner unter [`REPO_PATH`](../customization/paths.html#env_REPO_PATH) geklont.
 
 Der Schalter **Für Konfiguration verwenden?** von vor 7.8.0 ist durch **Rollen**, **Kategorien** und **Konstanten** ersetzt, jeweils aus der Datei mit ihrem Schlüssel gelesen; die kombinierte Datei von früher eines Repositorys wird noch gelesen, veraltet (siehe [Rollen, Kategorien und Konstanten](config-as-code.html#roles-categories-and-constants)), und jeder hat eine eigene Seite: [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html).
 
@@ -80,6 +81,7 @@ Der Inhalt eines Repositorys ersetzt den passenden lokalen Ordner; diese Tabelle
 | Workflows | Jedes Repository mit **Workflows** plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), zusammen |
 | Inventare | Jedes **Inventare**-Repository, je ein Inventar, dazu die [lokalen Inventare](../designer/#local-inventories), zusammen |
 | Ausführungsumgebungen | Jedes **Ausführungsumgebungen**-Repository, zusammen; sie haben keinen lokalen Ordner |
+| Anmeldedatentypen | Alle **Anmeldedatentypen**-Repositorys zusammen; sie haben keinen lokalen Ordner |
 
 Formulare aus mehreren Repositories werden in der Reihenfolge gelesen, in der die Repositories hinzugefügt wurden. Enthalten zwei davon ein Formular mit demselben Namen, wird die Kopie des zuerst hinzugefügten Repositorys verwendet, und eine Warnung nennt beide Kopien; halten Sie Formularnamen also über alle Repositories hinweg eindeutig.
 

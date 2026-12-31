@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Repositorios git
@@ -33,11 +33,12 @@ Un repositorio es un remoto git que AnsibleForms clona y mantiene al día, y sus
 | **Workflows** | Los archivos de [workflow](../workflows/), que el diseñador también guarda de vuelta en él | cualquier carpeta |
 | **Inventarios** | Un inventario, con el nombre del repositorio, que un formulario nombra con `inventory:` | la raíz: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Entornos de ejecución** | Los [entornos de ejecución](../rte/designer.html) que compila un builder, que el diseñador también guarda de vuelta en él; desde la 7.9.0 | cualquier carpeta: los archivos que dan `runner_execution_environments:` |
+| **Tipos de credencial** | Los [tipos de credencial personalizados](../credentials/custom-types.html), que el diseñador también guarda en él; desde la 7.15.0 | cualquier carpeta: los archivos con `controller_credential_types:` |
 | **Categorías**, **Constantes** | Las categorías y las constantes, que el diseñador también guarda de vuelta en su archivo | el archivo que da `controller_categories:` o `controller_constants:` |
 
 Todos los demás tipos guardan ajustes, usuarios o conexiones de la aplicación en archivos YAML, leídos y escritos en ambos sentidos: las programaciones, los ajustes de General, las páginas de Apariencia, los usuarios, grupos y roles, los inicios de sesión, las credenciales, los runners y las demás conexiones. Se describen en [Configuración en git](config-as-code.html).
 
-**Formularios**, **Playbooks**, **Workflows**, **Inventarios** y **Entornos de ejecución** pueden marcarse en varios repositorios, y cada uno de los demás tipos en un repositorio como máximo. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada repositorio se clona en una subcarpeta con su nombre, bajo [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Formularios**, **Tipos de credencial**, **Playbooks**, **Workflows**, **Inventarios** y **Entornos de ejecución** pueden marcarse en varios repositorios, y cada uno de los demás tipos en un repositorio como máximo. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada repositorio se clona en una subcarpeta con su nombre, bajo [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 El interruptor **¿Usar para configuración?** de antes de 7.8.0 se sustituye por **Roles**, **Categorías** y **Constantes**, cada uno leído del archivo que da su clave; el archivo combinado de antes de un repositorio aún se lee, obsoleto (consulta [Roles, categorías y constantes](config-as-code.html#roles-categories-and-constants)), y cada uno tiene su página: [Roles](roles.html), [Categorías](categories.html), [Constantes](constants.html).
 
@@ -80,6 +81,7 @@ El contenido de un repositorio sustituye a la carpeta local correspondiente; est
 | Workflows | Todos los repositorios **Workflows** más [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), juntos |
 | Inventarios | Todos los repositorios de **Inventarios**, un inventario cada uno, más los [inventarios locales](../designer/#local-inventories), juntos |
 | Entornos de ejecución | Todos los repositorios de **Entornos de ejecución**, juntos; no tienen carpeta local |
+| Tipos de credencial | Todos los repositorios de **Tipos de credencial**, juntos; no tienen carpeta local |
 
 Los formularios de varios repositorios se leen en el orden en que se añadieron los repositorios. Cuando dos de ellos contienen un formulario con el mismo nombre, se usa la copia del repositorio añadido primero y un aviso nombra ambas copias, así que mantén los nombres de formulario únicos entre repositorios.
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # Anmeldedaten
@@ -30,6 +30,7 @@ Für Administratoren: Hinterlegen Sie die Benutzer, Passwörter und Token, mit d
 | [Typen von Anmeldedaten](credentials/types.html) | Was jeder Typ enthält und wo er gewählt werden kann |
 | [Die Seite Anmeldedaten](credentials/list.html) | Die Liste der Anmeldedaten und der Dialog, der einen Eintrag hinzufügt |
 | [Die Seite eines Anmeldedaten-Eintrags](credentials/credential-page.html) | Die Tabs eines Eintrags und was ihn verwendet |
+| [Eigene Anmeldedatentypen](credentials/custom-types.html) | Ihre eigenen Typen in git: ihre Felder und was ein Job erhält |
 
 ---
 

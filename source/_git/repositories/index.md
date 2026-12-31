@@ -32,11 +32,12 @@ A repository is a git remote that AnsibleForms clones and keeps up to date, and 
 | **Workflows** | The [workflow](../workflows/) files, which the designer also saves back into it | any folder |
 | **Inventories** | One inventory, named after the repository, which a form names with `inventory:` | the root: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Execution environments** | The [execution environments](../rte/designer.html) a builder builds, which the designer also saves back into it; from 7.9.0 | any folder: the files giving `runner_execution_environments:` |
+| **Credential types** | The [custom credential types](../credentials/custom-types.html), which the designer also saves back into it; from 7.15.0 | any folder: the files giving `controller_credential_types:` |
 | **Categories**, **Constants** | The categories and the constants, which the designer also saves back into their file | the file giving `controller_categories:` or `controller_constants:` |
 
 Every other type keeps settings, users or connections of the app in YAML files, read and written both ways: the schedules, the General settings, the Appearance pages, the users, groups and roles, the sign-ins, the credentials, the runners and the other connections. They are described in [Configuration in git](config-as-code.html).
 
-**Forms**, **Playbooks**, **Workflows**, **Inventories** and **Execution environments** may be ticked on several repositories, and every other type on one repository at most. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every repository is cloned into a subfolder named after it, under [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Forms**, **Credential types**, **Playbooks**, **Workflows**, **Inventories** and **Execution environments** may be ticked on several repositories, and every other type on one repository at most. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every repository is cloned into a subfolder named after it, under [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 The **Use for config ?** switch of before 7.8.0 is replaced by **Roles**, **Categories** and **Constants**, each read from the file giving its key; a repository's combined file of before is still read, deprecated (see [Roles, categories and constants](config-as-code.html#roles-categories-and-constants)), and each has a page: [Roles](roles.html), [Categories](categories.html), [Constants](constants.html).
 
@@ -79,6 +80,7 @@ Repository content replaces the matching local folder; this table summarizes whe
 | Workflows | Every **Workflows** repository plus [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), together |
 | Inventories | Every **Inventories** repository, one inventory each, plus the [local inventories](../designer/#local-inventories), together |
 | Execution environments | Every **Execution environments** repository, together; they have no local folder |
+| Credential types | Every **Credential types** repository, together; they have no local folder |
 
 Forms from several repositories are read in the order the repositories were added. When two of them hold a form with the same name, the copy of the repository added first is used, and a warning names both copies, so keep form names unique across repositories.
 

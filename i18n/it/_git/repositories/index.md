@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /repositories.html
 permalink: /repositories/
-translated_from: 09c9161dccea8c1d6cb6750303b8635723a6e127
+translated_from: 6762398b920d65890ce2fa58569de1eaac0aaee9
 ---
 
 # Repository Git
@@ -33,11 +33,12 @@ Un repository è un remoto git che AnsibleForms clona e mantiene aggiornato, e i
 | **Workflow** | I file di [workflow](../workflows/), che il designer vi salva anche di nuovo | qualsiasi cartella |
 | **Inventari** | Un inventario, con il nome del repository, che un modulo indica con `inventory:` | la radice: `inventory.yaml`, `group_vars`, `host_vars` |
 | **Ambienti di esecuzione** | Gli [ambienti di esecuzione](../rte/designer.html) che un builder costruisce, che il designer salva anche di nuovo al suo interno; dalla 7.9.0 | qualsiasi cartella: i file che danno `runner_execution_environments:` |
+| **Tipi di credenziali** | I [tipi di credenziali personalizzati](../credentials/custom-types.html), che il designer vi salva anche; dalla 7.15.0 | qualsiasi cartella: i file con `controller_credential_types:` |
 | **Categorie**, **Costanti** | Le categorie e le costanti, che il designer salva anche di nuovo nel loro file | il file che dà `controller_categories:` o `controller_constants:` |
 
 Ogni altro tipo tiene impostazioni, utenti o connessioni dell'app in file YAML, letti e scritti in entrambi i sensi: le pianificazioni, le impostazioni Generale, le pagine Aspetto, gli utenti, i gruppi e i ruoli, i metodi di accesso, le credenziali, i runner e le altre connessioni. Sono descritti in [Configurazione in git](config-as-code.html).
 
-**Moduli**, **Playbook**, **Workflow**, **Inventari** e **Ambienti di esecuzione** possono essere spuntati su più repository, e ogni altro tipo su un repository al massimo. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni repository viene clonato in una sottocartella con il suo nome, sotto [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
+**Moduli**, **Tipi di credenziali**, **Playbook**, **Workflow**, **Inventari** e **Ambienti di esecuzione** possono essere spuntati su più repository, e ogni altro tipo su un repository al massimo. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni repository viene clonato in una sottocartella con il suo nome, sotto [`REPO_PATH`](../customization/paths.html#env_REPO_PATH).
 
 L'interruttore **Usare per configurazione?** di prima della 7.8.0 è sostituito da **Ruoli**, **Categorie** e **Costanti**, ciascuno letto dal file che dà la sua chiave; il file combinato di prima di un repository viene ancora letto, deprecato (vedi [Ruoli, categorie e costanti](config-as-code.html#roles-categories-and-constants)), e ciascuno ha una pagina: [Ruoli](roles.html), [Categorie](categories.html), [Costanti](constants.html).
 
@@ -80,6 +81,7 @@ Il contenuto dei repository sostituisce la cartella locale corrispondente; quest
 | Workflow | Ogni repository **Workflow** più [`WORKFLOWS_PATH`](../customization/paths.html#env_WORKFLOWS_PATH), insieme |
 | Inventari | Tutti i repository **Inventari**, un inventario ciascuno, più gli [inventari locali](../designer/#local-inventories), insieme |
 | Ambienti di esecuzione | Tutti i repository **Ambienti di esecuzione**, insieme; non hanno una cartella locale |
+| Tipi di credenziali | Tutti i repository **Tipi di credenziali**, insieme; non hanno una cartella locale |
 
 I moduli di più repository vengono letti nell'ordine in cui i repository sono stati aggiunti. Quando due di essi contengono un modulo con lo stesso nome, si usa la copia del repository aggiunto per primo, e un avviso nomina entrambe le copie, quindi mantieni i nomi dei moduli univoci tra i repository.
 

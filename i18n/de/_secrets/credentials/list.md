@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite Anmeldedaten"
 parent: "Anmeldedaten"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # Die Seite Anmeldedaten
@@ -19,7 +19,7 @@ Die Seite unter **Verbindungen > Anmeldedaten** listet alle Anmeldedaten mit **A
 | Schritt | Felder |
 |---|---|
 | Anmeldedaten-Eintrag | Name (erforderlich) und Beschreibung. |
-| Typ | Einer von 21 Typen, siehe unten. |
+| Typ | Einer von 21 Typen, siehe unten. Ab 7.15.0 auch Ihre [eigenen Typen](custom-types.html), mit ihrem Namen. |
 | Speicher | Wo Benutzer und Passwort gespeichert werden: **Datenbank** (verschlüsselt in der AnsibleForms-Datenbank) oder **Secret Store**. Unter **Secret Store** liest **Auf einen Schlüssel verweisen** ein Secret, das schon im Store liegt, und **In einen Schlüssel schreiben** schreibt die im Schritt **Anmeldung** eingegebenen Benutzer und Passwort beim **Speichern** in den Store. Wählen Sie dann den Store und füllen Sie die **Referenz** aus; ihr Beispiel folgt dem Store: ein HashiCorp-Vault-Pfad oder ein CyberArk-Konto. Nicht für CyberArk und HashiCorp Vault, mit denen sich ein Secret Store anmeldet. |
 | Anmeldung | Womit und wo sich der Typ anmeldet, siehe unten. |
 

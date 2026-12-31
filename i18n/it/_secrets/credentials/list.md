@@ -3,7 +3,7 @@ layout: default
 title: "La pagina delle credenziali"
 parent: "Credenziali"
 nav_order: 2
-translated_from: 2b7d5f6b8f97fbb6129881ac74762f7d5b97885b
+translated_from: d977fe95ec221c03ac94a15d27de3807df0b208a
 ---
 
 # La pagina delle credenziali
@@ -19,7 +19,7 @@ La pagina in **Connessioni > Credenziali** elenca ogni credenziale con il suo **
 | Passaggio | Campi |
 |---|---|
 | Credenziale | Nome (obbligatorio) e descrizione. |
-| Tipo | Uno di 21 tipi, vedi sotto. |
+| Tipo | Uno di 21 tipi, vedi sotto. Dalla 7.15.0 anche i tuoi [tipi personalizzati](custom-types.html), con il loro nome. |
 | Archivio | Dove sono conservati utente e password: **Database** (cifrati nel database di AnsibleForms) o **Archivio di segreti**. Sotto **Archivio di segreti**, **Punta a una chiave** legge un segreto già presente nell'archivio, e **Scrivi in una chiave** scrive nell'archivio, al momento di **Salva**, utente e password digitati nel passaggio **Accesso**. Poi scegli l'archivio e compila il **Riferimento**; il suo esempio segue l'archivio: un percorso di HashiCorp Vault o un account CyberArk. Non per CyberArk né HashiCorp Vault, con cui un archivio di segreti accede. |
 | Accesso | Con cosa accede il tipo e dove, vedi sotto. |
 

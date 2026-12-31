@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Konfiguration in Git
@@ -26,18 +26,18 @@ Für Admins, die die Einstellungen, die Benutzer und die Verbindungen von Ansibl
 
 ## Die Verwendungstypen
 
-Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem Tab **Verwendung** seiner Seite, sagt, was die App daraus übernimmt. Die Typen sind unter sechs Überschriften gruppiert, jede mit der Zahl der Typen, die sie enthält, zum Beispiel **Designer (7)**. Jeder Typ hat sein eigenes Kontrollkästchen und eine kurze Zeile, die sagt, was das Repository dafür enthält; das Kästchen einer Überschrift hakt jeden Typ dieser Überschrift an oder ab, der angehakt werden kann.
+Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem Tab **Verwendung** seiner Seite, sagt, was die App daraus übernimmt. Die Typen sind unter sechs Überschriften gruppiert, jede mit der Zahl der Typen, die sie enthält, zum Beispiel **Designer (8)**. Jeder Typ hat sein eigenes Kontrollkästchen und eine kurze Zeile, die sagt, was das Repository dafür enthält; das Kästchen einer Überschrift hakt jeden Typ dieser Überschrift an oder ab, der angehakt werden kann.
 
 | Überschrift | Verwendungstypen (Flag) |
 |---|---|
-| **Designer** | **Kategorien** (`use_for_categories`), **Konstanten** (`use_for_constants`), **Formulare** (`use_for_forms`), **Inventare** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Ausführungsumgebungen** (`use_for_rte`, ab 7.9.0) |
+| **Designer** | **Kategorien** (`use_for_categories`), **Konstanten** (`use_for_constants`), **Formulare** (`use_for_forms`), **Inventare** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Ausführungsumgebungen** (`use_for_rte`, ab 7.9.0), **Anmeldedatentypen** (`use_for_credential_types`, ab 7.15.0) |
 | **Jobs** | **Zeitpläne** (`use_for_schedules`) |
 | **System** | **Allgemein** (`use_for_general`, wozu auch die Einstellungen der Seiten **Jobs** und **Sicherheit** gehören) und, bis 7.13 unter **Verbindungen**, **SSH** (`use_for_ssh`), **Chat-Assistent** (`use_for_chat_assistant`) und **MCP** (`use_for_mcp`) |
 | **Erscheinungsbild** | **Standardwerte** (`use_for_defaults`), **Logo** (`use_for_logo`), **Symbol** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Ankündigungen** (`use_for_announcements`) |
 | **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Vertretungen** (`use_for_delegations`, ab 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindungen** | **Repositories** (`use_for_repositories`), **Anmeldedaten** (`use_for_credentials`), **Secret Stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, ab 7.9.0), **Datenbanken** (`use_for_databases`), **Runner** (`use_for_runners`), **Benachrichtigungen** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Tracing** (`use_for_tracing`, ab 7.13.0) |
 
-**Formulare**, **Inventare**, **Playbooks**, **Workflows** und **Ausführungsumgebungen** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und ein zweites wird von der API und vom Config-Seed abgelehnt. Ein Typ, den ein anderes Repository hält, erscheint grau angehakt und deaktiviert, mit einem Tooltip, der dieses Repository nennt: `Already managed by the "platform" repository`.
+**Formulare**, **Anmeldedatentypen**, **Inventare**, **Playbooks**, **Workflows** und **Ausführungsumgebungen** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und ein zweites wird von der API und vom Config-Seed abgelehnt. Ein Typ, den ein anderes Repository hält, erscheint grau angehakt und deaktiviert, mit einem Tooltip, der dieses Repository nennt: `Already managed by the "platform" repository`.
 
 Einen Verwendungstyp ein- oder auszuschalten ist allein eine Änderung für Admins, wie die **URI** und der **Branch** (siehe [Wer ein Repository ändern darf](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Ein Repository hält einen Typ in einer beliebigen YAML-Datei, mit beliebigem Na
 | `controller_approval_delegations:` | eine Liste von Vertretungen, jede an ihrem `user` und ihrem `start` erkannt |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | die Rollen und die Kategorien als Listen, die Konstanten als eine Map: siehe [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html) |
 | `runner_execution_environments:` | eine Liste von [Ausführungsumgebungen](../rte/designer.html), jede über ihren `name` gefunden, der über alle Repositories eindeutig ist (`runner_rte:` vor 7.10.0, weiterhin gelesen) |
+| `controller_credential_types:` | eine Liste [eigener Anmeldedatentypen](../credentials/custom-types.html), jeder über seinen `name` gefunden, eindeutig über die Repositorys; ab 7.15.0 |
 | jeder andere `controller_`-Schlüssel | eine Liste von Einträgen, jeder an seinem `name` erkannt |
 
 Ein Objekt wird an seinem Namen innerhalb seines Typs erkannt, nie an seiner Datei: Ein in eine andere Datei verschobener Eintrag behält sein Objekt. Ein einfacher Schlüssel (`credentials:`, das `roles:` einer Galaxy-Requirements-Datei, das `labels:` einer Variablendatei) gehört keinem Typ, und die App liest oder schreibt ihn nie. Ein Formular ist nie die Datei eines Typs, und der Schlüssel eines Typs, für den das Repository nicht verwendet wird, bleibt unberührt, mit einem Hinweis in der Pull-Ausgabe.

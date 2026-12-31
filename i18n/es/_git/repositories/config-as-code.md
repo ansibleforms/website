@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Configuración en git
@@ -26,18 +26,18 @@ Para administradores que quieren los ajustes, los usuarios y las conexiones de A
 
 ## Los tipos de uso
 
-El paso **Uso** de un repositorio, en su asistente y en la pestaña **Uso** de su página, indica qué toma la aplicación de él. Los tipos se agrupan bajo seis encabezados, cada uno con el número de tipos que contiene, por ejemplo **Diseñador (7)**. Cada tipo tiene su propia casilla y una línea corta que dice qué contiene el repositorio para él; la casilla de un encabezado marca o desmarca todos los tipos de ese encabezado que se pueden marcar.
+El paso **Uso** de un repositorio, en su asistente y en la pestaña **Uso** de su página, indica qué toma la aplicación de él. Los tipos se agrupan bajo seis encabezados, cada uno con el número de tipos que contiene, por ejemplo **Diseñador (8)**. Cada tipo tiene su propia casilla y una línea corta que dice qué contiene el repositorio para él; la casilla de un encabezado marca o desmarca todos los tipos de ese encabezado que se pueden marcar.
 
 | Encabezado | Tipos de uso (indicador) |
 |---|---|
-| **Diseñador** | **Categorías** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formularios** (`use_for_forms`), **Inventarios** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Entornos de ejecución** (`use_for_rte`, desde la 7.9.0) |
+| **Diseñador** | **Categorías** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formularios** (`use_for_forms`), **Inventarios** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Entornos de ejecución** (`use_for_rte`, desde la 7.9.0), **Tipos de credencial** (`use_for_credential_types`, desde la 7.15.0) |
 | **Trabajos** | **Programaciones** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`, que incluye también los ajustes de las páginas **Trabajos** y **Seguridad**) y, en **Conexiones** hasta la 7.13, **SSH** (`use_for_ssh`), **Asistente de chat** (`use_for_chat_assistant`) y **MCP** (`use_for_mcp`) |
 | **Apariencia** | **Valores predeterminados** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icono** (`use_for_icon`), **Nombre** (`use_for_name`), **Enlaces** (`use_for_links`), **Etiquetas** (`use_for_labels`), **Anuncios** (`use_for_announcements`) |
 | **Acceso** | **Aviso legal** (`use_for_disclaimer`), **Usuarios** (`use_for_users`), **Grupos** (`use_for_groups`), **Roles** (`use_for_roles`), **Delegaciones** (`use_for_delegations`, desde la 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Conexiones** | **Repositorios** (`use_for_repositories`), **Credenciales** (`use_for_credentials`), **Almacenes de secretos** (`use_for_secret_stores`), **Registros** (`use_for_registries`, desde la 7.9.0), **Bases de datos** (`use_for_databases`), **Runners** (`use_for_runners`), **Notificaciones** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Trazas** (`use_for_tracing`, desde la 7.13.0) |
 
-**Formularios**, **Inventarios**, **Playbooks**, **Workflows** y **Entornos de ejecución** pueden marcarse en varios repositorios. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada uno de los demás tipos pertenece a un repositorio como máximo, y la API y la semilla de configuración rechazan un segundo. Un tipo que tiene otro repositorio se muestra marcado en gris y desactivado, con un tooltip que nombra ese repositorio: `Already managed by the "platform" repository`.
+**Formularios**, **Tipos de credencial**, **Inventarios**, **Playbooks**, **Workflows** y **Entornos de ejecución** pueden marcarse en varios repositorios. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada uno de los demás tipos pertenece a un repositorio como máximo, y la API y la semilla de configuración rechazan un segundo. Un tipo que tiene otro repositorio se muestra marcado en gris y desactivado, con un tooltip que nombra ese repositorio: `Already managed by the "platform" repository`.
 
 Activar o desactivar un tipo de uso es un cambio solo para administradores, como lo son la **Uri** y la **Rama** (consulta [Quién puede cambiar un repositorio](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Un repositorio contiene un tipo en cualquier archivo YAML, con cualquier nombre 
 | `controller_approval_delegations:` | una lista de delegaciones, cada una identificada por su `user` y su `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | los roles y las categorías como listas, las constantes como un mapa: consulta [Roles](roles.html), [Categorías](categories.html), [Constantes](constants.html) |
 | `runner_execution_environments:` | una lista de [entornos de ejecución](../rte/designer.html), cada uno identificado por su `name`, único entre los repositorios (`runner_rte:` antes de la 7.10.0, que se sigue leyendo) |
+| `controller_credential_types:` | una lista de [tipos de credencial personalizados](../credentials/custom-types.html), cada uno localizado por su `name`, único entre los repositorios; desde la 7.15.0 |
 | cualquier otra clave `controller_` | una lista de entradas, cada una identificada por su `name` |
 
 Un objeto se identifica por su nombre dentro de su tipo, nunca por su archivo: una entrada movida a otro archivo conserva su objeto. Una clave simple (`credentials:`, el `roles:` de un archivo de requisitos de Galaxy, el `labels:` de un archivo de variables) no es de ningún tipo, y la aplicación nunca la lee ni la escribe. Un formulario nunca es el archivo de un tipo, y una clave de un tipo para el que no se usa el repositorio se deja tal cual, con una indicación en la salida del pull.

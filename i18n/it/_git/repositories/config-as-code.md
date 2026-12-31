@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Configurazione in git
@@ -26,18 +26,18 @@ Per gli amministratori che vogliono le impostazioni, gli utenti e le connessioni
 
 ## I tipi di utilizzo
 
-Il passo **Utilizzo** di un repository, nel suo wizard e nella scheda **Utilizzo** della sua pagina, dice cosa l'app ne prende. I tipi sono raggruppati sotto sei intestazioni, ciascuna con il numero di tipi che contiene, per esempio **Designer (7)**. Ogni tipo ha la propria casella di spunta e una breve riga che dice cosa il repository contiene per esso; la casella di un'intestazione spunta o toglie la spunta a ogni tipo di quell'intestazione che si può spuntare.
+Il passo **Utilizzo** di un repository, nel suo wizard e nella scheda **Utilizzo** della sua pagina, dice cosa l'app ne prende. I tipi sono raggruppati sotto sei intestazioni, ciascuna con il numero di tipi che contiene, per esempio **Designer (8)**. Ogni tipo ha la propria casella di spunta e una breve riga che dice cosa il repository contiene per esso; la casella di un'intestazione spunta o toglie la spunta a ogni tipo di quell'intestazione che si può spuntare.
 
 | Intestazione | Tipi di utilizzo (flag) |
 |---|---|
-| **Designer** | **Categorie** (`use_for_categories`), **Costanti** (`use_for_constants`), **Moduli** (`use_for_forms`), **Inventari** (`use_for_inventories`), **Playbook** (`use_for_playbooks`), **Workflow** (`use_for_workflows`), **Ambienti di esecuzione** (`use_for_rte`, dalla 7.9.0) |
+| **Designer** | **Categorie** (`use_for_categories`), **Costanti** (`use_for_constants`), **Moduli** (`use_for_forms`), **Inventari** (`use_for_inventories`), **Playbook** (`use_for_playbooks`), **Workflow** (`use_for_workflows`), **Ambienti di esecuzione** (`use_for_rte`, dalla 7.9.0), **Tipi di credenziali** (`use_for_credential_types`, dalla 7.15.0) |
 | **Job** | **Pianificazioni** (`use_for_schedules`) |
 | **Sistema** | **Generale** (`use_for_general`, comprese le impostazioni delle pagine **Job** e **Sicurezza**) e, in **Connessioni** fino alla 7.13, **SSH** (`use_for_ssh`), **Assistente chat** (`use_for_chat_assistant`) e **MCP** (`use_for_mcp`) |
 | **Aspetto** | **Valori predefiniti** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icona** (`use_for_icon`), **Nome** (`use_for_name`), **Collegamenti** (`use_for_links`), **Etichette** (`use_for_labels`), **Annunci** (`use_for_announcements`) |
 | **Accesso** | **Disclaimer** (`use_for_disclaimer`), **Utenti** (`use_for_users`), **Gruppi** (`use_for_groups`), **Ruoli** (`use_for_roles`), **Deleghe** (`use_for_delegations`, dalla 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Registri** (`use_for_registries`, dalla 7.9.0), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **Notifiche** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Tracciamento** (`use_for_tracing`, dalla 7.13.0) |
 
-**Moduli**, **Inventari**, **Playbook**, **Workflow** e **Ambienti di esecuzione** possono essere spuntati su più repository. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni altro tipo appartiene a un repository al massimo, e un secondo viene rifiutato dall'API e dal config seed. Un tipo che un altro repository detiene appare spuntato in grigio e disattivato, con un tooltip che nomina quel repository: `Already managed by the "platform" repository`.
+**Moduli**, **Tipi di credenziali**, **Inventari**, **Playbook**, **Workflow** e **Ambienti di esecuzione** possono essere spuntati su più repository. Un modulo esegue i playbook del primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni altro tipo appartiene a un repository al massimo, e un secondo viene rifiutato dall'API e dal config seed. Un tipo che un altro repository detiene appare spuntato in grigio e disattivato, con un tooltip che nomina quel repository: `Already managed by the "platform" repository`.
 
 Attivare o disattivare un tipo di utilizzo è una modifica riservata a un amministratore, come l'**URI** e il **Branch** (vedi [Chi può modificare un repository](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Un repository contiene un tipo in qualsiasi file YAML, con qualsiasi nome, in qu
 | `controller_approval_delegations:` | un elenco di deleghe, ciascuna trovata dal suo `user` e dal suo `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | i ruoli e le categorie come liste, le costanti come un'unica mappa: vedi [Ruoli](roles.html), [Categorie](categories.html), [Costanti](constants.html) |
 | `runner_execution_environments:` | una lista di [ambienti di esecuzione](../rte/designer.html), ciascuno trovato dal suo `name`, unico tra i repository (`runner_rte:` prima della 7.10.0, ancora letto) |
+| `controller_credential_types:` | una lista di [tipi di credenziali personalizzati](../credentials/custom-types.html), ognuno trovato dal suo `name`, unico tra i repository; dalla 7.15.0 |
 | ogni altra chiave `controller_` | un elenco di voci, ciascuna trovata dal suo `name` |
 
 Un oggetto viene trovato dal suo nome all'interno del suo tipo, mai dal suo file: una voce spostata in un altro file mantiene il suo oggetto. Una chiave semplice (`credentials:`, il `roles:` di un file di requirements Galaxy, il `labels:` di un file di variabili) non appartiene a nessun tipo, e l'app non la legge né la scrive mai. Un modulo non è mai il file di un tipo, e una chiave di un tipo per cui il repository non è usato viene lasciata com'è, con un'indicazione nell'output del pull.

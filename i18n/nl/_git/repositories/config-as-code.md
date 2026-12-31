@@ -6,7 +6,7 @@ has_children: true
 has_toc: false
 redirect_from:
   - /config/
-translated_from: d1fe09cd218ae7c37c008ce9c0da3a33e10ae078
+translated_from: 862f2f12fa5c02788878f9cc8411e025cfd0ee3b
 ---
 
 # Configuratie in git
@@ -26,18 +26,18 @@ Voor beheerders die de instellingen, de gebruikers en de verbindingen van Ansibl
 
 ## De gebruikstypen
 
-De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik** van haar pagina, zegt wat de app eruit haalt. De typen zijn gegroepeerd onder zes kopjes, elk met het aantal typen dat het bevat, bijvoorbeeld **Ontwerper (7)**. Elk type heeft een eigen selectievakje en een korte regel die zegt wat de repository ervoor bevat; het vakje van een kopje vinkt elk type van dat kopje aan of uit dat aangevinkt kan worden.
+De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik** van haar pagina, zegt wat de app eruit haalt. De typen zijn gegroepeerd onder zes kopjes, elk met het aantal typen dat het bevat, bijvoorbeeld **Ontwerper (8)**. Elk type heeft een eigen selectievakje en een korte regel die zegt wat de repository ervoor bevat; het vakje van een kopje vinkt elk type van dat kopje aan of uit dat aangevinkt kan worden.
 
 | Kopje | Gebruikstypen (vlag) |
 |---|---|
-| **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Uitvoeringsomgevingen** (`use_for_rte`, vanaf 7.9.0) |
+| **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Uitvoeringsomgevingen** (`use_for_rte`, vanaf 7.9.0), **Referentietypes** (`use_for_credential_types`, vanaf 7.15.0) |
 | **Jobs** | **Planners** (`use_for_schedules`) |
 | **Systeem** | **Algemeen** (`use_for_general`, waar ook de instellingen van de pagina's **Jobs** en **Beveiliging** bij horen) en, tot en met 7.13 onder **Verbindingen**, **SSH** (`use_for_ssh`), **Chat-assistent** (`use_for_chat_assistant`) en **MCP** (`use_for_mcp`) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
 | **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **Delegaties** (`use_for_delegations`, vanaf 7.12.0), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindingen** | **Repositories** (`use_for_repositories`), **Inloggegevens** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, vanaf 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **Meldingen** (`use_for_notifications`), **Syslog** (`use_for_syslog`), **Tracing** (`use_for_tracing`, vanaf 7.13.0) |
 
-**Formulieren**, **Inventarissen**, **Playbooks**, **Workflows** en **Uitvoeringsomgevingen** mogen op meerdere repositories aangevinkt zijn. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede wordt geweigerd door de API en door de config seed. Een type dat een andere repository heeft, staat grijs aangevinkt en uitgeschakeld, met een tooltip die die repository noemt: `Already managed by the "platform" repository`.
+**Formulieren**, **Referentietypes**, **Inventarissen**, **Playbooks**, **Workflows** en **Uitvoeringsomgevingen** mogen op meerdere repositories aangevinkt zijn. Een formulier voert de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede wordt geweigerd door de API en door de config seed. Een type dat een andere repository heeft, staat grijs aangevinkt en uitgeschakeld, met een tooltip die die repository noemt: `Already managed by the "platform" repository`.
 
 Een gebruikstype aan- of uitzetten is alleen een wijziging voor beheerders, net als de **Uri** en de **Branch** (zie [Wie een repository mag wijzigen](adding.html#who-may-change-a-repository)).
 
@@ -55,6 +55,7 @@ Een repository bewaart een type in elk YAML-bestand, met elke naam en in elke ma
 | `controller_approval_delegations:` | een lijst van delegaties, elk herkend aan zijn `user` en zijn `start` |
 | `controller_roles:`, `controller_categories:`, `controller_constants:` | de rollen en de categorieën als lijsten, de constanten als één map: zie [Rollen](roles.html), [Categorieën](categories.html), [Constanten](constants.html) |
 | `runner_execution_environments:` | een lijst van [uitvoeringsomgevingen](../rte/designer.html), elk herkend aan haar `name`, uniek over de repositories heen (`runner_rte:` vóór 7.10.0, nog steeds gelezen) |
+| `controller_credential_types:` | een lijst van [eigen referentietypes](../credentials/custom-types.html), elk gevonden op zijn `name`, uniek over de repositories; vanaf 7.15.0 |
 | elke andere `controller_`-sleutel | een lijst van items, elk herkend aan zijn `name` |
 
 Een object wordt herkend aan zijn naam binnen zijn type, nooit aan zijn bestand: een item dat naar een ander bestand verhuist, houdt zijn object. Een gewone sleutel (`credentials:`, de `roles:` van een Galaxy-requirementsbestand, de `labels:` van een variabelenbestand) hoort bij geen enkel type, en de app leest of schrijft hem nooit. Een formulier is nooit het bestand van een type, en een sleutel van een type waarvoor de repository niet wordt gebruikt, blijft ongemoeid, met een hint in de pull-uitvoer.

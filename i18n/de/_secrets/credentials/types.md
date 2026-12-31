@@ -3,7 +3,7 @@ layout: default
 title: "Typen von Anmeldedaten"
 parent: "Anmeldedaten"
 nav_order: 1
-translated_from: 4fd7e733b12462a7be42df436d798bf4577ba209
+translated_from: 15722a6a88bae5b5dc0be604a253d590594f3ac1
 ---
 
 # Typen von Anmeldedaten
@@ -48,6 +48,8 @@ Der Typ sagt, wofür Anmeldedaten sind. Er bestimmt, welche Felder der Dialog ab
 Datenbank-Anmeldedaten können vom Typ MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB sein. Ab 7.5.0 wählt sie eine Datenbank unter [Verbindungen > Datenbanken](../databases.html), und das Upgrade auf 7.5.0 legt für jeden Eintrag eine Datenbank mit demselben Namen an.
 
 In der API und im [Config-Seed](../seed/) heißen die Typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, und ab 7.9.0 `registry` und `signing_key`, und ab 7.13.0 `tracing`. Das Upgrade von 6 gibt allen Anmeldedaten den Typ `userpass`, oder `database` für Datenbank-Anmeldedaten: Ein Formular verwendet sie wie in 6. Anmeldedaten behalten den Typ, mit dem sie angelegt wurden: Für eine Anmeldung, mit der sich das Playbook eines Workflow-Knotens verbindet, oder für eine REST-API legen Sie neue Anmeldedaten vom Typ SSH oder API an.
+
+Ab 7.15.0 können Sie im Designer eigene Typen anlegen, siehe [Eigene Anmeldedatentypen](custom-types.html). In der API heißen sie `custom`, mit dem Namen des Typs in `custom_type`.
 
 ---
 

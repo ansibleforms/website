@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 5714825b2264783f4f5901e75cc7424162dc823a
+translated_from: 99afdc7eb1ba1523d8a4a81d1edf3e91b5c0668a
 ---
 
 # Credencials
@@ -30,6 +30,7 @@ Per a administradors: afegeix els usuaris, les contrasenyes i els tokens amb qu�
 | [Tipus de credencial](credentials/types.html) | Què conté cada tipus i on es pot triar |
 | [La pàgina de credencials](credentials/list.html) | La llista de credencials i el diàleg que n'afegeix una |
 | [La pàgina d'una credencial](credentials/credential-page.html) | Les pestanyes d'una credencial i què la utilitza |
+| [Tipus de credencial personalitzats](credentials/custom-types.html) | Els teus propis tipus, guardats a git: els camps i què rep un job |
 
 ---
 
